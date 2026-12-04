@@ -1820,9 +1820,9 @@ document.addEventListener('alpine:init', () => {
                 geo = { W, H, x, y, n };
                 const line = (vals) => vals.map((v, i) => {
                     if (!i) return `M${x(0)} ${y(v)}`;
-                    if (data.straight) return `L${x(i)} ${y(v)}`;
-                    const x0 = x(i - 1), x1 = x(i), c = (x1 - x0) / 2;
-                    return `C${x0 + c} ${y(vals[i - 1])} ${x1 - c} ${y(v)} ${x1} ${y(v)}`;
+                    // Straight from point to point, so peaks show as spikes
+                    // (owner's reference, 2026-12-05), not smoothed away.
+                    return `L${x(i)} ${y(v)}`;
                 }).join('');
                 const defs = svgEl('defs');
                 data.series.forEach((s, k) => {
@@ -1866,7 +1866,6 @@ document.addEventListener('alpine:init', () => {
                 });
                 if (!data.bars) data.series.forEach((s) => {
                     svg.append(svgEl('path', { d: line(s.values), fill: 'none', stroke: s.color, 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-                    if (data.straight) s.values.forEach((v, i) => { if (v > 0) svg.append(svgEl('circle', { cx: x(i), cy: y(v), r: 3.5, fill: '#fff', stroke: s.color, 'stroke-width': 2 })); });
                 });
                 data.series.forEach((s) => {
                     const dot = svgEl('circle', { r: 5.5, fill: s.color, stroke: '#fff', 'stroke-width': 2.5, visibility: 'hidden' });
