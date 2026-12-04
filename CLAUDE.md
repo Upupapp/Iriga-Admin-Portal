@@ -62,6 +62,14 @@ Taken from the City of Iriga's seal and its orange-and-blue identity:
   it waits for the opening screen and holds on hover or focus. They look like Wikimedia
   Commons photos: credit the photographers before the portal goes public.
 - Seal: `public/images/iriga/` (the City of Iriga seal at 64, 128 and 512 px).
+- **Page scale** (owner, 2026-12-05: "it was at 80%"): from 1024px wide the
+  whole portal is drawn at 80% (`html { zoom }` in `resources/css/app.css`),
+  as the browser draws it at 80% zoom; phones, tablets and print stay at 100%,
+  and a PDF capture draws at 100%. Viewport units are zoomed too, so a height
+  in vh is written `calc(Nvh/var(--irg-zoom))` (never `h-screen`), and script
+  that turns `getBoundingClientRect()` or pointer coordinates into CSS lengths
+  divides them by `pageZoom()` (`resources/js/page-zoom.js`; `irigaZoom()` in
+  inline Alpine).
 
 Keep new screens inside this system. Settings › Branding can still swap the
 brand colour at runtime; `Iriga Blue` is the default.

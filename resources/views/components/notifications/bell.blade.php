@@ -74,7 +74,7 @@
             </div>
         </div>
 
-        <div class="max-h-[min(26rem,60vh)] overflow-y-auto scrollbar-thin divide-y divide-brand-600/10 bg-white/75">
+        <div class="max-h-[min(26rem,calc(60vh/var(--irg-zoom)))] overflow-y-auto scrollbar-thin divide-y divide-brand-600/10 bg-white/75">
             <template x-for="n in {{ $S }}.bellItems.slice(0, 15)" :key="n.id">
                 <x-notifications.row :portal="$portal" dense />
             </template>

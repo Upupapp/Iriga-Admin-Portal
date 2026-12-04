@@ -1996,7 +1996,7 @@
         setTimeout(() => window.renderIcons?.(), 600);
         $nextTick(() => watchScrollers());
     "
-    @click="const b = $event.target.closest('[data-info]'); if (b) { const r = b.getBoundingClientRect(); infoTip = infoTip && infoTip.text === b.title ? null : { text: b.title, top: r.bottom + 6, left: Math.max(16, Math.min(r.left - 140, window.innerWidth - 336)) }; } else if (infoTip) infoTip = null;"
+    @click="const b = $event.target.closest('[data-info]'); if (b) { const z = irigaZoom(), r = b.getBoundingClientRect(); infoTip = infoTip && infoTip.text === b.title ? null : { text: b.title, top: r.bottom / z + 6, left: Math.max(16, Math.min(r.left / z - 140, window.innerWidth / z - 336)) }; } else if (infoTip) infoTip = null;"
     @keydown.escape.window="infoTip = null" @scroll.window="infoTip = null"
     class="sk space-y-3"
 >

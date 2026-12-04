@@ -19,7 +19,7 @@
          window, and beside it a white top bar over the neutral canvas where
          the page scrolls. The full-height shell stays (pop-ups and the Dokyu
          print path depend on it). --}}
-    <div class="flex h-screen overflow-hidden canvas-washed" x-data="{ collapsed: false, mobileOpen: false }">
+    <div class="flex h-[calc(100vh/var(--irg-zoom))] overflow-hidden canvas-washed" x-data="{ collapsed: false, mobileOpen: false }">
         <x-admin.sidebar :active="$active" />
         <x-admin.my-profile />
 

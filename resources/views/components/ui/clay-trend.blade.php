@@ -7,9 +7,9 @@
      fixed chart floated in an empty card). The container must give it a
      height, e.g. flex-1 in a flex column of fixed height.
      Style (owner's reference, 2026-12-05): thin lines over a soft fill, light
-     solid grid, and for the month picked out (the latest, until another is
-     hovered) a tinted column behind the lines, a dot on each line and a dark
-     tooltip just above the highest one.
+     solid grid, and for the hovered month a tinted column behind the lines, a
+     dot on each line and a dark tooltip just above the highest one. At rest
+     nothing is picked out (owner, 2026-12-05: the clear chart first).
 --}}
 @props(['data', 'label' => 'Trend chart', 'fill' => false])
 

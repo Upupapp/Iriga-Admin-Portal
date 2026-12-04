@@ -7,6 +7,7 @@ import { requestImport } from './request-import-ui';
 import { docTemplatesStore, verifyStrip, qrSvg } from './shared-docs';
 import { dashboardHost, deptDashboard, brgyDashboard, areaDashboard, printableReports, reportSheet, tulongReport } from './dashboards';
 import { sakunaReport, incidentReportPrint } from './sakuna-report';
+import { pageZoom } from './page-zoom';
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 import { createIcons } from 'lucide';
@@ -300,6 +301,11 @@ window.DokyuEditor = DokyuEditor;
 // #dp-print-area element; this listener is the one place that clears it
 // back off afterward, regardless of which page's button triggered print.
 window.addEventListener('afterprint', () => document.body.classList.remove('dp-printing'));
+
+// For inline Alpine handlers that place a menu or tip from
+// getBoundingClientRect(): screen pixels / irigaZoom() = CSS pixels
+// (resources/js/page-zoom.js).
+window.irigaZoom = pageZoom;
 
 /**
  * End the session on this device now, and tell the server with a request
@@ -1877,9 +1883,9 @@ document.addEventListener('alpine:init', () => {
                     hit.addEventListener('mouseenter', () => this.show(i));
                     svg.append(hit);
                 });
-                // At rest the latest point is picked out, as in the reference;
-                // hovering moves it, leaving the chart brings it back.
-                this.show(n - 1);
+                // At rest the chart is clear: the column, dots and tooltip show
+                // only while a month is hovered (owner, 2026-12-05: "don't make
+                // this the default view without hovering").
             },
             show(i) {
                 if (!data || !geo) return;
@@ -1896,7 +1902,6 @@ document.addEventListener('alpine:init', () => {
                 };
             },
             hide() {
-                if (data?.labels?.length) return this.show(data.labels.length - 1);
                 this.tip = null;
                 band?.setAttribute('visibility', 'hidden');
                 dots.forEach((d) => d.setAttribute('visibility', 'hidden'));
@@ -2163,6 +2168,13 @@ window.addEventListener('api:forbidden', (event) => {
 // the grid's width or its content changes.
 (() => {
     const ROW = 8, GAP = 18, WIDE = window.matchMedia('(min-width: 1280px)');
+    // A tile's place in CSS pixels, the unit of GAP and of the heights
+    // measured below (getBoundingClientRect answers in screen pixels, which
+    // differ under the page zoom: resources/js/page-zoom.js).
+    const box = (el) => {
+        const z = pageZoom(), r = el.getBoundingClientRect();
+        return { left: r.left / z, right: r.right / z, top: r.top / z, bottom: r.bottom / z, width: r.width / z, height: r.height / z };
+    };
     const tiles = (grid) => {
         const out = [];
         const walk = (el) => { for (const c of el.children) { if (c.tagName === 'TEMPLATE') continue; if (c.classList.contains('bento-flat')) walk(c); else out.push(c); } };
@@ -2174,6 +2186,18 @@ window.addEventListener('api:forbidden', (event) => {
     function layout(grid) {
         const list = tiles(grid);
         if (!WIDE.matches) { list.forEach((el) => { el.style.removeProperty('grid-row-end'); el.style.removeProperty('grid-column'); }); return; }
+        // Measuring squeezes every tile to one row, which shrank the page for
+        // a moment and threw the scroll back to the top (owner, 2026-12-05:
+        // hovering a donut, whose highlight lays the grid out again). The grid
+        // keeps its height until the tiles have theirs back.
+        grid.style.minHeight = grid.offsetHeight + 'px';
+        try {
+            arrange(grid, list);
+        } finally {
+            grid.style.removeProperty('min-height');
+        }
+    }
+    function arrange(grid, list) {
         const shown = list.filter((el) => el.offsetParent !== null);
         shown.forEach((el) => el.style.removeProperty('grid-column'));
         const auto = shown.filter((el) => !el.dataset.h);
@@ -2215,12 +2239,12 @@ window.addEventListener('api:forbidden', (event) => {
         // last one takes them), so every line runs edge to edge.
         const done = new Set();
         for (let guard = 0; guard < 80; guard++) {
-            const b = grid.getBoundingClientRect(), colW = (b.width - 11 * GAP) / 12;
+            const b = box(grid), colW = (b.width - 11 * GAP) / 12;
             const col = (x) => Math.round((x - b.left) / (colW + GAP));
             const lines = [];
             shown.forEach((el) => {
                 if (el.dataset.match || colsOf(el) === 12 || el.matches('.bt-head')) return;
-                const r = el.getBoundingClientRect();
+                const r = box(el);
                 if (!r.height) return;
                 let line = lines.find((x) => Math.abs(x.top - r.top) < 4);
                 if (!line) lines.push((line = { top: r.top, tiles: [] }));
@@ -2239,11 +2263,11 @@ window.addEventListener('api:forbidden', (event) => {
                 return Math.max(hh, ...lists.map((x) => Math.min(x.nat, hh * 1.35)), ...lists.map((x) => x.min));
             };
             ts.forEach((t) => { t.el.style.gridRowEnd = 'span ' + rows(height()); done.add(t.el); });
-            const r0 = ts[0].el.getBoundingClientRect();
+            const r0 = box(ts[0].el);
             const taken = new Array(12).fill(false);
             shown.forEach((el) => {
                 if (ts.some((t) => t.el === el)) return;
-                const r = el.getBoundingClientRect();
+                const r = box(el);
                 if (r.height && r.top < r0.bottom - 2 && r.bottom > r0.top + 2) for (let c = Math.max(0, col(r.left)); c < Math.min(12, col(r.right + GAP)); c++) taken[c] = true;
             });
             const last = ts[ts.length - 1];

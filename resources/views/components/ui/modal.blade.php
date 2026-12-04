@@ -48,7 +48,7 @@
             <div
                 x-data="{ compact: {{ $startCompact ? 'true' : 'false' }} }"
                 :class="compact
-                    ? 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[88vh] w-[calc(100vw-2rem)] {{ $w }}'
+                    ? 'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[calc(88vh/var(--irg-zoom))] w-[calc(100vw-2rem)] {{ $w }}'
                     : 'fixed inset-3 sm:inset-4'"
             >
                 <div

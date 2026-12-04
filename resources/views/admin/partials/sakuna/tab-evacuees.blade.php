@@ -160,7 +160,7 @@
                                 <template x-if="ev.status === 'Processing' && (can('sakuna_evacuees','transfer') || can('sakuna_evacuees','check_out'))">
                                     <div>
                                         <button type="button" class="sk-iconbtn" data-row-menu-button :aria-label="'More steps for ' + ev.ref" aria-haspopup="menu" :aria-expanded="menu ? 'true' : 'false'"
-                                            @click="const r = $el.getBoundingClientRect(); menu = menu ? null : { top: Math.min(r.bottom + 4, window.innerHeight - 100), right: window.innerWidth - r.right }; if (menu) $nextTick(() => document.querySelector('[data-row-menu] [role=menuitem]:not([style*=none])')?.focus())">
+                                            @click="const z = irigaZoom(), r = $el.getBoundingClientRect(); menu = menu ? null : { top: Math.min(r.bottom / z + 4, window.innerHeight / z - 100), right: (window.innerWidth - r.right) / z }; if (menu) $nextTick(() => document.querySelector('[data-row-menu] [role=menuitem]:not([style*=none])')?.focus())">
                                             <i data-lucide="ellipsis"></i>
                                         </button>
                                         {{-- Teleported to the page: inside a glass card (backdrop-filter) a
@@ -448,7 +448,7 @@
             <button aria-label="Close window" @click="showEvacueeReg = false" class="sk-mclose"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
-        <div class="p-6 space-y-4 max-h-[65vh] overflow-y-auto">
+        <div class="p-6 space-y-4 max-h-[calc(65vh/var(--irg-zoom))] overflow-y-auto">
             <div class="rounded-2xl border border-brand-600/10 p-3 space-y-2" data-registry-search>
                 <label class="text-xs font-semibold text-ink-body flex items-center gap-1.5" for="checkin-registry"><i data-lucide="search" class="w-3.5 h-3.5 text-brand-600"></i> Find the family in the resident registry <span class="font-normal text-ink-muted">(optional)</span></label>
                 <div x-show="!registryPicked">

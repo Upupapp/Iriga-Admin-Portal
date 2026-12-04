@@ -19,7 +19,7 @@
     @else
         <x-ui.loading-screen idle message="Signing you in" />
     @endif
-    <div class="{{ $fullscreen ? 'h-screen overflow-hidden' : 'min-h-screen' }} flex">
+    <div class="{{ $fullscreen ? 'h-[calc(100vh/var(--irg-zoom))] overflow-hidden' : 'min-h-[calc(100vh/var(--irg-zoom))]' }} flex">
         {{-- Iriga (owner's photos, 2026-12-04): Plaza Rizal with the Rizal
              monument and the Iriga City Hall behind it, cropped upright; a dark
              shade at the top behind the seal and name, Iriga blue at the bottom

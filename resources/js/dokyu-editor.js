@@ -15,6 +15,8 @@
 // every formatting command) is a materially larger, more fragile
 // undertaking for an internal tool that only needs to run in one browser.
 
+import { pageZoom } from './page-zoom';
+
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 // One shared module-level "clipboard" for the current text selection.
@@ -341,7 +343,7 @@ function writeOffsetTransform(el, x, y) {
 // bounds are identical regardless of the zoom level they were computed at.
 export function computeOffsetBounds(el, containerEl, zoomFactor) {
     if (!el || !containerEl) return { min: VERTICAL_OFFSET_MIN, max: VERTICAL_OFFSET_MAX };
-    const factor = zoomFactor || 1;
+    const factor = (zoomFactor || 1) * pageZoom(); // the page zoom too (page-zoom.js): the rects are in screen pixels
     const currentOffset = readVerticalOffset(el);
     const elRect = el.getBoundingClientRect();
     const containerRect = containerEl.getBoundingClientRect();
@@ -377,7 +379,7 @@ export function computeOffsetBounds(el, containerEl, zoomFactor) {
 // pushed toward.
 export function computeHorizontalBounds(el, containerEl, zoomFactor) {
     if (!el || !containerEl) return { min: HORIZONTAL_OFFSET_MIN, max: HORIZONTAL_OFFSET_MAX };
-    const factor = zoomFactor || 1;
+    const factor = (zoomFactor || 1) * pageZoom(); // the page zoom too (page-zoom.js): the rects are in screen pixels
     const currentOffset = readHorizontalOffset(el);
     const elRect = el.getBoundingClientRect();
     const containerRect = containerEl.getBoundingClientRect();
@@ -432,7 +434,7 @@ export function startSectionDrag(el, pointerEvent, containerEl, zoomLevel) {
         startClientY: pointerEvent.clientY,
         startOffsetX: readHorizontalOffset(el),
         startOffsetY: readVerticalOffset(el),
-        zoomFactor: factor,
+        zoomFactor: factor * pageZoom(), // pointer deltas are in screen pixels (page-zoom.js)
         boundsX: computeHorizontalBounds(el, containerEl, factor),
         boundsY: computeOffsetBounds(el, containerEl, factor),
     };
@@ -715,7 +717,10 @@ export const TRUE_BASELINE_CSS = PROBE + ' { display: inline !important; } body 
 // html2canvas places letter-spaced text letter by letter and misplaces part
 // of such a line. Titles are drawn without the spacing (0.4px a letter) in
 // the copy html2pdf captures; the page on screen keeps it.
-export const CAPTURE_CSS = TRUE_BASELINE_CSS + ' .html2pdf__container :is(h1, h2, h3, h4, .cert-title, .faced-h) { letter-spacing: 0 !important; }';
+// The page is drawn at 100% while a PDF is captured: html2canvas measures
+// boxes in screen pixels but draws text at its CSS size, so under the 80% page
+// zoom (resources/js/page-zoom.js) every line would overflow its box.
+export const CAPTURE_CSS = TRUE_BASELINE_CSS + ' .html2pdf__container :is(h1, h2, h3, h4, .cert-title, .faced-h) { letter-spacing: 0 !important; }' + ' :root { --irg-zoom: 1 !important; zoom: 1 !important; }';
 export function sanitizeExportColors(rootEl) {
     if (!rootEl) return () => {};
     const doc = rootEl.ownerDocument || document;

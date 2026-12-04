@@ -1202,8 +1202,11 @@
                 const startY = event.clientY;
                 const originX = panel.pos.x;
                 const originY = panel.pos.y;
+                // Pointer moves are in screen pixels, the panel's position in CSS
+                // pixels: they differ under the page zoom (resources/js/page-zoom.js).
+                const z = irigaZoom();
                 const onMove = (moveEvent) => {
-                    panel.pos = { x: originX + (moveEvent.clientX - startX), y: originY + (moveEvent.clientY - startY) };
+                    panel.pos = { x: originX + (moveEvent.clientX - startX) / z, y: originY + (moveEvent.clientY - startY) / z };
                 };
                 const onUp = () => {
                     window.removeEventListener('pointermove', onMove);
@@ -2661,7 +2664,7 @@
                      System Advice (right) stay pinned in place while only the
                      middle column — fields, the submitted form, the validation
                      guide, and the documents list — scrolls. --}}
-                <div class="flex flex-col sm:flex-row gap-5 sm:h-[66vh]">
+                <div class="flex flex-col sm:flex-row gap-5 sm:h-[calc(66vh/var(--irg-zoom))]">
 
                     {{-- LEFT — Stepper, isolated (never scrolls). --}}
                     <div class="sm:w-40 shrink-0">
@@ -3157,7 +3160,7 @@
                         {{-- A PDF is read here: PDF.js draws its pages from the file's data, so the
                              file is never opened on the portal's origin and runs nothing
                              (Iriga bugs QA, 2026-10-06: staff downloaded every file to read it). --}}
-                        <div x-data="pdfPreview" x-effect="show(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-show="!previewDoc?.preview_asset && previewKind(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-cloak class="rounded-xl border border-slate-200 bg-slate-100 max-h-[60vh] overflow-y-auto p-2 mb-3">
+                        <div x-data="pdfPreview" x-effect="show(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-show="!previewDoc?.preview_asset && previewKind(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-cloak class="rounded-xl border border-slate-200 bg-slate-100 max-h-[calc(60vh/var(--irg-zoom))] overflow-y-auto p-2 mb-3">
                             <p x-show="loading" class="text-xs text-ink-muted text-center py-8">Opening the document…</p>
                             <p x-show="failed" x-cloak class="text-xs text-rose-600 text-center py-8">This file could not be shown here. Use Download the file.</p>
                             <img x-show="image" x-cloak :src="image" :alt="previewDoc?.name" class="block w-full h-auto rounded-lg bg-white">

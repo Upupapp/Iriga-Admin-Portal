@@ -26,6 +26,23 @@
 @source '../**/*.js';
 
 /*
+  Page scale (owner, 2026-12-05: "resize the whole system, I want it to look
+  like this in default without zooming out ... it was at 80%"). From 1024px
+  wide the whole portal is drawn at 80%, as the browser draws it at 80% zoom;
+  phones and tablets, and print, keep 100%.
+  Under CSS zoom, viewport units are zoomed too, so 100vh would end a fifth
+  short of the window: write a height in vh as calc(Nvh / var(--irg-zoom))
+  (the layouts' full height too, not h-screen). Script that turns
+  getBoundingClientRect() or pointer coordinates into CSS lengths divides them
+  by pageZoom() (resources/js/page-zoom.js). A PDF capture draws at 100%
+  (CAPTURE_CSS in resources/js/dokyu-editor.js).
+*/
+:root { --irg-zoom: 1; }
+@media screen and (min-width: 1024px) {
+    :root { --irg-zoom: 0.8; zoom: var(--irg-zoom); }
+}
+
+/*
   Design tokens: Iriga blue and orange (2026-12-04). Iriga blue #0050c8 is
   primary; Iriga orange (the gold-* variables) marks attention and identity, never
   success or error; charcoal ink on a neutral canvas. Surfaces are flat white
@@ -1672,7 +1689,7 @@ body.dp-dragging-section * {
 }
 .doc-floating-panel-body {
     padding: 0.625rem;
-    max-height: 70vh;
+    max-height: calc(70vh / var(--irg-zoom));
     overflow-y: auto;
 }
 .doc-spacing-label {

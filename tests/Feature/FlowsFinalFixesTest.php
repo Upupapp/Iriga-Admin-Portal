@@ -42,6 +42,9 @@ class FlowsFinalFixesTest extends TestCase
         // A centred, letter-spaced title that wraps split in two in the PDF: titles drop the spacing in the captured copy.
         $this->assertStringContainsString("' .html2pdf__container :is(h1, h2, h3, h4, .cert-title, .faced-h) { letter-spacing: 0 !important; }'", $editor);
         $this->assertStringContainsString('baseline.textContent = CAPTURE_CSS;', $editor);
+        // The 80% page zoom (2026-12-05) is off while a PDF is captured: html2canvas
+        // measures boxes zoomed but draws text at full size.
+        $this->assertStringContainsString("' :root { --irg-zoom: 1 !important; zoom: 1 !important; }'", $editor);
         // The citizen slip and the certificates draw under body.dp-printing, which hid the probe (text drawn high).
         foreach (['resources/js/scope-citizen.js', 'resources/js/welfare-certificate.js'] as $file) {
             $src = $this->source($file);
