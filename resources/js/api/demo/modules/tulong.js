@@ -7,7 +7,7 @@
 //
 // Everything is fictional and seeded deterministically; a move made on one
 // page is kept in this browser (see ../core.js).
-import { on, collection, persist, page, one, fail, rng, pick, int, daysAgo, person, BARANGAYS, fixtures } from '../core';
+import { on, collection, persist, page, one, fail, rng, pick, int, daysAgo, person, BARANGAYS, fixtures, closedAge } from '../core';
 import { registryPerson } from './constituents';
 
 /* ================================================================ helpers */
@@ -233,10 +233,12 @@ const FLAGS = [
 
 // Regular cases by status (session cases are made separately below).
 const STATUS_PLAN = [
-    ['Submitted', 5, 0, 3], ['Initial Screening', 5, 1, 6], ['Needs Requirements', 3, 4, 12],
-    ['Assessment', 4, 5, 15], ['Returned for Reassessment', 2, 10, 20], ['For Approval', 5, 7, 18],
-    ['Assistance Processing', 4, 12, 25], ['Ready for Release', 4, 14, 30], ['Completed', 18, 20, 240],
-    ['Rejected', 5, 10, 200], ['Cancelled', 3, 8, 150],
+    // A year of casework (owner, 2026-12-05): about a hundred and thirty
+    // cases, most completed across the months and a few in the last days.
+    ['Submitted', 4, 0, 3], ['Initial Screening', 4, 1, 6], ['Needs Requirements', 2, 4, 12],
+    ['Assessment', 4, 5, 15], ['Returned for Reassessment', 2, 10, 20], ['For Approval', 4, 7, 18],
+    ['Assistance Processing', 3, 12, 25], ['Ready for Release', 3, 14, 30], ['Completed', 8, 5, 12], ['Completed', 72, 13, 330],
+    ['Rejected', 9, 10, 300], ['Cancelled', 5, 8, 250],
 ];
 const MAIN_POOL = [
     'tulong_medical', 'tulong_medical', 'tulong_medical', 'tulong_medical', 'tulong_medical', 'tulong_burial', 'tulong_burial', 'tulong_burial',
@@ -430,7 +432,9 @@ function seedWelfare() {
         for (let i = 0; i < count; i += 1) {
             const casework = (status === 'Assessment' && i < 2) || (status === 'Completed' && i === 0);
             const key = casework ? pick(r, CASEWORK_POOL) : pick(r, MAIN_POOL);
-            const c = baseCase(r, key, status, int(r, minAge, maxAge));
+            // Closed cases spread over the year, most in the last six months.
+            const age = TERMINAL.includes(status) && minAge > 12 ? closedAge(r, minAge, maxAge) : int(r, minAge, maxAge);
+            const c = baseCase(r, key, status, age);
             // A closed case was worked within its processing days, not up to today.
             if (TERMINAL.includes(status)) {
                 const closed = new Date(c.submitted_at).getTime() + int(r, status === 'Completed' ? 4 : 2, status === 'Completed' ? 18 : 12) * 86400000;

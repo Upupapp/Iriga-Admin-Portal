@@ -4,7 +4,7 @@
 // appointments and their schedules, document templates, staff access and the
 // office's record imports. Shapes follow the real API the pages were built
 // against; the people are fictional (core.person() and the citizen fixtures).
-import { on, collection, persist, page, one, fail, find, nextId, rng, pick, int, daysAgo, dateOnly, person, BARANGAYS, fixtures } from '../core';
+import { on, collection, persist, page, one, fail, find, nextId, rng, pick, int, daysAgo, dateOnly, person, BARANGAYS, fixtures, closedAge } from '../core';
 
 const F = fixtures;
 const ACCOUNTS = F.iriga_rbac?.accounts || [];
@@ -400,10 +400,12 @@ function officeList() {
    Requests
    ==================================================================== */
 
-const PLAN = { Submitted: 10, 'Under Verification': 8, 'Under Review': 5, Resubmitted: 3, Approved: 6, 'Mark to Release': 6, Released: 8, Completed: 20, Rejected: 6, Cancelled: 4, Archived: 1 };
+// A year of a city office's requests (owner, 2026-12-05: "add data ... to
+// visualize the system clearly"): about two hundred, most of them done.
+const PLAN = { Submitted: 7, 'Under Verification': 6, 'Under Review': 4, Resubmitted: 2, Approved: 5, 'Mark to Release': 5, Released: 16, Completed: 120, Rejected: 12, Cancelled: 7, Archived: 2 };
 const AGE = {
-    Draft: [0, 3], Submitted: [0, 3], 'Under Verification': [1, 5], 'Under Review': [2, 7], Resubmitted: [3, 8], Approved: [2, 6],
-    'Mark to Release': [3, 8], Released: [8, 75], Completed: [20, 250], Rejected: [6, 200], Cancelled: [2, 150], Archived: [190, 260],
+    Draft: [0, 3], Submitted: [0, 6], 'Under Verification': [1, 14], 'Under Review': [2, 18], Resubmitted: [3, 20], Approved: [2, 16],
+    'Mark to Release': [3, 20], Released: [1, 75], Completed: [6, 330], Rejected: [4, 300], Cancelled: [2, 250], Archived: [190, 330],
 };
 
 const SECTOR_IDS = {
@@ -753,7 +755,9 @@ function seedRequests() {
         if (!BARANGAYS.includes(applicant.barangay)) applicant.barangay = BARANGAYS.includes(fxRow.barangay) ? fxRow.barangay : pick(r, BARANGAYS);
         if (!applicant.account_no.startsWith('IRG-RES-2024') && !CITIZENS.some((c) => c.id === applicant.ref) && BARANGAYS.includes(fxRow.barangay)) applicant.barangay = fxRow.barangay;
         const [lo, hi] = AGE[status];
-        return { status, type: fxRow.type, barangay: fxRow.barangay, applicant, submitted: ago(int(r, lo, hi), r), channel: r() < 0.7 ? 'online' : 'walk_in' };
+        // Closed requests spread over the year, most in the last six months.
+        const age = ['Completed', 'Rejected', 'Cancelled'].includes(status) ? closedAge(r, lo, hi) : int(r, lo, hi);
+        return { status, type: fxRow.type, barangay: fxRow.barangay, applicant, submitted: ago(age, r), channel: r() < 0.7 ? 'online' : 'walk_in' };
     });
     // A few open requests past their processing time.
     skeletons.filter((s) => s.status === 'Under Verification').slice(0, 2).forEach((s) => { s.submitted = ago(int(r, 18, 26), r); });

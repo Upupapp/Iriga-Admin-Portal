@@ -12,7 +12,9 @@ import fixtures from './fixtures.json';
 export { fixtures };
 
 const routes = [];
-const PREFIX = 'iriga_demo_v3:';
+// v4 (owner, 2026-12-05): fuller sample data, so the dashboards and lists
+// read like a working city office. A new prefix seeds every browser afresh.
+const PREFIX = 'iriga_demo_v4:';
 
 /** Register a handler: on('get', '/admin/residents/:id', ({ params, query, body }) => ...). */
 export function on(method, pattern, handler) {
@@ -81,6 +83,20 @@ export function rng(seed = 1) {
 
 export const pick = (r, list) => list[Math.floor(r() * list.length)];
 export const int = (r, min, max) => min + Math.floor(r() * (max - min + 1));
+
+/**
+ * Days ago for a closed request or case in a year of sample data (owner,
+ * 2026-12-05): most fall in the last six months (Jul to Oct, the months the
+ * dashboards' trends show), a few in the last weeks and some earlier in the
+ * year, so the open requests of the last weeks read as a busy month, not a
+ * jump out of nothing.
+ */
+export function closedAge(r, lo, hi) {
+    const u = r();
+    if (u < 0.1) return int(r, lo, Math.max(lo, Math.min(hi, 35)));
+    if (u < 0.82) return int(r, Math.max(lo, 36), Math.max(lo, Math.min(hi, 160)));
+    return int(r, Math.min(hi, 161), hi);
+}
 
 /** ISO date `days` before today (negative = future), at a random working hour. */
 export function daysAgo(days, r = Math.random) {

@@ -365,6 +365,13 @@ the Esperanza portal). Do not add a language toggle to the admin topbar.
 - `config/iriga.php` carries the city's profile: the officials and hotlines
   are official (see Mock data), the barangay populations and map points are
   sample values.
+- Sample volumes (owner, 2026-12-05: "add data ... to visualize the system
+  clearly"): about 120 households and 340 residents, 190 Dokyu requests and
+  135 Tulong cases over the year (closed ones mostly in the last six months,
+  `closedAge` in `core.js`), a year of closed Sakuna incidents and Balita
+  posts. Storage prefix `iriga_demo_v4:`: bump it whenever the seeds change,
+  or browsers keep the old data. Keep the whole store under about 2.5 million
+  characters (localStorage quota).
 
 ## Deploying
 

@@ -167,7 +167,11 @@ function world() {
     // The barangays of the households without a citizen account: slots shared
     // out in proportion to each barangay's 2020 census population.
     const holderCount = (fixtures.iriga_citizens?.accounts || []).filter((a) => a.id !== 'IRG-RES-2026-2101').length;
-    const pool = populationSlots(Math.max(1, 45 - holderCount), r);
+    // About 120 households (owner, 2026-12-05: fuller sample data), the
+    // account holders' first.
+    const HOUSEHOLDS = 120;
+    const extended = (h) => (h >= 30 && h < 40) || (h >= 45 && h % 6 === 0);
+    const pool = populationSlots(Math.max(1, HOUSEHOLDS - holderCount), r);
 
     function makePerson(o) {
         const p = {
@@ -332,7 +336,7 @@ function world() {
     const holders = fixtureAccounts.filter((a) => a.id !== 'IRG-RES-2026-2101');
     let famNo = 1;
 
-    for (let h = 0; h < 45; h++) {
+    for (let h = 0; h < HOUSEHOLDS; h++) {
         const holder = holders[h] || null;
         const barangay = holder ? holder.barangay : pool[(h - holderCount + pool.length) % pool.length];
         let head;
@@ -366,7 +370,7 @@ function world() {
             });
             if (holder.civilStatus !== 'Married') famA.family_type = 'Nuclear';
         } else {
-            const old = h >= 30 && h < 40;
+            const old = extended(h);
             const sex = r() < 0.72 ? 'Male' : 'Female';
             const last = pick(r, SURNAMES);
             hh = newHousehold(h + 1, barangay, last);
@@ -395,8 +399,8 @@ function world() {
         const membersA = familyMembers(famA, hh, head, { spouse: married, kids });
         if (!married && membersA.length > 1) famA.family_type = 'Single Parent';
 
-        // Ten households keep a married child's family under the same roof.
-        if (h >= 30 && h < 40) {
+        // Some households keep a married child's family under the same roof.
+        if (extended(h)) {
             const sex = r() < 0.5 ? 'Male' : 'Female';
             const surname = sex === 'Male' ? head.last_name : pick(r, SURNAMES);
             const famB = newFamily(famNo++, hh, surname, 'Nuclear');

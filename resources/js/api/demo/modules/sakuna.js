@@ -8,7 +8,7 @@
 // landslides on the San Jose and San Antonio roads. Seven evacuation centres
 // (public schools and barangay halls) are open with about seventy families
 // inside, relief is going out and the damage reports are coming in. The
-// history holds a few recent, fictional incidents and the real past events
+// history holds a year of routine, fictional incidents and the real past events
 // in config/iriga.php hazard_history (Typhoon Tisoy 2019, the Cristo Rey fire
 // 2023, STS Kristine 2024, the January 2025 shear-line rains, the La Medalla
 // fire 2025). Map points sit at each barangay's PSGC centre plus a small
@@ -269,6 +269,40 @@ const INCIDENT_SPECS = [
     { at: '2025-01-08T09:05:00+08:00', ref: 'INC-2025-0002', event: 'Shear-line rains', title: 'San Juan River reaches the red (peak) marker', type: 'Flood', severity: 'High', barangay: 'San Juan', sitio: 'Riverbank', source: 'Barangay', status: 'Archived', description: 'Shear-line rains. The San Juan River reached the red (peak) marker at 9:05 a.m.' },
     { at: '2025-03-13T13:00:00+08:00', ref: 'INC-2025-0003', title: 'Fire in Purok 1: 191 houses totally damaged', type: 'Fire', severity: 'Critical', barangay: 'La Medalla', sitio: 'Purok 1', source: 'Fire', status: 'Archived', description: '196 families (588 persons) affected and 191 houses totally damaged. Cause: faulty electrical wiring. Total assistance of PHP 13.87 million, PHP 2.11 million of it from the LGU.' },
 ];
+
+// A year of routine incidents before the typhoon (owner, 2026-12-05: fuller
+// sample data), all closed: house and grass fires, road accidents, street
+// flooding after heavy rain, rockfalls on the upland roads, medical calls and
+// brownouts, spread over the months and the first days of this one. Refs
+// count up with the date, below the typhoon's.
+const ROUTINE = [
+    ['Kitchen fire in a two-storey house', 'Fire', 'Medium', 'Fire', 'A kitchen fire reached the roof. BFP Iriga put it out in about 25 minutes; no one was hurt. The family is staying with relatives.'],
+    ['Grass fire along the irrigation canal', 'Fire', 'Low', 'Barangay', 'Dry grass burned along the canal beside the rice fields. The barangay tanod and BFP contained it before it reached any house.'],
+    ['Motorcycle collision at the barangay junction', 'Vehicular Accident', 'Medium', 'Police', 'Two motorcycles collided at the junction. Both riders were taken to the hospital with minor injuries; the road was cleared within the hour.'],
+    ['Tricycle overturned on the national highway', 'Vehicular Accident', 'Medium', 'Police', 'A tricycle swerved to avoid a dog and overturned. Three passengers were treated for bruises at the hospital.'],
+    ['Street flooding after a heavy downpour', 'Flood', 'Low', 'Barangay', 'Knee-deep water on the main street for about three hours. The barangay cleared the clogged drainage; the water receded by evening.'],
+    ['Rockfall on the upland road', 'Landslide', 'Medium', 'Field Responder', 'Rocks and soil covered one lane of the upland road after the rain. The City Engineering Office cleared it the same day.'],
+    ['Senior citizen collapsed at the public market', 'Medical Emergency', 'High', 'CDRRMO Hotline', 'A 68-year-old vendor fainted at her stall. The CDRRMO ambulance brought her to the hospital; she is stable.'],
+    ['Brownout after a transformer tripped', 'Power Interruption', 'Low', 'Barangay', 'Power was out for about four hours in three puroks. CASURECO III replaced the fuse and restored service.'],
+    ['Electric post hit by lightning', 'Downed Power Line', 'Medium', 'Barangay', 'Lightning split an electric post; a wire hung low over the road. The area was cordoned off until CASURECO III made it safe.'],
+    ['Strong winds flattened palay before harvest', 'Agricultural Damage', 'Medium', 'Manual Encoding', 'Farmers report about 8 hectares of palay lodged by strong winds. The Office of the City Agriculturist assessed the damage.'],
+    ['Child swept by the creek, rescued', 'Rescue Request', 'High', 'CDRRMO Hotline', 'A boy slipped into the swollen creek while crossing. Residents and the CDRRMO rescue team pulled him out; he was checked at the hospital and sent home.'],
+    ['Jeepney and van collision near the city proper', 'Vehicular Accident', 'High', 'Police', 'A jeepney and a van collided at the intersection. Six passengers were brought to the hospital; two were kept overnight.'],
+];
+(() => {
+    const r = rng(SEED + 7);
+    const out = [];
+    // Older days first, so the refs follow the dates; then four in the first
+    // days of this month.
+    const days = [];
+    for (let d = 330; d > 8; d -= int(r, 8, 13)) days.push(d);
+    days.push(4, 3, 3, 2);
+    days.forEach((d, k) => {
+        const [title, type, severity, source, description] = ROUTINE[(k * 5 + int(r, 0, 3)) % ROUTINE.length];
+        out.push({ d, ref: `INC-${YEAR}-${pad(k + 1, 4)}`, title, type, severity, barangay: pick(r, BARANGAYS), sitio: `Purok ${int(r, 1, 7)}`, source, status: d < 6 ? 'Completed' : 'Archived', description });
+    });
+    INCIDENT_SPECS.push(...out);
+})();
 const incRef = (i) => `INC-${YEAR}-${pad(101 + i, 4)}`;
 const REPORTED_BY = { Barangay: (b) => `Brgy. ${b} BDRRMC`, Police: () => 'PNP Iriga desk officer', Fire: () => 'BFP Iriga Fire Station', 'Health Office': () => 'RHU Iriga', 'CDRRMO Hotline': () => 'CDRRMO hotline operator' };
 

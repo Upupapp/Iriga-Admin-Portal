@@ -2194,8 +2194,11 @@ window.addEventListener('api:forbidden', (event) => {
         // data-per: how many share a line) is exactly as tall as the stack.
         const matched = () => shown.filter((el) => el.dataset.match).forEach((el) => {
             const stack = shown.filter((t) => t.matches(el.dataset.match));
-            const per = +el.dataset.per || 1, h = Math.max(1, ...stack.map((t) => rowsOf(t)));
-            el.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil(stack.length / per) * h);
+            const per = +el.dataset.per || 1;
+            // Each line of the stack is as tall as its tallest tile.
+            let total = 0;
+            for (let i = 0; i < stack.length; i += per) total += Math.max(1, ...stack.slice(i, i + per).map((t) => rowsOf(t)));
+            el.style.gridRowEnd = 'span ' + Math.max(1, total);
         });
         const rowsOf = (el) => +(/span (\d+)/.exec(el.style.gridRowEnd) || [0, 1])[1];
         matched();
