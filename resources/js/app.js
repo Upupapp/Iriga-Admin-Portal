@@ -2164,22 +2164,102 @@ window.addEventListener('api:forbidden', (event) => {
         return out;
     };
     const span = (h) => 'span ' + Math.max(1, Math.ceil((h + GAP) / (ROW + GAP)));
+    const colsOf = (el) => { const m = /\bbt-c(\d+)\b/.exec(el.className); return m ? +m[1] : 12; };
     function layout(grid) {
         const list = tiles(grid);
-        if (!WIDE.matches) { list.forEach((el) => el.style.removeProperty('grid-row-end')); return; }
-        const shown = list.filter((el) => el.offsetParent !== null || getComputedStyle(el).display === 'contents');
+        if (!WIDE.matches) { list.forEach((el) => { el.style.removeProperty('grid-row-end'); el.style.removeProperty('grid-column'); }); return; }
+        const shown = list.filter((el) => el.offsetParent !== null);
+        shown.forEach((el) => el.style.removeProperty('grid-column'));
         const auto = shown.filter((el) => !el.dataset.h);
         auto.forEach((el) => { el.style.gridRowEnd = 'span 1'; });
-        const heights = auto.map((el) => {
+        // What each tile needs, measured squeezed to one row: its own content
+        // (base), plus any list that scrolls inside it (x-ui.scroll-area),
+        // which shrinks to nothing when squeezed. A list can show about a
+        // dozen rows (nat) but settles for a few (min) beside taller tiles,
+        // and then scrolls inside its card.
+        const need = new Map();
+        const measure = (el) => {
             const inner = el.children.length === 1 && !el.classList.contains('surface-glass') ? el.firstElementChild : el;
-            // A list that scrolls inside its card (x-ui.scroll-area) adds what
-            // it hides, up to about a dozen rows; longer lists scroll.
+            const base = Math.max(inner.scrollHeight, el.scrollHeight);
             let more = 0;
-            el.querySelectorAll('.overflow-y-auto').forEach((area) => { more += Math.min(Math.max(0, area.scrollHeight - area.clientHeight), 520); });
-            return Math.max(inner.scrollHeight, el.scrollHeight) + more;
+            el.querySelectorAll('.overflow-y-auto').forEach((area) => { more += Math.max(0, area.scrollHeight - area.clientHeight); });
+            need.set(el, { list: more > 0, nat: base + Math.min(more, 520), min: base + Math.min(more, 200) });
+        };
+        auto.forEach(measure);
+        shown.filter((el) => el.dataset.h).forEach((el) => need.set(el, { list: false, nat: +el.dataset.h, min: +el.dataset.h }));
+        const rows = (h) => Math.max(1, Math.ceil((h + GAP) / (ROW + GAP)));
+        auto.forEach((el) => { el.style.gridRowEnd = 'span ' + rows(need.get(el).nat); });
+        shown.filter((el) => el.dataset.h && !el.dataset.match).forEach((el) => { el.style.gridRowEnd = span(+el.dataset.h); });
+        // A chart beside a stack of figures (data-match: the stack's selector,
+        // data-per: how many share a line) is exactly as tall as the stack.
+        const matched = () => shown.filter((el) => el.dataset.match).forEach((el) => {
+            const stack = shown.filter((t) => t.matches(el.dataset.match));
+            const per = +el.dataset.per || 1, h = Math.max(1, ...stack.map((t) => rowsOf(t)));
+            el.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil(stack.length / per) * h);
         });
-        auto.forEach((el, i) => { el.style.gridRowEnd = span(heights[i]); });
-        shown.filter((el) => el.dataset.h).forEach((el) => { el.style.gridRowEnd = span(+el.dataset.h); });
+        const rowsOf = (el) => +(/span (\d+)/.exec(el.style.gridRowEnd) || [0, 1])[1];
+        matched();
+        // Tidy lines, top to bottom (owner, 2026-12-05: staggered tiles looked
+        // broken). The tiles that start on one line all take one height; then,
+        // if columns are left empty beside them for that whole height, they
+        // widen into them (shared out when they sit side by side, else the
+        // last one takes them), so every line runs edge to edge.
+        const done = new Set();
+        for (let guard = 0; guard < 80; guard++) {
+            const b = grid.getBoundingClientRect(), colW = (b.width - 11 * GAP) / 12;
+            const col = (x) => Math.round((x - b.left) / (colW + GAP));
+            const lines = [];
+            shown.forEach((el) => {
+                if (el.dataset.match || colsOf(el) === 12 || el.matches('.bt-head')) return;
+                const r = el.getBoundingClientRect();
+                if (!r.height) return;
+                let line = lines.find((x) => Math.abs(x.top - r.top) < 4);
+                if (!line) lines.push((line = { top: r.top, tiles: [] }));
+                line.tiles.push({ el, left: col(r.left), right: col(r.right + GAP) });
+            });
+            lines.sort((x, y) => x.top - y.top);
+            const line = lines.find((l) => l.tiles.some((t) => !done.has(t.el)));
+            if (!line) break;
+            const ts = line.tiles.sort((x, y) => x.left - y.left);
+            // A list shows in full when that costs the line little (a third
+            // more at most); otherwise it shows what fits and scrolls.
+            const height = () => {
+                const n = ts.map((t) => need.get(t.el)), hard = n.filter((x) => !x.list), lists = n.filter((x) => x.list);
+                if (!hard.length) return Math.max(...n.map((x) => x.nat));
+                const hh = Math.max(...hard.map((x) => x.nat));
+                return Math.max(hh, ...lists.map((x) => Math.min(x.nat, hh * 1.35)), ...lists.map((x) => x.min));
+            };
+            ts.forEach((t) => { t.el.style.gridRowEnd = 'span ' + rows(height()); done.add(t.el); });
+            const r0 = ts[0].el.getBoundingClientRect();
+            const taken = new Array(12).fill(false);
+            shown.forEach((el) => {
+                if (ts.some((t) => t.el === el)) return;
+                const r = el.getBoundingClientRect();
+                if (r.height && r.top < r0.bottom - 2 && r.bottom > r0.top + 2) for (let c = Math.max(0, col(r.left)); c < Math.min(12, col(r.right + GAP)); c++) taken[c] = true;
+            });
+            const last = ts[ts.length - 1];
+            let free = 0;
+            for (let c = last.right; c < 12 && !taken[c]; c++) free++;
+            if (!free) continue;
+            const side = ts.every((t, i) => !i || ts[i - 1].right === t.left);
+            if (side) {
+                const widths = ts.map((t) => t.right - t.left), sum = widths.reduce((x, y) => x + y, 0), total = sum + free;
+                let left = total;
+                ts.forEach((t, i) => {
+                    const w = i === ts.length - 1 ? left : Math.round((widths[i] * total) / sum);
+                    left -= w;
+                    t.el.style.gridColumn = 'span ' + w;
+                });
+            } else {
+                last.el.style.gridColumn = 'span ' + (last.right - last.left + free);
+            }
+            // Wider, a tile's text wraps less: measure the line again.
+            const loose = ts.filter((t) => !t.el.dataset.h);
+            loose.forEach((t) => { t.el.style.gridRowEnd = 'span 1'; });
+            loose.forEach((t) => measure(t.el));
+            ts.forEach((t) => { t.el.style.gridRowEnd = 'span ' + rows(height()); });
+        }
+        matched();
     }
     let frame = 0, mo = null;
     const all = () => { document.querySelectorAll('.bento-grid').forEach(layout); mo?.takeRecords(); };

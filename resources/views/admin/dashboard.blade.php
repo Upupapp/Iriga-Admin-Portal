@@ -233,20 +233,21 @@
 
         <!-- Real content. Bento (owner's pick 2026-12-05, option A "chart-led"):
              on a wide screen the rows dissolve into one 12-column grid of tiles
-             (.bento in app.css): the trend beside the six figures, the
-             doughnuts and barangays in a row of three, then what waits on you,
-             the Sakuna alerts and the activity in a row of three. -->
-        <div x-show="subjectsReady && ready && !failed && view === 'overview'" x-cloak class="bento bento-a flex flex-col gap-[22px]" x-transition:enter="transition duration-[300ms] ease-standard" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+             (.bento-grid in app.css), each as tall as its content: the trend
+             beside the six figures, the two doughnuts side by side with their
+             whole legends, then the barangays, what waits on you, the Sakuna
+             alerts and the activity, packed with no gaps. -->
+        <div x-show="subjectsReady && ready && !failed && view === 'overview'" x-cloak class="bento-grid flex flex-col gap-[22px]" x-transition:enter="transition duration-[300ms] ease-standard" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
 
             <!-- KPI cards: all six in one row on a wide screen (owner, 2026-10-09), so compact -->
             {{-- A role with no counts (CIO, 2026-11-17) gets no empty grid: its gap left a blank band. --}}
             <div x-show="$store.session.can('constituents') || $store.session.can('dokyu') || $store.session.can('tulong')" class="bento-flat grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
-                <div x-show="dash?.residents" x-cloak class="bento-kpi"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.constituents')" label="Registered residents" valueBind="(registeredResidents ?? 0).toLocaleString('en-PH')" icon="users" color="brand" sublabelBind="scopeLabel" :delay="0" /></div>
-                <div x-show="$store.session.can('dokyu')" x-cloak class="bento-kpi"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests') . '?open=1'" label="Open Dokyu requests" valueBind="openDokyu" icon="file-text" color="light" sublabelBind="docStatusTotal + ' in all, any status'" :delay="40" /></div>
-                <div x-show="$store.session.can('dokyu') || $store.session.can('tulong')" x-cloak class="bento-kpi"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests') . '?open=1'" label="Waiting on staff" valueBind="($store.session.can('dokyu') ? waitingDokyu : 0) + ($store.session.can('tulong') ? waitingTulong : 0)" icon="inbox" color="orange" sublabelBind="[$store.session.can('dokyu') ? 'Dokyu ' + waitingDokyu : null, $store.session.can('tulong') ? 'Tulong ' + waitingTulong : null].filter(Boolean).join(' · ')" :delay="80" /></div>
-                <div x-show="$store.session.can('tulong')" x-cloak class="bento-kpi"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.assistance-requests') . '?open=1'" label="Open Tulong cases" valueBind="openTulong" icon="hand-heart" color="deep" sublabelBind="assistStatusTotal + ' in all, any status'" :delay="120" /></div>
-                <div x-show="$store.session.can('dokyu') || $store.session.can('tulong')" x-cloak class="bento-kpi"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests')" label="Released this month" valueBind="dash?.requests?.released_this_month ?? 0" icon="package-check" color="slate" sublabelBind="releasedText" :delay="160" /></div>
-                <div x-show="$store.session.can('dokyu') || $store.session.can('tulong')" x-cloak class="bento-kpi"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests')" label="Filed today" valueBind="dash?.requests?.submitted_today ?? 0" icon="calendar-clock" color="gold" sublabelBind="modulesText" :delay="200" /></div>
+                <div x-show="dash?.residents" x-cloak class="bt bt-c3 bt-o2"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.constituents')" label="Registered residents" valueBind="(registeredResidents ?? 0).toLocaleString('en-PH')" icon="users" color="brand" sublabelBind="scopeLabel" :delay="0" /></div>
+                <div x-show="$store.session.can('dokyu')" x-cloak class="bt bt-c3 bt-o2"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests') . '?open=1'" label="Open Dokyu requests" valueBind="openDokyu" icon="file-text" color="light" sublabelBind="docStatusTotal + ' in all, any status'" :delay="40" /></div>
+                <div x-show="$store.session.can('dokyu') || $store.session.can('tulong')" x-cloak class="bt bt-c3 bt-o2"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests') . '?open=1'" label="Waiting on staff" valueBind="($store.session.can('dokyu') ? waitingDokyu : 0) + ($store.session.can('tulong') ? waitingTulong : 0)" icon="inbox" color="orange" sublabelBind="[$store.session.can('dokyu') ? 'Dokyu ' + waitingDokyu : null, $store.session.can('tulong') ? 'Tulong ' + waitingTulong : null].filter(Boolean).join(' · ')" :delay="80" /></div>
+                <div x-show="$store.session.can('tulong')" x-cloak class="bt bt-c3 bt-o2"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.assistance-requests') . '?open=1'" label="Open Tulong cases" valueBind="openTulong" icon="hand-heart" color="deep" sublabelBind="assistStatusTotal + ' in all, any status'" :delay="120" /></div>
+                <div x-show="$store.session.can('dokyu') || $store.session.can('tulong')" x-cloak class="bt bt-c3 bt-o2"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests')" label="Released this month" valueBind="dash?.requests?.released_this_month ?? 0" icon="package-check" color="slate" sublabelBind="releasedText" :delay="160" /></div>
+                <div x-show="$store.session.can('dokyu') || $store.session.can('tulong')" x-cloak class="bt bt-c3 bt-o2"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests')" label="Filed today" valueBind="dash?.requests?.submitted_today ?? 0" icon="calendar-clock" color="gold" sublabelBind="modulesText" :delay="200" /></div>
             </div>
 
             <!-- Row 1: doughnuts + barangays. Where the cards share a row (the row is
@@ -254,7 +255,7 @@
                  and its list scrolls inside it (owner, 4 Dec): h-0 keeps the long
                  list from setting the row's height, min-h-full fills the row. -->
             <div x-show="hasCounts" class="bento-flat @container grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <div x-show="$store.session.can('dokyu')" x-cloak class="bento-doc">
+                <div x-show="$store.session.can('dokyu')" x-cloak class="bt bt-c4 bt-o3">
                 <x-ui.card class="h-full">
                     <div class="flex items-center justify-between gap-3 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Dokyu</h3>
@@ -264,7 +265,7 @@
                 </x-ui.card>
                 </div>
 
-                <div x-show="$store.session.can('tulong')" x-cloak class="bento-tulong">
+                <div x-show="$store.session.can('tulong')" x-cloak class="bt bt-c4 bt-o3">
                 <x-ui.card class="h-full">
                     <div class="flex items-center justify-between gap-3 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Tulong</h3>
@@ -274,7 +275,7 @@
                 </x-ui.card>
                 </div>
 
-                <div x-show="hasCounts" x-cloak class="bento-brgy min-h-0 @min-[940px]:h-0 @min-[940px]:min-h-full">
+                <div x-show="hasCounts" x-cloak class="bt bt-c4 bt-o4 min-h-0 @min-[940px]:h-0 @min-[940px]:min-h-full">
                 <x-ui.card class="h-full flex flex-col">
                     <div class="flex flex-col items-start gap-3 mb-5 shrink-0">
                         <h3 class="text-lg font-extrabold text-ink leading-tight">Open requests by barangay</h3>
@@ -308,7 +309,7 @@
                  two share one height (owner, 4 Dec): the chart fills its card and
                  a long action list scrolls inside its own. -->
             <div class="bento-flat grid grid-cols-1 xl:grid-cols-5 gap-5" :class="hasCounts && 'xl:h-[480px]'">
-                <div x-show="hasCounts" x-cloak class="bento-trend xl:col-span-3 min-h-0">
+                <div x-show="hasCounts" x-cloak data-h="372" data-match=".bt-o2" data-per="2" class="bt bt-c6 bt-o1 xl:col-span-3 min-h-0">
                 <x-ui.card class="flex flex-col h-full">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Requests trend</h3>
@@ -322,13 +323,13 @@
                 </x-ui.card>
                 </div>
 
-                <x-admin.dashboards.action-list class="bento-action" ::class="hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'" />
+                <x-admin.dashboards.action-list class="bt bt-c4 bt-o4" ::class="hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'" />
             </div>
 
             <!-- Row 3: Sakuna alerts and activity -->
             <div class="bento-flat grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <x-admin.dashboards.alerts class="bento-alerts" x-show="$store.session.can('sakuna')" x-cloak />
-                <x-admin.dashboards.activity class="bento-activity" />
+                <x-admin.dashboards.alerts class="bt bt-c4 bt-o4" x-show="$store.session.can('sakuna')" x-cloak />
+                <x-admin.dashboards.activity class="bt bt-c4 bt-o3" />
             </div>
         </div>
     </div>

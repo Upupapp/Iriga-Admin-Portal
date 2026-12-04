@@ -28,7 +28,7 @@ class DashboardMockups1201Test extends TestCase
         // The tiles the glance replaced are gone for an office with Tulong, not shown twice.
         $this->assertStringNotContainsString('label="Clients served"', $view);
         $this->assertStringNotContainsString('label="Amount released"', $view);
-        $this->assertStringContainsString('<div class="bt bt-c3" x-show="!showPayments && !hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Received"', $view);
+        $this->assertStringContainsString('<div x-show="!showPayments && !hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Received"', $view);
 
         // Tulong's own figures, never a document's.
         $this->assertStringContainsString("get tulongServices() { return (this.data?.by_service || []).filter((r) => r.type === 'tulong'); },", $js);

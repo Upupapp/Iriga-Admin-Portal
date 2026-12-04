@@ -90,7 +90,7 @@ class RoleDashboardsUiTest extends TestCase
         // The office's and the barangay's own account get it on their home; the Overview too.
         $this->assertStringContainsString('<x-admin.dashboards.action-list class="bt bt-c4" x-show="isHome" />', $this->source('resources/views/components/admin/dashboards/department.blade.php'));
         $this->assertStringContainsString('<x-admin.dashboards.action-list class="bt bt-c4" x-show="isHome" />', $this->source('resources/views/components/admin/dashboards/barangay.blade.php'));
-        $this->assertStringContainsString("<x-admin.dashboards.action-list class=\"bento-action\" ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $this->source('resources/views/admin/dashboard.blade.php'));
+        $this->assertStringContainsString("<x-admin.dashboards.action-list class=\"bt bt-c4 bt-o4\" ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $this->source('resources/views/admin/dashboard.blade.php'));
     }
 
     /** 7.9: /admin/coverage 403'd without const_barangay.view and the Promise.all lost the whole dashboard. */
@@ -178,8 +178,8 @@ class RoleDashboardsUiTest extends TestCase
         $view = $this->source('resources/views/components/admin/dashboards/department.blade.php');
 
         $this->assertStringContainsString('get isHead() { return !!this.k.ready_to_approve; },', $js);
-        $this->assertStringContainsString('<div class="bt bt-c3" x-show="isHead"><x-ui.stat-card layout="compact" class="h-full" :href="route(\'admin.document-requests\')" x-bind:href="approvalUrl" label="Ready for your approval"', $view);
-        $this->assertStringContainsString('<div class="bt bt-c3" x-show="!isHead && k.assigned_to_me !== undefined"><x-ui.stat-card', $view);
+        $this->assertStringContainsString('<div x-show="isHead"><x-ui.stat-card layout="compact" class="h-full" :href="route(\'admin.document-requests\')" x-bind:href="approvalUrl" label="Ready for your approval"', $view);
+        $this->assertStringContainsString('<div x-show="!isHead && k.assigned_to_me !== undefined"><x-ui.stat-card', $view);
         $this->assertStringContainsString('label="Assigned to you"', $view);
         // The head: who carries the open cases; everyone: how requests came in, and their own open cases.
         $this->assertStringContainsString('<x-ui.card x-show="data.by_assignee" class="bt bt-c4 list-cell flex flex-col">', $view);

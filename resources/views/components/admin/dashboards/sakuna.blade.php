@@ -34,12 +34,12 @@
 
             {{-- ───────────── Incidents and response ───────────── --}}
             <div x-show="activeSection === 'response'" class="bento-grid flex flex-col gap-[22px]">
-                <div class="bento-flat grid gap-4 grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
-                    <div class="bt bt-c3" x-show="has('incidents_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents')" label="Open incidents" valueBind="num(k.incidents_open)" icon="siren" color="red" sublabelBind="num(k.incidents_in_period) + ' in the period'" :delay="0" /></div>
-                    <div class="bt bt-c3" x-show="has('incidents_to_validate')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents') . '?status=Submitted'" label="Awaiting validation" valueBind="num(k.incidents_to_validate)" icon="clock" color="orange" sublabelBind="assigns ? 'Not yet validated' : num(k.incidents_mine) + ' assigned to you'" :delay="40" /></div>
-                    <div class="bt bt-c3" x-show="has('incidents_dispatched')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents') . '?status=Processing'" label="Dispatched" valueBind="num(k.incidents_dispatched)" icon="flame" color="brand" sublabel="Responders sent" :delay="80" /></div>
-                    <div class="bt bt-c3" x-show="has('alerts_live')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.alerts')" label="Live public alerts" valueBind="num(k.alerts_live)" icon="bell-ring" color="gold" sublabelBind="plural(k.alerts_drafts, 'draft', 'drafts') + (publishes ? ' to publish' : ' waiting for the head')" :delay="120" /></div>
-                    <div class="bt bt-c3" x-show="has('missing')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.missing-persons')" label="Missing persons" valueBind="num(k.missing)" icon="user-round-search" color="slate" sublabelBind="num(k.unidentified) + ' not identified'" :delay="160" /></div>
+                <div class="bt bt-c12 bt-kpis grid gap-4 grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
+                    <div x-show="has('incidents_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents')" label="Open incidents" valueBind="num(k.incidents_open)" icon="siren" color="red" sublabelBind="num(k.incidents_in_period) + ' in the period'" :delay="0" /></div>
+                    <div x-show="has('incidents_to_validate')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents') . '?status=Submitted'" label="Awaiting validation" valueBind="num(k.incidents_to_validate)" icon="clock" color="orange" sublabelBind="assigns ? 'Not yet validated' : num(k.incidents_mine) + ' assigned to you'" :delay="40" /></div>
+                    <div x-show="has('incidents_dispatched')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents') . '?status=Processing'" label="Dispatched" valueBind="num(k.incidents_dispatched)" icon="flame" color="brand" sublabel="Responders sent" :delay="80" /></div>
+                    <div x-show="has('alerts_live')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.alerts')" label="Live public alerts" valueBind="num(k.alerts_live)" icon="bell-ring" color="gold" sublabelBind="plural(k.alerts_drafts, 'draft', 'drafts') + (publishes ? ' to publish' : ' waiting for the head')" :delay="120" /></div>
+                    <div x-show="has('missing')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.missing-persons')" label="Missing persons" valueBind="num(k.missing)" icon="user-round-search" color="slate" sublabelBind="num(k.unidentified) + ' not identified'" :delay="160" /></div>
                 </div>
 
                 <div x-show="has('incidents_open')" class="bento-flat grid grid-cols-1 xl:grid-cols-5 gap-5">
@@ -115,14 +115,14 @@
                                 <h3 class="text-lg font-extrabold text-ink">Incidents over time</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted" x-text="(charts.trend || []).length > 62 ? 'By week' : 'By day'"></span>
                             </div>
-                            <x-ui.clay-trend class="my-auto" data="trend" label="Incidents reported in each day or week of the period" />
+                            <x-ui.clay-trend fill class="flex-1" data="trend" label="Incidents reported in each day or week of the period" />
                         </x-ui.card>
-                        <x-ui.card class="bt bt-c4 flex-1" x-show="lists.feed">
+                        <x-ui.card class="bt bt-c4 flex-1 flex flex-col" x-show="lists.feed">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                                 <h3 class="text-lg font-extrabold text-ink">Latest from the field</h3>
                                 <a href="{{ route('admin.sakuna.incidents') }}" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
                             </div>
-                            <div>
+                            <x-ui.scroll-area class="flex-1 -mx-1 px-1">
                                 <template x-for="(f, i) in feed" :key="i">
                                     <a :href="'{{ route('admin.sakuna.incidents') }}?ref=' + encodeURIComponent(f.incident || '')" class="flex items-start gap-3 px-1 py-3 hover:bg-white/40 rounded-xl" :class="i && 'border-t border-brand-600/[.09]'">
                                         <span class="w-[38px] h-[38px] rounded-full bg-rose-50 text-rose-600 grid place-items-center shrink-0"><i data-lucide="radio" class="w-[17px] h-[17px]"></i></span>
@@ -134,7 +134,7 @@
                                     </a>
                                 </template>
                                 <p x-show="!feed.length" class="py-6 text-center text-sm text-ink-muted">Nothing new from the field.</p>
-                            </div>
+                            </x-ui.scroll-area>
                         </x-ui.card>
                     </div>
                     <div class="bento-flat xl:col-span-2 flex flex-col gap-5">
@@ -155,12 +155,12 @@
 
             {{-- ───────────── Evacuation and relief ───────────── --}}
             <div x-show="activeSection === 'relief'" x-cloak class="bento-grid flex flex-col gap-[22px]">
-                <div class="bento-flat grid gap-4 grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
-                    <div class="bt bt-c3" x-show="has('centers_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuation-centers')" label="Open centres" valueBind="num(k.centers_open)" icon="building-2" color="brand" sublabel="Open now" :delay="0" /></div>
-                    <div class="bt bt-c3" x-show="has('families_sheltered')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuees')" label="Families sheltered" valueBind="num(k.families_sheltered)" icon="users-round" color="deep" sublabel="Inside now" :delay="40" /></div>
-                    <div class="bt bt-c3" x-show="has('individuals_sheltered')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuees')" label="Individuals sheltered" valueBind="num(k.individuals_sheltered)" icon="user" color="light" sublabel="Inside now" :delay="80" /></div>
-                    <div class="bt bt-c3" x-show="has('relief_released')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.relief')" label="Relief released" valueBind="num(k.relief_released)" icon="package-check" color="gold" sublabelBind="num(k.relief_to_release) + ' still to release'" :delay="120" /></div>
-                    <div class="bt bt-c3" x-show="has('damage_reports')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.damage-assessment')" label="Damage reports" valueBind="num(k.damage_reports)" icon="clipboard-list" color="slate" sublabelBind="pesoTile(k.damage_cost) + ' estimated'" :delay="160" /></div>
+                <div class="bt bt-c12 bt-kpis grid gap-4 grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
+                    <div x-show="has('centers_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuation-centers')" label="Open centres" valueBind="num(k.centers_open)" icon="building-2" color="brand" sublabel="Open now" :delay="0" /></div>
+                    <div x-show="has('families_sheltered')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuees')" label="Families sheltered" valueBind="num(k.families_sheltered)" icon="users-round" color="deep" sublabel="Inside now" :delay="40" /></div>
+                    <div x-show="has('individuals_sheltered')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuees')" label="Individuals sheltered" valueBind="num(k.individuals_sheltered)" icon="user" color="light" sublabel="Inside now" :delay="80" /></div>
+                    <div x-show="has('relief_released')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.relief')" label="Relief released" valueBind="num(k.relief_released)" icon="package-check" color="gold" sublabelBind="num(k.relief_to_release) + ' still to release'" :delay="120" /></div>
+                    <div x-show="has('damage_reports')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.damage-assessment')" label="Damage reports" valueBind="num(k.damage_reports)" icon="clipboard-list" color="slate" sublabelBind="pesoTile(k.damage_cost) + ' estimated'" :delay="160" /></div>
                 </div>
 
                 {{-- Two columns that each fill (UI check, 1 Dec): occupancy over

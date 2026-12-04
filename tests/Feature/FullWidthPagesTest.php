@@ -30,7 +30,7 @@ class FullWidthPagesTest extends TestCase
         // account read "No open requests" forever beside one stretched tile).
         $this->assertStringContainsString('<div x-show="hasCounts" class="bento-flat @container grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">', $dash);
         // A row of one card spans the page: Needs your action alone is not held to two fifths.
-        $this->assertStringContainsString("<x-admin.dashboards.action-list class=\"bento-action\" ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $dash);
+        $this->assertStringContainsString("<x-admin.dashboards.action-list class=\"bt bt-c4 bt-o4\" ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $dash);
     }
 
     /** 4 Dec 2026: Staff access sat at max-w-3xl beside an empty band; the dashboards' long lists left the cards beside them half empty. */

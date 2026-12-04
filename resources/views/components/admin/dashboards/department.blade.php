@@ -112,17 +112,17 @@
                     <p class="text-[12.5px] font-semibold text-ink-muted" x-text="'Tulong · ' + data.period.label"></p>
                 </div>
 
-                <div class="bento-flat grid gap-4 grid-cols-2 lg:grid-cols-4">
-                    <x-ui.stat-card layout="compact" class="bt bt-c3 h-full" :href="route('admin.assistance-requests')" label="Applications" valueBind="num(glance.applications)" icon="file-text" color="brand" sublabel="In the period" :delay="0" />
-                    <x-ui.stat-card layout="compact" class="bt bt-c3 h-full" label="People served" valueBind="num(glance.people)" icon="users" color="deep" sublabelBind="plural(glance.completed, 'case', 'cases')" :delay="40" />
-                    <x-ui.stat-card layout="compact" class="bt bt-c3 h-full" label="Cash released" valueBind="pesoTile(glance.cash)" icon="wallet" color="gold" sublabel="In the period" :delay="80" />
-                    <x-ui.stat-card layout="compact" class="bt bt-c3 h-full" :href="route('admin.assistance-requests') . '?status=Ready%20for%20Release'" label="Awaiting release" valueBind="num(glance.awaiting)" icon="package" color="orange" sublabel="Ready now" :delay="120" />
+                <div class="bt bt-c12 bt-kpis grid gap-4 grid-cols-2 lg:grid-cols-4">
+                    <x-ui.stat-card layout="compact" class="h-full" :href="route('admin.assistance-requests')" label="Applications" valueBind="num(glance.applications)" icon="file-text" color="brand" sublabel="In the period" :delay="0" />
+                    <x-ui.stat-card layout="compact" class="h-full" label="People served" valueBind="num(glance.people)" icon="users" color="deep" sublabelBind="plural(glance.completed, 'case', 'cases')" :delay="40" />
+                    <x-ui.stat-card layout="compact" class="h-full" label="Cash released" valueBind="pesoTile(glance.cash)" icon="wallet" color="gold" sublabel="In the period" :delay="80" />
+                    <x-ui.stat-card layout="compact" class="h-full" :href="route('admin.assistance-requests') . '?status=Ready%20for%20Release'" label="Awaiting release" valueBind="num(glance.awaiting)" icon="package" color="orange" sublabel="Ready now" :delay="120" />
                 </div>
 
                 {{-- Program bars on the left; age and stage stacked on the right,
                      so neither column is left with an empty band (UI check, 1 Dec). --}}
                 <div class="bento-flat card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
-                    <x-ui.card class="bt bt-c8 list-cell flex flex-col xl:col-span-3">
+                    <x-ui.card class="bt bt-c4 list-cell flex flex-col xl:col-span-3">
                         <div class="mb-4">
                             <h3 class="text-lg font-extrabold text-ink">Assistance by program</h3>
                             <p class="text-[12.5px] text-ink-muted">Completed assistance in the period</p>
@@ -169,18 +169,18 @@
                  (owner, 18 Nov): what waits for the head's approval, or what is
                  assigned to this officer. Payments to verify take the place of
                  Received for an office whose payments the account reads. --}}
-            <div class="bento-flat grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
-                <div class="bt bt-c3" x-show="isHead"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests')" x-bind:href="approvalUrl" label="Ready for your approval" valueBind="num(readyTotal)" icon="badge-check" color="orange" sublabelBind="readySub" :delay="0" /></div>
-                <div class="bt bt-c3" x-show="!isHead && k.assigned_to_me !== undefined"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests') . '?assigned=me'" x-bind:href="mineUrl" label="Assigned to you" valueBind="num(k.assigned_to_me)" icon="user-round-check" color="orange" sublabelBind="num(k.my_overdue) + ' overdue'" :delay="0" /></div>
-                <x-ui.stat-card layout="compact" class="bt bt-c3 h-full" label="Waiting on the office" valueBind="num(k.needs_action)" icon="inbox" color="light" sublabelBind="num(k.open) + ' open in all'" :delay="40" />
-                <x-ui.stat-card layout="compact" class="bt bt-c3 h-full" label="Overdue" valueBind="num(k.overdue)" icon="timer" color="red" sublabel="Past the days allowed" :delay="80" />
+            <div class="bt bt-c12 bt-kpis grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
+                <div x-show="isHead"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests')" x-bind:href="approvalUrl" label="Ready for your approval" valueBind="num(readyTotal)" icon="badge-check" color="orange" sublabelBind="readySub" :delay="0" /></div>
+                <div x-show="!isHead && k.assigned_to_me !== undefined"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests') . '?assigned=me'" x-bind:href="mineUrl" label="Assigned to you" valueBind="num(k.assigned_to_me)" icon="user-round-check" color="orange" sublabelBind="num(k.my_overdue) + ' overdue'" :delay="0" /></div>
+                <x-ui.stat-card layout="compact" class="h-full" label="Waiting on the office" valueBind="num(k.needs_action)" icon="inbox" color="light" sublabelBind="num(k.open) + ' open in all'" :delay="40" />
+                <x-ui.stat-card layout="compact" class="h-full" label="Overdue" valueBind="num(k.overdue)" icon="timer" color="red" sublabel="Past the days allowed" :delay="80" />
                 {{-- Received, clients served and the amount released are in
                      "Assistance at a glance" above for an office with Tulong. --}}
-                <div class="bt bt-c3" x-show="!showPayments && !hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Received" valueBind="num(k.received)" icon="file-text" color="brand" sublabel="Received in the period" :delay="120" /></div>
-                <div class="bt bt-c3" x-show="showPayments"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.payments')" label="Payments to verify" valueBind="num(payments && payments.awaiting_verification)" icon="wallet" color="purple" sublabelBind="payments ? pesoTile(payments.collected) + ' collected in the period' : ''" :delay="120" /></div>
-                <div class="bt bt-c3" x-show="hasTulong && hasDokyu"><x-ui.stat-card layout="compact" class="h-full" label="Documents released" valueBind="num(k.served_dokyu)" icon="package-check" color="deep" sublabel="In the period" :delay="160" /></div>
-                <div class="bt bt-c3" x-show="!hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Documents released" valueBind="num(k.served)" icon="package-check" color="deep" sublabel="In the period" :delay="160" /></div>
-                <div class="bt bt-c3" x-show="!hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Processing time" valueBind="k.avg_working_days === null || k.avg_working_days === undefined ? '—' : (k.avg_working_days < 0.5 ? 'Same day' : k.avg_working_days + (k.avg_working_days == 1 ? ' day' : ' days'))" icon="calendar-clock" color="slate" sublabel="Average, filing to release" :delay="200" /></div>
+                <div x-show="!showPayments && !hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Received" valueBind="num(k.received)" icon="file-text" color="brand" sublabel="Received in the period" :delay="120" /></div>
+                <div x-show="showPayments"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.payments')" label="Payments to verify" valueBind="num(payments && payments.awaiting_verification)" icon="wallet" color="purple" sublabelBind="payments ? pesoTile(payments.collected) + ' collected in the period' : ''" :delay="120" /></div>
+                <div x-show="hasTulong && hasDokyu"><x-ui.stat-card layout="compact" class="h-full" label="Documents released" valueBind="num(k.served_dokyu)" icon="package-check" color="deep" sublabel="In the period" :delay="160" /></div>
+                <div x-show="!hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Documents released" valueBind="num(k.served)" icon="package-check" color="deep" sublabel="In the period" :delay="160" /></div>
+                <div x-show="!hasTulong"><x-ui.stat-card layout="compact" class="h-full" label="Processing time" valueBind="k.avg_working_days === null || k.avg_working_days === undefined ? '—' : (k.avg_working_days < 0.5 ? 'Same day' : k.avg_working_days + (k.avg_working_days == 1 ? ' day' : ' days'))" icon="calendar-clock" color="slate" sublabel="Average, filing to release" :delay="200" /></div>
             </div>
 
             <div class="bento-flat card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
@@ -292,7 +292,7 @@
                     </x-ui.scroll-area>
                 </x-ui.card>
 
-                <x-ui.card data-h="420" class="bt bt-c8 flex flex-col xl:col-span-2">
+                <x-ui.card data-h="420" class="bt bt-c12 flex flex-col xl:col-span-2">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Twelve months</h3>
                         <p class="flex items-center gap-3 text-[13px] font-semibold text-ink-muted">
@@ -360,7 +360,7 @@
                 <x-admin.dashboards.activity class="bt bt-c4" />
             </div>
 
-            <x-ui.card class="bt bt-c4" x-show="reports().length" x-cloak>
+            <x-ui.card class="bt bt-c12" x-show="reports().length" x-cloak>
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <h3 class="text-lg font-extrabold text-ink">Printable reports</h3>
                     <span class="text-[12.5px] font-semibold text-ink-muted" x-text="(data.short || data.office) + (barangay ? ' · Brgy. ' + barangay : '') + ' · ' + data.period.label"></span>
