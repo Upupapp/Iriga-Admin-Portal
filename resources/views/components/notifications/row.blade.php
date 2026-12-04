@@ -1,7 +1,10 @@
 {{-- One notification, inside <template x-for="n in ..."> (the bell, dense, and
      the Notifications page). Redesign 28 Nov 2026, after eBPCO's: an unread
      one is a blue-tinted row with a bold title, its time in blue and a blue dot
-     at the end; pressing the dot marks it read, and so does opening its link.
+     at the top-right corner; pressing the dot marks it read, and so does
+     opening its link. The dot floats in the corner rather than taking a column,
+     so the "Open in ..." link sits at the right edge in every row, read or not
+     (owner, 2026-12-05).
      There is no Unread tag and no Mark as read button. The row is a link only
      where it leads somewhere this person may open (store.href(): on the staff
      site, the checks of the page it leads to), and then says where ("Open
@@ -22,7 +25,7 @@
         </span>
         <span class="min-w-0 flex-1">
             {{-- No `block` beside a line-clamp: .block comes later in the CSS and undid the clamp (review, 28 Nov). --}}
-            <span class="text-sm leading-snug text-ink {{ $dense ? 'line-clamp-2' : 'block' }}" :class="n.unread ? 'font-bold' : 'font-medium'" x-text="n.title"></span>
+            <span class="text-sm leading-snug text-ink {{ $dense ? 'line-clamp-2' : 'block' }}" :class="n.unread ? 'font-bold pr-6' : 'font-medium'" x-text="n.title"></span>
             <span class="text-xs text-ink-muted mt-0.5 {{ $dense ? 'line-clamp-1' : 'line-clamp-3' }}" x-text="n.body"></span>
             <span class="mt-1 flex flex-wrap items-center gap-x-1.5 text-[11.5px] leading-5">
                 <span :class="n.unread ? 'font-semibold text-brand-700' : 'text-ink-faint'" x-text="{{ $S }}.ago(n)"></span>
@@ -34,8 +37,7 @@
     </a>
     <button type="button" x-show="n.unread" @click.stop="{{ $S }}.markRead(n.id)"
             @if($citizen) :aria-label="$store.lang.current === 'en' ? 'Mark as read' : 'Markahang nabasa'" :title="$store.lang.current === 'en' ? 'Mark as read' : 'Markahang nabasa'" @else aria-label="Mark as read" title="Mark as read" @endif
-            class="shrink-0 self-center w-9 h-9 rounded-full grid place-items-center hover:bg-brand-100 outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors">
+            class="absolute {{ $dense ? 'top-2.5 right-px' : 'top-3 right-px sm:right-[5px]' }} w-6 h-6 rounded-full grid place-items-center hover:bg-brand-100 outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors">
         <span class="w-2.5 h-2.5 rounded-full bg-brand-600" aria-hidden="true"></span>
     </button>
-    <span x-show="!n.unread" class="w-9 shrink-0" aria-hidden="true"></span>
 </div>
