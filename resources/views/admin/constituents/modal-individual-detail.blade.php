@@ -69,9 +69,8 @@
         {{-- ════════════════════════════════════════════════════════
              MODAL HEADER
         ════════════════════════════════════════════════════════ --}}
-        <div class="relative shrink-0 bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 text-white px-6 py-5 rounded-t-2xl overflow-hidden">
-            <div class="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
-            <div class="absolute -bottom-6 -left-6 w-32 h-32 rounded-full bg-white/5 pointer-events-none"></div>
+        <div class="relative shrink-0 banner-dark text-white px-6 py-5 rounded-t-2xl overflow-hidden">
+            <x-ui.iriga-motif mountain />
 
             <div class="absolute top-4 right-4 flex items-center gap-1.5 z-20">
                 <button type="button" @click="compact = !compact" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" :title="compact ? 'Expand to full screen' : 'Shrink to popup'">

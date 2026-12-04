@@ -43,8 +43,8 @@
     {{-- Official Payment Receipt --}}
     <div x-show="showFullReceipt" x-cloak x-transition class="mb-4">
         <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
-            <div class="relative bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 px-5 py-6 text-white text-center overflow-hidden">
-                <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-white/5 pointer-events-none"></div>
+            <div class="relative banner-dark px-5 py-6 text-white text-center overflow-hidden">
+                <x-ui.iriga-motif />
                 <img src="{{ asset('images/iriga/iriga-seal.png') }}" alt="City of Iriga Seal" class="w-14 h-14 rounded-full ring-2 ring-white/30 object-cover mx-auto relative z-10">
                 <p class="text-sm font-bold mt-2.5 relative z-10">City of Iriga, Camarines Sur</p>
                 <p class="text-[11px] font-bold text-gold-300 tracking-widest uppercase mt-0.5 relative z-10">Official Payment Receipt</p>

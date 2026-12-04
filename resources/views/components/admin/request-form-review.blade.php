@@ -9,8 +9,8 @@
     {{-- Letterhead — mirrors the "Republic of the Philippines" header used
          on submitted ID tiles, so this reads as a facsimile of the actual
          filed document instead of a generic summary card. --}}
-    <div class="relative bg-gradient-to-br from-navy-900 via-navy-800 to-brand-900 px-4 py-3.5 text-white overflow-hidden">
-        <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/5 pointer-events-none"></div>
+    <div class="relative banner-dark px-4 py-3.5 text-white overflow-hidden">
+        <x-ui.iriga-motif />
         <div class="relative flex items-center justify-between gap-3">
             <div class="min-w-0">
                 <p class="text-[8px] uppercase tracking-widest text-white/50">Republic of the Philippines · City of Iriga, Camarines Sur</p>

@@ -383,13 +383,24 @@
     .canvas-washed { background: radial-gradient(900px 320px at 100% -10%, rgb(0 80 200 / .05), transparent 70%), radial-gradient(700px 300px at 0% 110%, rgb(255 138 31 / .06), transparent 70%), var(--color-canvas); }
     /* Iriga's two colours, blue and orange, as a thin rule (top bar, sign-in, banner). */
     .seal-stripe { background: linear-gradient(90deg, var(--color-brand-600) 0 58%, var(--color-gold-500) 58% 100%); }
-    /* The greeting banner: Iriga blue, deepest at the left, Mt. Iriga
-       drawn in white lines on the right (x-ui markup), an orange rule below. */
-    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 16px; color: #fff; background: linear-gradient(105deg, #001a5c 0%, #00349a 38%, #0050c8 100%); box-shadow: 0 10px 26px -10px rgb(0 48 144 / .45); }
-    .hero-banner::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 0; background: linear-gradient(90deg, var(--color-gold-400), var(--color-gold-200) 60%, transparent); pointer-events: none; }
-    .hero-sketch { position: absolute; right: -24px; bottom: -6px; height: 118%; width: auto; max-width: none; z-index: -1; opacity: .22; filter: brightness(0) invert(1); pointer-events: none; }
+    /* Banners (owner, 2026-12-04: "redesign banners", after the City of
+       Iriga's own @58 banner). The greeting banner is white with a soft blue
+       wash, Mt. Iriga faint behind, orange dots and the blue and orange bands
+       sweeping in from the bottom (x-ui.iriga-motif). The record and document
+       headers (.banner-dark) are Iriga blue with the same bands and dots. */
+    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 16px; color: var(--color-ink); background: linear-gradient(100deg, #fff 0%, #fff 42%, var(--color-brand-50) 100%); border: 1px solid var(--color-line); box-shadow: 0 1px 2px rgb(20 20 40 / .04), 0 10px 28px -14px rgb(0 48 144 / .28); }
+    .banner-dark { isolation: isolate; color: #fff; background: linear-gradient(118deg, #001a5c 0%, #003090 52%, #0050c8 100%); }
+    .iriga-motif { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; aspect-ratio: 16 / 5; max-width: none; z-index: -1; pointer-events: none; }
+    .iriga-motif-left { position: absolute; left: 0; bottom: 0; width: min(320px, 40%); height: auto; aspect-ratio: 16 / 3; z-index: -1; pointer-events: none; }
+    .hero-banner .iriga-motif { right: -8px; }
+    /* On a phone the greeting wraps and grows taller: the bands keep to a
+       low strip along the bottom, under the text, not across it. */
+    @media (max-width: 639px) {
+        .hero-banner { padding-bottom: 60px; }
+        .hero-banner .iriga-motif { height: 96px; }
+    }
     @media (prefers-reduced-transparency: reduce) {
-        .hero-sketch { display: none; }
+        .iriga-motif circle { display: none; }
     }
     .btn-shine {
         position: relative;

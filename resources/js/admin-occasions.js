@@ -134,7 +134,7 @@ function adminBanners(contract = {}, barangayNames = [], maxImageBytes = 1048576
         // Opened from an occasion's form ("Create a new banner"): the new
         // banner goes back to that form.
         returnTo: null,
-        themes: { 'from-brand-600 to-navy-800': 'Brand', 'from-purple-600 to-navy-900': 'Purple', 'from-emerald-600 to-teal-800': 'Emerald', 'from-gold-500 to-orange-700': 'Gold', 'from-rose-600 to-navy-900': 'Rose', 'from-slate-700 to-navy-950': 'Slate' },
+        themes: { 'from-brand-600 to-navy-800': 'Iriga Blue', 'from-purple-600 to-navy-900': 'Purple', 'from-emerald-600 to-teal-800': 'Emerald', 'from-gold-500 to-orange-700': 'Iriga Orange', 'from-rose-600 to-navy-900': 'Rose', 'from-slate-700 to-navy-950': 'Slate' },
         ctaRoutes: { 'citizen.dashboard': 'Dashboard', 'citizen.document-requests': 'Dokyu', 'citizen.assistance-requests': 'Tulong', 'citizen.announcements': 'Balita', 'citizen.events': 'Events' },
         rules: imageRules(contract, 'banner', maxImageBytes),
 

@@ -32,10 +32,17 @@ Taken from the City of Iriga's seal and its orange-and-blue identity:
   tone rail along the bottom (`.kpi`, `.kpi-{tone}`).
 - Chart series use `CLAY_PALETTE` in `resources/js/app.js`, led by blue,
   orange and charcoal.
+- **Banners** follow the City of Iriga's own banner: blue and orange bands
+  sweeping in from the bottom, a halftone of orange dots, Mt. Iriga faint
+  behind (`x-ui.iriga-motif`). The dashboard greeting (`.hero-banner`) is white
+  with the light motif; every dark header (Papeles, the record windows, the
+  invoice, the submitted application, the directory cards) is `.banner-dark`
+  with the dark motif. A new banner or header uses one of the two, never a new
+  gradient of its own.
 - Seal and pictures: `public/images/iriga/` (the City of Iriga seal at 64, 128
   and 512 px; the sign-in and feature picture, an illustration of Mt. Iriga in
   blue and orange, under the old `iriga-town-hall*` file names; the Mt. Iriga
-  line sketch used on the dashboard hero, `iriga-hall-sketch.png`). Replace the
+  line sketch on the opening screen, `iriga-hall-sketch.png`). Replace the
   illustration with a real photo of the City Hall when one is supplied.
 
 Keep new screens inside this system. Settings › Branding can still swap the
