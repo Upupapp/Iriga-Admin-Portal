@@ -28,8 +28,12 @@ Taken from the City of Iriga's seal and its orange-and-blue identity:
   all text.
 - Flat white surfaces with a 1px `--color-line` border (`.surface-glass`),
   radii of 10 to 16px, neutral shadows. No glass blur.
-- KPI cards (`x-ui.stat-card`) are white with a coloured icon chip and a 3px
-  tone rail along the bottom (`.kpi`, `.kpi-{tone}`).
+- KPI cards (`x-ui.stat-card`, owner's pick 2026-12-05: "F2") go from white
+  into a clear tint of their tone, with the label at the top and the number at
+  the bottom in the tone's deep colour, and a translucent picture of what is
+  counted (`x-ui.kpi-art`: people, a document, papers, a ring, a box, a
+  calendar) in the corner (`.kpi`, `.kpi-{tone}`). No note line under the
+  number: `sublabel` is accepted but not shown.
 - Chart series use `CLAY_PALETTE` in `resources/js/app.js`, led by blue,
   orange and charcoal.
 - **Banners** (owner's pick, 2026-12-04: option N): one of the city's photos

@@ -165,7 +165,7 @@ class RoleDashboardsUiTest extends TestCase
         $page = $this->source('resources/views/admin/dashboard.blade.php');
         $this->assertStringNotContainsString('sublabel="Dokyu released + Tulong completed"', $page);
         $this->assertStringNotContainsString('sublabel="Dokyu + Tulong"', $page);
-        $this->assertStringContainsString('label="Released this month" valueBind="dash?.requests?.released_this_month ?? 0" icon="package-check" color="slate" sublabelBind="releasedText"', $page);
+        $this->assertStringContainsString('label="Released this month" valueBind="dash?.requests?.released_this_month ?? 0" icon="package-check" color="green" sublabelBind="releasedText"', $page);
         $this->assertStringContainsString('label="Filed today" valueBind="dash?.requests?.submitted_today ?? 0" icon="calendar-clock" color="gold" sublabelBind="modulesText"', $page);
         // 7.4: no requests card for an account without Dokyu or Tulong.
         $this->assertStringContainsString("get hasCounts() { return this.\$store.session.can('dokyu') || this.\$store.session.can('tulong'); },", $page);

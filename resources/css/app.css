@@ -451,30 +451,30 @@
         @apply border-0 border-b-2 border-slate-200 rounded-none bg-transparent px-0 focus:ring-0 focus:border-brand-500;
     }
 
-    /* KPI cards (x-ui.stat-card): white, an icon chip and a rail in the
-       card's tone along the bottom, the number in charcoal. */
-    /* KPI card, "Option F" (owner, 2026-12-03): washed in its tone, a border
-       in the tone, the number in the tone's deep ink, a faint icon in the
-       corner. --kpi the tone, --kpi-wash the tint, --kpi-line the border,
-       --kpi-deep the number, --kpi-soft/--kpi-ink the trend chip. */
-    .kpi { --kpi: #0050c8; --kpi-wash: #f2f7ff; --kpi-line: #dbe7ff; --kpi-deep: #003090; --kpi-soft: #dbe7ff; --kpi-ink: #003ca8;
-        background: linear-gradient(160deg, var(--kpi-wash) 0%, #fff 78%); border: 1px solid var(--kpi-line); }
-    .kpi:hover { box-shadow: 0 12px 26px -10px color-mix(in oklch, var(--kpi) 32%, transparent); border-color: color-mix(in oklch, var(--kpi) 30%, var(--kpi-line)); }
-    .kpi-glyph { color: var(--kpi); }
-    .kpi-value { color: var(--kpi-deep); }
-    .kpi-mark { color: var(--kpi); opacity: .09; }
-    .kpi-mark svg { stroke-width: 1.5; }
-    .kpi-icon { background: var(--kpi-soft); color: var(--kpi-ink); }
-    .kpi-red    { --kpi: #0050c8; --kpi-wash: #f2f7ff; --kpi-line: #dbe7ff; --kpi-deep: #003090; --kpi-soft: #dbe7ff; --kpi-ink: #003ca8; }
-    .kpi-blue   { --kpi: #0891b2; --kpi-wash: #ecfeff; --kpi-line: #cffafe; --kpi-deep: #155e75; --kpi-soft: #cffafe; --kpi-ink: #0e7490; }
-    .kpi-maroon { --kpi: #003090; --kpi-wash: #eef2fb; --kpi-line: #dce4f5; --kpi-deep: #002478; --kpi-soft: #dce4f5; --kpi-ink: #003090; }
-    .kpi-ink    { --kpi: #3a3f4c; --kpi-wash: #f4f5f7; --kpi-line: #e6e8ed; --kpi-deep: #1f2430; --kpi-soft: #e6e8ed; --kpi-ink: #2b2f3a; }
-    .kpi-violet { --kpi: #7c3aed; --kpi-wash: #f5f3ff; --kpi-line: #ede9fe; --kpi-deep: #4c1d95; --kpi-soft: #ede9fe; --kpi-ink: #6d28d9; }
-    .kpi-green  { --kpi: #0f9f6e; --kpi-wash: #ecfdf5; --kpi-line: #d1fae5; --kpi-deep: #065f46; --kpi-soft: #d1fae5; --kpi-ink: #047857; }
-    .kpi-gold   { --kpi: #f06000; --kpi-wash: #fff4ea; --kpi-line: #ffe6cf; --kpi-deep: #8a3a00; --kpi-soft: #ffe6cf; --kpi-ink: #9a4100; }
-    .kpi-orange { --kpi: #d97706; --kpi-wash: #fffbeb; --kpi-line: #fef3c7; --kpi-deep: #92400e; --kpi-soft: #fef3c7; --kpi-ink: #b45309; }
-    .kpi-rose   { --kpi: #e11d48; --kpi-wash: #fff1f2; --kpi-line: #ffe4e6; --kpi-deep: #9f1239; --kpi-soft: #ffe4e6; --kpi-ink: #be123c; }
-    @media (prefers-reduced-motion: reduce) { .kpi, .kpi-mark { transition: none; } }
+    /* KPI card, "F2" (owner, 2026-12-05, after a reference of gradient
+       cards): white into a clear tint of its tone, the label and the number
+       in the tone's deep colour, a translucent picture of what is counted in
+       the tone (x-ui.kpi-art). No note line. --kpi the tone, --kpi-deep the
+       text. Tones keep their names: red = Iriga blue, blue = sky,
+       maroon = indigo, ink = slate, orange = Iriga orange, gold = gold. */
+    .kpi { --kpi: #2563eb; --kpi-deep: #1d3fb8;
+        background: linear-gradient(135deg, #fff 0%, color-mix(in srgb, var(--kpi) 10%, #fff) 50%, color-mix(in srgb, var(--kpi) 25%, #fff) 100%);
+        border: 1px solid color-mix(in srgb, var(--kpi) 20%, transparent);
+        box-shadow: 0 10px 24px -18px rgb(20 30 80 / .35); }
+    .kpi:hover { box-shadow: 0 16px 30px -16px color-mix(in srgb, var(--kpi) 45%, transparent); }
+    .kpi-title, .kpi-value { color: var(--kpi-deep); }
+    .kpi-art { color: var(--kpi); }
+    .kpi-icon { background: color-mix(in srgb, var(--kpi) 15%, #fff); color: var(--kpi-deep); }
+    .kpi-red    { --kpi: #2563eb; --kpi-deep: #1d3fb8; }
+    .kpi-blue   { --kpi: #0ea5e9; --kpi-deep: #0369a1; }
+    .kpi-maroon { --kpi: #6d4aff; --kpi-deep: #4527c7; }
+    .kpi-ink    { --kpi: #64748b; --kpi-deep: #334155; }
+    .kpi-violet { --kpi: #a855f7; --kpi-deep: #7e22ce; }
+    .kpi-green  { --kpi: #10b981; --kpi-deep: #047857; }
+    .kpi-gold   { --kpi: #f5a300; --kpi-deep: #a86300; }
+    .kpi-orange { --kpi: #fc7800; --kpi-deep: #b84a00; }
+    .kpi-rose   { --kpi: #f43f5e; --kpi-deep: #be123c; }
+    @media (prefers-reduced-motion: reduce) { .kpi, .kpi-art { transition: none; } }
 }
 
 /*

@@ -18,13 +18,13 @@
 ])
 
 @php
-    // Iriga KPI card, "Option F" (owner, 2026-12-03): a card washed in its
-    // tone (soft tint into white, a border in the tone), a small icon in the
-    // tone beside the label on one line, the number large in the tone's deep
-    // ink, and the icon again, large and faint, in the bottom-right corner.
-    // No note line under the number (owner: "remove the last row texts in all
-    // cards"): sublabel / sublabelBind stay accepted, so every call site still
-    // works, but are no longer shown. Tones keep their old names.
+    // Iriga KPI card, "F2" (owner, 2026-12-05, after a reference of gradient
+    // cards): white into a clear tint of its tone, the label at the top and
+    // the number at the bottom in the tone's deep colour, and a translucent
+    // picture of what is counted in the bottom-right corner: people, a
+    // document, papers waiting, a ring, a box, a calendar with today's date.
+    // No note line (owner: "remove below texts"): sublabel / sublabelBind stay
+    // accepted, so every call site still works, but are not shown.
     $toneMap = [
         'brand' => 'brand', 'light' => 'sky', 'deep' => 'deep', 'slate' => 'navy',
         'purple' => 'violet', 'green' => 'teal', 'gold' => 'gold', 'orange' => 'amber', 'red' => 'rose',
@@ -41,9 +41,20 @@
     ];
     $iconName = $icon ?: ($objectIcon[$object ?? 'document'] ?? 'file-text');
 
+    // Which picture sits in the corner, from the icon.
+    $art = match (true) {
+        in_array($iconName, ['users', 'users-round', 'user', 'user-round-check', 'user-round-search', 'user-x', 'user-round-x', 'smile'], true) => 'people',
+        in_array($iconName, ['file-text', 'clipboard-list', 'file-stack', 'file-clock', 'folder-open', 'receipt', 'pencil-line', 'badge-check'], true) => 'document',
+        in_array($iconName, ['inbox', 'messages-square', 'message-square'], true) => 'papers',
+        in_array($iconName, ['hand-heart', 'heart', 'circle-x', 'shield-check', 'shield-half', 'shield-x', 'timer', 'clock'], true) => 'ring',
+        in_array($iconName, ['package-check', 'package', 'building-2', 'house', 'landmark', 'wallet', 'banknote'], true) => 'box',
+        str_starts_with($iconName, 'calendar') => 'calendar',
+        default => 'icon',
+    };
+
     $compact = $layout === 'compact';
-    $cardClass = 'kpi kpi-' . $kpiTone . ' group relative overflow-hidden isolate flex flex-col rounded-[16px] transition-[transform,box-shadow,border-color] duration-[220ms] hover:-translate-y-[2px] animate-fade-up '
-        . ($compact ? 'gap-3 min-h-[112px] p-4 pb-[18px]' : 'gap-3.5 min-h-[118px] px-5 pt-[18px] pb-5');
+    $cardClass = 'kpi kpi-' . $kpiTone . ' group relative overflow-hidden isolate flex flex-col rounded-[20px] transition-[transform,box-shadow] duration-[220ms] hover:-translate-y-[2px] animate-fade-up '
+        . ($compact ? 'min-h-[124px] p-[18px]' : 'min-h-[132px] px-5 pt-5 pb-[18px]');
 
     $tag = $href ? 'a' : 'div';
     $clickExpr = $attributes->get('@click') ?? $attributes->get('x-on:click');
@@ -61,19 +72,16 @@
     @endif
     style="animation-delay: {{ $delay }}ms"
 >
-    {{-- The icon again, large and faint, in the corner. --}}
-    <span aria-hidden="true" class="kpi-mark pointer-events-none absolute -right-4 -bottom-5 -z-10 transition-transform duration-[300ms] group-hover:scale-110 group-hover:-rotate-6">
-        <i data-lucide="{{ $iconName }}" class="{{ $compact ? 'w-20 h-20' : 'w-24 h-24' }}"></i>
-    </span>
-    <p class="kpi-title flex items-center gap-2 {{ $compact ? 'text-[12px]' : 'text-[12.5px]' }} font-semibold leading-snug text-ink-muted min-w-0">
-        <i data-lucide="{{ $iconName }}" aria-hidden="true" class="kpi-glyph w-4 h-4 shrink-0"></i>
+    {{-- The picture in the corner: translucent white shapes. --}}
+    <x-ui.kpi-art :art="$art" :icon="$iconName" />
+    <p class="kpi-title relative {{ $compact ? 'text-[13px]' : 'text-[13.5px]' }} font-bold leading-snug min-w-0 max-w-[85%]">
         <span class="min-w-0" x-text="$store.lang.current === 'en' ? @js($labelEn ?? $label) : @js($label)">{{ $label }}</span>
     </p>
-    <div class="flex items-baseline gap-2 flex-wrap {{ $compact ? 'mt-auto' : '' }}">
+    <div class="relative mt-auto pt-3 flex items-baseline gap-2 flex-wrap">
         {{-- compact: the number shrinks on phones, so a peso total like ₱2,340.00 stays inside its card --}}
-        <p class="kpi-value {{ $compact ? 'text-[length:clamp(22px,6.4vw,32px)] sm:text-[32px] min-w-0 [overflow-wrap:anywhere]' : 'text-[38px]' }} font-extrabold tracking-[-.025em] leading-none tabular-nums" @if($valueBind) x-text="{{ $valueBind }}" @endif>{{ $value }}</p>
+        <p class="kpi-value {{ $compact ? 'text-[length:clamp(24px,6.6vw,36px)] sm:text-[36px] min-w-0 [overflow-wrap:anywhere]' : 'text-[40px]' }} font-extrabold tracking-[-.025em] leading-none tabular-nums" @if($valueBind) x-text="{{ $valueBind }}" @endif>{{ $value }}</p>
         @if($trend)
-            <span class="inline-flex items-center gap-1 text-xs font-bold rounded-full px-2 py-0.5 kpi-icon">
+            <span class="kpi-icon inline-flex items-center gap-1 text-xs font-bold rounded-full px-2 py-0.5">
                 <i data-lucide="{{ $trendDirection === 'up' ? 'trending-up' : 'trending-down' }}" class="w-3.5 h-3.5"></i>
                 {{ $trend }}
             </span>
