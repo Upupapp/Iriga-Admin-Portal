@@ -288,7 +288,7 @@ function idScan() {
                 else if (!this.result?.guardian_withheld) this.rvError = 'No guardian contact came back for this person.';
             } catch (err) {
                 if (mine !== ask) return;
-                if (err?.status === 429) this.rvError = 'You have reached the limit of 30 guardian look-ups an hour. Try again later, or contact the MSWDO.';
+                if (err?.status === 429) this.rvError = 'You have reached the limit of 30 guardian look-ups an hour. Try again later, or contact the CSWDO.';
                 else if (err?.status !== 403) this.rvError = err?.explain ? err.explain('en') : 'Could not get the guardian’s contact right now.';
             } finally {
                 if (mine === ask) this.rvBusy = false;

@@ -5,10 +5,10 @@ namespace Tests\Feature;
 use Tests\TestCase;
 
 /**
- * Registering for events, attendance and e-certificates (Castilla round 2,
+ * Registering for events, attendance and e-certificates (Iriga round 2,
  * 2026-10-30; owner: "the e-certifications also should be in the Event screen
  * ... have also buttons for users to register to the posted events so that
- * the municipality will have record of those who attended"). The server keeps
+ * the city will have record of those who attended"). The server keeps
  * the registrations and issues the certificates; these pin what the website
  * shows of it, so the event screen cannot quietly lose its Register button,
  * its check-in, or its certificates.

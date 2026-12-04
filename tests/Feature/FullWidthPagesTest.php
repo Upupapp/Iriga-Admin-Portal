@@ -18,7 +18,7 @@ class FullWidthPagesTest extends TestCase
         return file_get_contents(base_path($path));
     }
 
-    /** 2026-11-17: the MIO dashboard said "Live counts" over an empty band (no count for its role). */
+    /** 2026-11-17: the CIO dashboard said "Live counts" over an empty band (no count for its role). */
     public function test_a_role_without_counts_gets_no_empty_count_grid(): void
     {
         $dash = $this->source('resources/views/admin/dashboard.blade.php');

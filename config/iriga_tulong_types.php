@@ -4,8 +4,8 @@
 // $assistanceTypes array that used to sit at the top of
 // citizen/assistance-requests.blade.php, so this file is the single source
 // of truth for every Tulong fee/requirement/form-field definition, the same
-// way config/castilla_municipal_documents.php and
-// config/castilla_barangay_documents.php already are for Dokyu — consumed
+// way config/iriga_municipal_documents.php and
+// config/iriga_barangay_documents.php already are for Dokyu — consumed
 // by the citizen Tulong wizard and by admin Settings > Service Catalog.
 
 return [
@@ -17,27 +17,27 @@ return [
             // a disbursement-shaped flow, registration (the Employment &
             // Livelihood enrollment-style programs below) gets a lighter
             // enrollment-confirmation flow instead of a payout.
-            'key' => 'tulong_medical', 'category' => 'Medical & Health', 'level' => 'Municipal', 'processingKind' => 'medical',
-            'name' => 'Medical Assistance (AICS)', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => '₱1,000 – ₱150,000 per case', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'stethoscope',
+            'key' => 'tulong_medical', 'category' => 'Medical & Health', 'level' => 'City', 'processingKind' => 'medical',
+            'name' => 'Medical Assistance (AICS)', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => '₱1,000 – ₱150,000 per case', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'stethoscope',
             'desc' => 'Hospital bills, medicines, and treatment support under DSWD\'s Assistance to Individuals in Crisis Situation.',
             'requirements' => ['One (1) valid government-issued ID', "Medical Abstract or Doctor's prescription", 'Hospital bill or Statement of Account', 'Barangay Certificate of Indigency'],
-            'process' => ['Submit Request', 'MSWDO Assessment', 'Approval', 'Cash / Guarantee Letter Release'],
+            'process' => ['Submit Request', 'CSWDO Assessment', 'Approval', 'Cash / Guarantee Letter Release'],
         ],
         [
-            'key' => 'tulong_burial', 'category' => 'Burial & Bereavement', 'level' => 'Municipal', 'processingKind' => 'cash',
+            'key' => 'tulong_burial', 'category' => 'Burial & Bereavement', 'level' => 'City', 'processingKind' => 'cash',
             'reference_pdf' => 'documents/reference-forms/burial-assistance.pdf',
-            'name' => 'Burial Assistance (AICS)', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Up to ₱5,000', 'fee' => 'Free', 'days' => '2-3 working days', 'icon' => 'flower',
+            'name' => 'Burial Assistance (AICS)', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Up to ₱5,000', 'fee' => 'Free', 'days' => '2-3 working days', 'icon' => 'flower',
             'desc' => 'Financial aid for funeral and burial expenses. Must be filed within 15 days from date of death.',
             'requirements' => ['Death Certificate', 'Valid ID of claimant', 'Proof of relationship to the deceased', 'Funeral contract or bill', 'Barangay Certificate of Indigency'],
             'process' => ['Submit Request', 'Verify Death Certificate', 'Approval', 'Release'],
         ],
         [
             'key' => 'tulong_educational', 'category' => 'Education', 'level' => 'Multi-Office', 'processingKind' => 'cash',
-            'name' => 'Educational Assistance', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => "MSWDO / Mayor's Office", 'amount' => 'Tuition + allowance per semester', 'fee' => 'Free', 'days' => '10-15 working days', 'icon' => 'graduation-cap',
-            'desc' => 'Municipal scholarship and school supplies support for indigent students in good academic standing.',
+            'name' => 'Educational Assistance', 'office' => 'City Social Welfare & Development Office', 'office_short' => "CSWDO / Mayor's Office", 'amount' => 'Tuition + allowance per semester', 'fee' => 'Free', 'days' => '10-15 working days', 'icon' => 'graduation-cap',
+            'desc' => 'City scholarship and school supplies support for indigent students in good academic standing.',
             'requirements' => ['Certificate of Enrollment', 'Report Card / Form 138 (GWA 80 and above)', 'Certificate of Indigency (family income below ₱120,000/year)', 'Barangay Residency Certificate'],
             'process' => ['Submit Requirements', 'Scholarship Committee Review', 'Approval', 'Disbursement'],
-            // The scholarship form, as the app asks it (castilla_service_form_specs:
+            // The scholarship form, as the app asks it (iriga_service_form_specs:
             // 'Educational Assistance'), so a website applicant gives the same
             // details (QA2, 2026-10-07). The course is asked, and required, only
             // for a college year (showIf); the average grade stays optional.
@@ -60,22 +60,22 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_financial', 'category' => 'Financial Assistance', 'level' => 'Municipal', 'processingKind' => 'cash',
-            'name' => 'Financial Assistance (AICS)', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Based on social worker assessment', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'wallet',
+            'key' => 'tulong_financial', 'category' => 'Financial Assistance', 'level' => 'City', 'processingKind' => 'cash',
+            'name' => 'Financial Assistance (AICS)', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Based on social worker assessment', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'wallet',
             'desc' => 'Cash assistance for individuals and families in crisis situations.',
-            'requirements' => ['One (1) valid government-issued ID', 'Barangay Certificate of Indigency', 'Brief interview / social case study with MSWDO'],
+            'requirements' => ['One (1) valid government-issued ID', 'Barangay Certificate of Indigency', 'Brief interview / social case study with CSWDO'],
             'process' => ['Submit Request', 'Social Case Study', 'Approval', 'Release'],
         ],
         [
             // DSWD Family Assistance Card in Emergencies and Disasters (FACED)
             'key' => 'tulong_food', 'category' => 'Food & Relief', 'level' => 'Multi-Office', 'processingKind' => 'goods',
-            'name' => 'Food / Relief Assistance', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO / MDRRMO', 'amount' => 'Relief goods package', 'fee' => 'Free', 'days' => '1-2 working days', 'icon' => 'package',
+            'name' => 'Food / Relief Assistance', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO / CDRRMO', 'amount' => 'Relief goods package', 'fee' => 'Free', 'days' => '1-2 working days', 'icon' => 'package',
             'desc' => 'Food packs and relief goods for families affected by calamities or emergencies.',
             'requirements' => ['Barangay Certification', 'One (1) valid government-issued ID'],
             'process' => ['Submit Request', 'Barangay Verification', 'Approval', 'Distribution'],
             'certTitle' => 'Family Assistance Card in Emergencies and Disasters (FACED)',
             'certSubtitle' => 'Head of Family details, per DSWD FACED card',
-            // Checked against the MSWD's copy of the card ("FACED Form.pdf",
+            // Checked against the CSWD's copy of the card ("FACED Form.pdf",
             // 2026-10-21): the district, occupation, the permanent address
             // parts and the data privacy declaration (item 33) were added
             // (2026-10-26). The serial number is the office's, given when the
@@ -120,7 +120,7 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_pension', 'category' => 'Social Protection', 'level' => 'Municipal', 'processingKind' => 'cash',
+            'key' => 'tulong_pension', 'category' => 'Social Protection', 'level' => 'City', 'processingKind' => 'cash',
             'reference_pdf' => 'documents/reference-forms/social-pension-intake.pdf',
             'name' => 'Social Pension (Indigent Senior Citizen)', 'office' => 'Office of Senior Citizens Affairs', 'office_short' => 'OSCA', 'amount' => '₱1,000/month (₱3,000 per quarter)', 'fee' => '₱100.00', 'days' => '5-7 working days', 'icon' => 'users',
             'desc' => 'Monthly stipend for indigent senior citizens 60 and above with no pension or regular income.',
@@ -129,12 +129,12 @@ return [
         ],
         [
             // DSWD Application Form for Solo Parent, Annex B (2023), per RA 11861
-            'key' => 'tulong_solo_parent', 'category' => 'Social Protection', 'level' => 'Municipal', 'processingKind' => 'cash',
+            'key' => 'tulong_solo_parent', 'category' => 'Social Protection', 'level' => 'City', 'processingKind' => 'cash',
             'reference_pdf' => 'documents/reference-forms/solo-parent-application.pdf',
-            'name' => 'Solo Parent Cash Assistance', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Cash grant + goods, per assessment', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'heart-handshake',
+            'name' => 'Solo Parent Cash Assistance', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Cash grant + goods, per assessment', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'heart-handshake',
             'desc' => 'Support for solo parents under the Expanded Solo Parents Welfare Act (RA 11861).',
             'requirements' => ['Solo Parent ID', 'PSA Birth Certificate(s) of children', 'Barangay Certification'],
-            'process' => ['Submit Requirements', 'MSWDO Assessment', 'Approval', 'Release'],
+            'process' => ['Submit Requirements', 'CSWDO Assessment', 'Approval', 'Release'],
             'certTitle' => 'Application Form for Solo Parent',
             'certSubtitle' => 'Annex B (2023) — Local Social Welfare and Development Office',
             'fields' => [
@@ -170,18 +170,18 @@ return [
         ],
         [
             // DOLE TUPAD — Tulong Panghanapbuhay sa Ating Disadvantaged/Displaced Workers
-            'key' => 'tulong_tupad', 'category' => 'Employment & Livelihood', 'level' => 'Municipal', 'processingKind' => 'registration',
+            'key' => 'tulong_tupad', 'category' => 'Employment & Livelihood', 'level' => 'City', 'processingKind' => 'registration',
             'reference_pdf' => 'documents/reference-forms/tupad-profile-form.pdf',
             // Named to match the admin mock data, validation guide, and
             // service-form-specs, which all agree on this shorter form —
             // this citizen catalog entry was the one out of step.
-            'name' => 'TUPAD Emergency Employment', 'office' => 'Public Employment Service Office', 'office_short' => 'MPESO', 'amount' => 'Minimum wage rate, 10-30 days of work', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'hard-hat',
+            'name' => 'TUPAD Emergency Employment', 'office' => 'Public Employment Service Office', 'office_short' => 'PESO', 'amount' => 'Minimum wage rate, 10-30 days of work', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'hard-hat',
             'desc' => 'Short-term emergency employment for displaced, underemployed, or self-employed workers who lost livelihood.',
             'requirements' => ['One (1) valid government-issued ID', 'Barangay Certification of Residency', 'One (1) photo (for the form\'s "Paste Photo Here" box)'],
-            'process' => ['Submit Profile Form', 'MPESO Screening', 'DOLE RO5 Validation', 'Sign or Thumbmark the Printed Form before DOLE RO5 Staff', 'Project Deployment'],
+            'process' => ['Submit Profile Form', 'PESO Screening', 'DOLE RO5 Validation', 'Sign or Thumbmark the Printed Form before DOLE RO5 Staff', 'Project Deployment'],
             'certTitle' => 'TUPAD Beneficiary Profile Form',
             'certSubtitle' => 'TSSD-EFIS03-010, Rev. 02 — Department of Labor and Employment',
-            // The paper's questions (email documents/MPESO/MPESO - DOLE TUPAD PROFILE FORM.pdf, 2026-11-03).
+            // The paper's questions (email documents/PESO/PESO - DOLE TUPAD PROFILE FORM.pdf, 2026-11-03).
             // What the office assigns, signs, thumbmarks or pastes stays at the office.
             'fields' => [
                 // PROJECT DETAILS (Project ID No., Project Location and Mode of Implementation are the office's)
@@ -215,15 +215,15 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_tesda', 'category' => 'Employment & Livelihood', 'level' => 'Municipal', 'processingKind' => 'registration',
+            'key' => 'tulong_tesda', 'category' => 'Employment & Livelihood', 'level' => 'City', 'processingKind' => 'registration',
             'reference_pdf' => 'documents/reference-forms/tesda-registration.pdf',
-            'name' => 'TESDA Skills Training Registration', 'office' => 'Public Employment Service Office', 'office_short' => 'MPESO', 'amount' => 'Free training slot (scholarship-based)', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'graduation-cap',
-            'desc' => 'Register for a TESDA technical-vocational training slot through the Municipal Public Employment Service Office.',
+            'name' => 'TESDA Skills Training Registration', 'office' => 'Public Employment Service Office', 'office_short' => 'PESO', 'amount' => 'Free training slot (scholarship-based)', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'graduation-cap',
+            'desc' => 'Register for a TESDA technical-vocational training slot through the City Public Employment Service Office.',
             'requirements' => ['Two (2) 1x1 ID pictures taken within the last 6 months', 'One (1) valid government-issued ID'],
-            'process' => ['Submit Registration Form', 'MPESO Endorsement to TESDA', 'Sign and Right-Thumbmark the Printed Form', 'Noted by the Registrar / School Administrator', 'Enrollment'],
+            'process' => ['Submit Registration Form', 'PESO Endorsement to TESDA', 'Sign and Right-Thumbmark the Printed Form', 'Noted by the Registrar / School Administrator', 'Enrollment'],
             'certTitle' => "TESDA Registration Form — Learner's Profile",
             'certSubtitle' => 'MIS 03-01, ver. 2021 — Technical Education and Skills Development Authority',
-            // The paper's questions (email documents/MPESO/MPESO - TESDA-DPA Form 1 Registration Form (MIS 03-01).pdf, 2026-11-03).
+            // The paper's questions (email documents/PESO/PESO - TESDA-DPA Form 1 Registration Form (MIS 03-01).pdf, 2026-11-03).
             // What the office assigns, signs, thumbmarks or pastes stays at the office.
             'fields' => [
                 // 1. T2MIS (ULI, Entry Date), 5-6 (disability: TESDA personnel) and the photo, signature, thumbmark and "Noted by" are the office's
@@ -256,15 +256,15 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_livelihood_mapping', 'category' => 'Employment & Livelihood', 'level' => 'Municipal', 'processingKind' => 'registration',
+            'key' => 'tulong_livelihood_mapping', 'category' => 'Employment & Livelihood', 'level' => 'City', 'processingKind' => 'registration',
             'reference_pdf' => 'documents/reference-forms/livelihood-business-mapping.pdf',
-            'name' => 'Livelihood Business Mapping', 'office' => 'Public Employment Service Office', 'office_short' => 'MPESO', 'amount' => 'Self-assessment worksheet — no monetary grant', 'fee' => 'Free', 'days' => '1-2 working days', 'icon' => 'compass',
-            'desc' => 'Rate your business interests and skills to find the most suitable livelihood project before applying for a MPESO livelihood grant.',
+            'name' => 'Livelihood Business Mapping', 'office' => 'Public Employment Service Office', 'office_short' => 'PESO', 'amount' => 'Self-assessment worksheet — no monetary grant', 'fee' => 'Free', 'days' => '1-2 working days', 'icon' => 'compass',
+            'desc' => 'Rate your business interests and skills to find the most suitable livelihood project before applying for a PESO livelihood grant.',
             'requirements' => ['None — self-assessment worksheet'],
-            'process' => ['Applicant Self-Rates Business Interests', 'MPESO Livelihood Focal Reviews', 'Applicant and Assisting Officer Sign the Printed Form', 'Filing'],
+            'process' => ['Applicant Self-Rates Business Interests', 'PESO Livelihood Focal Reviews', 'Applicant and Assisting Officer Sign the Printed Form', 'Filing'],
             'certTitle' => 'Pagmamapa ng Negosyo (Business Mapping)',
             'certSubtitle' => 'TSSD-EFIS02-002, Rev. 01 — Department of Labor and Employment',
-            // The paper's questions (email documents/MPESO/MPESO - TSSD-EFIS02-002-Rev01-Business-Mapping-Form.pdf, 2026-11-03).
+            // The paper's questions (email documents/PESO/PESO - TSSD-EFIS02-002-Rev01-Business-Mapping-Form.pdf, 2026-11-03).
             // What the office assigns, signs, thumbmarks or pastes stays at the office.
             'fields' => [
                 // The individual's name and address are the applicant block; a group gives its own.
@@ -286,19 +286,19 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_kabuhayan', 'category' => 'Employment & Livelihood', 'level' => 'Municipal', 'processingKind' => 'registration',
+            'key' => 'tulong_kabuhayan', 'category' => 'Employment & Livelihood', 'level' => 'City', 'processingKind' => 'registration',
             'reference_pdf' => 'documents/reference-forms/kabuhayan-beneficiary-profile.pdf',
-            'name' => 'Kabuhayan Program Beneficiary Application', 'office' => 'Public Employment Service Office', 'office_short' => 'MPESO', 'amount' => 'Livelihood package, per DOLE assessment', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'sprout',
-            'desc' => 'Apply for a DOLE-MPESO livelihood/kabuhayan program grant to start, restore, or grow a small business.',
+            'name' => 'Kabuhayan Program Beneficiary Application', 'office' => 'Public Employment Service Office', 'office_short' => 'PESO', 'amount' => 'Livelihood package, per DOLE assessment', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'sprout',
+            'desc' => 'Apply for a DOLE-PESO livelihood/kabuhayan program grant to start, restore, or grow a small business.',
             'requirements' => ['One (1) photo (for the form\'s "Paste photo here" box)', 'PWD ID (if applicable)'],
-            'process' => ['Submit Profile Form', 'MPESO Screening', 'DOLE Endorsement', 'Sign or Thumbmark the Printed Form before DOLE Staff', 'Project ID Number Assigned on Approval'],
+            'process' => ['Submit Profile Form', 'PESO Screening', 'DOLE Endorsement', 'Sign or Thumbmark the Printed Form before DOLE Staff', 'Project ID Number Assigned on Approval'],
             'certTitle' => 'Kabuhayan Program Beneficiary Profile Form',
             'certSubtitle' => 'TSSD-EFIS02-003, Rev. 07 — Department of Labor and Employment',
-            // The paper's questions (email documents/MPESO/MPESO - TSSD-EFIS02-003-Rev07-Beneficiary-Profile-Form.pdf, 2026-11-03).
+            // The paper's questions (email documents/PESO/PESO - TSSD-EFIS02-003-Rev07-Beneficiary-Profile-Form.pdf, 2026-11-03).
             // What the office assigns, signs, thumbmarks or pastes stays at the office.
             'fields' => [
-                // Project ID Number (Ibibigay ng DOLE) is the office's; Region 5 / Sorsogon / Castilla are fixed, District is the office's.
-                ['key' => 'project_barangay', 'label' => 'Project Location — Barangay', 'type' => 'select', 'options' => ['Amomonting', 'Bagalayag', 'Bonga', 'Buenavista', 'Burabod', 'Caburacan', 'Cogon', 'Dinapa', 'La Union', 'Libtong', 'Loreto', 'Poblacion', 'Macalaya', 'Mayon', 'San Roque', 'San Rafael', 'Milagrosa', 'Sogoy', 'Tomalaytay', 'San Vicente']],
+                // Project ID Number (Ibibigay ng DOLE) is the office's; Region 5 / Camarines Sur / Iriga are fixed, District is the office's.
+                ['key' => 'project_barangay', 'label' => 'Project Location — Barangay', 'type' => 'select', 'options' => ['Antipolo', 'Cristo Rey', 'Francia', 'La Anunciacion', 'La Medalla', 'La Purisima', 'Santo Domingo', 'San Agustin', 'San Andres', 'San Antonio', 'San Jose', 'San Francisco', 'San Juan', 'San Nicolas', 'San Roque', 'San Rafael', 'San Ramon', 'Santa Teresita', 'Santiago', 'Santa Maria']],
                 ['key' => 'project_street', 'label' => 'Project Location — No. & Street Name (numero at pangalan ng kalye)', 'type' => 'text'],
                 ['key' => 'project_type', 'label' => 'Type of Project (tipo ng proyekto)', 'type' => 'select', 'options' => ['Group', 'Individual']],
                 ['key' => 'program_component', 'label' => 'Program Component (Bahagi ng programa)', 'type' => 'select', 'options' => ['Formation', 'Restoration', 'Enhancement']],
@@ -336,15 +336,15 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_business_plan', 'category' => 'Employment & Livelihood', 'level' => 'Municipal', 'processingKind' => 'registration',
+            'key' => 'tulong_business_plan', 'category' => 'Employment & Livelihood', 'level' => 'City', 'processingKind' => 'registration',
             'reference_pdf' => 'documents/reference-forms/individual-business-plan.pdf',
-            'name' => 'Individual Business Plan', 'office' => 'Public Employment Service Office', 'office_short' => 'MPESO', 'amount' => 'Start-up kit value, per DOLE assessment', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'notebook-pen',
+            'name' => 'Individual Business Plan', 'office' => 'Public Employment Service Office', 'office_short' => 'PESO', 'amount' => 'Start-up kit value, per DOLE assessment', 'fee' => 'Free', 'days' => '3-5 working days', 'icon' => 'notebook-pen',
             'desc' => 'Submit your business plan to support a DOLE livelihood grant application — required alongside the Business Mapping and Beneficiary Profile forms.',
             'requirements' => [],
             'process' => ['Submit Business Plan', 'Sign or Thumbmark the Printed Plan', 'Provincial Livelihood Focal Person Evaluation', 'Approval / Disapproval'],
             'certTitle' => 'Individual Business Plan',
             'certSubtitle' => 'TSSD-EFIS02-004, Rev. 05 — Department of Labor and Employment',
-            // The paper's questions (email documents/MPESO/MPESO - TSSD-EFIS02-004-Rev05-Individual-Business-Plan.pdf, 2026-11-03).
+            // The paper's questions (email documents/PESO/PESO - TSSD-EFIS02-004-Rev05-Individual-Business-Plan.pdf, 2026-11-03).
             // What the office assigns, signs, thumbmarks or pastes stays at the office.
             'fields' => [
                 // Pangalan ng Aplikante is the applicant block.
@@ -373,7 +373,7 @@ return [
                 ['key' => 'price_profitable', 'label' => 'Kikita ka ba sa presyong itinakda kung ihahambing sa gastos, pagkakagawa o pagkakabili nito?', 'type' => 'select', 'options' => ['Oo', 'Sapat lang', 'Sa tingin ko ay']],
                 ['key' => 'price_profitable_note', 'label' => 'Sa tingin ko ay', 'type' => 'text', 'showIf' => ['field' => 'price_profitable', 'contains' => 'Sa tingin']],
                 // C. Place (Lugar)
-                ['key' => 'location', 'label' => 'Lokasyon ng proyekto o Lugar kung saan itatayo ang negosyo/magbibigay ng serbisyo — Ito ay sa', 'type' => 'checkbox-group', 'options' => ['labas ng aking bahay', 'eskwelahan', 'palenke', 'poblacion', 'kung saan may tatrabahuhin', 'At iba pa']],
+                ['key' => 'location', 'label' => 'Lokasyon ng proyekto o Lugar kung saan itatayo ang negosyo/magbibigay ng serbisyo — Ito ay sa', 'type' => 'checkbox-group', 'options' => ['labas ng aking bahay', 'eskwelahan', 'palenke', 'san-francisco', 'kung saan may tatrabahuhin', 'At iba pa']],
                 ['key' => 'location_other', 'label' => 'Lugar — at iba pa tulad ng', 'type' => 'text', 'showIf' => ['field' => 'location', 'contains' => 'At iba pa']],
                 ['key' => 'location_ownership', 'label' => 'Ito ay (pag-aari ko / rerentahan / makikigamit lang)', 'type' => 'select', 'options' => ['Owned', 'Rented', 'Shared Use']],
                 ['key' => 'rent_amount', 'label' => 'Rerentahan sa halagang (₱)', 'type' => 'number', 'showIf' => ['field' => 'location_ownership', 'contains' => 'Rented']],
@@ -442,17 +442,17 @@ return [
             ],
         ],
         [
-            // EMPOWERMENT AND RE-AFFIRMATION OF PATERNAL ABILITIES — Castilla Sorsogon Federation
-            'key' => 'tulong_erpat', 'category' => 'Social Protection', 'level' => 'Municipal', 'processingKind' => 'registration',
+            // EMPOWERMENT AND RE-AFFIRMATION OF PATERNAL ABILITIES — Iriga Camarines Sur Federation
+            'key' => 'tulong_erpat', 'category' => 'Social Protection', 'level' => 'City', 'processingKind' => 'registration',
             // Same reasoning as TUPAD above — matches the admin/validation-
             // guide/form-specs name rather than the mobile catalog's own
             // longer "ERPAT Program Registration (Fathers' Empowerment)".
-            'name' => 'ERPAT Program Registration', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Free membership', 'fee' => 'Free', 'days' => '1-2 working days', 'icon' => 'user-round-plus',
-            'desc' => 'Register as a member of the ERPAT (Empowerment and Re-affirmation of Paternal Abilities) Federation of Castilla, Sorsogon.',
+            'name' => 'ERPAT Program Registration', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Free membership', 'fee' => 'Free', 'days' => '1-2 working days', 'icon' => 'user-round-plus',
+            'desc' => 'Register as a member of the ERPAT (Empowerment and Re-affirmation of Paternal Abilities) Federation of Iriga City, Camarines Sur.',
             'requirements' => ['One (1) valid government-issued ID'],
-            'process' => ['Accomplish Registration Form', 'MSWD Review', 'Filing with ERPAT Federation'],
+            'process' => ['Accomplish Registration Form', 'CSWD Review', 'Filing with ERPAT Federation'],
             'certTitle' => 'ERPAT Registration Form',
-            'certSubtitle' => 'Empowerment and Re-affirmation of Paternal Abilities — ERPAT Federation of Castilla, Sorsogon',
+            'certSubtitle' => 'Empowerment and Re-affirmation of Paternal Abilities — ERPAT Federation of Iriga City, Camarines Sur',
             'fields' => [
                 ['key' => 'age', 'label' => 'Age', 'type' => 'number'],
                 ['key' => 'sex', 'label' => 'Sex', 'type' => 'select', 'options' => ['Male', 'Female']],
@@ -478,7 +478,7 @@ return [
             ],
         ],
         // ------------------------------------------------------------------
-        // The MSWDO's services beyond assistance (welfare round, 2026-10-29),
+        // The CSWDO's services beyond assistance (welfare round, 2026-10-29),
         // from the research in the backend's docs/SOCIAL_WELFARE_SERVICES.md
         // (citizen's charters of Philippine MSWDOs, DSWD MC 16 s. 2022 as
         // amended, DSWD MC 01 s. 2019, RA 10354 s. 15, Family Code art. 16).
@@ -501,11 +501,11 @@ return [
         //   the certificate names both.
         // ------------------------------------------------------------------
         [
-            'key' => 'tulong_transport', 'category' => 'Financial Assistance', 'level' => 'Municipal', 'processingKind' => 'cash',
-            'name' => 'Transportation Assistance (AICS)', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Fare or ticket, based on assessment', 'fee' => 'Free', 'days' => '1-2 working days', 'icon' => 'bus',
+            'key' => 'tulong_transport', 'category' => 'Financial Assistance', 'level' => 'City', 'processingKind' => 'cash',
+            'name' => 'Transportation Assistance (AICS)', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Fare or ticket, based on assessment', 'fee' => 'Free', 'days' => '1-2 working days', 'icon' => 'bus',
             'desc' => 'Fare for a resident stranded away from home, travelling for medical treatment, or returning to their home province, under DSWD\'s Assistance to Individuals in Crisis Situation.',
             'requirements' => ['One (1) valid government-issued ID', 'Barangay Certification', 'Police blotter (if stranded, robbed or lost)', 'Ticket, itinerary or referral (if travelling for treatment)'],
-            'process' => ['Submit Request', 'MSWDO Interview', 'Approval', 'Fare or Ticket Release'],
+            'process' => ['Submit Request', 'CSWDO Interview', 'Approval', 'Fare or Ticket Release'],
             'fields' => [
                 ['key' => 'destination', 'label' => 'Destination', 'type' => 'text', 'required' => true],
                 ['key' => 'travel_reason', 'label' => 'Reason for travel', 'type' => 'select', 'required' => true, 'options' => ['Stranded away from home', 'Medical treatment', 'Return to home province', 'Other']],
@@ -514,8 +514,8 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_shelter', 'category' => 'Disaster Assistance', 'level' => 'Municipal', 'processingKind' => 'cash',
-            'name' => 'Emergency Shelter Assistance', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO / MDRRMO', 'amount' => 'Cash or materials, based on damage', 'fee' => 'Free', 'days' => '5-10 working days', 'icon' => 'house-plus',
+            'key' => 'tulong_shelter', 'category' => 'Disaster Assistance', 'level' => 'City', 'processingKind' => 'cash',
+            'name' => 'Emergency Shelter Assistance', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO / CDRRMO', 'amount' => 'Cash or materials, based on damage', 'fee' => 'Free', 'days' => '5-10 working days', 'icon' => 'house-plus',
             'desc' => 'Help to repair or rebuild a house damaged by fire, typhoon, flood, earthquake or landslide.',
             'requirements' => ['Barangay Certification of the incident', 'Fire report from the BFP (if fire)', 'Photos of the damaged house', 'One (1) valid government-issued ID'],
             'process' => ['Submit Request', 'Home Visit and Damage Assessment', 'Approval', 'Cash or Materials Release'],
@@ -528,11 +528,11 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_assistive_device', 'category' => 'Medical & Health', 'level' => 'Municipal', 'processingKind' => 'goods', 'sensitive' => true,
-            'name' => 'Assistive Device for Persons with Disability', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Device, as available', 'fee' => 'Free', 'days' => '10-15 working days', 'icon' => 'accessibility',
+            'key' => 'tulong_assistive_device', 'category' => 'Medical & Health', 'level' => 'City', 'processingKind' => 'goods', 'sensitive' => true,
+            'name' => 'Assistive Device for Persons with Disability', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Device, as available', 'fee' => 'Free', 'days' => '10-15 working days', 'icon' => 'accessibility',
             'desc' => 'A wheelchair, crutches, walker, cane, hearing aid or eyeglasses for a person with disability who needs one.',
             'requirements' => ["Doctor's certification of the device needed", 'PWD ID', 'Barangay Certificate of Indigency'],
-            'process' => ['Submit Request', 'MSWDO Assessment', 'Approval', 'Device Release'],
+            'process' => ['Submit Request', 'CSWDO Assessment', 'Approval', 'Device Release'],
             'fields' => [
                 ['key' => 'device', 'label' => 'Device needed', 'type' => 'select', 'required' => true, 'allowOther' => true, 'options' => ['Wheelchair', 'Crutches', 'Walker', 'Cane', 'Hearing aid', 'Eyeglasses', 'Other']],
                 ['key' => 'pwd_id_number', 'label' => 'PWD ID number', 'type' => 'text'],
@@ -540,22 +540,22 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_counseling', 'category' => 'Counseling & Case Management', 'level' => 'Municipal', 'processingKind' => 'counseling', 'sensitive' => true,
-            'name' => 'Individual Counseling and Psychosocial Support', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => 'Scheduled with you', 'icon' => 'message-circle-heart',
-            'desc' => 'Talk privately with a social worker about a personal, family or emotional problem, a loss, or stress after an incident. What you share stays with the MSWDO.',
+            'key' => 'tulong_counseling', 'category' => 'Counseling & Case Management', 'level' => 'City', 'processingKind' => 'counseling', 'sensitive' => true,
+            'name' => 'Individual Counseling and Psychosocial Support', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => 'Scheduled with you', 'icon' => 'message-circle-heart',
+            'desc' => 'Talk privately with a social worker about a personal, family or emotional problem, a loss, or stress after an incident. What you share stays with the CSWDO.',
             'requirements' => [],
             'process' => ['Submit Request', 'Intake Interview', 'Counseling Sessions', 'Closing'],
             'fields' => [
                 ['key' => 'concern', 'label' => 'What would you like help with?', 'type' => 'select', 'required' => true, 'options' => ['Family problem', 'Personal or emotional concern', 'Grief or loss', 'Stress after a disaster or incident', 'Other']],
                 ['key' => 'concern_details', 'label' => 'Anything you want the social worker to know first (only what you are comfortable sharing)', 'type' => 'textarea'],
                 ['key' => 'preferred_contact', 'label' => 'How should we reach you?', 'type' => 'select', 'required' => true, 'options' => ['Call me', 'Text me', 'I will visit the office']],
-                ['key' => 'safe_to_contact', 'label' => 'It is safe for the MSWDO to call or text me at my number.', 'type' => 'checkbox'],
+                ['key' => 'safe_to_contact', 'label' => 'It is safe for the CSWDO to call or text me at my number.', 'type' => 'checkbox'],
             ],
         ],
         [
-            'key' => 'tulong_marriage_counseling', 'category' => 'Marriage & Family', 'level' => 'Municipal', 'processingKind' => 'counseling', 'sensitive' => true,
-            'name' => 'Marriage and Family Counseling', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => 'Scheduled with you', 'icon' => 'heart-handshake',
-            'desc' => 'Counseling for couples and families going through conflict or difficult changes. Cases of violence are handled by the MSWDO\'s protection services instead.',
+            'key' => 'tulong_marriage_counseling', 'category' => 'Marriage & Family', 'level' => 'City', 'processingKind' => 'counseling', 'sensitive' => true,
+            'name' => 'Marriage and Family Counseling', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => 'Scheduled with you', 'icon' => 'heart-handshake',
+            'desc' => 'Counseling for couples and families going through conflict or difficult changes. Cases of violence are handled by the CSWDO\'s protection services instead.',
             'requirements' => ['One (1) valid government-issued ID of each person attending'],
             'process' => ['Submit Request', 'Intake Interview', 'Counseling Sessions', 'Closing'],
             'fields' => [
@@ -563,12 +563,12 @@ return [
                 ['key' => 'partner_name', 'label' => "Spouse or partner's name", 'type' => 'text'],
                 ['key' => 'concern', 'label' => 'Main concern', 'type' => 'select', 'required' => true, 'options' => ['Communication', 'Finances', 'Parenting', 'Separation or reconciliation', 'Other']],
                 ['key' => 'preferred_contact', 'label' => 'How should we reach you?', 'type' => 'select', 'required' => true, 'options' => ['Call me', 'Text me', 'I will visit the office']],
-                ['key' => 'safe_to_contact', 'label' => 'It is safe for the MSWDO to call or text me at my number.', 'type' => 'checkbox'],
+                ['key' => 'safe_to_contact', 'label' => 'It is safe for the CSWDO to call or text me at my number.', 'type' => 'checkbox'],
             ],
         ],
         [
-            'key' => 'tulong_pmo', 'category' => 'Marriage & Family', 'level' => 'Municipal', 'processingKind' => 'session', 'sessionCouple' => true,
-            'name' => 'Pre-Marriage Orientation (PMOC)', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO / PMOC Team', 'amount' => 'Free (RA 10354)', 'fee' => 'Free', 'days' => 'Next scheduled session', 'icon' => 'heart',
+            'key' => 'tulong_pmo', 'category' => 'Marriage & Family', 'level' => 'City', 'processingKind' => 'session', 'sessionCouple' => true,
+            'name' => 'Pre-Marriage Orientation (PMOC)', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO / PMOC Team', 'amount' => 'Free (RA 10354)', 'fee' => 'Free', 'days' => 'Next scheduled session', 'icon' => 'heart',
             'desc' => 'The orientation every couple must attend before the Civil Registrar issues a marriage license, on responsible parenthood, family planning, breastfeeding and infant nutrition. Both of you attend; the Certificate of Compliance is sent to your account after the session.',
             'requirements' => ['One (1) valid government-issued ID of each partner', 'Referral slip from the Civil Registrar (if you already applied for a marriage license)'],
             'process' => ['Register as a Couple', 'Scheduled to a Session', 'Attend Together', 'Certificate of Compliance'],
@@ -584,14 +584,14 @@ return [
                 ['key' => 'partner_sex', 'label' => "Partner's sex", 'type' => 'select', 'required' => true, 'options' => ['Male', 'Female']],
                 ['key' => 'partner_address', 'label' => "Partner's address", 'type' => 'text', 'required' => true],
                 ['key' => 'partner_contact', 'label' => "Partner's mobile number", 'type' => 'tel'],
-                ['key' => 'partner_account_no', 'label' => "Partner's Castilla account number (if they have one, so they get the certificate too)", 'type' => 'text'],
+                ['key' => 'partner_account_no', 'label' => "Partner's Iriga account number (if they have one, so they get the certificate too)", 'type' => 'text'],
                 ['key' => 'planned_wedding_date', 'label' => 'Planned wedding date (if set)', 'type' => 'date'],
                 ['key' => 'license_status', 'label' => 'Marriage license', 'type' => 'select', 'options' => ['Already applied at the Civil Registrar', 'Not yet applied']],
             ],
         ],
         [
-            'key' => 'tulong_pmc', 'category' => 'Marriage & Family', 'level' => 'Municipal', 'processingKind' => 'session', 'sessionCouple' => true,
-            'name' => 'Pre-Marriage Counseling (Family Code Art. 16)', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => 'Next scheduled session', 'icon' => 'heart-handshake',
+            'key' => 'tulong_pmc', 'category' => 'Marriage & Family', 'level' => 'City', 'processingKind' => 'session', 'sessionCouple' => true,
+            'name' => 'Pre-Marriage Counseling (Family Code Art. 16)', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => 'Next scheduled session', 'icon' => 'heart-handshake',
             'desc' => 'Counseling by a DSWD-accredited counselor, required when one or both of you are 18 to 25 years old. Both of you attend; the Certificate of Marriage Counseling is sent to your account after the session.',
             'requirements' => ['Certificate of Compliance from the Pre-Marriage Orientation', 'One (1) valid government-issued ID of each partner'],
             'process' => ['Register as a Couple', 'Scheduled to a Session', 'Attend Together', 'Certificate of Marriage Counseling'],
@@ -608,21 +608,21 @@ return [
                 ['key' => 'partner_sex', 'label' => "Partner's sex", 'type' => 'select', 'required' => true, 'options' => ['Male', 'Female']],
                 ['key' => 'partner_address', 'label' => "Partner's address", 'type' => 'text', 'required' => true],
                 ['key' => 'partner_contact', 'label' => "Partner's mobile number", 'type' => 'tel'],
-                ['key' => 'partner_account_no', 'label' => "Partner's Castilla account number (if they have one, so they get the certificate too)", 'type' => 'text'],
-                ['key' => 'pmo_certificate_no', 'label' => 'Certificate of Compliance number (if from another municipality)', 'type' => 'text'],
+                ['key' => 'partner_account_no', 'label' => "Partner's Iriga account number (if they have one, so they get the certificate too)", 'type' => 'text'],
+                ['key' => 'pmo_certificate_no', 'label' => 'Certificate of Compliance number (if from another LGU)', 'type' => 'text'],
                 ['key' => 'planned_wedding_date', 'label' => 'Planned wedding date (if set)', 'type' => 'date'],
             ],
         ],
         [
-            'key' => 'tulong_pes', 'category' => 'Marriage & Family', 'level' => 'Municipal', 'processingKind' => 'session',
-            'name' => 'Parent Effectiveness Service (PES)', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => 'Next scheduled session', 'icon' => 'users-round',
+            'key' => 'tulong_pes', 'category' => 'Marriage & Family', 'level' => 'City', 'processingKind' => 'session',
+            'name' => 'Parent Effectiveness Service (PES)', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => 'Next scheduled session', 'icon' => 'users-round',
             'desc' => 'Group sessions for parents and caregivers on raising children: child development, positive discipline, and family communication. A Certificate of Completion is sent to your account after the session.',
             'requirements' => [],
             'process' => ['Register', 'Scheduled to a Session', 'Attend', 'Certificate of Completion'],
             'certificate' => [
                 'title' => 'Certificate of Completion',
                 'subtitle' => 'Parent Effectiveness Service',
-                'body' => 'This is to certify that :names completed the Parent Effectiveness Service session on :date at :venue, conducted by the Municipal Social Welfare and Development Office.',
+                'body' => 'This is to certify that :names completed the Parent Effectiveness Service session on :date at :venue, conducted by the City Social Welfare and Development Office.',
                 'signedBy' => 'team',
             ],
             'fields' => [
@@ -632,8 +632,8 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_social_case_study', 'category' => 'Certifications & Referrals', 'level' => 'Municipal', 'processingKind' => 'referral', 'sensitive' => true,
-            'name' => 'Social Case Study Report', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => '3-7 working days', 'icon' => 'file-user',
+            'key' => 'tulong_social_case_study', 'category' => 'Certifications & Referrals', 'level' => 'City', 'processingKind' => 'referral', 'sensitive' => true,
+            'name' => 'Social Case Study Report', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => '3-7 working days', 'icon' => 'file-user',
             'desc' => 'A report prepared by a registered social worker on your family\'s situation, often required by hospitals, the PCSO, the DSWD Field Office, courts or schools.',
             'requirements' => ['Barangay Certificate of Indigency', "The requesting agency's form or letter (if any)", 'Medical documents (if for medical assistance)', 'One (1) valid government-issued ID'],
             'process' => ['Submit Request', 'Interview and Home Visit', 'Report Prepared and Signed', 'Release'],
@@ -644,11 +644,11 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_referral_letter', 'category' => 'Certifications & Referrals', 'level' => 'Municipal', 'processingKind' => 'referral', 'sensitive' => true,
-            'name' => 'Referral or Guarantee Letter', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Letter to the agency or provider', 'fee' => 'Free', 'days' => '1-3 working days', 'icon' => 'mail-check',
-            'desc' => 'A letter from the MSWDO referring you to another agency (hospital, PCSO, DSWD, PAO, shelter), or guaranteeing payment to a hospital, pharmacy or funeral home.',
+            'key' => 'tulong_referral_letter', 'category' => 'Certifications & Referrals', 'level' => 'City', 'processingKind' => 'referral', 'sensitive' => true,
+            'name' => 'Referral or Guarantee Letter', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Letter to the agency or provider', 'fee' => 'Free', 'days' => '1-3 working days', 'icon' => 'mail-check',
+            'desc' => 'A letter from the CSWDO referring you to another agency (hospital, PCSO, DSWD, PAO, shelter), or guaranteeing payment to a hospital, pharmacy or funeral home.',
             'requirements' => ['One (1) valid government-issued ID', 'Barangay Certification', 'Supporting documents (bill, quotation, prescription, blotter or medical certificate)'],
-            'process' => ['Submit Request', 'MSWDO Interview', 'Letter Prepared and Signed', 'Release'],
+            'process' => ['Submit Request', 'CSWDO Interview', 'Letter Prepared and Signed', 'Release'],
             'fields' => [
                 ['key' => 'letter_type', 'label' => 'Letter needed', 'type' => 'select', 'required' => true, 'options' => ['Referral letter', 'Guarantee letter']],
                 ['key' => 'addressed_to', 'label' => 'Addressed to (agency, hospital or provider)', 'type' => 'text', 'required' => true],
@@ -657,8 +657,8 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_cdc', 'category' => 'Children & Youth', 'level' => 'Municipal', 'processingKind' => 'registration',
-            'name' => 'Child Development Center Enrollment', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Free enrollment', 'fee' => 'Free', 'days' => '1-3 working days', 'icon' => 'baby',
+            'key' => 'tulong_cdc', 'category' => 'Children & Youth', 'level' => 'City', 'processingKind' => 'registration',
+            'name' => 'Child Development Center Enrollment', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Free enrollment', 'fee' => 'Free', 'days' => '1-3 working days', 'icon' => 'baby',
             'desc' => 'Enroll a child aged 3 to 4 in the barangay\'s Child Development Center (day care), which includes supplementary feeding.',
             'requirements' => ["Child's PSA birth certificate", "Child's immunization card", "Parent or guardian's valid ID"],
             'process' => ['Submit Enrollment', 'Child Development Worker Review', 'Enrollment Confirmed'],
@@ -672,20 +672,20 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_pfa', 'category' => 'Counseling & Case Management', 'level' => 'Municipal', 'processingKind' => 'counseling', 'staffOnly' => true, 'sensitive' => true,
-            'name' => 'Psychological First Aid / Stress Debriefing', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => 'Same day', 'icon' => 'life-buoy',
-            'desc' => 'Psychological first aid and stress debriefing for people affected by a disaster or a critical incident, given by the MSWDO in the field or at an evacuation center.',
+            'key' => 'tulong_pfa', 'category' => 'Counseling & Case Management', 'level' => 'City', 'processingKind' => 'counseling', 'staffOnly' => true, 'sensitive' => true,
+            'name' => 'Psychological First Aid / Stress Debriefing', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Free service', 'fee' => 'Free', 'days' => 'Same day', 'icon' => 'life-buoy',
+            'desc' => 'Psychological first aid and stress debriefing for people affected by a disaster or a critical incident, given by the CSWDO in the field or at an evacuation center.',
             'requirements' => [],
-            'process' => ['Recorded by the MSWDO', 'Session', 'Referral if Needed', 'Closing'],
+            'process' => ['Recorded by the CSWDO', 'Session', 'Referral if Needed', 'Closing'],
             'fields' => [
                 ['key' => 'incident', 'label' => 'Incident or disaster', 'type' => 'text', 'required' => true],
-                ['key' => 'setting', 'label' => 'Where it was given', 'type' => 'select', 'options' => ['Evacuation center', 'Home visit', 'MSWDO office', 'Field']],
+                ['key' => 'setting', 'label' => 'Where it was given', 'type' => 'select', 'options' => ['Evacuation center', 'Home visit', 'CSWDO office', 'Field']],
                 ['key' => 'referred_by', 'label' => 'Referred by', 'type' => 'text'],
             ],
         ],
         [
-            'key' => 'tulong_cicl', 'category' => 'Children & Youth', 'level' => 'Municipal', 'processingKind' => 'counseling', 'staffOnly' => true, 'sensitive' => true,
-            'name' => 'Children in Conflict with the Law (Intervention and Diversion)', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Case management', 'fee' => 'Free', 'days' => 'Per intervention plan', 'icon' => 'shield-half',
+            'key' => 'tulong_cicl', 'category' => 'Children & Youth', 'level' => 'City', 'processingKind' => 'counseling', 'staffOnly' => true, 'sensitive' => true,
+            'name' => 'Children in Conflict with the Law (Intervention and Diversion)', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Case management', 'fee' => 'Free', 'days' => 'Per intervention plan', 'icon' => 'shield-half',
             'desc' => 'Case management of a child in conflict with the law under RA 9344 as amended by RA 10630: initial assessment, intervention or diversion plan, and monitoring. Records are confidential (RA 9344 s. 43).',
             'requirements' => ['Referral or initial contact report (PNP, barangay or court)', "Child's birth certificate or proof of age", 'Medical certificate (if any)', 'School records (if any)'],
             'process' => ['Referral Received', 'Initial Assessment', 'Intervention or Diversion', 'Closing Summary'],
@@ -697,8 +697,8 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_child_protection', 'category' => 'Children & Youth', 'level' => 'Municipal', 'processingKind' => 'counseling', 'staffOnly' => true, 'sensitive' => true,
-            'name' => 'Children at Risk and Child Protection', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Case management', 'fee' => 'Free', 'days' => 'Per case plan', 'icon' => 'shield-plus',
+            'key' => 'tulong_child_protection', 'category' => 'Children & Youth', 'level' => 'City', 'processingKind' => 'counseling', 'staffOnly' => true, 'sensitive' => true,
+            'name' => 'Children at Risk and Child Protection', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Case management', 'fee' => 'Free', 'days' => 'Per case plan', 'icon' => 'shield-plus',
             'desc' => 'Protection and case management for a child who is abused, neglected, exploited, abandoned or at risk (RA 7610, RA 11596): rescue, protective custody or referral, case conferences and monitoring. Records are confidential.',
             'requirements' => ['Referral or blotter (PNP, barangay BCPC, school or hospital)', "Child's birth certificate or proof of age", 'Medico-legal report (if any)'],
             'process' => ['Referral Received', 'Intake and Safety Assessment', 'Intervention and Referral', 'Closing Summary'],
@@ -710,8 +710,8 @@ return [
             ],
         ],
         [
-            'key' => 'tulong_vawc', 'category' => 'Women & Children Protection', 'level' => 'Municipal', 'processingKind' => 'counseling', 'staffOnly' => true, 'sensitive' => true,
-            'name' => 'VAWC Assistance and Referral', 'office' => 'Municipal Social Welfare & Development Office', 'office_short' => 'MSWDO', 'amount' => 'Case management', 'fee' => 'Free', 'days' => 'Same day', 'icon' => 'shield-alert',
+            'key' => 'tulong_vawc', 'category' => 'Women & Children Protection', 'level' => 'City', 'processingKind' => 'counseling', 'staffOnly' => true, 'sensitive' => true,
+            'name' => 'VAWC Assistance and Referral', 'office' => 'City Social Welfare & Development Office', 'office_short' => 'CSWDO', 'amount' => 'Case management', 'fee' => 'Free', 'days' => 'Same day', 'icon' => 'shield-alert',
             'desc' => 'Help for women and their children who suffer violence (RA 9262) or are in especially difficult circumstances: crisis intervention, safety planning, counseling, and referral to the PNP-WCPD, medico-legal, a shelter, a Barangay Protection Order or the PAO. Records are confidential (RA 9262 s. 44).',
             'requirements' => ['Referral from the PNP-WCPD or the Barangay VAW Desk (if any)', 'Medico-legal report (if any)'],
             'process' => ['Intake and Safety Assessment', 'Crisis Intervention', 'Referral and Counseling', 'Closing Summary'],

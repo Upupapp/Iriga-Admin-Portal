@@ -5,7 +5,7 @@
      switch. The server decides who sees a pop-up and how often. Previewing
      never publishes. --}}
 <div
-    x-data="adminOccasions(@js(config('castilla_occasions')), @js(config('castilla.barangays')), @js(config('castilla_occasions.image.max_bytes')))"
+    x-data="adminOccasions(@js(config('iriga_occasions')), @js(config('iriga.barangays')), @js(config('iriga_occasions.image.max_bytes')))"
     x-init="$store.session.whenReady().then(() => tabAllowed('banners') && load())"
     @banner-created.window="bannerCreated($event.detail)"
     @banners-view-shown.window="$event.detail === 'occasions' && load()"
@@ -28,7 +28,7 @@
         </div>
     </div>
 
-    <p class="text-xs text-ink-muted mb-3 flex items-start gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0 mt-px"></i><span>A pop-up greets residents when they open Castilla, on the website and in the app, one at a time. Who sees it, when and how often is decided on the server.</span></p>
+    <p class="text-xs text-ink-muted mb-3 flex items-start gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0 mt-px"></i><span>A pop-up greets residents when they open Iriga, on the website and in the app, one at a time. Who sees it, when and how often is decided on the server.</span></p>
 
     <div x-show="loading" class="space-y-2"><x-ui.skeleton class="h-24" /></div>
     <div x-show="failed" x-cloak><x-ui.error-state messageExpr="'Could not load occasions.'" retryExpr="load()" :retryable="true" /></div>
@@ -146,7 +146,7 @@
             <div class="flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <h3 class="text-base font-extrabold text-ink" x-text="editing ? 'Edit occasion' : 'Create occasion'">Create occasion</h3>
-                    <p class="text-[11px] text-ink-muted truncate" x-text="form.name.trim() || 'Pop-ups and greetings residents see when they open Castilla'"></p>
+                    <p class="text-[11px] text-ink-muted truncate" x-text="form.name.trim() || 'Pop-ups and greetings residents see when they open Iriga'"></p>
                 </div>
                 <button type="button" @click="requestClose()" aria-label="Close" class="w-9 h-9 -mr-1.5 rounded-xl grid place-items-center text-ink-muted hover:text-ink hover:bg-brand-50 transition-all shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
@@ -179,7 +179,7 @@
             <p x-show="editing && editing.state === 'paused'" x-cloak class="rounded-2xl bg-amber-50 border border-amber-100 px-3.5 py-2 text-xs text-amber-900">This occasion is paused. Your changes apply when it is resumed.</p>
             <div>
                 <h4 id="occ-step-title" tabindex="-1" class="text-sm font-bold text-ink outline-none" x-text="stepInfo.label">Details</h4>
-                <p class="text-[11px] text-ink-muted" x-text="['What the occasion is. The name and description are for staff; residents see the pop-up.', 'When residents see it.', 'Who sees it.', 'What residents see when they open Castilla, and the banner it may carry.', 'Check everything, then save it as a draft or activate it.'][step - 1]"></p>
+                <p class="text-[11px] text-ink-muted" x-text="['What the occasion is. The name and description are for staff; residents see the pop-up.', 'When residents see it.', 'Who sees it.', 'What residents see when they open Iriga, and the banner it may carry.', 'Check everything, then save it as a draft or activate it.'][step - 1]"></p>
             </div>
             <div x-show="(tried[step] && stepProblems(step).length) || serverErrorsFor(step).length" x-cloak role="alert" class="rounded-xl bg-rose-50 border border-rose-100 px-3 py-2 text-xs text-rose-800">
                 <p class="font-semibold" x-text="stepProblems(step).length ? 'Before going on, fix what is marked on this step.' : 'The server did not accept this step:'"></p>
@@ -192,7 +192,7 @@
             <section x-show="step === 1" class="space-y-3" aria-labelledby="occ-step-title">
                 <div>
                     <label for="occ-name" class="block text-xs font-medium text-slate-700 mb-1">Name <span class="text-rose-500">*</span></label>
-                    <input id="occ-name" type="text" x-model="form.name" maxlength="160" placeholder="e.g. Pista ng Barangay Bonga 2026" aria-describedby="occ-name-err" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none" :class="issue('name', 'name') ? 'ring-2 ring-rose-300' : ''" :aria-invalid="!!issue('name', 'name')">
+                    <input id="occ-name" type="text" x-model="form.name" maxlength="160" placeholder="e.g. Pista ng Barangay Francia 2026" aria-describedby="occ-name-err" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none" :class="issue('name', 'name') ? 'ring-2 ring-rose-300' : ''" :aria-invalid="!!issue('name', 'name')">
                     <p id="occ-name-err" x-show="issue('name', 'name')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('name', 'name')"></span></p>
                 </div>
                 <div>
@@ -245,7 +245,7 @@
                         <p id="occ-end-err" x-show="issue('end', 'ends_at')" x-cloak class="text-[11px] text-rose-700 mt-1 flex items-start gap-1"><i data-lucide="circle-alert" class="w-3 h-3 shrink-0 mt-px"></i><span x-text="issue('end', 'ends_at')"></span></p>
                     </div>
                 </div>
-                <p class="text-[10.5px] text-ink-muted" x-text="form.trigger === 'annual' ? 'Castilla time. The same days and times come back every year; it never completes until archived.' : (form.trigger === 'birthday' ? 'Each resident sees it on their own birthday (Castilla time), from the birthdate on their account, once a year at most.' : 'Castilla time (Asia/Manila), whatever this computer is set to.')"></p>
+                <p class="text-[10.5px] text-ink-muted" x-text="form.trigger === 'annual' ? 'Iriga time. The same days and times come back every year; it never completes until archived.' : (form.trigger === 'birthday' ? 'Each resident sees it on their own birthday (Iriga time), from the birthdate on their account, once a year at most.' : 'Iriga time (Asia/Manila), whatever this computer is set to.')"></p>
                 <p x-show="startsLater" x-cloak class="rounded-xl bg-sky-50 border border-sky-100 px-3 py-2 text-xs text-sky-900 flex items-start gap-1.5"><i data-lucide="calendar-clock" class="w-3.5 h-3.5 shrink-0 mt-px"></i><span>It starts later: once activated it shows as <strong>Scheduled</strong> and starts by itself.</span></p>
             </section>
 
@@ -505,7 +505,7 @@
     <x-ui.modal title="Pop-up preview" maxWidth="sm">
         <template x-if="previewOf">
             <div>
-                <p class="text-xs text-ink-muted mb-3" x-text="'What residents see when they open Castilla · ' + previewOf.frequency + '. A preview only: nothing is sent.'"></p>
+                <p class="text-xs text-ink-muted mb-3" x-text="'What residents see when they open Iriga · ' + previewOf.frequency + '. A preview only: nothing is sent.'"></p>
                 <div class="rounded-[16px] overflow-hidden border" :class="previewOf.birthday ? 'border-gold-200 bg-gradient-to-b from-gold-50 to-white' : 'border-brand-600/10 bg-white'">
                     <img x-show="previewOf.image" :src="previewOf.image || ''" alt="" class="w-full aspect-[16/9] object-cover">
                     <div x-show="previewOf.birthday && !previewOf.image" class="pt-6 grid place-items-center text-gold-500"><i data-lucide="cake" class="w-10 h-10"></i></div>

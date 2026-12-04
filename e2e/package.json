@@ -1,7 +1,7 @@
 {
-    "name": "castilla-e2e",
+    "name": "iriga-e2e",
     "private": true,
-    "description": "Browser end-to-end checks of the Castilla website (see README.md). Not part of the site build.",
+    "description": "Browser end-to-end checks of the Iriga website (see README.md). Not part of the site build.",
     "scripts": {
         "test": "node run.cjs"
     },

@@ -259,7 +259,7 @@
                     </div>
                 </div>
 
-                {{-- Assign (critique 2026-11-03, sixth run): one searchable list. MDRRMO
+                {{-- Assign (critique 2026-11-03, sixth run): one searchable list. CDRRMO
                      officers first as choices; everyone else behind "Show other
                      officers"; each with the open incidents already in hand. --}}
                 <div x-show="showAssignForm" x-cloak class="p-4 bg-brand-50/60 border border-brand-100 rounded-xl space-y-2.5">
@@ -267,7 +267,7 @@
                     <input x-ref="assignFirst" type="search" x-model="assignSearch" aria-label="Find a person to assign" placeholder="Type a name, ID or role…"
                         class="w-full text-sm rounded-xl border border-brand-100 py-1.5 px-2.5 bg-white">
                     <div role="radiogroup" aria-labelledby="assign-list-label" class="max-h-44 overflow-y-auto rounded-xl bg-white border border-slate-200 divide-y divide-slate-100">
-                        <template x-for="g in assignGroups(personnel.filter(p => p.scope === 'Municipal' || p.scope === selectedIncident?.barangay))" :key="g.role">
+                        <template x-for="g in assignGroups(personnel.filter(p => p.scope === 'City' || p.scope === selectedIncident?.barangay))" :key="g.role">
                             <div x-show="/mdrrmo/i.test(g.role) || assignShowOthers || assignSearch.trim()">
                                 <p class="px-3 pt-2 pb-1 text-[12px] font-semibold text-ink-muted" x-text="g.role"></p>
                                 <template x-for="p in g.people" :key="p.id">
@@ -280,9 +280,9 @@
                                 </template>
                             </div>
                         </template>
-                        <p x-show="!assignGroups(personnel.filter(p => p.scope === 'Municipal' || p.scope === selectedIncident?.barangay)).length" class="px-3 py-3 text-sm sk-muted">No one matches.</p>
+                        <p x-show="!assignGroups(personnel.filter(p => p.scope === 'City' || p.scope === selectedIncident?.barangay)).length" class="px-3 py-3 text-sm sk-muted">No one matches.</p>
                     </div>
-                    <button type="button" x-show="!assignShowOthers && !assignSearch.trim() && assignGroups(personnel.filter(p => p.scope === 'Municipal' || p.scope === selectedIncident?.barangay)).some(g => !/mdrrmo/i.test(g.role))"
+                    <button type="button" x-show="!assignShowOthers && !assignSearch.trim() && assignGroups(personnel.filter(p => p.scope === 'City' || p.scope === selectedIncident?.barangay)).some(g => !/mdrrmo/i.test(g.role))"
                         @click="assignShowOthers = true" class="sk-link" style="font-size: 12px;">Show other officers</button>
                     <p class="text-xs text-ink-muted">Only officers who can see incidents in this barangay are listed.</p>
                     <div class="flex gap-2">

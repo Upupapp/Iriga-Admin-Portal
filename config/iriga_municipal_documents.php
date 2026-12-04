@@ -1,11 +1,11 @@
 <?php
 
-// Static reference data for MUNICIPAL-level document requests — anything
-// issued by a municipal office (MCRO = Municipal Civil Registrar's Office,
-// Municipal Agriculture Office, etc.) is municipal by definition, never
-// barangay. Same category as config/castilla_barangay_documents.php: shared
+// Static reference data for CITY-level document requests — anything
+// issued by a city office (CCRO = City Civil Registrar's Office,
+// City Agriculture Office, etc.) is municipal by definition, never
+// barangay. Same category as config/iriga_barangay_documents.php: shared
 // display data consumed by the citizen Dokyu wizard (structured form fields)
-// and the municipal request-slip preview component.
+// and the city request-slip preview component.
 //
 // These model REQUESTS for certified copies of existing civil registry
 // records (or new registrations that still require an in-person appearance
@@ -16,8 +16,8 @@
 return [
     'documents' => [
         [
-            // PSA Municipal Form No. 97 (Revised August 2016), the MCRO's own
-            // copy ("MCRO - Certificate of Marriage.pdf", 2026-11-03): items
+            // PSA Municipal Form No. 97 (Revised August 2016), the CCRO's own
+            // copy ("CCRO - Certificate of Marriage.pdf", 2026-11-03): items
             // 1-22; at the back 20b Witnesses, the Affidavit of Solemnizing
             // Officer and the Affidavit for Delayed Registration of Marriage.
             // The same file carries Municipal Form No. 92 (Consent), No. 68
@@ -30,9 +30,9 @@ return [
             'reference_pdf' => 'documents/reference-forms/certificate-of-marriage.pdf',
             'name' => 'Certificate of Marriage (Certified Copy / Registration)',
             'category' => 'Civil Registry',
-            'office' => 'Office of the Municipal Civil Registrar',
-            'office_short' => 'MCRO',
-            'level' => 'Municipal',
+            'office' => 'Office of the City Civil Registrar',
+            'office_short' => 'CCRO',
+            'level' => 'City',
             'title' => 'REQUEST FOR CERTIFICATE OF MARRIAGE',
             'formNo' => 'Municipal Form No. 97 (Revised August 2016)',
             'fee' => '₱155.00', 'days' => '3-5 working days',
@@ -45,7 +45,7 @@ return [
                 ['label' => 'Affidavit for Delayed Registration of Marriage — required if the marriage was never previously registered', 'showIf' => ['field' => 'is_delayed', 'contains' => 'delayed']],
                 'Muslim Rites Attachment — required if solemnized under Muslim rites',
             ],
-            'process' => ['Submit Request', 'MCRO Records Verification', 'Pay Fee', 'Release'],
+            'process' => ['Submit Request', 'CCRO Records Verification', 'Pay Fee', 'Release'],
             'fields' => [
                 ['key' => 'is_delayed', 'label' => 'Is this a request for a copy, or a new / delayed registration (not yet on file)?', 'type' => 'select', 'required' => true, 'options' => ['No — requesting a copy of an existing record', 'Yes — new registration, reported on time', 'Yes — delayed registration (reported late)']],
                 ['key' => 'requester_name', 'label' => 'Requester Full Name', 'type' => 'text', 'required' => true],
@@ -104,10 +104,10 @@ return [
         ],
         [
             // PSA Municipal Form No. 90 (Form No. 2) (Revised January 2007), the
-            // MCRO's own copy ("MCRO - Application for Marriage License.pdf",
+            // CCRO's own copy ("CCRO - Application for Marriage License.pdf",
             // 2026-11-03): items 1-21 for the Groom and for the Bride, each
             // sworn before the Civil Registrar with a CTC. Its companions came
-            // in "MCRO - Certificate of Marriage.pdf": Form No. 92 (Consent, p3),
+            // in "CCRO - Certificate of Marriage.pdf": Form No. 92 (Consent, p3),
             // Form No. 68 (Advice, p4) and the LCRO Notice posted ten days with
             // each applicant's picture (p5). Sex follows the column; the
             // office's boxes (Registry No., License No.) are not asked.
@@ -115,9 +115,9 @@ return [
             'reference_pdf' => 'documents/reference-forms/marriage-license.pdf',
             'name' => 'Application for Marriage License',
             'category' => 'Civil Registry',
-            'office' => 'Office of the Municipal Civil Registrar',
-            'office_short' => 'MCRO',
-            'level' => 'Municipal',
+            'office' => 'Office of the City Civil Registrar',
+            'office_short' => 'CCRO',
+            'level' => 'City',
             'title' => 'APPLICATION FOR MARRIAGE LICENSE',
             'formNo' => 'Municipal Form No. 90 (Form No. 2) (Revised January 2007)',
             'fee' => '₱155.00', 'days' => '10 working days (10-day posting period required by law)',
@@ -131,7 +131,7 @@ return [
                 'Advice Upon Intended Marriage (Municipal Form No. 68), with the sworn statement that the advice was asked (Form No. 7) — required if either party is 21 to below 25 years old',
                 'Certificate of Legal Capacity to Marry — required if either party is a foreign national',
             ],
-            'process' => ['Submit Application', 'MCRO Verification', 'Ten (10) Day Posting Period', 'Release of License'],
+            'process' => ['Submit Application', 'CCRO Verification', 'Ten (10) Day Posting Period', 'Release of License'],
             'fields' => [
                 ['key' => 'groom_name', 'label' => "Groom's Full Name (First, Middle, Last)", 'type' => 'text', 'required' => true],
                 ['key' => 'groom_dob', 'label' => "Groom's Date of Birth", 'type' => 'date'],
@@ -180,11 +180,11 @@ return [
             ],
         ],
         [
-            // PSA Municipal Form No. 102 (Revised August 2016), the MCRO's own
-            // copy ("MCRO - Certificate of Live Birth.pdf", 2026-11-03): front
+            // PSA Municipal Form No. 102 (Revised August 2016), the CCRO's own
+            // copy ("CCRO - Certificate of Live Birth.pdf", 2026-11-03): front
             // items 1-25; at the back the Affidavit of Acknowledgment/Admission
             // of Paternity and the Affidavit for Delayed Registration of Birth;
-            // then Castilla's Sworn Attestation, which goes with the Affidavit
+            // then Iriga's Sworn Attestation, which goes with the Affidavit
             // to Use the Surname of the Father (R.A. No. 9255 Form No. 1). The
             // Muslim Attachment is Municipal Form No. 102 (Revised January 2007,
             // attachment). A copy asks only what finds the record; a
@@ -197,9 +197,9 @@ return [
             'reference_pdf' => 'documents/reference-forms/certificate-of-live-birth.pdf',
             'name' => 'Certificate of Live Birth (Certified Copy / Registration)',
             'category' => 'Civil Registry',
-            'office' => 'Office of the Municipal Civil Registrar',
-            'office_short' => 'MCRO',
-            'level' => 'Municipal',
+            'office' => 'Office of the City Civil Registrar',
+            'office_short' => 'CCRO',
+            'level' => 'City',
             'title' => 'REQUEST FOR CERTIFICATE OF LIVE BIRTH',
             'formNo' => 'Municipal Form No. 102 (Revised August 2016)',
             'fee' => '₱155.00', 'days' => '3-5 working days',
@@ -211,7 +211,7 @@ return [
                 'Sworn Attestation on use of father\'s surname — required for delayed registration where the child uses the father\'s surname',
                 'Muslim Attachment (ethnicity of parents, Hijrah calendar) — required if either parent is Muslim',
             ],
-            'process' => ['Submit Request', 'MCRO Records Verification', 'Pay Fee', 'Release'],
+            'process' => ['Submit Request', 'CCRO Records Verification', 'Pay Fee', 'Release'],
             'fields' => [
                 ['key' => 'is_delayed', 'label' => 'Is this a request for a copy, or a new / delayed registration (not yet on file)?', 'type' => 'select', 'required' => true, 'options' => ['No — requesting a copy of an existing record', 'Yes — new registration, reported on time', 'Yes — delayed registration (reported late)']],
                 ['key' => 'requester_relationship', 'label' => 'Requester Relationship to Child', 'type' => 'select', 'options' => ['Self (Record Owner)', 'Parent', 'Legal Guardian', 'Authorized Representative']],
@@ -274,8 +274,8 @@ return [
             ],
         ],
         [
-            // PSA Municipal Form No. 103 (Revised August 2016), the MCRO's own
-            // copy ("MCRO - Certificate of Death.pdf", 2026-11-03): items 1-13
+            // PSA Municipal Form No. 103 (Revised August 2016), the CCRO's own
+            // copy ("CCRO - Certificate of Death.pdf", 2026-11-03): items 1-13
             // and 23-29 from the informant, the Medical Certificate (14-22) from
             // the attendant, reviewed by the Health Officer; at the back the
             // Postmortem Certificate, the Certification of Embalmer and the
@@ -288,9 +288,9 @@ return [
             'reference_pdf' => 'documents/reference-forms/certificate-of-death.pdf',
             'name' => 'Certificate of Death (Certified Copy / Registration)',
             'category' => 'Civil Registry',
-            'office' => 'Office of the Municipal Civil Registrar',
-            'office_short' => 'MCRO',
-            'level' => 'Municipal',
+            'office' => 'Office of the City Civil Registrar',
+            'office_short' => 'CCRO',
+            'level' => 'City',
             'title' => 'REQUEST FOR CERTIFICATE OF DEATH',
             'formNo' => 'Municipal Form No. 103 (Revised August 2016)',
             'fee' => '₱155.00', 'days' => '3-5 working days',
@@ -301,7 +301,7 @@ return [
                 ['label' => 'Affidavit for Delayed Registration of Death — required if the death was never previously registered', 'showIf' => ['field' => 'is_delayed', 'contains' => 'delayed']],
                 ['label' => 'Burial or Cremation Permit, if available', 'showIf' => ['field' => 'is_delayed', 'contains' => 'Yes']],
             ],
-            'process' => ['Submit Request', 'MCRO Records Verification', 'Pay Fee', 'Release'],
+            'process' => ['Submit Request', 'CCRO Records Verification', 'Pay Fee', 'Release'],
             'fields' => [
                 ['key' => 'is_delayed', 'label' => 'Is this a request for a copy, or a new / delayed registration (not yet on file)?', 'type' => 'select', 'required' => true, 'options' => ['No — requesting a copy of an existing record', 'Yes — new registration, reported on time', 'Yes — delayed registration (reported late)']],
                 ['key' => 'requester_relationship', 'label' => 'Requester Relationship to Deceased', 'type' => 'select', 'options' => ['Spouse', 'Child', 'Parent', 'Sibling', 'Authorized Representative']],
@@ -338,8 +338,8 @@ return [
             ],
         ],
         [
-            // PSA Municipal Form No. 103A (Revised January 2007), the MCRO's own
-            // copy ("MCRO - Certificate of Fetal Death.pdf", 2026-11-03): Fetus
+            // PSA Municipal Form No. 103A (Revised January 2007), the CCRO's own
+            // copy ("CCRO - Certificate of Fetal Death.pdf", 2026-11-03): Fetus
             // 1-5e, Mother 6-12, Father 13-17, Marriage of Parents 18, the
             // Medical Certificate (19-22b) from the attendant, reviewed by the
             // Health Officer, then 23-30; at the back the Postmortem Certificate
@@ -352,9 +352,9 @@ return [
             'reference_pdf' => 'documents/reference-forms/certificate-of-fetal-death.pdf',
             'name' => 'Certificate of Fetal Death (Certified Copy / Registration)',
             'category' => 'Civil Registry',
-            'office' => 'Office of the Municipal Civil Registrar',
-            'office_short' => 'MCRO',
-            'level' => 'Municipal',
+            'office' => 'Office of the City Civil Registrar',
+            'office_short' => 'CCRO',
+            'level' => 'City',
             'title' => 'REQUEST FOR CERTIFICATE OF FETAL DEATH',
             'formNo' => 'Municipal Form No. 103A (Revised January 2007)',
             'fee' => '₱155.00', 'days' => '3-5 working days',
@@ -365,7 +365,7 @@ return [
                 ['label' => 'Affidavit for Delayed Registration of Fetal Death — required if the fetal death was never previously registered', 'showIf' => ['field' => 'is_delayed', 'contains' => 'delayed']],
                 ['label' => 'Burial or Cremation Permit, if available', 'showIf' => ['field' => 'is_delayed', 'contains' => 'Yes']],
             ],
-            'process' => ['Submit Request', 'MCRO Records Verification', 'Pay Fee', 'Release'],
+            'process' => ['Submit Request', 'CCRO Records Verification', 'Pay Fee', 'Release'],
             'fields' => [
                 ['key' => 'is_delayed', 'label' => 'Is this a request for a copy, or a new / delayed registration (not yet on file)?', 'type' => 'select', 'required' => true, 'options' => ['No — requesting a copy of an existing record', 'Yes — new registration, reported on time', 'Yes — delayed registration (reported late)']],
                 ['key' => 'requester_relationship', 'label' => 'Requester Relationship to the Fetus', 'type' => 'select', 'options' => ['Mother', 'Father', 'Other Relative', 'Authorized Representative']],
@@ -418,13 +418,13 @@ return [
             ],
         ],
         [
-            // The MCRO's own affidavits for a delayed registration ("MCRO -
+            // The CCRO's own affidavits for a delayed registration ("CCRO -
             // Affidavit of 2 Disinterested Person Form.pdf", 2026-11-03): the
             // Affidavit of Two Disinterested Persons (Delayed Registration of
             // Birth); R.A. No. 9255 Form No. 1 (Revised March 2016), the
             // Affidavit to Use the Surname of the Father; and "Attachment 2 -
             // Templates of Affidavit", the applicant's own affidavit listing the
-            // supporting documents. All are sworn before the Municipal Civil
+            // supporting documents. All are sworn before the City Civil
             // Registrar, Narec N. Conag, as administering officer (Doc./Page/
             // Book "n/a"), not notarized. The papers are for a birth: their
             // questions and documents are asked only for one. The applicant's
@@ -434,12 +434,12 @@ return [
             'reference_pdf' => null,
             'name' => 'Affidavit for Delayed Registration (Birth, Marriage, or Death)',
             'category' => 'Civil Registry',
-            'office' => 'Office of the Municipal Civil Registrar',
-            'office_short' => 'MCRO',
-            'level' => 'Municipal',
+            'office' => 'Office of the City Civil Registrar',
+            'office_short' => 'CCRO',
+            'level' => 'City',
             'title' => 'AFFIDAVIT FOR DELAYED REGISTRATION',
             'officiant' => 'Narec N. Conag',
-            'officiantTitle' => 'Municipal Civil Registrar',
+            'officiantTitle' => 'City Civil Registrar',
             'fee' => 'Free', 'days' => '1-2 working days (affidavit drafting)',
             'requirements' => [
                 'One (1) valid government-issued ID of the applicant',
@@ -449,7 +449,7 @@ return [
                 ['label' => 'Affidavit of the applicant listing the supporting documents (Attachment 2 — Templates of Affidavit)', 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
                 ['label' => "Affidavit to Use the Surname of the Father (AUSF), R.A. No. 9255 Form No. 1 — if the parents were not married and the child will use the father's surname", 'showIf' => [['field' => 'registration_type', 'contains' => 'Birth'], ['field' => 'parents_marital_status', 'contains' => 'Not married']]],
             ],
-            'process' => ['Submit Request', 'MCRO Verification', 'Affidavit Drafting & Oath Before the Civil Registrar', 'Release'],
+            'process' => ['Submit Request', 'CCRO Verification', 'Affidavit Drafting & Oath Before the Civil Registrar', 'Release'],
             'fields' => [
                 ['key' => 'registration_type', 'label' => 'Type of Delayed Registration', 'type' => 'select', 'options' => ['Birth', 'Marriage', 'Death', 'Fetal Death'], 'required' => true],
                 // The person on the record, not the requester's own name ('prefill' => false).
@@ -459,9 +459,9 @@ return [
                 // Affidavit of Two Disinterested Persons (Delayed Registration of Birth)
                 ['key' => 'disinterested_person_1', 'label' => 'First Disinterested Person — Full Name', 'type' => 'text', 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
                 ['key' => 'disinterested_person_2', 'label' => 'Second Disinterested Person — Full Name', 'type' => 'text', 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
-                ['key' => 'disinterested_persons_residence', 'label' => 'The two are residents of (barangay), Castilla, Sorsogon', 'type' => 'text', 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
+                ['key' => 'disinterested_persons_residence', 'label' => 'The two are residents of (barangay), Iriga City, Camarines Sur', 'type' => 'text', 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
                 ['key' => 'subject_date_of_birth', 'label' => 'Who was born on', 'type' => 'date', 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
-                ['key' => 'subject_place_of_birth', 'label' => 'At (place of birth), Castilla, Sorsogon', 'type' => 'text', 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
+                ['key' => 'subject_place_of_birth', 'label' => 'At (place of birth), Iriga City, Camarines Sur', 'type' => 'text', 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
                 ['key' => 'subject_father_name', 'label' => "To parents — Father's Name", 'type' => 'text', 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
                 ['key' => 'subject_mother_name', 'label' => "To parents — Mother's Name", 'type' => 'text', 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
                 ['key' => 'parents_marital_status', 'label' => 'Who were', 'type' => 'select', 'options' => ['Married (date and place known)', "Married, but we don't know the date and place", 'Not married'], 'showIf' => ['field' => 'registration_type', 'contains' => 'Birth']],
@@ -475,15 +475,15 @@ return [
         [
             'key' => 'municipal_pet_registration',
             'name' => 'Pet Registration',
-            'category' => 'Other Municipal Services',
-            'office' => 'Municipal Agriculture Office',
+            'category' => 'Other City Services',
+            'office' => 'City Agriculture Office',
             'office_short' => 'Agriculture',
-            'level' => 'Municipal',
+            'level' => 'City',
             'title' => 'PET REGISTRATION FORM',
             'technician' => 'Antonio G. Ejes',
             'technicianTitle' => 'Agri. II / Livestock Coordinator',
             'verifier' => 'Engr. Jever L. Malaras',
-            'verifierTitle' => 'Municipal Agriculturist',
+            'verifierTitle' => 'City Agriculturist',
             'fee' => 'Free', 'days' => 'Same day',
             'requirements' => [
                 'One (1) valid government-issued ID of the owner',
@@ -513,8 +513,8 @@ return [
             // DOH Philippine Registry for Persons with Disability (PRPWD) v3.0
             // Application Form — trimmed to citizen-fillable fields; system
             // fields (Registration No., Accomplished By, Reporting Unit) are
-            // completed by MSWDO staff upon encoding, not by the applicant.
-            // Checked against the MSWD's own copy ("PRPWD Form 2.pdf",
+            // completed by CSWDO staff upon encoding, not by the applicant.
+            // Checked against the CSWD's own copy ("PRPWD Form 2.pdf",
             // 2026-10-21): ethnic group, contact details, the employment
             // category and type, the occupation groups and the organization
             // were added (2026-10-26). The PWD number (RR-PPMM-BBB-NNNNNNN)
@@ -523,9 +523,9 @@ return [
             'reference_pdf' => 'documents/reference-forms/pwd-id-prpwd.pdf',
             'name' => 'PWD ID (Person with Disability Registration)',
             'category' => 'Senior Citizen / PWD',
-            'office' => 'Municipal Social Welfare & Development Office',
-            'office_short' => 'MSWDO',
-            'level' => 'Municipal',
+            'office' => 'City Social Welfare & Development Office',
+            'office_short' => 'CSWDO',
+            'level' => 'City',
             'title' => 'PHILIPPINE REGISTRY FOR PERSONS WITH DISABILITY — APPLICATION FORM',
             'formNo' => 'DOH PRPWD Version 3.0',
             'fee' => 'Free', 'days' => '3-5 working days',
@@ -535,7 +535,7 @@ return [
                 'Medical Certificate or Certificate of Disability from a licensed physician',
                 'Barangay Certification of Residency',
             ],
-            'process' => ['Submit Application', 'MSWDO Assessment', 'PRPWD Encoding', 'ID Release'],
+            'process' => ['Submit Application', 'CSWDO Assessment', 'PRPWD Encoding', 'ID Release'],
             'fields' => [
                 ['key' => 'full_name', 'label' => 'Full Name', 'type' => 'text', 'required' => true],
                 ['key' => 'date_of_birth', 'label' => 'Date of Birth', 'type' => 'date'],
@@ -579,15 +579,15 @@ return [
         ],
         [
             // OSCA "Application for Membership" — the real form used by the
-            // Office of the Senior Citizens Affairs, Castilla, Sorsogon.
+            // Office of the Senior Citizens Affairs, Iriga City, Camarines Sur.
             'key' => 'osca_senior_citizen',
             'name' => 'Senior Citizen ID (OSCA Membership)',
             'category' => 'Senior Citizen / PWD',
             'office' => 'Office of Senior Citizens Affairs',
             'office_short' => 'OSCA',
-            'level' => 'Municipal',
+            'level' => 'City',
             'title' => 'APPLICATION FOR MEMBERSHIP',
-            'subtitle' => 'Office of the Senior Citizens Affairs (OSCA), Castilla, Sorsogon',
+            'subtitle' => 'Office of the Senior Citizens Affairs (OSCA), Iriga City, Camarines Sur',
             'fee' => 'Free', 'days' => '3-5 working days',
             'requirements' => [
                 'PSA Birth Certificate or any proof of age',
@@ -596,7 +596,7 @@ return [
                 'Barangay Certification',
             ],
             // The paper is "ATTESTED BY: BARANGAY CAPTAIN" before OSCA reviews
-            // it (MSWD's "Senior Citizen Application Form.docx", 2026-10-21).
+            // it (CSWD's "Senior Citizen Application Form.docx", 2026-10-21).
             // The OSCA ID number is the officer's to record when it is released.
             'process' => ['Submit Requirements', 'Barangay Captain Attestation', 'OSCA Verification', 'ID Encoding', 'Release'],
             'fields' => [
@@ -621,23 +621,23 @@ return [
         [
             // DSWD Application Form for Solo Parent, Annex B (2023), under RA
             // 11861: the Solo Parent Identification Card (SPIC) and booklet,
-            // from the MSWD's own file ("SOLO Parent Application Form.xlsx",
+            // from the CSWD's own file ("SOLO Parent Application Form.xlsx",
             // 2026-10-21). Its second sheet lists 13 categories, each with its
             // own documents, what is submitted again every year, and what a
             // lost ID needs: each requirement below says when it applies
             // (showIf on the application type and the category). It shares
-            // the MSWDO ID desk's permissions with the PWD ID ('submodule').
+            // the CSWDO ID desk's permissions with the PWD ID ('submodule').
             // The SPIC number is the officer's to record when it is released;
             // the card is good for a year.
             'key' => 'msw_solo_parent_id',
             'submodule' => 'msw_pwd_id',
             'name' => 'Solo Parent ID (SPIC)',
             'category' => 'Social Services',
-            'office' => 'Municipal Social Welfare & Development Office',
-            'office_short' => 'MSWDO',
-            'level' => 'Municipal',
+            'office' => 'City Social Welfare & Development Office',
+            'office_short' => 'CSWDO',
+            'level' => 'City',
             'title' => 'APPLICATION FORM FOR SOLO PARENT',
-            'subtitle' => 'Annex B (2023) — Local Social Welfare and Development Office, Castilla, Sorsogon',
+            'subtitle' => 'Annex B (2023) — Local Social Welfare and Development Office, Iriga City, Camarines Sur',
             'formNo' => 'DSWD Annex B (2023)',
             'fee' => 'Free', 'days' => '5-7 working days',
             'requirements' => [
@@ -673,9 +673,9 @@ return [
                 ['label' => 'Affidavit of loss of the Solo Parent ID', 'showIf' => ['field' => 'application_type', 'contains' => 'Lost']],
                 '1x1 ID pictures (two for a new or renewed ID, one for a lost ID)',
                 'Proof of income, ITR, or affidavit of no employment (for the additional benefits, if applicable)',
-                'Social case study from the MSWDO, or Barangay Certificate of Indigency (for the additional benefits, if applicable)',
+                'Social case study from the CSWDO, or Barangay Certificate of Indigency (for the additional benefits, if applicable)',
             ],
-            'process' => ['Submit Application', 'Interview / Home Visit', 'MSWDO Assessment', 'SPIC Release'],
+            'process' => ['Submit Application', 'Interview / Home Visit', 'CSWDO Assessment', 'SPIC Release'],
             'fields' => [
                 ['key' => 'application_type', 'label' => 'Application', 'type' => 'select', 'required' => true, 'options' => ['New', 'Renewal', 'Lost ID (replacement)']],
                 ['key' => 'solo_parent_category', 'label' => 'Category (Dahilan bakit naging solo parent)', 'type' => 'select', 'required' => true, 'options' => [
@@ -732,9 +732,9 @@ return [
             ],
         ],
         [
-            // MPDO Locational Clearance — already fully modeled admin-side
+            // CPDO Locational Clearance — already fully modeled admin-side
             // (validation guide, service form spec, payment records) but was
-            // missing from the citizen catalog. No official Castilla-specific
+            // missing from the citizen catalog. No official Iriga-specific
             // form was supplied for this service (see validation guide
             // known_gaps); fields below are adapted from a standard CPDO
             // locational-clearance application, matching what the admin-side
@@ -743,9 +743,9 @@ return [
             'reference_pdf' => 'documents/reference-forms/locational-clearance.pdf',
             'name' => 'Locational Clearance',
             'category' => 'Business & Permits',
-            'office' => 'Municipal Planning & Development Office',
-            'office_short' => 'MPDO',
-            'level' => 'Municipal',
+            'office' => 'City Planning & Development Office',
+            'office_short' => 'CPDO',
+            'level' => 'City',
             'title' => 'APPLICATION FOR LOCATIONAL CLEARANCE',
             'fee' => '₱500.00 and up (based on project)', 'days' => '5-7 working days',
             'requirements' => [
@@ -785,23 +785,23 @@ return [
             // certificate / treasurer's clearance layout mandated nationwide
             // by the Local Government Code (RA 7160) — not any single other
             // LGU's own branding, just the format every Philippine treasurer's
-            // office is required to use, re-lettered with Castilla's own
+            // office is required to use, re-lettered with Iriga's own
             // office. The two Business Permit entries follow the DTI/DILG
             // Barangay-Business One-Stop-Shop "BPLS Unified Application Form"
             // (Reference_forms/Placeholders/Dokyu/BUSINESS-PERMIT-FORM.pdf) —
             // itself a national standard form, not a specific city's own
             // document. Certificate of Residency/Indigency here are the
-            // MUNICIPAL-office counterparts of the barangay-issued versions
-            // (config/castilla_barangay_documents.php's brgy_residency /
+            // CITY-office counterparts of the barangay-issued versions
+            // (config/iriga_barangay_documents.php's brgy_residency /
             // brgy_indigency) — same content shape, no Reference_forms
-            // source existed at the municipal level, so it mirrors the
+            // source existed at the city level, so it mirrors the
             // barangay one's already-established field set.
             'key' => 'dokyu_cedula',
             'name' => 'Cedula (Community Tax Certificate)',
             'category' => 'Tax & Property',
-            'office' => "Municipal Treasurer's Office",
+            'office' => "City Treasurer's Office",
             'office_short' => "Treasurer's Office",
-            'level' => 'Municipal',
+            'level' => 'City',
             'title' => 'CEDULA (COMMUNITY TAX CERTIFICATE)',
             'fee' => '₱5.00 base + ₱1.00 per ₱1,000 income', 'days' => 'Same day',
             'requirements' => ['One (1) valid government-issued ID', 'Proof of income or Certificate of Employment (if applicable)'],
@@ -820,9 +820,9 @@ return [
             'key' => 'dokyu_residency',
             'name' => 'Certificate of Residency',
             'category' => 'Civil Registry',
-            'office' => 'Office of the Municipal Civil Registrar',
-            'office_short' => 'MCRO',
-            'level' => 'Municipal',
+            'office' => 'Office of the City Civil Registrar',
+            'office_short' => 'CCRO',
+            'level' => 'City',
             'title' => 'CERTIFICATE OF RESIDENCY',
             'fee' => '₱50.00', 'days' => '1-2 working days',
             'requirements' => ['One (1) valid government-issued ID', 'Barangay Clearance', 'Proof of residency (utility bill or lease contract)'],
@@ -841,13 +841,13 @@ return [
             'key' => 'dokyu_indigency',
             'name' => 'Certificate of Indigency',
             'category' => 'Social Services',
-            'office' => 'Municipal Social Welfare & Development Office',
-            'office_short' => 'MSWDO',
-            'level' => 'Municipal',
+            'office' => 'City Social Welfare & Development Office',
+            'office_short' => 'CSWDO',
+            'level' => 'City',
             'title' => 'CERTIFICATE OF INDIGENCY',
             'fee' => 'Free', 'days' => '2-3 working days',
-            'requirements' => ['One (1) valid government-issued ID', 'Barangay Certification of Indigency', 'Brief interview / case assessment with MSWDO'],
-            'process' => ['Submit Request', 'MSWDO Interview', 'Case Assessment', 'Release'],
+            'requirements' => ['One (1) valid government-issued ID', 'Barangay Certification of Indigency', 'Brief interview / case assessment with CSWDO'],
+            'process' => ['Submit Request', 'CSWDO Interview', 'Case Assessment', 'Release'],
             'fields' => [
                 ['key' => 'requester_name', 'label' => 'Full Name', 'type' => 'text', 'required' => true],
                 ['key' => 'age', 'label' => 'Age', 'type' => 'number'],
@@ -906,9 +906,9 @@ return [
             'key' => 'dokyu_rpt',
             'name' => 'Real Property Tax Clearance',
             'category' => 'Tax & Property',
-            'office' => "Municipal Treasurer's Office",
+            'office' => "City Treasurer's Office",
             'office_short' => "Treasurer's Office",
-            'level' => 'Municipal',
+            'level' => 'City',
             'title' => 'REAL PROPERTY TAX CLEARANCE',
             'fee' => '₱100.00', 'days' => 'Same day',
             'requirements' => ['Latest Tax Declaration', 'Official Receipt of last RPT payment', 'One (1) valid government-issued ID'],

@@ -352,7 +352,7 @@
                             required
                         >
                             <option value="" disabled selected>Select barangay</option>
-                            @foreach(config('castilla.barangays') as $brgy)
+                            @foreach(config('iriga.barangays') as $brgy)
                                 <option value="{{ $brgy }}">{{ $brgy }}</option>
                             @endforeach
                         </select>

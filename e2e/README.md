@@ -16,7 +16,7 @@ cd e2e
 npm install                     # once: Playwright
 npx playwright install chromium # once: the browser
 
-E2E_SITE=https://castilla-web-platform-frontend.netlify.app \
+E2E_SITE=https://iriga-web-platform-frontend.netlify.app \
 E2E_STAFF_ID=<a Super Admin test account> \
 E2E_RESIDENT_ID=<a verified test resident's email or account number> \
 E2E_PASSWORD=<their password> \

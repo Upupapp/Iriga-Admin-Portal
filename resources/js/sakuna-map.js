@@ -25,9 +25,9 @@ import '../css/sakuna-map.css';
 
 const env = import.meta.env;
 
-// Castilla, Sorsogon: an approximate point at the town centre. Where a map
+// Iriga City, Camarines Sur: an approximate point at the town centre. Where a map
 // opens when there is nothing on it yet.
-export const HOME = { lat: 12.9556, lng: 123.8767 };
+export const HOME = { lat: 13.4232, lng: 123.4122 };
 const HOME_ZOOM = 13;
 const PIN_ZOOM = 17;
 
@@ -199,7 +199,7 @@ let lastGeocode = 0;
 /**
  * Address search for staff, on the button only (never as-you-type: the
  * public Nominatim service allows one request a second and no autocomplete),
- * biased to Castilla and kept to the Philippines.
+ * biased to Iriga and kept to the Philippines.
  */
 async function geocode(query) {
     const wait = lastGeocode + 1100 - Date.now();
@@ -210,7 +210,7 @@ async function geocode(query) {
         format: 'jsonv2',
         limit: '5',
         countrycodes: 'ph',
-        viewbox: '123.85,11.95,124.25,11.55',
+        viewbox: '123.30,13.55,123.55,13.30',
         bounded: '0',
         'accept-language': 'en',
     });

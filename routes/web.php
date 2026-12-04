@@ -71,7 +71,7 @@ Route::view('/admin/users/roles', 'admin.users', ['tab' => 'roles'])->name('admi
 Route::view('/admin/users/permissions', 'admin.users', ['tab' => 'permissions'])->name('admin.permissions');
 Route::view('/admin/users/departments', 'admin.users', ['tab' => 'departments'])->name('admin.departments');
 
-// Internal Forms — staff self-service forms (HR, GSO, Agriculture, MSWD), separate from citizen-facing Dokyu/Tulong.
+// Internal Forms — staff self-service forms (HR, GSO, Agriculture, CSWD), separate from citizen-facing Dokyu/Tulong.
 Route::view('/admin/internal-forms', 'admin.internal-forms', ['office' => 'hr'])->name('admin.internal-forms');
 
 // Settings — General, Direktoryo, Feedback, Notifications, Security, Branding, Integrations, Audit Logs as tabs.
@@ -110,7 +110,7 @@ Route::view('/admin/sakuna/reports', 'admin.sakuna', ['tab' => 'reports'])->name
 // Lazy partials (page budget, 2026-11-25): a window most visits never open,
 // kept out of its page's HTML and served on its own. One address per file in
 // resources/views/lazy/; the export writes each to dist/partials/<name>.html
-// (castilla_export_partials) and the page's <x-lazy-partial> fetches it.
+// (iriga_export_partials) and the page's <x-lazy-partial> fetches it.
 foreach (glob(resource_path('views/lazy/*.blade.php')) ?: [] as $lazyPartialFile) {
     $lazyPartialName = basename($lazyPartialFile, '.blade.php');
     Route::view('/partials/'.$lazyPartialName.'.html', 'lazy-frame', ['lazyPartialName' => $lazyPartialName]);

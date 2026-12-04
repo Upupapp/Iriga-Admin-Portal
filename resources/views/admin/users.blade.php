@@ -6,13 +6,13 @@
     // exist, who is assigned to them, and what each role is actually
     // granted — all three now come from GET /admin/roles and GET /admin/users
     // (production-readiness programme, 2026-09-25). The role list used to be
-    // config('castilla_rbac.roles') with a hand-maintained `users` count
+    // config('iriga_rbac.roles') with a hand-maintained `users` count
     // baked in ("46 personnel") that could never match reality.
-    $permissionModules = config('castilla_rbac.permission_modules');
+    $permissionModules = config('iriga_rbac.permission_modules');
     // The Dokyu & Tulong Matrix (sweep 2026-11-18): the submodules of the
     // three modules it reads the roles' grants for, and where each built-in
-    // role's rows come from (the server's Scope.php: department and MDRRMO
-    // and MIO roles see their own office; the barangay secretary, their
+    // role's rows come from (the server's Scope.php: department and CDRRMO
+    // and CIO roles see their own office; the barangay secretary, their
     // barangay). A role not named here is not office-restricted.
     $matrixModules = collect($permissionModules)
         ->whereIn('key', ['dokyu', 'tulong', 'reports'])
@@ -20,13 +20,13 @@
         ->values()
         ->all();
     $matrixScopes = [
-        'super_admin' => 'Municipality-wide',
-        'municipal_admin' => 'Municipality-wide',
+        'super_admin' => 'City-wide',
+        'municipal_admin' => 'City-wide',
         'department_head' => 'Own office',
         'department_staff' => 'Own office',
-        'front_desk' => 'Municipality-wide',
-        'records_officer' => 'Municipality-wide',
-        'info_officer' => 'Municipality-wide',
+        'front_desk' => 'City-wide',
+        'records_officer' => 'City-wide',
+        'info_officer' => 'City-wide',
         'mio_staff' => 'Own office',
         'mdrrmo_head' => 'Own office',
         'mdrrmo_staff' => 'Own office',
@@ -132,11 +132,11 @@
                 mayChangeAccount(u) {
                     return u?.roleKey !== 'super_admin' || this.$store.session.account?.roleKey === 'super_admin';
                 },
-                // A Barangay Secretary serves one barangay, never the municipality
+                // A Barangay Secretary serves one barangay, never the city
                 // (the API answers 422 BARANGAY_SCOPE_REQUIRED; #66).
                 get editScopeProblem() {
-                    return this.edit && this.edit.roleKey === 'barangay_secretary' && this.edit.scope === 'Municipal'
-                        ? 'A Barangay Secretary works for one barangay: choose the barangay, not Municipality-wide.'
+                    return this.edit && this.edit.roleKey === 'barangay_secretary' && this.edit.scope === 'City'
+                        ? 'A Barangay Secretary works for one barangay: choose the barangay, not City-wide.'
                         : '';
                 },
                 async openEdit(u) {
@@ -274,10 +274,10 @@
                             <td class="px-4 py-3 hidden md:table-cell">
                                 <span
                                     class="inline-flex items-center gap-1.5 text-[11px] font-medium rounded-full px-2.5 py-1 whitespace-nowrap border"
-                                    :class="u.scope === 'Municipal' ? 'text-brand-700 bg-brand-50 border-brand-100' : 'text-purple-700 bg-purple-50 border-purple-100'"
+                                    :class="u.scope === 'City' ? 'text-brand-700 bg-brand-50 border-brand-100' : 'text-purple-700 bg-purple-50 border-purple-100'"
                                 >
-                                    <i :data-lucide="u.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-3 h-3"></i>
-                                    <span x-text="u.scope === 'Municipal' ? 'Municipality-wide' : 'Brgy. ' + u.scope"></span>
+                                    <i :data-lucide="u.scope === 'City' ? 'landmark' : 'map-pin'" class="w-3 h-3"></i>
+                                    <span x-text="u.scope === 'City' ? 'City-wide' : 'Brgy. ' + u.scope"></span>
                                 </span>
                             </td>
                             <td class="px-4 py-3">
@@ -344,8 +344,8 @@
                                 <div>
                                     <label for="edit_scope" class="block text-sm font-medium text-slate-700 mb-1.5">Scope</label>
                                     <select id="edit_scope" x-model="edit.scope" class="w-full rounded-2xl border-0 surface-pressed py-2.5 px-4 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard">
-                                        <option value="Municipal" :disabled="edit.roleKey === 'barangay_secretary'">Municipality-wide</option>
-                                        <template x-for="b in [...new Set([edit.original.scope, ...editBarangays])].filter((b) => b && b !== 'Municipal')" :key="'edit-scope-' + b"><option :value="b" x-text="'Brgy. ' + b"></option></template>
+                                        <option value="City" :disabled="edit.roleKey === 'barangay_secretary'">City-wide</option>
+                                        <template x-for="b in [...new Set([edit.original.scope, ...editBarangays])].filter((b) => b && b !== 'City')" :key="'edit-scope-' + b"><option :value="b" x-text="'Brgy. ' + b"></option></template>
                                     </select>
                                     <p x-show="editScopeProblem" x-cloak class="mt-1.5 text-xs text-amber-700" x-text="editScopeProblem"></p>
                                 </div>
@@ -395,7 +395,7 @@
                     form: { firstName: '', lastName: '', email: '', password: '', dept: '', roleKey: 'department_staff', scope: 'municipal', barangay: '' },
                     get selectedRole() { return this.roles.find(r => r.key === this.form.roleKey); },
                     // A Barangay Secretary serves one barangay (#66): picking the role
-                    // moves the scope to a barangay, and Municipal is not offered.
+                    // moves the scope to a barangay, and City is not offered.
                     get barangayOnlyRole() { return this.form.roleKey === 'barangay_secretary'; },
                     pickRole(key) {
                         this.form.roleKey = key;
@@ -439,7 +439,7 @@
                     async createPersonnel() {
                         if (this.submitting) return;
                         if (this.barangayOnlyRole && this.form.scope !== 'barangay') {
-                            this.createError = 'A Barangay Secretary works for one barangay: choose the barangay, not Municipal.';
+                            this.createError = 'A Barangay Secretary works for one barangay: choose the barangay, not City.';
                             return;
                         }
                         this.submitting = true;
@@ -451,7 +451,7 @@
                                 password: this.form.password,
                                 role_key: this.form.roleKey,
                                 dept: this.form.dept,
-                                scope: this.form.scope === 'municipal' ? 'Municipal' : this.form.barangay,
+                                scope: this.form.scope === 'municipal' ? 'City' : this.form.barangay,
                             });
                             window.dispatchEvent(new CustomEvent('personnel-created'));
                             this.$dispatch('toast', { message: 'Personnel account created.', variant: 'success' });
@@ -491,7 +491,7 @@
                                 <x-ui.input name="first_name" label="First Name" placeholder="Angeline" x-model="form.firstName" />
                                 <x-ui.input name="last_name" label="Last Name" placeholder="Mercado" x-model="form.lastName" />
                             </div>
-                            <x-ui.input name="email" type="email" label="Work Email" icon="mail" placeholder="angeline.mercado@castilla.gov.ph" x-model="form.email" />
+                            <x-ui.input name="email" type="email" label="Work Email" icon="mail" placeholder="angeline.mercado@iriga.gov.ph" x-model="form.email" />
                             <x-ui.input name="password" type="password" label="Temporary Password" icon="lock" placeholder="At least 10 characters" x-model="form.password" />
                             <div>
                                 <label class="block text-sm font-medium text-slate-700 mb-1.5" for="department">Department</label>
@@ -527,7 +527,7 @@
 
                         <!-- Step 3: Access Scope -->
                         <div x-show="step === 3" x-transition:enter="transition duration-[220ms] ease-standard" x-transition:enter-start="opacity-0 translate-x-2" x-transition:enter-end="opacity-100 translate-x-0" class="space-y-3.5">
-                            <p class="text-xs text-ink-muted mb-1">Define the geographic boundary of this account's access — a Municipal account can act across the whole LGU, while a Barangay account only sees that barangay's data.</p>
+                            <p class="text-xs text-ink-muted mb-1">Define the geographic boundary of this account's access — a City account can act across the whole LGU, while a Barangay account only sees that barangay's data.</p>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                 <button
                                     type="button" @click="form.scope = 'municipal'" :disabled="barangayOnlyRole"
@@ -535,8 +535,8 @@
                                     :class="form.scope === 'municipal' ? 'border-brand-400 bg-brand-50/60 ring-2 ring-brand-100' : 'border-slate-200 hover:border-slate-300'"
                                 >
                                     <span class="w-9 h-9 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center mb-2"><i data-lucide="landmark" class="w-4.5 h-4.5"></i></span>
-                                    <p class="text-xs font-semibold text-ink">Municipal</p>
-                                    <p class="text-[11px] text-ink-muted mt-0.5 leading-snug">Municipality-wide access across all 34 barangays.</p>
+                                    <p class="text-xs font-semibold text-ink">City</p>
+                                    <p class="text-[11px] text-ink-muted mt-0.5 leading-snug">City-wide access across all 36 barangays.</p>
                                 </button>
                                 <button
                                     type="button" @click="form.scope = 'barangay'"
@@ -575,7 +575,7 @@
                             <div class="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5" :class="form.scope === 'municipal' ? 'border-brand-100 bg-brand-50/60' : 'border-purple-100 bg-purple-50/60'">
                                 <i :data-lucide="form.scope === 'municipal' ? 'landmark' : 'map-pin'" class="w-4 h-4 shrink-0" :class="form.scope === 'municipal' ? 'text-brand-600' : 'text-purple-600'"></i>
                                 <p class="text-xs font-medium" :class="form.scope === 'municipal' ? 'text-brand-700' : 'text-purple-700'">
-                                    <span x-show="form.scope === 'municipal'">Municipality-wide access — can view and manage data across all 34 barangays.</span>
+                                    <span x-show="form.scope === 'municipal'">City-wide access — can view and manage data across all 36 barangays.</span>
                                     <span x-show="form.scope === 'barangay'">Barangay-restricted access — will only see data belonging to Brgy. <span x-text="form.barangay"></span>.</span>
                                 </p>
                             </div>

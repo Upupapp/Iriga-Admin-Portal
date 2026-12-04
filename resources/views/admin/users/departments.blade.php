@@ -1,5 +1,5 @@
 {{-- ============================= DEPARTMENTS =============================
-     The municipal offices staff belong to and services are handled by
+     The city offices staff belong to and services are handled by
      (DepartmentsController, scope round 2026-10-15; um_personnel view,
      create, edit). A rename is carried into everything that names the
      office, in one step. departmentsTab in resources/js/scope-admin-settings.js. --}}
@@ -82,15 +82,15 @@
     {{-- ---------------- Add or edit an office ---------------- --}}
     <x-ui.modal title="Office" maxWidth="md">
         <div class="space-y-4">
-            <p class="text-xs text-ink-muted" x-text="mode === 'create' ? 'A new municipal office. Staff accounts and services can be assigned to it once it is added.' : 'Editing ' + (sel?.name || '') + '.'"></p>
+            <p class="text-xs text-ink-muted" x-text="mode === 'create' ? 'A new city office. Staff accounts and services can be assigned to it once it is added.' : 'Editing ' + (sel?.name || '') + '.'"></p>
             <div>
                 <label for="dept-name" class="{{ $ui['label'] }}">Office name</label>
-                <input id="dept-name" type="text" x-model="form.name" maxlength="160" :aria-invalid="fieldErrors.name ? 'true' : 'false'" placeholder="e.g. Municipal Tourism Office" class="{{ $ui['input'] }}">
+                <input id="dept-name" type="text" x-model="form.name" maxlength="160" :aria-invalid="fieldErrors.name ? 'true' : 'false'" placeholder="e.g. City Tourism Office" class="{{ $ui['input'] }}">
                 <p x-show="fieldErrors.name" x-text="fieldErrors.name" class="{{ $ui['error'] }}"></p>
             </div>
             <div>
                 <label for="dept-short" class="{{ $ui['label'] }}">Short name (optional)</label>
-                <input id="dept-short" type="text" x-model="form.short" maxlength="40" placeholder="e.g. MTO" class="{{ $ui['input'] }}">
+                <input id="dept-short" type="text" x-model="form.short" maxlength="40" placeholder="e.g. CTO" class="{{ $ui['input'] }}">
                 <p x-show="fieldErrors.short" x-text="fieldErrors.short" class="{{ $ui['error'] }}"></p>
             </div>
             <label x-show="mode === 'edit'" class="flex items-start gap-3 rounded-2xl border border-brand-600/10 bg-white/60 p-3.5 cursor-pointer">

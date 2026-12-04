@@ -7,9 +7,9 @@
 // GET /admin/id-scan?code= answers who the holder is and whether the paper is
 // still good. The guardian's name and number are NOT in that answer: the
 // officer asks for them with a reason (reveal=1&reason=...), each such ask is
-// its own audit row, and there are 30 an hour per officer. While the MSWDO
+// its own audit row, and there are 30 an hour per officer. While the CSWDO
 // handles a protection case for the person the guardian is withheld outright
-// (guardian_withheld), and the screen says only to contact the MSWDO - never
+// (guardian_withheld), and the screen says only to contact the CSWDO - never
 // what kind of case.
 
 import api from './api/client';
@@ -59,14 +59,14 @@ export function sectorName(s) {
     return s?.name || SECTOR_NAMES[s?.sector] || String(s?.sector || 'ID').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 }
 
-/** A sector ID's state, from its status and valid-until date (YYYY-MM-DD, Castilla's day). */
+/** A sector ID's state, from its status and valid-until date (YYYY-MM-DD, Iriga's day). */
 export function sectorState(s, today) {
     if (s?.status === 'revoked') return 'revoked';
     if (s?.status === 'expired' || (s?.valid_until && String(s.valid_until).slice(0, 10) < today)) return 'expired';
     return 'valid';
 }
 
-/** Today in Castilla, as YYYY-MM-DD. */
+/** Today in Iriga, as YYYY-MM-DD. */
 export function manilaToday() {
     return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
 }

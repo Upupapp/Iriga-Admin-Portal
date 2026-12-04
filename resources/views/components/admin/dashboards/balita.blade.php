@@ -1,8 +1,8 @@
 {{-- The Balita dashboard (owner, 18 Nov): GET /admin/dashboard/summary?area=balita.
-     An editor (one who approves: the Information Officer, the Municipal and
-     Super Administrator, a Department Head, the MDRRMO head) sees the posts,
+     An editor (one who approves: the Information Officer, the City and
+     Super Administrator, a Department Head, the CDRRMO head) sees the posts,
      events and banners waiting for review and how Balita reached residents;
-     a writer (MIO Staff and every other officer who writes) sees only their
+     a writer (CIO Staff and every other officer who writes) sees only their
      own work, plus the top posts across Balita, which are public anyway.
      Inside the Dashboard page's dashboardHost and its overview x-data. --}}
 @php($comms = route('admin.communications'))
@@ -56,7 +56,7 @@
                     <x-ui.clay-donut rows="statusRows" total-label="Posts" empty="No posts yet." :keep-colors="true" />
                 </x-ui.card>
 
-                {{-- Editor: the queue, oldest first; the Municipal Administrator's second looks first. --}}
+                {{-- Editor: the queue, oldest first; the City Administrator's second looks first. --}}
                 <x-ui.card class="list-cell flex flex-col" x-show="editor">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Waiting for your review</h3>

@@ -1,7 +1,7 @@
 // Constituents: the resident registry (individuals, families, households),
 // citizen account verification, data quality and merges, profiling coverage,
 // resident imports, data requests, ID scans, the people search, and the
-// public list of Castilla's 49 barangays.
+// public list of Iriga's 49 barangays.
 //
 // One registry is seeded once (rng 4714) and split into collections, so every
 // member points at a real household and family, and every citizen account at
@@ -21,10 +21,10 @@ const DQ_TYPES = ['Duplicate Suspected', 'Orphaned Record', 'Incomplete Profile'
 const PROGRAMS = ['4Ps (Pantawid Pamilyang Pilipino Program)', 'OSCA (Senior Citizen)', 'PWD Assistance', 'Solo Parent Welfare', 'Other Government Assistance'];
 const INCOME = ['Below ₱5,000', '₱5,000–₱9,999', '₱10,000–₱14,999', '₱15,000–₱24,999', '₱25,000–₱49,999'];
 const EDU_ADULT = ['Elementary Graduate', 'High School Level', 'High School Graduate', 'High School Graduate', 'Senior High School Graduate', 'Vocational / Tech-Voc', 'College Level', 'College Graduate'];
-// Castilla's economy: coconut farming, fishing in Sorsogon Bay, prawn and mud-crab culture, the
-// Panlatuan shipbuilding yards, the port and its ferries, small stores and tricycles.
-const OCC_M = ['Fisherfolk', 'Fisherfolk', 'Fisherfolk', 'Coconut Farmer', 'Coconut Farmer', 'Copra Maker', 'Rice Farmer', 'Prawn Pond Caretaker', 'Mud Crab Grower', 'Boat Builder (Shipyard)', 'Tricycle Driver', 'Tricycle Driver', 'Port Worker (Castilla Port)', 'Ferry Crew', 'Abaca Stripper', 'Carpenter', 'Construction Worker', 'Barangay Tanod', 'Government Employee', 'Overseas Filipino Worker', 'Fish Vendor', 'Unemployed'];
-const OCC_F = ['Housekeeper', 'Housekeeper', 'Sari-sari Store Owner', 'Sari-sari Store Owner', 'Fish Vendor', 'Dried Fish Processor', 'Coconut Farmer', 'Mud Crab Grower', 'Public School Teacher', 'Barangay Health Worker', 'Day Care Worker', 'Government Employee', 'Market Vendor', 'Dressmaker', 'Online Seller', 'Unemployed'];
+// Iriga's economy: rice and coconut farming, inland fishponds, abaca, the city's schools,
+// shops and market, and tricycles.
+const OCC_M = ['Rice Farmer', 'Fisherfolk', 'Rice Farmer', 'Coconut Farmer', 'Coconut Farmer', 'Copra Maker', 'Rice Farmer', 'Fishpond Caretaker', 'Tilapia Grower', 'Rice Mill Worker', 'Tricycle Driver', 'Tricycle Driver', 'Jeepney Driver', 'Security Guard', 'Abaca Stripper', 'Carpenter', 'Construction Worker', 'Barangay Tanod', 'Government Employee', 'Overseas Filipino Worker', 'Fish Vendor', 'Unemployed'];
+const OCC_F = ['Housekeeper', 'Housekeeper', 'Sari-sari Store Owner', 'Sari-sari Store Owner', 'Fish Vendor', 'Pili Nut Processor', 'Coconut Farmer', 'Rice Farmer', 'Public School Teacher', 'Barangay Health Worker', 'Day Care Worker', 'Government Employee', 'Market Vendor', 'Dressmaker', 'Online Seller', 'Unemployed'];
 const ID_TYPES = ['PhilSys National ID', "Driver's License (LTO)", 'UMID', 'Postal ID', "Voter's ID", 'Senior Citizen ID'];
 const TAG_FORMS = {
     senior: ['senior', 'senior citizen'],
@@ -36,23 +36,23 @@ const TAG_FORMS = {
 
 /* ------------------------------------------------------------- helpers */
 
-const RBAC = fixtures.castilla_rbac?.accounts || [];
+const RBAC = fixtures.iriga_rbac?.accounts || [];
 const nowIso = () => new Date().toISOString();
 const today = () => dateOnly(nowIso());
 
 function actor() {
     let id = null;
     try {
-        id = localStorage.getItem('castilla_demo_v1:signed_in') || sessionStorage.getItem('castilla_demo_v1:signed_in');
+        id = localStorage.getItem('iriga_demo_v1:signed_in') || sessionStorage.getItem('iriga_demo_v1:signed_in');
     } catch {
         id = null;
     }
     const key = String(id || '').toLowerCase();
-    return RBAC.find((a) => [a.id, a.email, a.name].filter(Boolean).map((v) => String(v).toLowerCase()).includes(key)) || RBAC[0] || { name: 'Records Officer', scope: 'Municipal' };
+    return RBAC.find((a) => [a.id, a.email, a.name].filter(Boolean).map((v) => String(v).toLowerCase()).includes(key)) || RBAC[0] || { name: 'Records Officer', scope: 'City' };
 }
 const inScope = (barangay) => {
     const s = actor().scope;
-    return !s || s === 'Municipal' || barangay === s;
+    return !s || s === 'City' || barangay === s;
 };
 
 function failCode(status, code, message) {
@@ -132,8 +132,8 @@ const paging = (query) => ({ page: query.page, per_page: query.per_page });
 
 /* ---------------------------------------------------- barangay figures */
 
-// 2020 census population per barangay (config/castilla.php barangay_profiles).
-const PROFILES = fixtures.castilla?.barangay_profiles || {};
+// 2020 census population per barangay (config/iriga.php barangay_profiles).
+const PROFILES = fixtures.iriga?.barangay_profiles || {};
 const populationOf = (name) => Number(PROFILES[name]?.population_2020) || 0;
 const householdsOf = (population) => Math.round(population / 4.6);
 
@@ -166,12 +166,12 @@ function world() {
 
     // The barangays of the households without a citizen account: slots shared
     // out in proportion to each barangay's 2020 census population.
-    const holderCount = (fixtures.castilla_citizens?.accounts || []).filter((a) => a.id !== 'CST-RES-2026-2101').length;
+    const holderCount = (fixtures.iriga_citizens?.accounts || []).filter((a) => a.id !== 'IRG-RES-2026-2101').length;
     const pool = populationSlots(Math.max(1, 45 - holderCount), r);
 
     function makePerson(o) {
         const p = {
-            ref: o.ref || `CST-RES-2025-${resNo++}`,
+            ref: o.ref || `IRG-RES-2025-${resNo++}`,
             first_name: o.first_name,
             middle_name: o.middle_name ?? null,
             last_name: o.last_name,
@@ -287,13 +287,13 @@ function world() {
     function newHousehold(n, barangay, surname) {
         const purok = `Purok ${int(r, 1, 7)}`;
         const h = {
-            ref: `HH-CST-${String(n).padStart(4, '0')}`,
+            ref: `HH-IRG-${String(n).padStart(4, '0')}`,
             label: `${surname} Household`,
             status: 'Active',
             verification: verificationPick(),
             barangay,
             sitio: purok,
-            address: `${purok}, Brgy. ${barangay}, Castilla, Sorsogon`,
+            address: `${purok}, Brgy. ${barangay}, Iriga City, Camarines Sur`,
             head_ref: null,
             dwelling_type: weighted(r, [['Single Detached', 6], ['Single Attached', 2], ['Informal Settler', 1], ['Apartment', 1]]),
             housing_tenure: weighted(r, [['Owner', 6], ['Renter', 1], ['Shared', 2]]),
@@ -308,7 +308,7 @@ function world() {
     }
     function newFamily(n, hh, surname, type) {
         const f = {
-            ref: `FAM-CST-${String(n).padStart(4, '0')}`,
+            ref: `FAM-IRG-${String(n).padStart(4, '0')}`,
             label: `${surname} Family`,
             surname,
             family_type: type,
@@ -326,10 +326,10 @@ function world() {
         return f;
     }
 
-    // The residents with citizen accounts in config/castilla_citizens.php head
+    // The residents with citizen accounts in config/iriga_citizens.php head
     // the first households; the one still unmatched (2026-2101) has no record.
-    const fixtureAccounts = fixtures.castilla_citizens?.accounts || [];
-    const holders = fixtureAccounts.filter((a) => a.id !== 'CST-RES-2026-2101');
+    const fixtureAccounts = fixtures.iriga_citizens?.accounts || [];
+    const holders = fixtureAccounts.filter((a) => a.id !== 'IRG-RES-2026-2101');
     let famNo = 1;
 
     for (let h = 0; h < 45; h++) {
@@ -447,7 +447,7 @@ function world() {
         p.tags = tags;
         const issued = dateOnly(daysAgo(int(r, 60, 1500), r));
         if (tags.includes('osca')) {
-            p.sector_ids.push({ sector: 'senior', name: 'Senior Citizen ID', id_number: `OSCA-CST-${oscaNo++}`, category: null, issued_on: issued, application_kind: 'new', valid_until: null, status: 'active' });
+            p.sector_ids.push({ sector: 'senior', name: 'Senior Citizen ID', id_number: `OSCA-IRG-${oscaNo++}`, category: null, issued_on: issued, application_kind: 'new', valid_until: null, status: 'active' });
         }
         if (tags.includes('pwd')) {
             const cat = pick(r, ['Orthopedic Disability', 'Visual Disability', 'Hearing Disability', 'Psychosocial Disability']);
@@ -458,7 +458,7 @@ function world() {
         if (tags.includes('solo_parent')) {
             const until = new Date(issued);
             until.setFullYear(until.getFullYear() + 1);
-            p.sector_ids.push({ sector: 'solo_parent', name: 'Solo Parent ID', id_number: `SP-CST-${soloNo++}`, category: 'Category A', issued_on: issued, application_kind: 'renewal', valid_until: ymd(until), status: 'active' });
+            p.sector_ids.push({ sector: 'solo_parent', name: 'Solo Parent ID', id_number: `SP-IRG-${soloNo++}`, category: 'Category A', issued_on: issued, application_kind: 'renewal', valid_until: ymd(until), status: 'active' });
         }
         if (fam) {
             if (tags.includes('osca') && !fam.programs.includes(PROGRAMS[1])) fam.programs.push(PROGRAMS[1]);
@@ -476,7 +476,7 @@ function world() {
 
     families.forEach((f) => {
         const notes = {
-            'Single Parent': 'Head is the sole provider; referred to the MSWDO for the Solo Parent ID.',
+            'Single Parent': 'Head is the sole provider; referred to the CSWDO for the Solo Parent ID.',
             Extended: 'Three generations under one roof.',
         };
         if (r() < 0.35) f.notes = notes[f.family_type] || 'Profiled during the house-to-house RBI update.';
@@ -548,7 +548,7 @@ function world() {
     });
 
     // The registry record the unmatched account (2026-2101) was recognised as.
-    const unmatched = fixtureAccounts.find((a) => a.id === 'CST-RES-2026-2101');
+    const unmatched = fixtureAccounts.find((a) => a.id === 'IRG-RES-2026-2101');
     let matchRecord = null;
     if (unmatched) {
         matchRecord = makePerson({
@@ -578,7 +578,7 @@ function world() {
 
     /* ---- citizen accounts ---- */
     const accounts = [];
-    const photos = fixtures.castilla_citizen_avatars?.photoByAccountId || {};
+    const photos = fixtures.iriga_citizen_avatars?.photoByAccountId || {};
     const officers = ['Bienvenido Salazar', 'Dexter Villamor', 'Leonora Batac', 'Herminia Cordova'];
 
     function makeAccount(base, o) {
@@ -595,7 +595,7 @@ function world() {
             birthdate: base.birthdate,
             barangay: base.barangay,
             purok: base.purok || null,
-            address: base.address || `${base.purok || 'Purok 1'}, Brgy. ${base.barangay}, Castilla, Sorsogon`,
+            address: base.address || `${base.purok || 'Purok 1'}, Brgy. ${base.barangay}, Iriga City, Camarines Sur`,
             email: base.email,
             mobile: base.mobile,
             email_verified: true,
@@ -651,10 +651,10 @@ function world() {
             a.residency.history.push({ from_status: 'Pending Review', to_status: to, action: to === 'Approved' ? 'approved' : 'rejected', actor_name: pick(r, officers), reason: to === 'Rejected' ? o.remarks : null, at: daysAgo(int(r, 10, 200), r) });
         }
         if (o.status === 'Archived') {
-            a.residency.history.push({ from_status: 'Approved', to_status: 'Archived', action: 'archived', actor_name: officers[1], reason: 'Moved out of Castilla (transferred to Sorsogon City).', at: daysAgo(30, r) });
+            a.residency.history.push({ from_status: 'Approved', to_status: 'Archived', action: 'archived', actor_name: officers[1], reason: 'Moved out of Iriga (transferred to Naga City).', at: daysAgo(30, r) });
         }
-        a.messages.push(message(a, 1, 'Welcome to the Castilla e-Services portal', 'Your account was created. Send a valid ID so the barangay can confirm you are a resident.', 'account', registered));
-        if (o.status === 'Approved' || o.status === 'Archived') a.messages.push(message(a, 2, 'Your account was approved', 'Your residency in Castilla is confirmed. You can now request documents and assistance.', 'account', a.residency.history[0].at));
+        a.messages.push(message(a, 1, 'Welcome to the Iriga e-Services portal', 'Your account was created. Send a valid ID so the barangay can confirm you are a resident.', 'account', registered));
+        if (o.status === 'Approved' || o.status === 'Archived') a.messages.push(message(a, 2, 'Your account was approved', 'Your residency in Iriga is confirmed. You can now request documents and assistance.', 'account', a.residency.history[0].at));
         if (o.status === 'Rejected') a.messages.push(message(a, 2, 'Your account needs changes', o.remarks, 'account', a.residency.history[0].at));
         accounts.push(a);
         return a;
@@ -663,9 +663,9 @@ function world() {
     holders.forEach((h, k) => {
         const res = residents.find((p) => p.ref === h.id);
         const plan = {
-            'CST-RES-2024-1102': { status: 'Pending Review', identity: 'Verified', photoPending: true },
-            'CST-RES-2024-1056': { status: 'Approved', identity: 'Revoked' },
-            'CST-RES-2024-1145': { status: 'Approved', identity: 'Pending', id_status: 'Pending Review' },
+            'IRG-RES-2024-1102': { status: 'Pending Review', identity: 'Verified', photoPending: true },
+            'IRG-RES-2024-1056': { status: 'Approved', identity: 'Revoked' },
+            'IRG-RES-2024-1145': { status: 'Approved', identity: 'Pending', id_status: 'Pending Review' },
         }[h.id] || { status: 'Approved', identity: 'Verified' };
         makeAccount({
             account_no: h.id,
@@ -698,7 +698,7 @@ function world() {
         { status: 'Approved', identity: 'Verified' },
         { status: 'Pending Review', identity: 'Failed' },
         { status: 'Approved', identity: 'Verified' },
-        { status: 'Rejected', identity: 'Verified', remarks: 'The address given is in Pilar, not in Castilla.' },
+        { status: 'Rejected', identity: 'Verified', remarks: 'The address given is in Nabua, not in Iriga.' },
     ];
     const adults = residents.filter((p) => !p.archived && p.household_ref && ageOf(p.dob) >= 19 && p.contact && !holders.some((h) => h.id === p.ref));
     plans.forEach((plan, k) => {
@@ -734,9 +734,9 @@ function world() {
             mobile: String(unmatched.mobile || '').replace(/\s+/g, ''),
         }, { status: 'Pending Review', identity: 'Verified', photoPending: true, id_type: unmatched.verifiedIds?.[0]?.type, completeness: unmatched.profileCompleteness, registry_match: 'pending', match: { record_ref: matchRecord.ref, source: 'id_document', reasons: ['name', 'birth_date', 'barangay'] } });
     }
-    [['Princess', 'Lomibao', 'Female', 23, 'Milagrosa'], ['Kevin', 'Dasco', 'Male', 31, 'San Rafael']].forEach(([first, last, sex, age, barangay], k) => {
+    [['Princess', 'Lomibao', 'Female', 23, 'San Ramon'], ['Kevin', 'Dasco', 'Male', 31, 'San Rafael']].forEach(([first, last, sex, age, barangay], k) => {
         makeAccount({
-            account_no: `CST-RES-2026-${2102 + k}`,
+            account_no: `IRG-RES-2026-${2102 + k}`,
             first_name: first,
             middle_name: pick(r, SURNAMES),
             last_name: last,
@@ -821,8 +821,8 @@ function world() {
     /* ---- imports ---- */
     const importedCount = residents.filter((p) => p.imported_from === 'IMP-2025-0001').length;
     const imports = [
-        { ref: 'IMP-2025-0001', filename: `RBI_Masterlist_Brgy_${String(importedBarangay || 'La Union').replace(/\W+/g, '_')}_2025.xlsx`, format: 'xlsx', status: 'Completed', created: importedCount, filled: 4, skipped: 3, failed: 1, households_created: 2, created_by: 'Bienvenido Salazar', created_at: daysAgo(95, r), scope: null, on_match: 'skip', verification: 'Unverified', undone_by: null, undo_reason: null, undo_summary: null, occupations: {} },
-        { ref: 'IMP-2025-0002', filename: 'Bagalayag_Purok_4_household_list.csv', format: 'csv', status: 'Undone', created: 12, filled: 0, skipped: 0, failed: 0, households_created: 3, created_by: 'Victoria C. Salceda', created_at: daysAgo(70, r), scope: 'Bagalayag', on_match: 'skip', verification: 'Unverified', undone_by: 'Bienvenido Salazar', undo_reason: 'Wrong file: this was the 2019 list, not the current one.', undo_summary: { removed: 12, kept: 0 }, occupations: {} },
+        { ref: 'IMP-2025-0001', filename: `RBI_Masterlist_Brgy_${String(importedBarangay || 'San Andres').replace(/\W+/g, '_')}_2025.xlsx`, format: 'xlsx', status: 'Completed', created: importedCount, filled: 4, skipped: 3, failed: 1, households_created: 2, created_by: 'Bienvenido Salazar', created_at: daysAgo(95, r), scope: null, on_match: 'skip', verification: 'Unverified', undone_by: null, undo_reason: null, undo_summary: null, occupations: {} },
+        { ref: 'IMP-2025-0002', filename: 'Cristo_Rey_Purok_4_household_list.csv', format: 'csv', status: 'Undone', created: 12, filled: 0, skipped: 0, failed: 0, households_created: 3, created_by: 'Victoria C. Salceda', created_at: daysAgo(70, r), scope: 'Cristo Rey', on_match: 'skip', verification: 'Unverified', undone_by: 'Bienvenido Salazar', undo_reason: 'Wrong file: this was the 2019 list, not the current one.', undo_summary: { removed: 12, kept: 0 }, occupations: {} },
     ];
 
     /* ---- data requests ---- */
@@ -831,7 +831,7 @@ function world() {
     const drKinds = [
         ['name_change', 'Submitted', { reason: 'marriage' }],
         ['correction', 'Submitted', { detail: 'My birth date is wrong on my record. It should be the 14th, not the 4th.' }],
-        ['access', 'Under Review', { detail: 'I would like to see what personal information the municipality keeps about me.' }],
+        ['access', 'Under Review', { detail: 'I would like to see what personal information the city keeps about me.' }],
         ['name_change', 'Under Review', { reason: 'clerical' }],
         ['portability', 'Completed', { detail: 'Please send me a copy of my record for my scholarship application.' }],
         ['correction', 'Completed', { detail: 'My purok should be Purok 5. We moved last year.' }],
@@ -1187,7 +1187,7 @@ function writeResident(p, body, creating) {
         let value = clean(body[field]);
         if (field === 'verification' && value && !LADDER.includes(value)) invalid({ verification: ['Choose one of: ' + LADDER.join(', ') + '.'] });
         if (field === 'status' && value && !ACTIVITY.includes(value)) invalid({ status: ['Choose Active or Under Review.'] });
-        if (field === 'barangay' && value && !BARANGAYS.includes(value)) invalid({ barangay: ['Choose a barangay of Castilla.'] });
+        if (field === 'barangay' && value && !BARANGAYS.includes(value)) invalid({ barangay: ['Choose a barangay of Iriga.'] });
         if (field === 'verification' && !value) value = 'Unverified';
         if (field === 'status' && !value) value = 'Active';
         set(field, value);
@@ -1245,7 +1245,7 @@ on('put', '/admin/residents/:ref', ({ params, body }) => {
 
 function nextResidentRef() {
     const numbers = [...residentsAll().map((p) => p.ref), ...accountsAll().map((a) => a.account_no)].map((ref) => Number(String(ref).split('-').pop()) || 0);
-    return `CST-RES-${new Date().getFullYear()}-${Math.max(2200, ...numbers) + 1}`;
+    return `IRG-RES-${new Date().getFullYear()}-${Math.max(2200, ...numbers) + 1}`;
 }
 
 on('post', '/admin/residents/:ref/lifecycle', ({ params, body }) => {
@@ -1335,7 +1335,7 @@ function officeRecordsFor(p) {
         name_in_file: `${p.last_name.toUpperCase()}, ${p.first_name.toUpperCase()}`,
         strength: r() < 0.5 ? 'strong' : 'possible',
         reasons: r() < 0.5 ? ['name', 'barangay', 'birth_date'] : ['name', 'barangay'],
-        source: 'MSWDO payout list 2025',
+        source: 'CSWDO payout list 2025',
     }];
 }
 
@@ -1449,7 +1449,7 @@ on('post', '/admin/households', ({ body }) => {
     if (blank(body.barangay) || !BARANGAYS.includes(body.barangay)) invalid({ barangay: ['Choose the barangay.'] });
     if (!inScope(body.barangay)) fail(403, 'You may only record constituents for your own barangay.');
     const list = householdsAll();
-    const ref = nextCode(list, 'HH-CST-');
+    const ref = nextCode(list, 'HH-IRG-');
     const head = headFromBody(body, body.barangay, ref);
     const h = {
         ref,
@@ -1458,7 +1458,7 @@ on('post', '/admin/households', ({ body }) => {
         verification: 'Unverified',
         barangay: body.barangay,
         sitio: clean(body.sitio),
-        address: clean(body.address) || `${clean(body.sitio) || 'Purok 1'}, Brgy. ${body.barangay}, Castilla, Sorsogon`,
+        address: clean(body.address) || `${clean(body.sitio) || 'Purok 1'}, Brgy. ${body.barangay}, Iriga City, Camarines Sur`,
         head_ref: head ? head.ref : null,
         dwelling_type: clean(body.dwelling_type),
         housing_tenure: clean(body.housing_tenure),
@@ -1534,7 +1534,7 @@ on('post', '/admin/families', ({ body }) => {
     if (!inScope(body.barangay)) fail(403, 'You may only record constituents for your own barangay.');
     if (body.household_ref && !findHousehold(body.household_ref)) invalid({ household_ref: ['That household is not on file.'] });
     const list = familiesAll();
-    const ref = nextCode(list, 'FAM-CST-');
+    const ref = nextCode(list, 'FAM-IRG-');
     const head = headFromBody(body, body.barangay, ref);
     const surname = String(body.surname).trim();
     const f = {
@@ -1657,7 +1657,7 @@ on('post', '/admin/citizens/:accountNo/verify', ({ params }) => {
         a.match = { ...a.match, decided_by: actor().name, decided_at: nowIso() };
         a.resident_ref = a.match.record_ref;
     }
-    notify(a, 'Your account was approved', 'Your residency in Castilla is confirmed. You can now request documents and assistance.');
+    notify(a, 'Your account was approved', 'Your residency in Iriga is confirmed. You can now request documents and assistance.');
     saveAccounts();
     return one(accountDetail(a));
 });
@@ -1921,7 +1921,7 @@ on('get', '/admin/data-quality', ({ query }) => {
     if (query.barangay) rows = rows.filter((i) => i.barangay === query.barangay);
     return page(rows, paging(query));
 });
-on('get', '/admin/data-quality/assignees', () => ({ data: ASSIGNEES.filter((a) => inScope(a.scope === 'Municipal' ? actor().scope : a.scope)).map(({ id, name, employee_id }) => ({ id, name, employee_id })) }));
+on('get', '/admin/data-quality/assignees', () => ({ data: ASSIGNEES.filter((a) => inScope(a.scope === 'City' ? actor().scope : a.scope)).map(({ id, name, employee_id }) => ({ id, name, employee_id })) }));
 
 on('post', '/admin/data-quality/detect', () => {
     const issues = issuesAll();
@@ -2096,7 +2096,7 @@ function coverageRows() {
 
 on('get', '/admin/coverage', () => {
     const rows = coverageRows().filter((b) => inScope(b.name));
-    const municipal = actor().scope && actor().scope !== 'Municipal' ? null : (() => {
+    const municipal = actor().scope && actor().scope !== 'City' ? null : (() => {
         const all = coverageRows();
         const residents = all.reduce((n, b) => n + b.residents, 0);
         const profiled = all.reduce((n, b) => n + b.profiled, 0);
@@ -2132,7 +2132,7 @@ function checkRow(row) {
     if (blank(row.first_name)) errors.push({ field: 'first_name', message: 'The first name is missing.' });
     if (blank(row.last_name)) errors.push({ field: 'last_name', message: 'The last name is missing.' });
     if (blank(row.barangay)) errors.push({ field: 'barangay', message: 'The barangay is missing.' });
-    else if (!BARANGAYS.includes(row.barangay)) errors.push({ field: 'barangay', message: `"${row.barangay}" is not a barangay of Castilla.` });
+    else if (!BARANGAYS.includes(row.barangay)) errors.push({ field: 'barangay', message: `"${row.barangay}" is not a barangay of Iriga.` });
     else if (!inScope(row.barangay)) errors.push({ field: 'barangay', message: 'You may only import residents of your own barangay.' });
     if (row.dob && Number.isNaN(new Date(row.dob).getTime())) errors.push({ field: 'dob', message: 'The birth date is not a date.' });
     if (row.sex && !['Male', 'Female'].includes(row.sex)) errors.push({ field: 'sex', message: 'Sex should be Male or Female.' });
@@ -2158,7 +2158,7 @@ on('post', '/admin/resident-imports', ({ body }) => {
     const list = importsAll();
     const year = new Date().getFullYear();
     const n = list.filter((i) => i.ref.startsWith(`IMP-${year}-`)).length + 1;
-    const scope = actor().scope && actor().scope !== 'Municipal' ? actor().scope : null;
+    const scope = actor().scope && actor().scope !== 'City' ? actor().scope : null;
     const imp = {
         ref: `IMP-${year}-${String(n).padStart(4, '0')}`,
         filename: String(body.filename).slice(0, 255),
@@ -2231,7 +2231,7 @@ on('post', '/admin/resident-imports/:ref/rows', ({ params, body }) => {
             let hhRef = imp.households[hk];
             if (!hhRef) {
                 const list = householdsAll();
-                hhRef = nextCode(list, 'HH-CST-');
+                hhRef = nextCode(list, 'HH-IRG-');
                 list.push({ ref: hhRef, label: `${p.last_name} Household`, status: 'Active', verification: imp.verification, barangay: row.barangay, sitio: p.sitio, address: clean(row.address), head_ref: null, dwelling_type: null, housing_tenure: null, electricity: null, water: null, toilet: null, flood_risk: null, created_at: nowIso() });
                 imp.households[hk] = hhRef;
                 imp.created_households.push(hhRef);
@@ -2400,7 +2400,7 @@ on('get', '/admin/id-scan', ({ query }) => {
 /* ------------------------------------------------------------ barangays */
 
 on('get', '/barangays', () => {
-    const docs = fixtures.castilla_barangay_documents || {};
+    const docs = fixtures.iriga_barangay_documents || {};
     const byLabel = new Map(Object.entries(docs).map(([key, b]) => [b.label, { key, ...b }]));
     const data = BARANGAYS.map((name) => {
         const r = rng(seedOf('brgy:' + name));
@@ -2408,7 +2408,7 @@ on('get', '/barangays', () => {
         const key = d?.key || slug(name);
         const captain = d?.officials?.punong_barangay || `Hon. ${pick(r, [...FIRST_NAMES_M, ...FIRST_NAMES_F])} ${String.fromCharCode(65 + int(r, 0, 25))}. ${pick(r, SURNAMES)}`;
         const secretary = d?.officials?.barangay_secretary || RBAC.find((a) => a.roleKey === 'barangay_secretary' && a.scope === name)?.name || `${pick(r, FIRST_NAMES_F)} ${String.fromCharCode(65 + int(r, 0, 25))}. ${pick(r, SURNAMES)}`;
-        const seal = 'images/castilla/castilla-seal-128.png';
+        const seal = 'images/iriga/iriga-seal-128.png';
         return {
             name,
             punong_barangay: captain,

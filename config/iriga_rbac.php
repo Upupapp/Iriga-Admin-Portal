@@ -1,16 +1,16 @@
 <?php
 
-// Static reference data describing the Castilla LGU role-based access
+// Static reference data describing the Iriga LGU role-based access
 // control model: modules → submodules → permission types, the 8 default
 // system roles, and 11 sample personnel accounts used to demo "log in as
 // this role" across the Administrative Portal. Not a model/business logic —
-// same category as config/castilla.php: shared display data consumed by
+// same category as config/iriga.php: shared display data consumed by
 // Blade views and embedded as JSON for the frontend session simulation.
 
 // ---------------------------------------------------------------
 // Module → Submodule structure. Mirrors the real Dokyu / Tulong
 // catalogues used elsewhere in the app so the RBAC model reflects
-// actual Castilla LGU workflows rather than generic placeholders.
+// actual Iriga LGU workflows rather than generic placeholders.
 // ---------------------------------------------------------------
 $permissionModules = [
     [
@@ -32,7 +32,7 @@ $permissionModules = [
             ['key' => 'dokyu_business_renewal', 'name' => 'Business Permit Renewal', 'perms' => ['view', 'create', 'edit', 'review', 'approve', 'reject', 'assign', 'release', 'archive']],
             ['key' => 'dokyu_rpt', 'name' => 'Real Property Tax Clearance', 'perms' => ['view', 'create', 'edit', 'review', 'approve', 'reject', 'assign', 'release']],
             ['key' => 'dokyu_senior_id', 'name' => 'Senior Citizen ID', 'perms' => ['view', 'create', 'edit', 'review', 'approve', 'reject', 'assign', 'release']],
-            // Additional municipal documents (see config/castilla_municipal_documents.php).
+            // Additional municipal documents (see config/iriga_municipal_documents.php).
             // Keys match the citizen-facing document 'key' exactly so both sides stay in sync.
             ['key' => 'mcro_marriage', 'name' => 'Certificate of Marriage (Certified Copy / Registration)', 'perms' => ['view', 'create', 'edit', 'review', 'approve', 'reject', 'assign', 'release', 'archive']],
             ['key' => 'mcro_marriage_license', 'name' => 'Application for Marriage License', 'perms' => ['view', 'create', 'edit', 'review', 'approve', 'reject', 'assign', 'release', 'archive']],
@@ -42,7 +42,7 @@ $permissionModules = [
             ['key' => 'municipal_pet_registration', 'name' => 'Pet Registration', 'perms' => ['view', 'create', 'edit', 'review', 'approve', 'reject', 'assign', 'release', 'archive']],
             ['key' => 'msw_pwd_id', 'name' => 'PWD ID (Person with Disability Registration)', 'perms' => ['view', 'create', 'edit', 'review', 'approve', 'reject', 'assign', 'release']],
             ['key' => 'osca_senior_citizen', 'name' => 'Senior Citizen ID (OSCA Membership)', 'perms' => ['view', 'create', 'edit', 'review', 'approve', 'reject', 'assign', 'release']],
-            // Barangay-issued documents (see config/castilla_barangay_documents.php).
+            // Barangay-issued documents (see config/iriga_barangay_documents.php).
             // Keys match the citizen-facing document 'key' exactly so both sides stay in sync.
             // No 'assign' — a Barangay Secretary handles their own barangay's queue directly.
             ['key' => 'brgy_cert_death_registration', 'name' => 'Barangay Certification (Registration of Death)', 'perms' => ['view', 'create', 'edit', 'review', 'approve', 'reject', 'release', 'archive']],
@@ -184,7 +184,7 @@ $permissionModules = [
         'key' => 'settings', 'name' => 'System Settings', 'icon' => 'settings',
         'submodules' => [
             ['key' => 'set_general', 'name' => 'General Settings', 'perms' => ['view', 'edit']],
-            ['key' => 'set_branding', 'name' => 'Municipality Branding', 'perms' => ['view', 'edit']],
+            ['key' => 'set_branding', 'name' => 'City Branding', 'perms' => ['view', 'edit']],
             ['key' => 'set_site_content', 'name' => 'Site Content (Privacy, Terms, Support)', 'perms' => ['view', 'edit']],
             ['key' => 'set_service_catalog', 'name' => 'Service Catalog (Dokyu/Tulong Fees & Requirements)', 'perms' => ['view', 'edit']],
             // System status, integrations and backups (scope round 2026-10-15):
@@ -261,9 +261,9 @@ $roles = [
         'permissions' => $superAdminPermissions,
     ],
     [
-        'key' => 'municipal_admin', 'name' => 'Municipal Administrator', 'icon' => 'shield-check',
+        'key' => 'municipal_admin', 'name' => 'City Administrator', 'icon' => 'shield-check',
         'color' => 'text-brand-700 bg-brand-50', 'users' => 2, 'editable' => true,
-        'desc' => 'Full operational control across Dokyu, Tulong, Constituents, Payments, and Communications, plus personnel and role management for the municipality. For the Office of the Mayor, leads the Municipal Information Officer: reviews what the Information Office sends for a second look, and can do everything it does.',
+        'desc' => 'Full operational control across Dokyu, Tulong, Constituents, Payments, and Communications, plus personnel and role management for the city. For the Office of the Mayor, leads the City Information Officer: reviews what the Information Office sends for a second look, and can do everything it does.',
         'permissions' => $buildPermissions([
             'dokyu' => 'full', 'tulong' => 'full', 'constituents' => 'full', 'payments' => 'full',
             'communications' => 'full', 'reports' => 'view_export', 'user_management' => 'full', 'settings' => 'full',
@@ -273,7 +273,7 @@ $roles = [
     [
         'key' => 'department_head', 'name' => 'Department Head', 'icon' => 'briefcase',
         'color' => 'text-purple-700 bg-purple-50', 'users' => 6, 'editable' => true,
-        'desc' => 'Reviews, approves, and releases requests handled by their assigned department (e.g. MSWDO, Treasurer\'s Office, Civil Registrar). Approves and publishes Balita posts, and moderates their comments.',
+        'desc' => 'Reviews, approves, and releases requests handled by their assigned department (e.g. CSWDO, Treasurer\'s Office, Civil Registrar). Approves and publishes Balita posts, and moderates their comments.',
         'permissions' => $buildPermissions([
             'dokyu' => 'approve', 'tulong' => 'approve', 'constituents' => 'view', 'payments' => 'approve', 'reports' => 'view_export',
         ]),
@@ -294,7 +294,7 @@ $roles = [
     [
         'key' => 'front_desk', 'name' => 'Front Desk Officer', 'icon' => 'concierge-bell',
         'color' => 'text-orange-700 bg-orange-50', 'users' => 8, 'editable' => true,
-        'desc' => 'First point of contact at the municipal hall — intakes new document and assistance requests and assists walk-in constituents. Writes Balita posts and sends them for review.',
+        'desc' => 'First point of contact at the city hall — intakes new document and assistance requests and assists walk-in constituents. Writes Balita posts and sends them for review.',
         'permissions' => array_merge(
             $buildPermissions([
                 'dokyu' => 'process', 'tulong' => 'process', 'constituents' => 'process', 'payments' => 'view', 'papeles' => 'view',
@@ -311,34 +311,34 @@ $roles = [
         ]),
     ],
     [
-        'key' => 'info_officer', 'name' => 'Municipal Information Officer', 'icon' => 'megaphone',
+        'key' => 'info_officer', 'name' => 'City Information Officer', 'icon' => 'megaphone',
         'color' => 'text-rose-700 bg-rose-50', 'users' => 2, 'editable' => true,
-        'desc' => 'Heads the Municipal Information Office: writes, reviews and publishes Balita, banners, occasions and events for the whole municipality, and reviews what its staff and the other offices write. Led by the Municipal Administrator, for the Office of the Mayor.',
+        'desc' => 'Heads the City Information Office: writes, reviews and publishes Balita, banners, occasions and events for the whole municipality, and reviews what its staff and the other offices write. Led by the City Administrator, for the Office of the Mayor.',
         'permissions' => $buildPermissions([
             'communications' => 'full', 'reports' => 'view',
         ]),
     ],
-    // The Municipal Information Office as a department (user, 2026-11-02):
-    // its head is the Municipal Information Officer above, its staff write
+    // The City Information Office as a department (user, 2026-11-02):
+    // its head is the City Information Officer above, its staff write
     // and send for review. Held to their own office, like a department's.
     [
-        'key' => 'mio_staff', 'name' => 'MIO Staff', 'icon' => 'pen-line',
+        'key' => 'mio_staff', 'name' => 'CIO Staff', 'icon' => 'pen-line',
         'color' => 'text-rose-700 bg-rose-50', 'users' => 3, 'editable' => true,
-        'desc' => 'Municipal Information Office staff: write Balita posts, banners, occasions and events and send them for review. The Municipal Information Officer, the office head, approves, publishes, archives and deletes them.',
+        'desc' => 'City Information Office staff: write Balita posts, banners, occasions and events and send them for review. The City Information Officer, the office head, approves, publishes, archives and deletes them.',
         'permissions' => [
             'comm_news' => ['view', 'create', 'edit', 'review'],
             'comm_banners' => ['view', 'create', 'edit', 'review'],
             'comm_events' => ['view', 'create', 'edit', 'review'],
         ],
     ],
-    // The MDRRMO's two roles (owner, 2026-11-05): in the contract now, with the
+    // The CDRRMO's two roles (owner, 2026-11-05): in the contract now, with the
     // grants they held on staging, where they were first made by hand. Held to
     // their own office, like a department's. Hand-authored, so none of the
     // loops below changes them.
     [
-        'key' => 'mdrrmo_head', 'name' => 'MDRRMO Head', 'icon' => 'shield-alert',
+        'key' => 'mdrrmo_head', 'name' => 'CDRRMO Head', 'icon' => 'shield-alert',
         'color' => 'text-amber-700 bg-amber-50', 'users' => 1, 'editable' => true,
-        'desc' => 'Heads the Municipal Disaster Risk Reduction and Management Office: runs Sakuna (incidents, evacuation, relief, resources, damage, public alerts and missing persons) and assigns its staff. Approves and publishes the MDRRMO\'s own Balita posts and posts about missing persons, and answers the office\'s feedback.',
+        'desc' => 'Heads the City Disaster Risk Reduction and Management Office: runs Sakuna (incidents, evacuation, relief, resources, damage, public alerts and missing persons) and assigns its staff. Approves and publishes the CDRRMO\'s own Balita posts and posts about missing persons, and answers the office\'s feedback.',
         'permissions' => [
             'comm_feedback' => ['view', 'assign', 'edit'],
             'comm_news' => ['view', 'create', 'edit', 'delete', 'review', 'approve', 'reject', 'archive'],
@@ -361,9 +361,9 @@ $roles = [
         ],
     ],
     [
-        'key' => 'mdrrmo_staff', 'name' => 'MDRRMO Staff', 'icon' => 'life-buoy',
+        'key' => 'mdrrmo_staff', 'name' => 'CDRRMO Staff', 'icon' => 'life-buoy',
         'color' => 'text-amber-700 bg-amber-50', 'users' => 4, 'editable' => true,
-        'desc' => 'Municipal Disaster Risk Reduction and Management Office staff: record incidents, evacuees, relief, resources, damage and missing persons in Sakuna, and draft public alerts. Write Balita posts and send them for review; the MDRRMO Head approves and publishes them.',
+        'desc' => 'City Disaster Risk Reduction and Management Office staff: record incidents, evacuees, relief, resources, damage and missing persons in Sakuna, and draft public alerts. Write Balita posts and send them for review; the CDRRMO Head approves and publishes them.',
         'permissions' => [
             'comm_news' => ['view', 'create', 'edit', 'review'],
             'const_barangay' => ['view'],
@@ -387,7 +387,7 @@ $roles = [
     [
         'key' => 'barangay_secretary', 'name' => 'Barangay Secretary', 'icon' => 'map-pinned',
         'color' => 'text-teal-700 bg-teal-50', 'users' => 20, 'editable' => true,
-        'desc' => 'Processes and releases their barangay\'s own certifications and clearances (residency, indigency, business clearance, etc.), manages their barangay\'s directory profile, and views resident records for their barangay. Writes Balita posts for their barangay and sends them for review. Always Barangay-scoped, never Municipal-wide.',
+        'desc' => 'Processes and releases their barangay\'s own certifications and clearances (residency, indigency, business clearance, etc.), manages their barangay\'s directory profile, and views resident records for their barangay. Writes Balita posts for their barangay and sends them for review. Always Barangay-scoped, never City-wide.',
         'permissions' => array_merge(
             $buildPermissions(['constituents' => 'view']),
             [
@@ -429,7 +429,7 @@ $roles = [
 // doesn't map onto the view/create/edit/approve preset shape. Merged into
 // each role's 'permissions' by role name below. Super Administrator gets
 // full access automatically (its permissions cover every submodule of
-// every module in $permissionModules); Municipal Administrator gets full
+// every module in $permissionModules); City Administrator gets full
 // access via the 'sakuna' => 'full' preset above.
 // ---------------------------------------------------------------
 $sakunaGrantsByRoleName = [
@@ -467,7 +467,7 @@ $sakunaGrantsByRoleName = [
         'sakuna_damage' => ['view', 'export'],
         'sakuna_reports' => ['view', 'export', 'print'],
     ],
-    'Municipal Information Officer' => [
+    'City Information Officer' => [
         'sakuna_command' => ['view'],
         'sakuna_incidents' => ['view'],
         'sakuna_centers' => ['view'],
@@ -518,7 +518,7 @@ unset($role);
 // sends it for review; the server lets them change only their own posts,
 // and a Barangay Secretary's go to their barangay. A Department Head also
 // approves and publishes, sends back, archives and moderates the comments.
-// The Information Officer, the Municipal Administrator and the Super
+// The Information Officer, the City Administrator and the Super
 // Administrator keep everything, events and banners too.
 //
 // Residents do not post (owner, 2026-10-20: they "can only see and browse"
@@ -558,11 +558,11 @@ foreach ($roles as &$role) {
 unset($role);
 
 // ---------------------------------------------------------------
-// Missing Persons (owner, 2026-10-30): only the MDRRMO's roles (above) and
+// Missing Persons (owner, 2026-10-30): only the CDRRMO's roles (above) and
 // the Super Administrator create and update cases. Who reads them (owner,
-// 2026-11-05): those three, the Municipal Administrator (whose
+// 2026-11-05): those three, the City Administrator (whose
 // 'sakuna' => 'full' preset would give it everything; it keeps view only)
-// and the Municipal Information Officer. Department Head, Department Staff
+// and the City Information Officer. Department Head, Department Staff
 // and Front Desk no longer see the cases or the Command Center widget.
 // ---------------------------------------------------------------
 $missingPersonsViewers = ['municipal_admin', 'info_officer'];
@@ -574,48 +574,48 @@ foreach ($roles as &$role) {
 unset($role);
 
 // ---------------------------------------------------------------
-// Sample personnel accounts — one (or more, to contrast Municipal vs.
+// Sample personnel accounts — one (or more, to contrast City vs.
 // Barangay scope) per role, used to demo "log in as this role" on the
 // LGU Personnel Login screen. Employee IDs are prefixed per role
 // (SA/MA/DH/DS/FD/RO/IO) so the role is recognizable from the ID alone.
 // ---------------------------------------------------------------
 $accounts = [
-    ['id' => 'SA-001', 'name' => 'Ricardo Villanueva', 'roleKey' => 'super_admin', 'dept' => 'Office of the Municipal Mayor', 'scope' => 'Municipal', 'status' => 'Approved'],
-    ['id' => 'MA-001', 'name' => 'Juan Dela Cruz', 'roleKey' => 'municipal_admin', 'dept' => 'Office of the Municipal Mayor', 'scope' => 'Municipal', 'status' => 'Approved'],
-    ['id' => 'DH-001', 'name' => 'Corazon Villareal', 'roleKey' => 'department_head', 'dept' => 'Municipal Social Welfare & Development Office', 'scope' => 'Municipal', 'status' => 'Approved'],
-    ['id' => 'DH-002', 'name' => 'Marivic Ong', 'roleKey' => 'department_head', 'dept' => 'Office of the Municipal Civil Registrar', 'scope' => 'Municipal', 'status' => 'Approved'],
-    ['id' => 'DH-003', 'name' => 'Leilani Domingo', 'roleKey' => 'department_head', 'dept' => 'Municipal Health Office', 'scope' => 'Municipal', 'status' => 'Approved'],
-    ['id' => 'DS-001', 'name' => 'Ferdinand Cortez', 'roleKey' => 'department_staff', 'dept' => "Municipal Treasurer's Office", 'scope' => 'Municipal', 'status' => 'Archived'],
-    ['id' => 'DS-002', 'name' => 'Michelle Anne Bordado', 'roleKey' => 'department_staff', 'dept' => 'Municipal Social Welfare & Development Office', 'scope' => 'Municipal', 'status' => 'Approved'],
-    ['id' => 'FD-001', 'name' => 'Angeline Mercado', 'roleKey' => 'front_desk', 'dept' => 'Office of the Municipal Mayor', 'scope' => 'Municipal', 'status' => 'Pending Review'],
-    ['id' => 'FD-002', 'name' => 'Rowena Aguilar', 'roleKey' => 'front_desk', 'dept' => 'Barangay Poblacion', 'scope' => 'Poblacion', 'status' => 'Approved'],
-    ['id' => 'FD-003', 'name' => 'Michael Cabuslay', 'roleKey' => 'front_desk', 'dept' => 'Office of the Municipal Civil Registrar', 'scope' => 'Municipal', 'status' => 'Approved'],
-    ['id' => 'RO-001', 'name' => 'Bienvenido Salazar', 'roleKey' => 'records_officer', 'dept' => "Municipal Treasurer's Office", 'scope' => 'Municipal', 'status' => 'Approved'],
+    ['id' => 'SA-001', 'name' => 'Ricardo Villanueva', 'roleKey' => 'super_admin', 'dept' => 'Office of the City Mayor', 'scope' => 'City', 'status' => 'Approved'],
+    ['id' => 'MA-001', 'name' => 'Juan Dela Cruz', 'roleKey' => 'municipal_admin', 'dept' => 'Office of the City Mayor', 'scope' => 'City', 'status' => 'Approved'],
+    ['id' => 'DH-001', 'name' => 'Corazon Villareal', 'roleKey' => 'department_head', 'dept' => 'City Social Welfare & Development Office', 'scope' => 'City', 'status' => 'Approved'],
+    ['id' => 'DH-002', 'name' => 'Marivic Ong', 'roleKey' => 'department_head', 'dept' => 'Office of the City Civil Registrar', 'scope' => 'City', 'status' => 'Approved'],
+    ['id' => 'DH-003', 'name' => 'Leilani Domingo', 'roleKey' => 'department_head', 'dept' => 'City Health Office', 'scope' => 'City', 'status' => 'Approved'],
+    ['id' => 'DS-001', 'name' => 'Ferdinand Cortez', 'roleKey' => 'department_staff', 'dept' => "City Treasurer's Office", 'scope' => 'City', 'status' => 'Archived'],
+    ['id' => 'DS-002', 'name' => 'Michelle Anne Bordado', 'roleKey' => 'department_staff', 'dept' => 'City Social Welfare & Development Office', 'scope' => 'City', 'status' => 'Approved'],
+    ['id' => 'FD-001', 'name' => 'Angeline Mercado', 'roleKey' => 'front_desk', 'dept' => 'Office of the City Mayor', 'scope' => 'City', 'status' => 'Pending Review'],
+    ['id' => 'FD-002', 'name' => 'Rowena Aguilar', 'roleKey' => 'front_desk', 'dept' => 'Barangay San Francisco', 'scope' => 'San Francisco', 'status' => 'Approved'],
+    ['id' => 'FD-003', 'name' => 'Michael Cabuslay', 'roleKey' => 'front_desk', 'dept' => 'Office of the City Civil Registrar', 'scope' => 'City', 'status' => 'Approved'],
+    ['id' => 'RO-001', 'name' => 'Bienvenido Salazar', 'roleKey' => 'records_officer', 'dept' => "City Treasurer's Office", 'scope' => 'City', 'status' => 'Approved'],
     ['id' => 'RO-002', 'name' => 'Dexter Villamor', 'roleKey' => 'records_officer', 'dept' => 'Barangay San Rafael', 'scope' => 'San Rafael', 'status' => 'Approved'],
-    ['id' => 'IO-001', 'name' => 'Paolo Reyes', 'roleKey' => 'info_officer', 'dept' => 'ICT Office', 'scope' => 'Municipal', 'status' => 'Approved'],
-    ['id' => 'BS-001', 'name' => 'Leonora Batac', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Poblacion', 'scope' => 'Poblacion', 'status' => 'Approved'],
+    ['id' => 'IO-001', 'name' => 'Paolo Reyes', 'roleKey' => 'info_officer', 'dept' => 'ICT Office', 'scope' => 'City', 'status' => 'Approved'],
+    ['id' => 'BS-001', 'name' => 'Leonora Batac', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Francisco', 'scope' => 'San Francisco', 'status' => 'Approved'],
     ['id' => 'BS-002', 'name' => 'Herminia Cordova', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Rafael', 'scope' => 'San Rafael', 'status' => 'Approved'],
-    // Cogon is the first barangay fully onboarded (real document templates,
-    // officials, and seal). Names below match config/castilla_barangay_documents.php's
+    // Santo Domingo is the first barangay fully onboarded (real document templates,
+    // officials, and seal). Names below match config/iriga_barangay_documents.php's
     // 'barangay_secretary' entry per barangay — keep the two in sync.
-    ['id' => 'BS-003', 'name' => 'Maricel A. Gamba', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Cogon', 'scope' => 'Cogon', 'status' => 'Approved'],
-    ['id' => 'BS-004', 'name' => 'Rosalinda T. Bagsic', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Amomonting', 'scope' => 'Amomonting', 'status' => 'Approved'],
-    ['id' => 'BS-005', 'name' => 'Milagros D. Fernandez', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Bagalayag', 'scope' => 'Bagalayag', 'status' => 'Approved'],
-    ['id' => 'BS-006', 'name' => 'Corazon B. Ilagan', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Bonga', 'scope' => 'Bonga', 'status' => 'Approved'],
-    ['id' => 'BS-007', 'name' => 'Teresita M. Ronquillo', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Buenavista', 'scope' => 'Buenavista', 'status' => 'Approved'],
-    ['id' => 'BS-008', 'name' => 'Susana R. Palma', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Burabod', 'scope' => 'Burabod', 'status' => 'Approved'],
-    ['id' => 'BS-009', 'name' => 'Anabelle F. Torion', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Caburacan', 'scope' => 'Caburacan', 'status' => 'Approved'],
-    ['id' => 'BS-010', 'name' => 'Marilou G. Sarona', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Dinapa', 'scope' => 'Dinapa', 'status' => 'Approved'],
-    ['id' => 'BS-011', 'name' => 'Josefina L. Roxas', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay La Union', 'scope' => 'La Union', 'status' => 'Approved'],
-    ['id' => 'BS-012', 'name' => 'Erlinda C. Nacario', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Libtong', 'scope' => 'Libtong', 'status' => 'Approved'],
-    ['id' => 'BS-013', 'name' => 'Perla S. Villaruel', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Loreto', 'scope' => 'Loreto', 'status' => 'Approved'],
-    ['id' => 'BS-014', 'name' => 'Gloria T. Manlangit', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Macalaya', 'scope' => 'Macalaya', 'status' => 'Approved'],
-    ['id' => 'BS-015', 'name' => 'Lourdes M. Abrenica', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Mayon', 'scope' => 'Mayon', 'status' => 'Approved'],
+    ['id' => 'BS-003', 'name' => 'Maricel A. Gamba', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Santo Domingo', 'scope' => 'Santo Domingo', 'status' => 'Approved'],
+    ['id' => 'BS-004', 'name' => 'Rosalinda T. Bagsic', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Antipolo', 'scope' => 'Antipolo', 'status' => 'Approved'],
+    ['id' => 'BS-005', 'name' => 'Milagros D. Fernandez', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Cristo Rey', 'scope' => 'Cristo Rey', 'status' => 'Approved'],
+    ['id' => 'BS-006', 'name' => 'Corazon B. Ilagan', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Francia', 'scope' => 'Francia', 'status' => 'Approved'],
+    ['id' => 'BS-007', 'name' => 'Teresita M. Ronquillo', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay La Anunciacion', 'scope' => 'La Anunciacion', 'status' => 'Approved'],
+    ['id' => 'BS-008', 'name' => 'Susana R. Palma', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay La Medalla', 'scope' => 'La Medalla', 'status' => 'Approved'],
+    ['id' => 'BS-009', 'name' => 'Anabelle F. Torion', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay La Purisima', 'scope' => 'La Purisima', 'status' => 'Approved'],
+    ['id' => 'BS-010', 'name' => 'Marilou G. Sarona', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Agustin', 'scope' => 'San Agustin', 'status' => 'Approved'],
+    ['id' => 'BS-011', 'name' => 'Josefina L. Roxas', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Andres', 'scope' => 'San Andres', 'status' => 'Approved'],
+    ['id' => 'BS-012', 'name' => 'Erlinda C. Nacario', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Antonio', 'scope' => 'San Antonio', 'status' => 'Approved'],
+    ['id' => 'BS-013', 'name' => 'Perla S. Villaruel', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Jose', 'scope' => 'San Jose', 'status' => 'Approved'],
+    ['id' => 'BS-014', 'name' => 'Gloria T. Manlangit', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Juan', 'scope' => 'San Juan', 'status' => 'Approved'],
+    ['id' => 'BS-015', 'name' => 'Lourdes M. Abrenica', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Nicolas', 'scope' => 'San Nicolas', 'status' => 'Approved'],
     ['id' => 'BS-016', 'name' => 'Adelina R. Cortez', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Roque', 'scope' => 'San Roque', 'status' => 'Approved'],
-    ['id' => 'BS-017', 'name' => 'Remedios A. Pantoja', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Milagrosa', 'scope' => 'Milagrosa', 'status' => 'Approved'],
-    ['id' => 'BS-018', 'name' => 'Victoria C. Salceda', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Sogoy', 'scope' => 'Sogoy', 'status' => 'Approved'],
-    ['id' => 'BS-019', 'name' => 'Felicidad B. Marasigan', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Tomalaytay', 'scope' => 'Tomalaytay', 'status' => 'Approved'],
-    ['id' => 'BS-020', 'name' => 'Consolacion S. Empuerto', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Vicente', 'scope' => 'San Vicente', 'status' => 'Approved'],
+    ['id' => 'BS-017', 'name' => 'Remedios A. Pantoja', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Ramon', 'scope' => 'San Ramon', 'status' => 'Approved'],
+    ['id' => 'BS-018', 'name' => 'Victoria C. Salceda', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Santa Teresita', 'scope' => 'Santa Teresita', 'status' => 'Approved'],
+    ['id' => 'BS-019', 'name' => 'Felicidad B. Marasigan', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Santiago', 'scope' => 'Santiago', 'status' => 'Approved'],
+    ['id' => 'BS-020', 'name' => 'Consolacion S. Empuerto', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Santa Maria', 'scope' => 'Santa Maria', 'status' => 'Approved'],
 ];
 
 $roleByKey = collect($roles)->keyBy('key');

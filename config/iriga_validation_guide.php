@@ -1,7 +1,7 @@
 <?php
 
-// Castilla Web Admin — Manual Document Validation & Application Decision Guide.
-// Transcribed from the LGU-supplied "Castilla_Web_Admin_Manual_Document_
+// Iriga Web Admin — Manual Document Validation & Application Decision Guide.
+// Transcribed from the LGU-supplied "Iriga_Web_Admin_Manual_Document_
 // Validation_Application_Decision_Guide.pdf" so the admin review UI can
 // surface the same universal framework, per-service checklists, and
 // standard reasons the guide defines. Frontend reference data only — the
@@ -55,11 +55,11 @@ return [
     ],
 
     // ── Section: Source Labels — how confidently each service checklist
-    // below is grounded in an actual Castilla-supplied form.
+    // below is grounded in an actual Iriga-supplied form.
     'source_labels' => [
-        'Official Castilla source' => 'A client-supplied Castilla form/reference exists and was used as the primary basis.',
-        'Placeholder-supported' => 'No complete official Castilla form was available; the current frontend uses a placeholder/reference form for field shape or process guidance.',
-        'Catalog + general guidance' => 'The current Castilla frontend has a service/requirements list but no complete official citizen-fillable source form. Requirements in the app are treated as the working basis; general validation rules fill only procedural gaps.',
+        'Official Iriga source' => 'A client-supplied Iriga form/reference exists and was used as the primary basis.',
+        'Placeholder-supported' => 'No complete official Iriga form was available; the current frontend uses a placeholder/reference form for field shape or process guidance.',
+        'Catalog + general guidance' => 'The current Iriga frontend has a service/requirements list but no complete official citizen-fillable source form. Requirements in the app are treated as the working basis; general validation rules fill only procedural gaps.',
     ],
 
     // ── Section 1.1: Universal Document Checklist — applies to every
@@ -101,7 +101,7 @@ return [
     // ── Section 2 intro table: general Tulong validation checks (applies to
     // every assistance application in addition to its own service checklist).
     'tulong_general_checklist' => [
-        ['check' => 'Castilla residency / service coverage', 'approve' => 'Required residency evidence is present and consistent.', 'uncertain' => 'Request Barangay Residency/Certification or manually verify address.', 'reject' => 'Program explicitly requires Castilla residency and applicant is confirmed outside coverage with no applicable exception.'],
+        ['check' => 'Iriga residency / service coverage', 'approve' => 'Required residency evidence is present and consistent.', 'uncertain' => 'Request Barangay Residency/Certification or manually verify address.', 'reject' => 'Program explicitly requires Iriga residency and applicant is confirmed outside coverage with no applicable exception.'],
         ['check' => 'Identity / claimant authority', 'approve' => 'Applicant/claimant identity and relationship to beneficiary are supported.', 'uncertain' => 'Request stronger ID/relationship proof.', 'reject' => 'Confirmed wrong claimant, unrelated record, or unauthorized application.'],
         ['check' => 'Program purpose', 'approve' => 'Facts and documents match the assistance being requested.', 'uncertain' => 'Request program-specific proof (medical, school, death, livelihood, etc.).', 'reject' => 'Request is clearly outside the program purpose.'],
         ['check' => 'Eligibility category', 'approve' => 'Applicant fits the relevant category based on current program rules.', 'uncertain' => 'Manual review/interview/case assessment.', 'reject' => 'Clearly ineligible under the applicable program rule.'],
@@ -163,12 +163,12 @@ return [
     // each entry's own 'source_basis' field above; this is the guide's own
     // running list of which areas are still provisional.
     'known_gaps' => [
-        ['area' => 'Locational Clearance', 'status' => 'Placeholder-supported; no official Castilla locational-clearance form in supplied files.', 'action' => 'Use this guide provisionally; replace with official MPDO rules/form once supplied.'],
+        ['area' => 'Locational Clearance', 'status' => 'Placeholder-supported; no official Iriga locational-clearance form in supplied files.', 'action' => 'Use this guide provisionally; replace with official CPDO rules/form once supplied.'],
         ['area' => 'Educational Assistance detailed form', 'status' => 'Placeholder-supported; general scholarship shape only.', 'action' => 'Use current frontend requirements provisionally; confirm official program criteria/academic thresholds.'],
-        ['area' => 'Medical/Burial/Financial/Food Relief AICS', 'status' => 'No complete official Castilla citizen application form found.', 'action' => 'Use catalog requirements + MSWDO/MDRRMO case assessment; confirm current program circulars before production.'],
-        ['area' => 'Social Pension', 'status' => 'No official Castilla pension-specific application form found.', 'action' => 'Use current catalog as demo/working rule; confirm eligibility/fees/requirements with OSCA/DSWD.'],
+        ['area' => 'Medical/Burial/Financial/Food Relief AICS', 'status' => 'No complete official Iriga citizen application form found.', 'action' => 'Use catalog requirements + CSWDO/CDRRMO case assessment; confirm current program circulars before production.'],
+        ['area' => 'Social Pension', 'status' => 'No official Iriga pension-specific application form found.', 'action' => 'Use current catalog as demo/working rule; confirm eligibility/fees/requirements with OSCA/DSWD.'],
         ['area' => 'Cedula / RPT Clearance / Live Birth Copy', 'status' => 'No separate citizen-fillable request form found.', 'action' => 'Use current catalog requirements and issuing-office verification.'],
-        ['area' => 'Business Permit New', 'status' => 'Generic placeholder exists; no complete official Castilla source used in current form audit.', 'action' => 'Confirm current BPLO checklist/ordinance before production.'],
+        ['area' => 'Business Permit New', 'status' => 'Generic placeholder exists; no complete official Iriga source used in current form audit.', 'action' => 'Confirm current BPLO checklist/ordinance before production.'],
     ],
 
     // ── Section 2 & 3: per-service checklists, keyed by the exact service
@@ -182,8 +182,8 @@ return [
 
         // ── Tulong services ─────────────────────────────────────────────
         'Medical Assistance (AICS)' => [
-            'group' => 'Tulong', 'office' => 'Municipal Social Welfare and Development Office',
-            'source_basis' => 'Catalog + general guidance', 'source_note' => 'No complete official Castilla AICS application form found.',
+            'group' => 'Tulong', 'office' => 'City Social Welfare and Development Office',
+            'source_basis' => 'Catalog + general guidance', 'source_note' => 'No complete official Iriga AICS application form found.',
             'checks' => [
                 ['check' => 'Valid government ID', 'accept' => 'ID is readable, current where required, and identifies applicant/claimant.', 'weak' => 'Request clearer/current ID or additional identity proof.', 'reject' => 'Confirmed wrong/unrelated identity or fraudulent ID.'],
                 ['check' => 'Medical need', 'accept' => 'Medical Abstract or doctor prescription is readable, relates to beneficiary, and is reasonably current for the request.', 'weak' => 'Request updated medical abstract/prescription, diagnosis note, or source verification.', 'reject' => 'Medical document is unrelated/confirmed false or assistance purpose is clearly non-medical.'],
@@ -192,8 +192,8 @@ return [
             ],
         ],
         'Burial Assistance (AICS)' => [
-            'group' => 'Tulong', 'office' => 'Municipal Social Welfare and Development Office',
-            'source_basis' => 'Catalog + general guidance', 'source_note' => 'Placeholder burial material exists but no complete official Castilla AICS form.',
+            'group' => 'Tulong', 'office' => 'City Social Welfare and Development Office',
+            'source_basis' => 'Catalog + general guidance', 'source_note' => 'Placeholder burial material exists but no complete official Iriga AICS form.',
             'checks' => [
                 ['check' => 'Death Certificate', 'accept' => 'Certificate identifies the deceased and is readable/credible.', 'weak' => 'Request clearer/certified copy or manual registry verification.', 'reject' => 'Confirmed unrelated/false record.'],
                 ['check' => 'Claimant ID', 'accept' => 'Valid ID identifies claimant.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Wrong/unrelated claimant or fraudulent ID.'],
@@ -202,18 +202,18 @@ return [
             ],
         ],
         'Educational Assistance' => [
-            'group' => 'Tulong', 'office' => 'Office of the Municipal Mayor',
-            'source_basis' => 'Placeholder-supported', 'source_note' => 'General scholarship field shape; official Castilla detailed application form unavailable.',
+            'group' => 'Tulong', 'office' => 'Office of the City Mayor',
+            'source_basis' => 'Placeholder-supported', 'source_note' => 'General scholarship field shape; official Iriga detailed application form unavailable.',
             'checks' => [
                 ['check' => 'Enrollment', 'accept' => 'Certificate of Enrollment is current and names applicant/school.', 'weak' => 'Request current enrollment certification.', 'reject' => 'Applicant is confirmed not enrolled when enrollment is mandatory.'],
                 ['check' => 'Academic record', 'accept' => 'Report Card/GWA evidence is readable and meets the working catalog criterion (GWA 80+), subject to current program confirmation.', 'weak' => 'Request complete/current report card or school verification.', 'reject' => 'Confirmed below a mandatory threshold in the current approved program rules.'],
                 ['check' => 'Indigency', 'accept' => 'Certificate of Indigency is present where required.', 'weak' => 'Request current/stronger indigency proof.', 'reject' => 'Confirmed ineligible under the program criteria.'],
-                ['check' => 'Residency', 'accept' => 'Barangay Residency Certificate supports Castilla residency.', 'weak' => 'Request current residency proof/manual verification.', 'reject' => 'Confirmed outside required coverage with no exception.'],
+                ['check' => 'Residency', 'accept' => 'Barangay Residency Certificate supports Iriga residency.', 'weak' => 'Request current residency proof/manual verification.', 'reject' => 'Confirmed outside required coverage with no exception.'],
             ],
         ],
         'Financial Assistance (AICS)' => [
-            'group' => 'Tulong', 'office' => 'Municipal Social Welfare and Development Office',
-            'source_basis' => 'Catalog + general guidance', 'source_note' => 'No complete official Castilla AICS form found.',
+            'group' => 'Tulong', 'office' => 'City Social Welfare and Development Office',
+            'source_basis' => 'Catalog + general guidance', 'source_note' => 'No complete official Iriga AICS form found.',
             'checks' => [
                 ['check' => 'Identity', 'accept' => 'Valid government ID identifies applicant.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Confirmed wrong identity/fraud.'],
                 ['check' => 'Indigency', 'accept' => 'Barangay Certificate of Indigency is readable and relevant.', 'weak' => 'Request current certificate.', 'reject' => 'Confirmed ineligible after assessment.'],
@@ -221,17 +221,17 @@ return [
             ],
         ],
         'Food / Relief Assistance' => [
-            'group' => 'Tulong', 'office' => 'Municipal Disaster Risk Reduction and Management Office',
+            'group' => 'Tulong', 'office' => 'City Disaster Risk Reduction and Management Office',
             'source_basis' => 'Catalog + general guidance', 'source_note' => 'Disaster assistance references exist but current mobile item is generic.',
             'checks' => [
                 ['check' => 'Barangay Certification', 'accept' => 'Certification supports residence/affected status as required.', 'weak' => 'Request current/clear certification.', 'reject' => 'Confirmed unrelated/non-covered applicant.'],
                 ['check' => 'Identity', 'accept' => 'Valid government ID identifies applicant/household representative.', 'weak' => 'Request stronger ID or barangay verification.', 'reject' => 'Confirmed false/wrong identity.'],
-                ['check' => 'Affected/eligible status', 'accept' => 'Incident/household circumstances match current relief criteria.', 'weak' => 'Manual verification with barangay/MDRRMO.', 'reject' => 'Confirmed not within eligible incident/program coverage.'],
+                ['check' => 'Affected/eligible status', 'accept' => 'Incident/household circumstances match current relief criteria.', 'weak' => 'Manual verification with barangay/CDRRMO.', 'reject' => 'Confirmed not within eligible incident/program coverage.'],
             ],
         ],
         'Social Pension (Indigent Senior Citizen)' => [
             'group' => 'Tulong', 'office' => 'Office for Senior Citizens Affairs',
-            'source_basis' => 'Catalog + general guidance', 'source_note' => 'No official Castilla pension-specific application form found.',
+            'source_basis' => 'Catalog + general guidance', 'source_note' => 'No official Iriga pension-specific application form found.',
             'checks' => [
                 ['check' => 'Senior Citizen status', 'accept' => 'Senior Citizen ID or equivalent age/identity proof is valid.', 'weak' => 'Request stronger age/identity proof or OSCA verification.', 'reject' => 'Confirmed not eligible by age/category under current program rules.'],
                 ['check' => 'No pension/income/support declaration', 'accept' => 'Required affidavit is complete and signed as applicable.', 'weak' => 'Request corrected/notarized/updated affidavit or manual assessment.', 'reject' => 'Confirmed materially false declaration or ineligible pension/income status under current rules.'],
@@ -240,8 +240,8 @@ return [
             ],
         ],
         'Solo Parent Cash Assistance' => [
-            'group' => 'Tulong', 'office' => 'Municipal Social Welfare and Development Office',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MSWD - SOLO Parent Application Form.xlsx',
+            'group' => 'Tulong', 'office' => 'City Social Welfare and Development Office',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'CSWD - SOLO Parent Application Form.xlsx',
             'checks' => [
                 ['check' => 'Solo Parent ID', 'accept' => 'Valid/current Solo Parent ID is present where required.', 'weak' => 'Request current ID or proof of pending/valid solo-parent status.', 'reject' => 'Confirmed not recognized as eligible solo parent under current rules.'],
                 ['check' => 'Children civil records', 'accept' => 'PSA Birth Certificate(s) identify child/children and support relationship.', 'weak' => 'Request clearer/certified copy or additional relationship proof.', 'reject' => 'Records are unrelated/confirmed false.'],
@@ -251,7 +251,7 @@ return [
         ],
         'Senior Citizen ID Application (OSCA Membership)' => [
             'group' => 'Tulong', 'office' => 'Office for Senior Citizens Affairs',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MSWD - Senior Citizen Application Form.docx',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'CSWD - Senior Citizen Application Form.docx',
             'checks' => [
                 ['check' => 'Age / DOB', 'accept' => 'PSA Birth Certificate or valid ID clearly proves date of birth and applicable senior age.', 'weak' => 'Request stronger/certified age proof.', 'reject' => 'Confirmed below required age with no valid exception.'],
                 ['check' => 'Photo', 'accept' => 'Required recent ID photos are clear and show applicant.', 'weak' => 'Request compliant recent photo.', 'reject' => 'Reject only if applicant refuses/cannot provide mandatory photo after correction opportunity.'],
@@ -261,7 +261,7 @@ return [
         ],
         'PWD Registration (PRPWD)' => [
             'group' => 'Tulong', 'office' => 'Persons with Disability Affairs Office',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MSWD - PRPWD Form 2.pdf',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'CSWD - PRPWD Form 2.pdf',
             'checks' => [
                 ['check' => 'Disability evidence', 'accept' => 'Medical Certificate or school/employer assessment clearly identifies applicant and supports disability.', 'weak' => 'Request qualified/updated assessment or manual PDAO verification.', 'reject' => 'Confirmed no qualifying basis or fraudulent assessment.'],
                 ['check' => 'Photo', 'accept' => 'Required 1x1 photo clearly shows applicant.', 'weak' => 'Request compliant photo.', 'reject' => 'Reject only after failure/refusal to provide mandatory photo.'],
@@ -270,8 +270,8 @@ return [
             ],
         ],
         'Solo Parent ID (SPIC)' => [
-            'group' => 'Dokyu', 'office' => 'Municipal Social Welfare & Development Office',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MSWD - SOLO Parent Application Form.xlsx (DSWD Annex B, 2023; RA 11861)',
+            'group' => 'Dokyu', 'office' => 'City Social Welfare & Development Office',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'CSWD - SOLO Parent Application Form.xlsx (DSWD Annex B, 2023; RA 11861)',
             'checks' => [
                 ['check' => 'Category documents', 'accept' => 'The documents listed for the chosen category (and for New, Renewal or Lost) are complete and readable.', 'weak' => 'Ask for the missing category document, or correct the category with the applicant.', 'reject' => 'Confirmed not a solo parent under any RA 11861 category.'],
                 ['check' => 'Children', 'accept' => 'Birth certificates show the children under the applicant\'s sole parental care and support.', 'weak' => 'Request originals or certified copies at the interview.', 'reject' => 'Confirmed no child or dependent under the applicant\'s care.'],
@@ -280,31 +280,31 @@ return [
             ],
         ],
         'TUPAD Emergency Employment' => [
-            'group' => 'Tulong', 'office' => 'Municipal Public Employment Service Office',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MPESO - DOLE TUPAD PROFILE FORM.pdf',
+            'group' => 'Tulong', 'office' => 'City Public Employment Service Office',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'PESO - DOLE TUPAD PROFILE FORM.pdf',
             'checks' => [
                 ['check' => 'Identity', 'accept' => 'Valid government ID identifies applicant.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Confirmed false/wrong identity.'],
                 ['check' => 'Residency', 'accept' => 'Barangay Certification of Residency is current and consistent.', 'weak' => 'Request current certification.', 'reject' => 'Confirmed outside eligible coverage.'],
-                ['check' => 'Indigency if applicable', 'accept' => 'Certificate of Indigency is provided when required for applicant category.', 'weak' => 'Request certificate or MPESO assessment.', 'reject' => 'Confirmed ineligible under current TUPAD screening rules.'],
-                ['check' => 'Worker/beneficiary classification', 'accept' => 'Declared worker classification is supported by circumstances and screening.', 'weak' => 'Manual MPESO verification/interview.', 'reject' => 'Confirmed category is not eligible under current program rules.'],
+                ['check' => 'Indigency if applicable', 'accept' => 'Certificate of Indigency is provided when required for applicant category.', 'weak' => 'Request certificate or PESO assessment.', 'reject' => 'Confirmed ineligible under current TUPAD screening rules.'],
+                ['check' => 'Worker/beneficiary classification', 'accept' => 'Declared worker classification is supported by circumstances and screening.', 'weak' => 'Manual PESO verification/interview.', 'reject' => 'Confirmed category is not eligible under current program rules.'],
             ],
         ],
         'TESDA Skills Training Registration' => [
-            'group' => 'Tulong', 'office' => 'Municipal Public Employment Service Office',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MPESO - TESDA-DPA Form 1 Registration Form (MIS 03-01).pdf',
+            'group' => 'Tulong', 'office' => 'City Public Employment Service Office',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'PESO - TESDA-DPA Form 1 Registration Form (MIS 03-01).pdf',
             'checks' => [
                 ['check' => 'Identity / birth record', 'accept' => 'Valid ID or Birth Certificate identifies applicant.', 'weak' => 'Request clearer/stronger identity evidence.', 'reject' => 'Confirmed wrong identity/fraud.'],
                 ['check' => 'Photo', 'accept' => 'Both 1x1 photos (taken within the last 6 months, as MIS 03-01 asks) are clear and appropriate.', 'weak' => 'Request compliant photo.', 'reject' => 'Reject only after failure/refusal to provide mandatory photo.'],
-                ['check' => 'Training profile', 'accept' => 'Course/qualification and learner classification fields are complete enough for screening.', 'weak' => 'Request missing profile information/manual MPESO-TESDA screening.', 'reject' => 'Confirmed applicant does not meet the selected training/program criteria.'],
+                ['check' => 'Training profile', 'accept' => 'Course/qualification and learner classification fields are complete enough for screening.', 'weak' => 'Request missing profile information/manual PESO-TESDA screening.', 'reject' => 'Confirmed applicant does not meet the selected training/program criteria.'],
             ],
         ],
         'ERPAT Program Registration' => [
-            'group' => 'Tulong', 'office' => 'Municipal Social Welfare and Development Office',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MSWD - ERPAT FORMS.docx (registration portion)',
+            'group' => 'Tulong', 'office' => 'City Social Welfare and Development Office',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'CSWD - ERPAT FORMS.docx (registration portion)',
             'checks' => [
                 ['check' => 'Identity', 'accept' => 'Valid government ID identifies applicant.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Confirmed wrong identity/fraud.'],
                 ['check' => 'Barangay Certification', 'accept' => 'Certification supports local residence.', 'weak' => 'Request current certification.', 'reject' => 'Confirmed outside required coverage.'],
-                ['check' => 'Program profile', 'accept' => 'Family/background and registration information are complete and plausible.', 'weak' => 'Request missing data or MSWDO interview.', 'reject' => 'Confirmed ineligible under current ERPAT participation rules.'],
+                ['check' => 'Program profile', 'accept' => 'Family/background and registration information are complete and plausible.', 'weak' => 'Request missing data or CSWDO interview.', 'reject' => 'Confirmed ineligible under current ERPAT participation rules.'],
             ],
         ],
 
@@ -320,7 +320,7 @@ return [
         ],
         'Barangay Clearance' => [
             'group' => 'Dokyu', 'office' => 'Barangay Hall',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'BRGY.CLEARANCE NEW .docx',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'BRGY.CLEARANCE NEW .docx',
             'checks' => [
                 ['check' => 'Valid ID', 'accept' => 'Readable valid government ID identifies applicant.', 'weak' => 'Request clearer/current ID.', 'reject' => 'Wrong/unrelated identity or confirmed fraudulent ID.'],
                 ['check' => 'Residency', 'accept' => 'Proof of residency supports current/local residence.', 'weak' => 'Request barangay certification, utility/lease record, or manual barangay verification.', 'reject' => 'Confirmed non-resident when local residency is required.'],
@@ -328,8 +328,8 @@ return [
             ],
         ],
         'Certificate of Residency' => [
-            'group' => 'Dokyu', 'office' => 'Office of the Municipal Civil Registrar',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'BRGY. RESIDENCY.docx',
+            'group' => 'Dokyu', 'office' => 'Office of the City Civil Registrar',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'BRGY. RESIDENCY.docx',
             'checks' => [
                 ['check' => 'Valid ID', 'accept' => 'ID identifies applicant.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Confirmed wrong identity/fraud.'],
                 ['check' => 'Barangay Clearance', 'accept' => 'Clearance is current/relevant and identifies applicant.', 'weak' => 'Request current/clear clearance.', 'reject' => 'Confirmed unrelated/false clearance.'],
@@ -337,17 +337,17 @@ return [
             ],
         ],
         'Certificate of Indigency' => [
-            'group' => 'Dokyu', 'office' => 'Municipal Social Welfare and Development Office',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'BRGY.INDIGENCY 2024-1.docx',
+            'group' => 'Dokyu', 'office' => 'City Social Welfare and Development Office',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'BRGY.INDIGENCY 2024-1.docx',
             'checks' => [
                 ['check' => 'Valid ID', 'accept' => 'ID identifies applicant.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Confirmed wrong identity/fraud.'],
                 ['check' => 'Barangay indigency certification', 'accept' => 'Certification supports local indigency claim.', 'weak' => 'Request current/clear certificate.', 'reject' => 'Confirmed false/unrelated certificate.'],
-                ['check' => 'Interview/case assessment', 'accept' => 'MSWDO assessment supports indigency for stated purpose.', 'weak' => 'Needs Manual Verification / interview.', 'reject' => 'Assessment confirms ineligibility or material misrepresentation.'],
+                ['check' => 'Interview/case assessment', 'accept' => 'CSWDO assessment supports indigency for stated purpose.', 'weak' => 'Needs Manual Verification / interview.', 'reject' => 'Assessment confirms ineligibility or material misrepresentation.'],
             ],
         ],
         'Business Permit (New Application)' => [
             'group' => 'Dokyu', 'office' => 'Business Permits and Licensing Office',
-            'source_basis' => 'Catalog + general guidance', 'source_note' => 'Generic placeholder exists but no complete official Castilla citizen source used.',
+            'source_basis' => 'Catalog + general guidance', 'source_note' => 'Generic placeholder exists but no complete official Iriga citizen source used.',
             'checks' => [
                 ['check' => 'Business registration', 'accept' => 'DTI or SEC Registration matches business/applicant.', 'weak' => 'Request correct/current registration.', 'reject' => 'Confirmed unregistered/invalid business where registration is mandatory.'],
                 ['check' => 'Barangay Business Clearance', 'accept' => 'Clearance matches business name/location.', 'weak' => 'Request current/correct clearance.', 'reject' => 'Confirmed unrelated/false clearance.'],
@@ -366,7 +366,7 @@ return [
             ],
         ],
         'Certificate of Live Birth (Certified Copy)' => [
-            'group' => 'Dokyu', 'office' => 'Office of the Municipal Civil Registrar',
+            'group' => 'Dokyu', 'office' => 'Office of the City Civil Registrar',
             'source_basis' => 'Catalog + general guidance', 'source_note' => 'Official issued-output record exists; no separate citizen request form.',
             'checks' => [
                 ['check' => 'Requester ID', 'accept' => 'Valid ID identifies requester.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Confirmed wrong/fraudulent identity.'],
@@ -376,7 +376,7 @@ return [
         ],
         'Barangay Business Clearance' => [
             'group' => 'Dokyu', 'office' => 'Barangay Hall',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'BRGY. BUSINESS CLEARANCE .docx',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'BRGY. BUSINESS CLEARANCE .docx',
             'checks' => [
                 ['check' => 'Valid ID', 'accept' => 'ID identifies owner/applicant.', 'weak' => 'Request stronger ID.', 'reject' => 'Confirmed wrong identity/fraud.'],
                 ['check' => 'Business location', 'accept' => 'Lease contract, title or equivalent proves location/authority.', 'weak' => 'Request stronger location proof.', 'reject' => 'Confirmed no lawful connection to stated business location.'],
@@ -385,7 +385,7 @@ return [
         ],
         'Barangay Certification (General Purpose)' => [
             'group' => 'Dokyu', 'office' => 'Barangay Hall',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'Barangay Certification.docx; PSA CERTIFICATION.docx',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'Barangay Certification.docx; PSA CERTIFICATION.docx',
             'checks' => [
                 ['check' => 'Valid ID', 'accept' => 'ID identifies requester.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Confirmed wrong identity/fraud.'],
                 ['check' => 'Purpose / fact to certify', 'accept' => 'Requested fact/purpose is clear and within barangay knowledge/authority.', 'weak' => 'Request supporting proof or manual barangay verification.', 'reject' => 'Barangay cannot lawfully/accurately certify the stated fact.'],
@@ -393,7 +393,7 @@ return [
         ],
         'First Time Job Seeker Certificate (RA 11261)' => [
             'group' => 'Dokyu', 'office' => 'Barangay Hall',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'First Time Job Seeker Certificate.docx',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'First Time Job Seeker Certificate.docx',
             'checks' => [
                 ['check' => 'Identity / birth record', 'accept' => 'Valid ID or Birth Certificate identifies applicant.', 'weak' => 'Request stronger/clearer identity proof.', 'reject' => 'Confirmed wrong identity/fraud.'],
                 ['check' => 'Barangay residency', 'accept' => 'Proof supports required barangay residency.', 'weak' => 'Request current residency proof/manual barangay verification.', 'reject' => 'Confirmed not a qualified resident.'],
@@ -401,8 +401,8 @@ return [
             ],
         ],
         'Application for Marriage License' => [
-            'group' => 'Dokyu', 'office' => 'Office of the Municipal Civil Registrar',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MCRO - Application for Marriage License.pdf',
+            'group' => 'Dokyu', 'office' => 'Office of the City Civil Registrar',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'CCRO - Application for Marriage License.pdf',
             'checks' => [
                 ['check' => 'PSA Birth Certificates', 'accept' => "Both parties' records are readable and match identities.", 'weak' => 'Request certified/clearer copies/manual registry verification.', 'reject' => 'Confirmed identity/age impediment that cannot legally be cured.'],
                 ['check' => 'Cedula of both parties', 'accept' => 'Current/required community tax certificates are present.', 'weak' => 'Request missing/current Cedula.', 'reject' => 'Mandatory requirement remains unsatisfied.'],
@@ -412,8 +412,8 @@ return [
             ],
         ],
         'Certified Copy of Marriage Certificate' => [
-            'group' => 'Dokyu', 'office' => 'Office of the Municipal Civil Registrar',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'Certified Copy of Marriage certificate.pdf (issued-output record visually inspected)',
+            'group' => 'Dokyu', 'office' => 'Office of the City Civil Registrar',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'Certified Copy of Marriage certificate.pdf (issued-output record visually inspected)',
             'checks' => [
                 ['check' => 'Requester ID', 'accept' => 'Valid ID identifies requester.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Wrong/fraudulent identity.'],
                 ['check' => 'Marriage record details', 'accept' => 'Names of spouses, date/place of marriage, and registry number if known are sufficient for lookup.', 'weak' => 'Request additional locating details/manual registry search.', 'reject' => 'Authoritative search confirms no matching record or requester is not authorized.'],
@@ -421,8 +421,8 @@ return [
             ],
         ],
         'Delayed Registration of Birth' => [
-            'group' => 'Dokyu', 'office' => 'Office of the Municipal Civil Registrar',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MCRO - Certificate of Live Birth.pdf (delayed-registration affidavit pages)',
+            'group' => 'Dokyu', 'office' => 'Office of the City Civil Registrar',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'CCRO - Certificate of Live Birth.pdf (delayed-registration affidavit pages)',
             'checks' => [
                 ['check' => 'PSA non-registration certification', 'accept' => 'Certificate of Non-Registration supports delayed-registration case.', 'weak' => 'Request current/certified result/manual PSA verification.', 'reject' => 'Authoritative record shows an existing registration that makes delayed registration inappropriate.'],
                 ['check' => 'Barangay late-registration certification', 'accept' => 'Certification supports identity/residence/birth circumstances.', 'weak' => 'Request current/clear certification.', 'reject' => 'Confirmed unrelated/false certification.'],
@@ -431,8 +431,8 @@ return [
             ],
         ],
         'Delayed Registration of Death' => [
-            'group' => 'Dokyu', 'office' => 'Office of the Municipal Civil Registrar',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MCRO - Certificate of Death.pdf (delayed-registration affidavit page)',
+            'group' => 'Dokyu', 'office' => 'Office of the City Civil Registrar',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'CCRO - Certificate of Death.pdf (delayed-registration affidavit page)',
             'checks' => [
                 ['check' => 'PSA non-registration certification', 'accept' => 'Certificate of Non-Registration supports delayed case.', 'weak' => 'Request current/certified result/manual verification.', 'reject' => 'Existing registered death record makes delayed registration inappropriate.'],
                 ['check' => 'Barangay death-registration certification', 'accept' => 'Certification supports death/local circumstances.', 'weak' => 'Request current/clear certification.', 'reject' => 'Confirmed unrelated/false certification.'],
@@ -441,8 +441,8 @@ return [
             ],
         ],
         'Certificate of Fetal Death' => [
-            'group' => 'Dokyu', 'office' => 'Office of the Municipal Civil Registrar',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'MCRO - Certificate of Fetal Death.pdf',
+            'group' => 'Dokyu', 'office' => 'Office of the City Civil Registrar',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'CCRO - Certificate of Fetal Death.pdf',
             'checks' => [
                 ['check' => 'Medical Certificate of Fetal Death', 'accept' => 'Signed by appropriate attending health professional/traditional birth attendant and identifies the case.', 'weak' => 'Request complete/signed medical certificate or source verification.', 'reject' => 'Confirmed false/unrelated medical certificate.'],
                 ['check' => 'Burial/Cremation Permit', 'accept' => 'Permit is readable and relates to the fetal-death record.', 'weak' => 'Request complete/current permit/manual verification.', 'reject' => 'Confirmed unrelated/false permit.'],
@@ -452,7 +452,7 @@ return [
         ],
         'Barangay Certification for Late Registration of Birth' => [
             'group' => 'Dokyu', 'office' => 'Barangay Hall',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'BRGY.CERTIFICATION LATE REGISTRATION.docx',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'BRGY.CERTIFICATION LATE REGISTRATION.docx',
             'checks' => [
                 ['check' => 'Valid ID', 'accept' => 'ID identifies applicant/requester.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Confirmed wrong identity/fraud.'],
                 ['check' => 'Birth corroboration', 'accept' => 'Baptismal Certificate or School Record supports identity/birth facts where available.', 'weak' => 'Request stronger corroborating evidence/manual barangay verification.', 'reject' => 'Confirmed unrelated/false evidence.'],
@@ -461,7 +461,7 @@ return [
         ],
         'Barangay Certification for Registration of Death' => [
             'group' => 'Dokyu', 'office' => 'Barangay Hall',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'BRGY.CERTIFICATION REGISTRATION OF DEATH.docx',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'BRGY.CERTIFICATION REGISTRATION OF DEATH.docx',
             'checks' => [
                 ['check' => 'Claimant ID', 'accept' => 'ID identifies claimant.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Confirmed wrong identity/fraud.'],
                 ['check' => 'Relationship proof', 'accept' => 'Civil record/other proof supports relationship to deceased.', 'weak' => 'Request stronger relationship evidence.', 'reject' => 'Confirmed unauthorized/unrelated claimant.'],
@@ -469,23 +469,23 @@ return [
             ],
         ],
         'Pet Registration' => [
-            'group' => 'Dokyu', 'office' => 'Municipal Agriculture Office',
-            'source_basis' => 'Official Castilla source', 'source_note' => 'PET REGISTRATION FORM.docx',
+            'group' => 'Dokyu', 'office' => 'City Agriculture Office',
+            'source_basis' => 'Official Iriga source', 'source_note' => 'PET REGISTRATION FORM.docx',
             'checks' => [
                 ['check' => 'Owner ID', 'accept' => 'Valid ID identifies pet owner/applicant.', 'weak' => 'Request stronger/current ID.', 'reject' => 'Confirmed wrong identity/fraud.'],
-                ['check' => 'Rabies vaccination', 'accept' => 'Proof of vaccination is present when applicable and identifies pet/date/provider.', 'weak' => 'Request current vaccination proof or MAO verification.', 'reject' => 'Confirmed mandatory vaccination requirement is not satisfied under current rules.'],
-                ['check' => 'Pet details', 'accept' => 'Species/sex/color/age/identifying details are complete enough for registration.', 'weak' => 'Request clarification/photo/manual MAO check.', 'reject' => 'Confirmed false/unregistrable case under current municipal rules.'],
+                ['check' => 'Rabies vaccination', 'accept' => 'Proof of vaccination is present when applicable and identifies pet/date/provider.', 'weak' => 'Request current vaccination proof or CAO verification.', 'reject' => 'Confirmed mandatory vaccination requirement is not satisfied under current rules.'],
+                ['check' => 'Pet details', 'accept' => 'Species/sex/color/age/identifying details are complete enough for registration.', 'weak' => 'Request clarification/photo/manual CAO check.', 'reject' => 'Confirmed false/unregistrable case under current city rules.'],
             ],
         ],
         'Locational Clearance' => [
-            'group' => 'Dokyu', 'office' => 'Municipal Planning & Development Office (MPDO)',
-            'source_basis' => 'Placeholder-supported', 'source_note' => 'CPDO Application for Locational Clearance adapted to municipal context; no official Castilla form available.',
+            'group' => 'Dokyu', 'office' => 'City Planning & Development Office (CPDO)',
+            'source_basis' => 'Placeholder-supported', 'source_note' => 'CPDO Application for Locational Clearance adapted to municipal context; no official Iriga form available.',
             'checks' => [
                 ['check' => 'Property right', 'accept' => 'TCT/OCT or Tax Declaration supports property/site and applicant authority.', 'weak' => 'Request current/certified property proof or authorization.', 'reject' => 'Confirmed no lawful authority over site.'],
                 ['check' => 'Barangay Clearance', 'accept' => 'Clearance supports project/site.', 'weak' => 'Request current/correct clearance.', 'reject' => 'Confirmed unrelated/false clearance.'],
                 ['check' => 'Location/Vicinity Map', 'accept' => 'Map clearly identifies site and access/location.', 'weak' => 'Request clearer/correct map.', 'reject' => 'Reject only if required location cannot be established after correction opportunity.'],
                 ['check' => 'Site Development Plan when applicable', 'accept' => 'Plan is complete enough for evaluation of new construction/project.', 'weak' => 'Request complete plan or technical clarification.', 'reject' => 'Project cannot satisfy mandatory planning/zoning requirements after official evaluation.'],
-                ['check' => 'Zoning/site evaluation', 'accept' => 'MPDO evaluation finds proposed use compatible or conditionally approvable.', 'weak' => 'Needs Manual Verification/site evaluation.', 'reject' => 'Authoritative zoning/site decision confirms non-compliance that cannot be cured.'],
+                ['check' => 'Zoning/site evaluation', 'accept' => 'CPDO evaluation finds proposed use compatible or conditionally approvable.', 'weak' => 'Needs Manual Verification/site evaluation.', 'reject' => 'Authoritative zoning/site decision confirms non-compliance that cannot be cured.'],
             ],
         ],
     ],

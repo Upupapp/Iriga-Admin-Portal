@@ -28,11 +28,11 @@
             'tulong' => route('admin.assistance-requests'),
             'constituents' => route('admin.constituents'),
         ],
-        'barangays' => config('castilla.barangays'),
+        'barangays' => config('iriga.barangays'),
     ];
 @endphp
 
-{{-- Castilla design (2026-12-02): a white bar across the top of the page
+{{-- Iriga design (2026-12-02): a white bar across the top of the page
      with a hairline under it: the page title (no subtitle) on the left, search,
      Scan ID, the bell and the account on the right.
      z-30, not z-20 (manual test 2026-11-06): a page card lifted to z-20 for
@@ -100,9 +100,9 @@
                         x-show="$store.session.account"
                         x-cloak
                         class="inline-flex items-center gap-1 text-[10.5px] font-semibold rounded-full px-2 py-0.5 mt-1.5"
-                        :class="$store.session.account?.scope === 'Municipal' ? 'clay-gold-light' : 'bg-purple-50 text-purple-700'"
+                        :class="$store.session.account?.scope === 'City' ? 'clay-gold-light' : 'bg-purple-50 text-purple-700'"
                     >
-                        <i :data-lucide="$store.session.account?.scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-2.5 h-2.5"></i>
+                        <i :data-lucide="$store.session.account?.scope === 'City' ? 'landmark' : 'map-pin'" class="w-2.5 h-2.5"></i>
                         <span x-text="$store.session.scopePill()"></span>
                     </span>
                 </div>

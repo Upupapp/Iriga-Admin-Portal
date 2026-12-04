@@ -61,7 +61,7 @@ class Sweep1118web4Test extends TestCase
         $this->assertStringNotContainsString('const meta = this.docTypeLookup[r.type];', $view);
 
         // The five services the name lookup missed all have a template under their key.
-        $docKeys = array_column(config('castilla_document_type_lookup'), 'docKey');
+        $docKeys = array_column(config('iriga_document_type_lookup'), 'docKey');
         foreach (['osca_senior_citizen', 'dokyu_business_new', 'mcro_live_birth', 'mcro_marriage', 'mcro_delayed_registration'] as $key) {
             $this->assertContains($key, $docKeys, $key);
         }
@@ -130,12 +130,12 @@ class Sweep1118web4Test extends TestCase
         $this->assertStringContainsString('account: readCitizenCache(),', $app);
         $this->assertStringContainsString('writeCitizenCache(this.account);', $app);
         $this->assertStringContainsString('writeCitizenCache(null);', $app);
-        $this->assertStringNotContainsString("writeJson('castilla_citizen_session'", $app);
+        $this->assertStringNotContainsString("writeJson('iriga_citizen_session'", $app);
         // A tab-only sign-in keeps it in sessionStorage; one left in localStorage goes.
-        $this->assertStringContainsString("if (localStorage.getItem('castilla_token')) return localStorage;\n        if (sessionStorage.getItem('castilla_token')) return sessionStorage;", $app);
+        $this->assertStringContainsString("if (localStorage.getItem('iriga_token')) return localStorage;\n        if (sessionStorage.getItem('iriga_token')) return sessionStorage;", $app);
         $this->assertStringContainsString('if (store !== localStorage) localStorage.removeItem(CITIZEN_CACHE_KEY);', $app);
         // The key read above is the API client's own.
-        $this->assertStringContainsString("const TOKEN_KEY = 'castilla_token';", $this->source('resources/js/api/client.js'));
+        $this->assertStringContainsString("const TOKEN_KEY = 'iriga_token';", $this->source('resources/js/api/client.js'));
     }
 
     public function test_the_staff_top_bar_asks_the_server_for_residents(): void
@@ -159,7 +159,7 @@ class Sweep1118web4Test extends TestCase
     {
         $view = $this->source('resources/views/components/citizen/municipal-request-preview.blade.php');
         $this->assertStringContainsString("<div x-show=\"{{ \$docKey }} !== 'dokyu_indigency'\" class=\"flex items-start gap-2.5 rounded-xl bg-slate-50", $view);
-        // The civil registry only for the MCRO papers.
+        // The civil registry only for the CCRO papers.
         $this->assertStringContainsString("upon verification<span x-show=\"String(({{ \$docKey }}) || '').startsWith('mcro_')\"> against the civil registry</span>.", $view);
     }
 

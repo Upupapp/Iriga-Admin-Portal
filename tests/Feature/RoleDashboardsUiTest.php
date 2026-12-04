@@ -117,7 +117,7 @@ class RoleDashboardsUiTest extends TestCase
         $this->assertStringContainsString("this.\$store.live.on(this.\$el, 'any', () => this.load(true));\n                await this.load();", $page);
     }
 
-    /** 7.8: MIO Staff and the MDRRMO were sent to a Reports page they cannot open. */
+    /** 7.8: CIO Staff and the CDRRMO were sent to a Reports page they cannot open. */
     public function test_export_report_only_for_reports_and_sakuna_reports_for_the_mdrrmo(): void
     {
         $page = $this->source('resources/views/admin/dashboard.blade.php');
@@ -219,7 +219,7 @@ class RoleDashboardsUiTest extends TestCase
         $this->assertStringContainsString('<template x-for="row in ({{ $rows }})" :key="row.key ?? row.label">', $bars);
     }
 
-    /** 7.10: the office-bound accounts read "Municipality-wide". */
+    /** 7.10: the office-bound accounts read "City-wide". */
     public function test_the_scope_pill_names_the_office_of_an_office_bound_account(): void
     {
         $app = $this->source('resources/js/app.js');
@@ -227,7 +227,7 @@ class RoleDashboardsUiTest extends TestCase
         // The scope shows in the top bar's account menu; the sidebar has no account card (2026-12-02).
         $view = $this->source('resources/views/components/admin/topbar.blade.php');
         $this->assertStringContainsString('<span x-text="$store.session.scopePill()"></span>', $view);
-        $this->assertStringNotContainsString("? 'Municipality-wide' : 'Brgy. '", $view);
+        $this->assertStringNotContainsString("? 'City-wide' : 'Brgy. '", $view);
         $this->assertStringNotContainsString('scopePill()', $this->source('resources/views/components/admin/sidebar.blade.php'));
     }
 

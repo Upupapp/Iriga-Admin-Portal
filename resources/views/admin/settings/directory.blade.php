@@ -1,7 +1,7 @@
 {{-- ============================= DIREKTORYO ============================= --}}
 {{-- The directory residents read, kept here (owner, 2026-10-21): it was
      Balita's Offices and Barangays tabs. Laid out like the residents'
-     Direktoryo (citizen/directory.blade.php): a search, Municipal Offices |
+     Direktoryo (citizen/directory.blade.php): a search, City Offices |
      Barangays, a count, the cards. Logic: directoryTab in
      resources/js/scope-admin-settings.js. A Barangay Secretary sees only
      Barangays, and only their own. --}}
@@ -14,7 +14,7 @@
             </div>
             <div x-show="canOffices && canBarangays" class="flex items-center gap-1.5 surface-pressed rounded-xl p-1 w-fit overflow-x-auto shrink-0">
                 <button type="button" @click="view = 'offices'" :aria-pressed="view === 'offices'" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap" :class="view === 'offices' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
-                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>Municipal Offices
+                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>City Offices
                 </button>
                 <button type="button" @click="view = 'barangays'" :aria-pressed="view === 'barangays'" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors flex items-center gap-1.5 whitespace-nowrap" :class="view === 'barangays' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>Barangays
@@ -35,7 +35,7 @@
     </div>
     <div x-show="failed" x-cloak><x-ui.error-state messageExpr="'Could not load the directory.'" retryExpr="load()" :retryable="true" /></div>
 
-    {{-- Municipal Offices --}}
+    {{-- City Offices --}}
     <div x-show="!loading && !failed && view === 'offices'">
         <div class="card-flow gap-4">
             <template x-for="o in filteredOffices" :key="o.id">

@@ -1,6 +1,6 @@
 {{--
     tab-bdrrmc-forms.blade.php
-    Exact-replica BDRRMC capture forms supplied by Barangay Cogon —
+    Exact-replica BDRRMC capture forms supplied by Barangay Santo Domingo —
     Profile of Evacuees, Human & Housing Damages, Agriculture Damages,
     Fishing Damages, Business Damages, and the Relief Distribution Sheet (RDS).
     Included by sakuna.blade.php — local x-data scoped here, parent state untouched.
@@ -42,7 +42,7 @@
 
         async init() {
             const account = this.$store.session.account || {};
-            this.barangayLocked = !!account.scope && account.scope !== 'Municipal';
+            this.barangayLocked = !!account.scope && account.scope !== 'City';
             this.barangay = this.barangayLocked ? account.scope : '';
             // Prepared by is written in by whoever prepares it, as on the paper
             // (owner, 2026-10-27): never the signed-in officer.
@@ -122,8 +122,8 @@
                         as_of: key === 'evacuees' ? (drafted ? drafted.params.as_of : (this.asOfTyped ? this.asOfTyped + ':00+08:00' : null)) : null,
                         address: key === 'evacuees' ? ((this.address || '').trim() || null) : null,
                         distribution_date: key === 'rds' ? (this.distributedOn || null) : null,
-                        province: key === 'rds' ? 'Sorsogon' : null,
-                        municipality: key === 'rds' ? 'Castilla' : null,
+                        province: key === 'rds' ? 'Camarines Sur' : null,
+                        municipality: key === 'rds' ? 'Iriga' : null,
                         prepared_by: this.signoff.prepared.trim(),
                         consolidated_by: this.signoff.consolidated.trim() || null,
                         noted_by: this.signoff.noted.trim() || null,
@@ -196,7 +196,7 @@
             <h2 class="sk-ctitle inline-flex items-center gap-1.5">BDRRMC Capture Forms
                 <button type="button" data-info class="sk-iconbtn sk-iconbtn-bare !w-6 !h-6"
                     aria-label="About capture forms"
-                    title="The barangay DRRM capture forms (the layout Barangay Cogon files with the MDRRMO/PDRRMC): fill one out, save it to the system, and print it.">
+                    title="The barangay DRRM capture forms (the layout Barangay Santo Domingo files with the CDRRMO/PDRRMC): fill one out, save it to the system, and print it.">
                     <i data-lucide="info" class="!w-3.5 !h-3.5"></i>
                 </button>
             </h2>
@@ -231,7 +231,7 @@
 
     <section x-show="canListSubmissions" x-cloak class="sk-card overflow-hidden">
         <div class="sk-chead">
-            <h2 class="sk-ctitle">Submitted forms <span class="sk-csub">· saved capture forms, newest first. The MDRRMO approves each one.</span></h2>
+            <h2 class="sk-ctitle">Submitted forms <span class="sk-csub">· saved capture forms, newest first. The CDRRMO approves each one.</span></h2>
             <button type="button" @click="loadSubmissions()" class="sk-btn sk-btn-sm"><i data-lucide="refresh-cw"></i> Refresh</button>
         </div>
         <p x-show="submissionsLoading" class="sk-empty">Loading…</p>
@@ -415,7 +415,7 @@
                         <div x-show="fillOpen" x-cloak class="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-2 items-end">
                             <div><label for="fill-evac-center" class="block text-xs font-medium text-ink-muted uppercase tracking-wide mb-1">Evacuation center</label>
                                 <select id="fill-evac-center" x-model="fill.center" class="w-full rounded-xl border border-slate-200 py-2 px-3 text-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard bg-white"><option value="">Choose a center</option><template x-for="c in centers" :key="c.ref"><option :value="c.ref" x-text="c.name + ' · Brgy. ' + c.barangay + (c.status === 'Processing' ? ' · open' : '')"></option></template></select></div>
-                            <div><label for="fill-evac-asof" class="block text-xs font-medium text-ink-muted uppercase tracking-wide mb-1">As of (Castilla time)</label>
+                            <div><label for="fill-evac-asof" class="block text-xs font-medium text-ink-muted uppercase tracking-wide mb-1">As of (Iriga time)</label>
                                 <input id="fill-evac-asof" type="datetime-local" x-model="fill.asOf" class="w-full rounded-xl border border-slate-200 py-2 px-3 text-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard bg-white"></div>
                             <button type="button" @click="fillFromRecords('evacuees')" :disabled="fill.loading" class="sk-btn sk-btn-p"><span x-text="fill.loading ? 'Filling…' : 'Fill'"></span></button>
                         </div>

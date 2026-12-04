@@ -16,10 +16,10 @@
     // `static` here restarted with every include, so every titled dialog on a
     // page was modal-title-1 and announced with the first one's title
     // (scope round 2026-10-15).
-    $modalSeq = (int) request()->attributes->get('castilla_modal_seq', 0) + 1;
-    request()->attributes->set('castilla_modal_seq', $modalSeq);
+    $modalSeq = (int) request()->attributes->get('iriga_modal_seq', 0) + 1;
+    request()->attributes->set('iriga_modal_seq', $modalSeq);
     // A lazy partial (lazy-frame.blade.php) counts its own: lp-<name>-title-N.
-    $titleId = (request()->attributes->get('castilla_modal_id_prefix') ?: 'modal-title-') . $modalSeq;
+    $titleId = (request()->attributes->get('iriga_modal_id_prefix') ?: 'modal-title-') . $modalSeq;
 @endphp
 
 <template x-teleport="body">
@@ -115,7 +115,7 @@
                     {{-- A click in a window opened on top of this one (the Dokyu
                          "Prepared Document" over its request) is not a click
                          away from it: it closed the request behind, and the
-                         officer came back to the list (Castilla bugs QA). --}}
+                         officer came back to the list (Iriga bugs QA). --}}
                     @click.outside="if (!$event.target.closest('[data-modal-layer], [data-modal-overlay]')) open = false"
                     role="dialog"
                     aria-modal="true"

@@ -17,9 +17,9 @@ class GuideReview1119Test extends TestCase
 
     public function test_the_dokyu_list_takes_each_requests_category_from_the_server(): void
     {
-        // The old name list filed the PWD ID, Solo Parent ID, Cedula and the MCRO certificates under "Other".
+        // The old name list filed the PWD ID, Solo Parent ID, Cedula and the CCRO certificates under "Other".
         $this->assertStringContainsString(
-            "category: row.category || cls.category || 'Other Municipal Services',",
+            "category: row.category || cls.category || 'Other City Services',",
             $this->source('resources/views/admin/document-requests.blade.php'),
         );
     }

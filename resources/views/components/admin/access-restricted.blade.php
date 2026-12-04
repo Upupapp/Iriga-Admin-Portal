@@ -10,7 +10,7 @@
     <h3 class="text-base font-semibold text-ink">Access Restricted</h3>
     <p class="text-sm text-ink-muted mt-1.5 max-w-sm">
         Your account role does not include permissions for <span class="font-medium text-slate-700">{{ $module }}</span>.
-        Contact your Municipal Administrator if you believe this is incorrect.
+        Contact your City Administrator if you believe this is incorrect.
     </p>
     <div class="flex items-center gap-2.5 mt-5 rounded-xl bg-slate-50 border border-brand-600/10 px-3.5 py-2.5 text-xs text-ink-muted">
         <i data-lucide="user" class="w-3.5 h-3.5 text-ink-muted shrink-0"></i>

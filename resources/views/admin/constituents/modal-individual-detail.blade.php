@@ -271,7 +271,7 @@
                 </div>
 
                 {{-- The Senior Citizen, PWD and Solo Parent IDs the LGU released to
-                     this resident: number, validity, status (MSWDO forms,
+                     this resident: number, validity, status (CSWDO forms,
                      2026-10-26). Releasing one also adds its sector above. --}}
                 <div class="surface-glass rounded-[16px] p-4" x-show="(selectedIndividual?.sector_ids || []).length > 0" x-cloak data-sector-ids>
                     <h3 class="text-[11.5px] font-bold text-ink-muted uppercase tracking-[.07em] mb-3">IDs issued by the LGU</h3>

@@ -1,11 +1,11 @@
-@props(['title' => 'Welcome', 'image' => 'castilla-town-hall-front.jpg', 'fullscreen' => false, 'langSwitch' => true, 'bare' => false, 'intro' => false])
+@props(['title' => 'Welcome', 'image' => 'iriga-town-hall-front.jpg', 'fullscreen' => false, 'langSwitch' => true, 'bare' => false, 'intro' => false])
 <!DOCTYPE html>
 <html lang="en" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title }} — Castilla LGU Administrative Portal</title>
-    <link rel="icon" href="{{ asset('images/castilla/castilla-seal-64.png') }}">
+    <title>{{ $title }} — Iriga LGU Administrative Portal</title>
+    <link rel="icon" href="{{ asset('images/iriga/iriga-seal-64.png') }}">
     <script src="{{ asset('js/loading-boot.js') }}"></script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -20,41 +20,41 @@
         <x-ui.loading-screen idle message="Signing you in" />
     @endif
     <div class="{{ $fullscreen ? 'h-screen overflow-hidden' : 'min-h-screen' }} flex">
-        {{-- Castilla design (2026-12-02; photo 2026-12-03): the front of the town
+        {{-- Iriga design (2026-12-02; photo 2026-12-03): the front of the town
              hall by day, kept clear in the middle so its sign reads; a dark shade
              at the top behind the seal and name, a deep red one at the bottom
              behind the tagline; the seal's colours as a rule along the bottom. --}}
-        <div class="hidden lg:flex lg:w-[48%] relative overflow-hidden shrink-0 bg-[#2a070d]">
-            {{-- HD (2026-12-03): the town hall photo was upscaled 4x (Real-ESRGAN) to
+        <div class="hidden lg:flex lg:w-[48%] relative overflow-hidden shrink-0 bg-[#000c2e]">
+            {{-- HD (2026-12-03): the city hall photo was upscaled 4x (Real-ESRGAN) to
                  1920x2560, with 1440 and 960 wide copies beside it; the browser takes
                  the one that is sharp for the panel's size and the screen's density
                  (and the smallest on a phone, where the panel is hidden). --}}
             @php
                 $photoBase = pathinfo($image, PATHINFO_FILENAME);
                 $photoSet = collect([960, 1440])
-                    ->filter(fn ($w) => is_file(public_path("images/castilla/{$photoBase}-{$w}.jpg")))
-                    ->map(fn ($w) => asset("images/castilla/{$photoBase}-{$w}.jpg")." {$w}w");
-                $photoSrcset = $photoSet->isEmpty() ? null : $photoSet->push(asset('images/castilla/'.$image).' 1920w')->implode(', ');
+                    ->filter(fn ($w) => is_file(public_path("images/iriga/{$photoBase}-{$w}.jpg")))
+                    ->map(fn ($w) => asset("images/iriga/{$photoBase}-{$w}.jpg")." {$w}w");
+                $photoSrcset = $photoSet->isEmpty() ? null : $photoSet->push(asset('images/iriga/'.$image).' 1920w')->implode(', ');
             @endphp
             <img
-                src="{{ asset('images/castilla/' . $image) }}"
+                src="{{ asset('images/iriga/' . $image) }}"
                 @if ($photoSrcset) srcset="{{ $photoSrcset }}" sizes="(min-width: 1024px) 48vw, 1px" @endif
-                alt="Castilla Town Hall"
+                alt="Mt. Iriga, in the city's blue and orange"
                 decoding="async"
                 fetchpriority="high"
                 class="absolute inset-0 w-full h-full object-cover object-[center_35%]"
             >
             <div class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/60 to-transparent" aria-hidden="true"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#2a070d] from-0% via-[#5c111d]/85 via-28% to-transparent to-52%" aria-hidden="true"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#000c2e] from-0% via-[#001a5c]/85 via-28% to-transparent to-52%" aria-hidden="true"></div>
             <div class="absolute inset-x-0 bottom-0 h-1.5 seal-stripe" aria-hidden="true"></div>
 
             <div class="relative z-10 flex flex-col justify-between p-12 text-white w-full">
                 <div class="flex items-center justify-between animate-fade-up">
                     <div class="flex items-center gap-3.5">
-                        <img src="{{ asset('images/castilla/castilla-seal-128.png') }}" class="w-14 h-14 rounded-full bg-white/95 p-[3px] shadow-[0_4px_14px_rgb(0_0_0/.35)]" alt="Municipal Seal">
+                        <img src="{{ asset('images/iriga/iriga-seal-128.png') }}" class="w-14 h-14 rounded-full bg-white/95 p-[3px] shadow-[0_4px_14px_rgb(0_0_0/.35)]" alt="City Seal">
                         <div>
-                            <p class="font-extrabold text-[17px] leading-tight">Municipality of Castilla</p>
-                            <p class="text-[13px] text-white/70">Province of Sorsogon</p>
+                            <p class="font-extrabold text-[17px] leading-tight">City of Iriga</p>
+                            <p class="text-[13px] text-white/70">Province of Camarines Sur</p>
                         </div>
                     </div>
                 </div>
@@ -64,13 +64,13 @@
                 <div class="space-y-7">
                 <div class="animate-fade-up" style="animation-delay: 100ms">
                     <p class="text-[12px] font-bold uppercase tracking-[.14em] text-gold-300">LGU Administrative Portal</p>
-                    <p class="mt-3 text-[30px] font-extrabold leading-[1.15] tracking-[-.02em] max-w-lg [text-shadow:0_2px_16px_rgb(0_0_0/.45)]">Every service, record and response of Castilla, in one place.</p>
-                    <p class="text-white/80 text-[15px] mt-3 max-w-md leading-relaxed">Documents, assistance, constituents, disaster response and the municipality's news, for the people who serve its 34 barangays.</p>
+                    <p class="mt-3 text-[30px] font-extrabold leading-[1.15] tracking-[-.02em] max-w-lg [text-shadow:0_2px_16px_rgb(0_0_0/.45)]">Every service, record and response of Iriga, in one place.</p>
+                    <p class="text-white/80 text-[15px] mt-3 max-w-md leading-relaxed">Documents, assistance, constituents, disaster response and the city's news, for the people who serve its 36 barangays.</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 text-[12px] font-semibold text-white/80 animate-fade-up" style="animation-delay: 200ms">
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-300"></i>34 Barangays</span>
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5"><i data-lucide="landmark" class="w-3.5 h-3.5 text-gold-300"></i>Sorsogon, Bicol Region</span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-300"></i>36 Barangays</span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5"><i data-lucide="landmark" class="w-3.5 h-3.5 text-gold-300"></i>Camarines Sur, Bicol Region</span>
                     <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold-300"></i>Authorized personnel only</span>
                 </div>
                 </div>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" preserveAspectRatio="none">
   <!--
-    Barangay letterhead artwork for Castilla's demo papers: a two-tone
+    Barangay letterhead artwork for Iriga's demo papers: a two-tone
     red/gold triangular corner accent top-right, a fading diagonal grid-line
     trail beyond it, and the mirrored composition bottom-left. viewBox is the
     A4 mm coordinate system (210x297) so it fills .doc-paper edge to edge.
@@ -11,7 +11,7 @@
       <line x1="0" y1="0" x2="0" y2="6" stroke="#e0a31a" stroke-width="0.6" />
     </pattern>
     <pattern id="ltt-grid-bl" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40.9)">
-      <line x1="0" y1="0" x2="0" y2="6" stroke="#a5182a" stroke-width="0.6" />
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#003ca8" stroke-width="0.6" />
     </pattern>
     <linearGradient id="ltt-fade-tr" x1="160" y1="0" x2="210" y2="48" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.75" />
@@ -47,5 +47,5 @@
   <polygon points="35,297 25,297 0,265 0,280" fill="url(#ltt-grid-bl)" opacity="0.55" />
   <polygon points="35,297 25,297 0,265 0,280" fill="url(#ltt-fade-bl)" />
   <polygon points="0,297 35,297 0,280" fill="#e0a31a" />
-  <polygon points="0,297 10,297 0,290" fill="#a5182a" />
+  <polygon points="0,297 10,297 0,290" fill="#003ca8" />
 </svg>

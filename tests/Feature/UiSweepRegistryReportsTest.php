@@ -34,7 +34,7 @@ class UiSweepRegistryReportsTest extends TestCase
     }
 
     /**
-     * The office picker cut 'MSWDO · Municipal Social Welfare &' at 260 px, then
+     * The office picker cut 'CSWDO · City Social Welfare &' at 260 px, then
      * grew to the whole name and took a row of its own. The owner (2026-11-18):
      * "it can be compacted more ... after picking it you can just have '...' as
      * long as in the pick list the user can see the whole word". The office and

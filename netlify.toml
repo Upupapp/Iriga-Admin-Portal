@@ -1,4 +1,4 @@
-# Castilla Admin Portal — static build.
+# Iriga Admin Portal — static build.
 # 1. PHP deps  2. JS deps  3. Vite build  4. export.php renders every route to dist/.
 # In production there is no PHP: the site is flat HTML on a CDN.
 [build]

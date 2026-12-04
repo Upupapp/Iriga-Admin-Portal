@@ -8,13 +8,13 @@
      onto a forged paper is caught by the name not matching the paper. The
      control number alone (sequential, guessable) shows no name.
      Logic in resources/js/scope-citizen.js (verifyPage). --}}
-<x-layouts.guest title="Verify a Document" image="castilla-town-hall-front.jpg">
+<x-layouts.guest title="Verify a Document" image="iriga-town-hall-front.jpg">
     <div x-data="verifyPage()">
         <div class="lg:hidden flex items-center gap-3 mb-6">
-            <img src="{{ asset('images/castilla/castilla-seal-128.png') }}" class="w-11 h-11 rounded-full ring-2 ring-slate-200 object-cover" alt="Municipal Seal">
+            <img src="{{ asset('images/iriga/iriga-seal-128.png') }}" class="w-11 h-11 rounded-full ring-2 ring-slate-200 object-cover" alt="City Seal">
             <div>
-                <p class="font-semibold text-ink leading-tight">Municipality of Castilla</p>
-                <p class="text-xs text-ink-muted">Province of Sorsogon</p>
+                <p class="font-semibold text-ink leading-tight">City of Iriga</p>
+                <p class="text-xs text-ink-muted">Province of Camarines Sur</p>
             </div>
         </div>
 
@@ -59,8 +59,8 @@
                         <p class="text-base font-bold text-ink leading-snug" x-show="state === 'valid'"><x-ui.t fil="Tunay at may bisa ang dokumentong ito." en="This document is genuine and valid." /></p>
                         <p class="text-base font-bold text-ink leading-snug" x-show="state === 'expired'"><x-ui.t fil="Tunay ang dokumento, pero lipas na ang bisa nito." en="This document is genuine, but it has expired." /></p>
                         <p class="text-base font-bold text-ink leading-snug" x-show="state === 'revoked'"><x-ui.t fil="Binawi na ang dokumentong ito at wala na itong bisa." en="This document has been revoked and is no longer valid." /></p>
-                        <p class="text-sm text-ink-body mt-1" x-show="state === 'valid'"><x-ui.t fil="Inilabas ito ng LGU Castilla at hindi binawi." en="It was issued by LGU Castilla and has not been revoked." /></p>
-                        <p class="text-sm text-ink-body mt-1" x-show="state === 'expired'"><x-ui.t fil="Inilabas ito ng LGU Castilla, pero lumipas na ang petsa ng bisa nito. Humiling ng bago sa opisina kung kailangan." en="It was issued by LGU Castilla, but its valid-until date has passed. Ask the office for a new one if needed." /></p>
+                        <p class="text-sm text-ink-body mt-1" x-show="state === 'valid'"><x-ui.t fil="Inilabas ito ng LGU Iriga at hindi binawi." en="It was issued by LGU Iriga and has not been revoked." /></p>
+                        <p class="text-sm text-ink-body mt-1" x-show="state === 'expired'"><x-ui.t fil="Inilabas ito ng LGU Iriga, pero lumipas na ang petsa ng bisa nito. Humiling ng bago sa opisina kung kailangan." en="It was issued by LGU Iriga, but its valid-until date has passed. Ask the office for a new one if needed." /></p>
                         <p class="text-sm text-rose-800 mt-1" x-show="state === 'revoked'"><span class="font-semibold"><x-ui.t fil="Dahilan:" en="Reason:" /></span> <span x-text="result?.revoked_reason || t('Not stated.', 'Hindi nakasaad.')"></span></p>
                     </div>
                 </div>
@@ -135,7 +135,7 @@
                 <div class="min-w-0">
                     <p class="text-[11px] font-extrabold uppercase tracking-[.08em] text-slate-600"><x-ui.t fil="Hindi natagpuan" en="Not found" /></p>
                     <p class="text-base font-bold text-ink leading-snug"><x-ui.t fil="Walang dokumentong tumutugma sa code na ito." en="No document matches this code." /></p>
-                    <p class="text-sm text-ink-body mt-1"><x-ui.t fil="Suriin kung tama ang pagkaka-type. Kung galing ito sa QR code, maaaring hindi ito dokumento ng LGU Castilla. Itanong sa opisinang naglabas nito kung may duda." en="Check that it is typed correctly. If it came from a QR code, it may not be an LGU Castilla document. Ask the issuing office if in doubt." /></p>
+                    <p class="text-sm text-ink-body mt-1"><x-ui.t fil="Suriin kung tama ang pagkaka-type. Kung galing ito sa QR code, maaaring hindi ito dokumento ng LGU Iriga. Itanong sa opisinang naglabas nito kung may duda." en="Check that it is typed correctly. If it came from a QR code, it may not be an LGU Iriga document. Ask the issuing office if in doubt." /></p>
                     <p x-show="checked && !fromQr" class="text-xs text-ink-muted mt-1.5"><x-ui.t fil="Sinuri:" en="Checked:" /> <span class="font-mono" x-text="checked"></span></p>
                 </div>
             </div>
@@ -182,7 +182,7 @@
 
                 <div x-show="officer?.guardian_applicable" class="rounded-xl bg-white/90 border border-indigo-100 p-3">
                     <p class="text-xs font-bold text-ink"><x-ui.t fil="Guardian" en="Guardian" /></p>
-                    <p x-show="officer?.guardian_withheld" class="mt-1.5 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-900"><x-ui.t fil="Hindi ipinapakita ang contact ng guardian habang may hinahawakang kaso ang MSWDO para sa taong ito. Makipag-ugnayan sa MSWDO." en="Guardian contact withheld while the MSWDO handles a case for this person. Contact the MSWDO." /></p>
+                    <p x-show="officer?.guardian_withheld" class="mt-1.5 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-900"><x-ui.t fil="Hindi ipinapakita ang contact ng guardian habang may hinahawakang kaso ang CSWDO para sa taong ito. Makipag-ugnayan sa CSWDO." en="Guardian contact withheld while the CSWDO handles a case for this person. Contact the CSWDO." /></p>
 
                     <template x-if="ofGuardian">
                         <div class="mt-1 space-y-1">
@@ -234,14 +234,14 @@
             <summary class="cursor-pointer select-none font-semibold text-ink flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-brand-600"></i><x-ui.t fil="Paano makaiwas sa pekeng dokumento" en="How to avoid a fake document" /></summary>
             <ul class="mt-2 space-y-1.5 text-[13px] list-disc pl-5">
                 <li><x-ui.t fil="Laging ihambing ang pangalan, layunin at petsa rito sa nakasulat sa papel. Ang isang code ay para sa iisang tao at iisang dokumento lang." en="Always compare the name, purpose and dates here with what is on the paper. One code belongs to one person and one document only." /></li>
-                <li><x-ui.t fil="Tingnan ang address sa itaas ng browser: dapat ito ang opisyal na website ng LGU Castilla, hindi kahawig lang." en="Check the address at the top of the browser: it must be LGU Castilla's official website, not a look-alike." /></li>
+                <li><x-ui.t fil="Tingnan ang address sa itaas ng browser: dapat ito ang opisyal na website ng LGU Iriga, hindi kahawig lang." en="Check the address at the top of the browser: it must be LGU Iriga's official website, not a look-alike." /></li>
                 <li><x-ui.t fil="Kung ang may-ari mismo ang nagbigay ng link, i-type mo na lang ang code dito sa halip na buksan ang link." en="If the holder sent you a link, type the code here yourself instead of opening the link." /></li>
                 <li><x-ui.t fil="May-ari ka ba at nawala o nakopya ang iyong dokumento? Pumunta sa opisinang naglabas: babawiin nila ang luma at bibigyan ka ng bagong kopya na may bagong code." en="Are you the holder and your document was lost or copied? Go to the issuing office: they will revoke the old one and give you a new copy with a new code." /></li>
             </ul>
         </details>
 
         <p class="text-center text-sm text-ink-muted mt-8">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-brand-600 font-medium hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i><x-ui.t fil="Bumalik sa Castilla Web Platform" en="Back to the Castilla Web Platform" /></a>
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-brand-600 font-medium hover:underline"><i data-lucide="arrow-left" class="w-4 h-4"></i><x-ui.t fil="Bumalik sa Iriga Web Platform" en="Back to the Iriga Web Platform" /></a>
         </p>
     </div>
 </x-layouts.guest>

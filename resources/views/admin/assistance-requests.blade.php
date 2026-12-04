@@ -1,15 +1,15 @@
 @php
-    $barangays = config('castilla.barangays');
+    $barangays = config('iriga.barangays');
     // Lookup tables only. The cases come from the API after paint
     // (GET /admin/tulong/requests). This page used to render a fixture queue
     // with synthesized requirements and form answers, so staff never saw a
     // request a resident had filed.
     $__fixtures = require base_path('resources/data/admin/assistance-requests.php');
     $requests = [];
-    $validationGuide = config('castilla_validation_guide');
+    $validationGuide = config('iriga_validation_guide');
     $typeToServiceGuideKey = $__fixtures['typeToServiceGuideKey'];
     $tulongClassification = $__fixtures['tulongClassification'];
-    $formSpecs = config('castilla_service_form_specs');
+    $formSpecs = config('iriga_service_form_specs');
     $formSpecsByType = collect($formSpecs)
         ->map(fn ($spec) => ($spec['alias'] ?? null) ? ($formSpecs[$spec['alias']] ?? null) : $spec)
         ->filter()
@@ -18,9 +18,9 @@
     // the API returns), so a request filed from the portal is labelled by the
     // form it was actually filed on. One filed from the app answers the app's
     // own form spec instead; formStepsFor() tells them apart by the answers.
-    $wizardFieldsByKey = collect(config('castilla_municipal_documents.documents'))
-        ->concat(collect(config('castilla_barangay_documents'))->first()['documents'] ?? [])
-        ->concat(config('castilla_tulong_types.types'))
+    $wizardFieldsByKey = collect(config('iriga_municipal_documents.documents'))
+        ->concat(collect(config('iriga_barangay_documents'))->first()['documents'] ?? [])
+        ->concat(config('iriga_tulong_types.types'))
         ->filter(fn ($d) => ! empty($d['key']) && ! empty($d['fields']))
         ->mapWithKeys(fn ($d) => [$d['key'] => collect($d['fields'])
             ->map(fn ($f) => ['key' => $f['key'], 'label' => $f['label'] ?? $f['key'], 'type' => $f['type'] ?? 'text'])
@@ -29,13 +29,13 @@
     // Service key -> this catalog's name, for the lookups below that are keyed
     // by name: the backend's display name differs for some services (TUPAD,
     // ERPAT), its key does not.
-    $catalogNameByKey = collect(config('castilla_municipal_documents.documents'))
-        ->concat(collect(config('castilla_barangay_documents'))->first()['documents'] ?? [])
-        ->concat(config('castilla_tulong_types.types'))
+    $catalogNameByKey = collect(config('iriga_municipal_documents.documents'))
+        ->concat(collect(config('iriga_barangay_documents'))->first()['documents'] ?? [])
+        ->concat(config('iriga_tulong_types.types'))
         ->filter(fn ($d) => ! empty($d['key']))
         ->pluck('name', 'key')
         ->all();
-    $referencePdfByType = collect(config('castilla_tulong_types.types'))
+    $referencePdfByType = collect(config('iriga_tulong_types.types'))
         ->filter(fn ($d) => !empty($d['reference_pdf']))
         ->pluck('reference_pdf', 'name')
         ->map(fn ($path) => asset($path));
@@ -49,17 +49,17 @@
     // disbursement -> release), not a document-preparation workflow, and
     // this file previously just copied Dokyu's lifecycle wholesale.
     //
-    // Read from config/castilla_tulong_lifecycle.php rather than hand-typed
+    // Read from config/iriga_tulong_lifecycle.php rather than hand-typed
     // here: config/ is what consuming codebases vendor, and they cannot read
     // this Blade file. The eleven names lived only here and in a .txt file,
     // which left the backend lane unable to vendor the vocabulary at all.
-    $allTulongStatuses = config('castilla_tulong_lifecycle.all');
+    $allTulongStatuses = config('iriga_tulong_lifecycle.all');
     // Per-type metadata (requirements, process labels, and — new —
     // processingKind, which the Assistance Processing/Release sections use
     // to decide which fields actually apply to a given assistance type;
-    // see config/castilla_tulong_types.php's own header comment on that
+    // see config/iriga_tulong_types.php's own header comment on that
     // field) keyed by name for a direct client-side lookup.
-    $tulongTypesByName = collect(config('castilla_tulong_types.types'))->keyBy('name');
+    $tulongTypesByName = collect(config('iriga_tulong_types.types'))->keyBy('name');
 @endphp
 
 <x-layouts.admin title="Tulong" active="assistance-requests">
@@ -77,7 +77,7 @@
             // cases are the services given, and a case's work is its notes.
             view: 'cases',
             {{-- Fifty cases at a time (video rehearsal, 2026-11-21): after the
-                 MSWDO's 1,094 past records were imported the list drew every
+                 CSWDO's 1,094 past records were imported the list drew every
                  case at once (57,000 elements); the page grew slow and its
                  Summary Report PDF took five minutes instead of half a minute.
                  window.listPager() (app.js) and x-admin.pager, as on Constituents. --}}
@@ -118,8 +118,8 @@
             // reference and the proof.
             assessNotes: '',
             assessAmount: '',
-            // The MSWDO General Intake Sheet's part of the assessment (the
-            // MSWD's General Intake Sheet.xls), for the cases of the office whose
+            // The CSWDO General Intake Sheet's part of the assessment (the
+            // CSWD's General Intake Sheet.xls), for the cases of the office whose
             // sheet it is: the server sends its choices (case.intake_options).
             intake: { mode_of_admission: '', referring_party: '', beneficiary_name: '', beneficiary_relation: '', problem_presented: '', client_category: '', client_sub_category: '', services: [], referral_to: '', mode: '', source_of_funds: '', legislator: '', payee_name: '', payee_address: '' },
             intakeOpen: false,
@@ -139,7 +139,7 @@
             previewDoc: null,
             // Tulong runs its own case lifecycle on the server (backend finding
             // B-044, closed 2026-10-04): the eleven statuses of
-            // config/castilla_tulong_lifecycle.php, each move a real endpoint.
+            // config/iriga_tulong_lifecycle.php, each move a real endpoint.
             // The detail's case.next lists the moves the server will accept
             // from where the case stands, so the buttons follow it.
             requests: [],
@@ -160,7 +160,7 @@
             standardReasons: @js($validationGuide['standard_reasons']),
             decisionOutcomes: @js($validationGuide['decision_outcomes']),
             // What Assistance Processing/Release actually need to ask for
-            // depends on the type — see config/castilla_tulong_types.php's
+            // depends on the type — see config/iriga_tulong_types.php's
             // processingKind field. Falls back to 'general' for any type
             // missing one rather than guessing from the name.
             get processingKind() {
@@ -404,7 +404,7 @@
                     submitted_at: row.submitted,
                     status: row.status,
                     category: cls.category || this.tulongTypesByName[name]?.category || 'Social Protection',
-                    level: cls.level || 'Municipal',
+                    level: cls.level || 'City',
                     reference_pdf: this.referencePdfByType[name] || this.referencePdfByType[type] || null,
                     service_guide_key: this.typeToServiceGuideKey[name] || this.typeToServiceGuideKey[type] || null,
                     assigned: row.assigned || null,
@@ -641,7 +641,7 @@
             get offices() { return [...new Set(this.requests.map(r => r.office))].sort(); },
             get isMunicipalScope() {
                 const s = this.$store.session.account?.scope;
-                return !s || s === 'Municipal';
+                return !s || s === 'City';
             },
             barangays: @js($barangays),
             // Colors per Tulong's own case-status vocabulary (see
@@ -870,7 +870,7 @@
                 } finally { req._busy = false; }
             },
             // Plain-language read on what to do next, shown in the System
-            // Advice panel beside the stepper — mirrors the Castilla Mobile
+            // Advice panel beside the stepper — mirrors the Iriga Mobile
             // app's own VerificationStatusPanel pattern (icon + title +
             // explanation) so the admin isn't left to infer it from the raw
             // requirement statuses alone. Copy here is Tulong's own
@@ -912,14 +912,14 @@
             // Proceed to Assessment only once every requirement is accepted:
             // a pending, replaced, flagged or rejected one holds the case. The
             // server refuses it the same way (SCREENING_NOT_FINISHED), so this
-            // button is a convenience, not the rule (Castilla QA, 2026-10-07).
+            // button is a convenience, not the rule (Iriga QA, 2026-10-07).
             get screeningDone() {
                 return (this.selected?.requirements || []).every(q => q.status === 'Approved');
             },
             get hasReleaseProof() {
                 return !!(this.selected && (this.selected._proofFile || this.releaseNote.trim() || this.selected.release_evidence));
             },
-            // Tulong's main line, as config/castilla_tulong_lifecycle.php
+            // Tulong's main line, as config/iriga_tulong_lifecycle.php
             // declares it (tests/Feature/TulongLifecycleTest.php pins the two).
             statusOrder: ['Submitted', 'Initial Screening', 'Assessment', 'For Approval', 'Assistance Processing', 'Ready for Release', 'Completed'],
             terminalStatuses: ['Completed', 'Rejected', 'Cancelled'],
@@ -1021,8 +1021,8 @@
     >
 
 
-    {{-- The MSWDO General Intake Sheet, printed in the paper's layout from the
-         case (MSWDO forms, 2026-10-26). Only the open sheet is #dp-print-area. --}}
+    {{-- The CSWDO General Intake Sheet, printed in the paper's layout from the
+         case (CSWDO forms, 2026-10-26). Only the open sheet is #dp-print-area. --}}
     {{-- At the body, above the case (a modal layer, z-index 90): inside the
          page it stacked under it and never showed (QA of the video, 2026-10-26). --}}
     <template x-teleport="body">
@@ -1039,15 +1039,15 @@
                 </div>
                 <div id="dp-print-area" class="doc-paper p-8 text-[11.5px] leading-snug text-black" data-intake-sheet>
                     <div class="text-center">
-                        <p>Republic of the Philippines · Province of Sorsogon · Municipality of Castilla</p>
-                        <p class="font-bold">MUNICIPAL SOCIAL WELFARE AND DEVELOPMENT OFFICE</p>
+                        <p>Republic of the Philippines · Province of Camarines Sur · City of Iriga</p>
+                        <p class="font-bold">CITY SOCIAL WELFARE AND DEVELOPMENT OFFICE</p>
                         <p class="text-base font-bold mt-1">General Intake Sheet</p>
                     </div>
                     <p class="text-right mt-1">Case no. <span class="font-mono font-semibold" x-text="selected.ref"></span> · <span x-text="formatDay(selected.case?.assessed_at || new Date().toISOString())"></span></p>
                     <p class="font-bold mt-3 border-b border-black">I. Client's Identifying Information</p>
                     <table class="w-full mt-1"><tbody>
                         <tr><td class="w-1/3 py-0.5">Name</td><td class="font-semibold" x-text="selected.citizen"></td></tr>
-                        <tr><td class="py-0.5">Present address</td><td x-text="[selected.form_data?.applicant_address, selected.barangay ? 'Brgy. ' + selected.barangay : '', 'Castilla, Sorsogon'].filter(Boolean).join(', ')"></td></tr>
+                        <tr><td class="py-0.5">Present address</td><td x-text="[selected.form_data?.applicant_address, selected.barangay ? 'Brgy. ' + selected.barangay : '', 'Iriga City, Camarines Sur'].filter(Boolean).join(', ')"></td></tr>
                         <tr><td class="py-0.5">Contact no.</td><td x-text="selected.form_data?.applicant_mobile || '________________'"></td></tr>
                         <tr><td class="py-0.5">Mode of admission</td><td x-text="[selected.case?.intake?.mode_of_admission, selected.case?.intake?.referring_party].filter(Boolean).join(' · ') || '________________'"></td></tr>
                     </tbody></table>
@@ -1156,7 +1156,7 @@
             <x-ui.stat-card layout="compact" @click="pickTab('action')" class="cursor-pointer" label="Needs Action" value="{{ collect($requests)->whereIn('status', $actionStatuses)->count() }}" valueBind="requests.filter(r => actionStatuses.includes(r.status)).length" icon="inbox" color="orange" sublabel="Review or assessment" :delay="40" />
             <x-ui.stat-card layout="compact" @click="pickTab('release')" class="cursor-pointer" label="Ready for Release" value="0" valueBind="requests.filter(r => r.status === 'Ready for Release').length" icon="package-check" color="green" :delay="80" />
             {{-- These two were hard-coded peso figures ("₱1.8M of ₱2.5M") shown as
-                 if they were the municipality's budget. No budget or
+                 if they were the city's budget. No budget or
                  disbursement amount is recorded anywhere, so they count what is
                  real instead. --}}
             <x-ui.stat-card layout="compact" @click="pickTab('done')" class="cursor-pointer" label="Completed" value="0" valueBind="requests.filter(r => r.status === 'Completed').length" icon="hand-coins" color="gold" sublabel="Assistance received" :delay="120" />
@@ -1241,7 +1241,7 @@
                 </select>
                 <select aria-label="Level filter" x-model="levelFilter" class="text-xs rounded-2xl py-2 px-3 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                     <option value="">All Levels</option>
-                    <option value="Municipal">Municipal</option>
+                    <option value="City">City</option>
                     <option value="Multi-Office">Multi-Office</option>
                 </select>
                 <select aria-label="Barangay filter" x-show="isMunicipalScope" x-model="barangayFilter" class="text-xs rounded-2xl py-2 px-3 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
@@ -1303,7 +1303,7 @@
                             <span class="text-[11px] font-medium text-ink-muted bg-slate-100 px-2 py-0.5 rounded-md whitespace-nowrap" x-text="r.office"></span>
                             <span
                                 class="inline-block ml-1 text-[10px] font-semibold px-1.5 py-0.5 rounded whitespace-nowrap"
-                                :class="{ 'bg-brand-50 text-brand-700': r.level === 'Municipal', 'bg-purple-50 text-purple-700': r.level === 'Multi-Office' }"
+                                :class="{ 'bg-brand-50 text-brand-700': r.level === 'City', 'bg-purple-50 text-purple-700': r.level === 'Multi-Office' }"
                                 x-text="r.level"
                             ></span>
                         </td>
@@ -1359,7 +1359,7 @@
                     <div class="sm:w-44 shrink-0">
                         <p class="text-xs text-ink-muted mb-3 font-mono" x-text="selected.ref"></p>
                         <div class="flex flex-col">
-                            @foreach(config('castilla_tulong_lifecycle.main_sequence') as $i => $step)
+                            @foreach(config('iriga_tulong_lifecycle.main_sequence') as $i => $step)
                                 <div class="flex items-start gap-3">
                                     <div class="flex flex-col items-center shrink-0">
                                         <span
@@ -1436,7 +1436,7 @@
                             <div class="flex items-center gap-2.5 px-4 py-3">
                                 <span
                                     class="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0"
-                                    :class="{ 'bg-brand-50 text-brand-600 border-brand-100': selected.level === 'Municipal', 'bg-purple-50 text-purple-600 border-purple-100': selected.level === 'Multi-Office' }"
+                                    :class="{ 'bg-brand-50 text-brand-600 border-brand-100': selected.level === 'City', 'bg-purple-50 text-purple-600 border-purple-100': selected.level === 'Multi-Office' }"
                                 ><i data-lucide="route" class="w-4 h-4"></i></span>
                                 <div class="min-w-0">
                                     <p class="text-[10px] text-ink-muted uppercase tracking-wide">Processing Level</p>
@@ -1628,7 +1628,7 @@
                             <input id="tulong-assess-amount" type="number" min="0" step="0.01" inputmode="decimal" x-model="assessAmount" :required="needsAmount" placeholder="0.00"
                                 class="w-full sm:w-48 rounded-2xl py-2 px-3 text-sm text-slate-700 tabular-nums focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                         </div>
-                        {{-- The MSWDO General Intake Sheet (MSWDO forms, 2026-10-26). --}}
+                        {{-- The CSWDO General Intake Sheet (CSWDO forms, 2026-10-26). --}}
                         <template x-if="selected.case?.intake_options">
                             <div class="mt-3 border-t border-indigo-100 pt-3 space-y-2.5" data-intake-form>
                                 <p class="text-[11px] font-semibold text-indigo-800 uppercase tracking-wide">General Intake Sheet</p>
@@ -1718,7 +1718,7 @@
                             </div>
                         </div>
                         <label for="tulong-release-note" class="block text-[11px] font-medium text-slate-600 mt-2 mb-1">Proof note</label>
-                        <textarea id="tulong-release-note" x-model="releaseNote" rows="2" maxlength="2000" placeholder="e.g. Received at the MSWDO counter; the beneficiary signed the acknowledgement slip."
+                        <textarea id="tulong-release-note" x-model="releaseNote" rows="2" maxlength="2000" placeholder="e.g. Received at the CSWDO counter; the beneficiary signed the acknowledgement slip."
                             class="w-full rounded-2xl py-2 px-3 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard resize-none border-0 surface-pressed-sm"></textarea>
                         <p class="text-[11px] text-ink-muted mt-1">Proof of Release is required: a photo (beside this) or this note.</p>
                     </div>
@@ -1776,7 +1776,7 @@
                                 <dd class="text-sm font-semibold text-ink tabular-nums" x-text="peso(selected.case?.released_amount)"></dd>
                             </div>
                         </dl>
-                        {{-- The General Intake Sheet's part, and the sheet itself (MSWDO forms, 2026-10-26). --}}
+                        {{-- The General Intake Sheet's part, and the sheet itself (CSWDO forms, 2026-10-26). --}}
                         <div class="mt-2.5 rounded-lg bg-indigo-50/40 px-3 py-2.5 text-xs text-slate-700 space-y-0.5" x-show="selected.case?.intake" x-cloak data-intake-summary>
                             <p class="text-[10px] text-ink-muted uppercase tracking-wide mb-1">General Intake Sheet</p>
                             <p x-show="selected.case?.intake?.client_category"><span class="text-ink-muted">Client category</span> <span class="font-medium" x-text="selected.case?.intake?.client_category + (selected.case?.intake?.client_sub_category ? ' · ' + selected.case.intake.client_sub_category : '')"></span></p>
@@ -1815,7 +1815,7 @@
                     </div>
 
                     {{-- RIGHT — System Advice, isolated (never scrolls). Mirrors
-                         the Castilla Mobile app's own VerificationStatusPanel
+                         the Iriga Mobile app's own VerificationStatusPanel
                          pattern: icon + title + plain-language explanation,
                          so the admin always has a read on what to do next
                          regardless of how far they've scrolled the middle
@@ -1903,7 +1903,7 @@
                              document). Beside the case from screening on, so
                              staff check the answers against the paper while
                              they screen and assess, not only at release
-                             (MPESO papers, 2026-11-03); a type without one
+                             (PESO papers, 2026-11-03); a type without one
                              says so only at release, as before. --}}
                         <div class="rounded-2xl border border-slate-200 p-4 mt-3" x-show="selected.status !== 'Submitted' && (selected.reference_pdf || selected.status === 'Ready for Release' || selected.release_evidence)" x-cloak>
                             <p class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted flex items-center gap-1.5">
@@ -1973,7 +1973,7 @@
                         </a>
                         {{-- A PDF is read here: PDF.js draws its pages from the file's data, so the
                              file is never opened on the portal's origin and runs nothing
-                             (Castilla bugs QA, 2026-10-06: staff downloaded every file to read it). --}}
+                             (Iriga bugs QA, 2026-10-06: staff downloaded every file to read it). --}}
                         <div x-data="pdfPreview" x-effect="show(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-show="!previewDoc?.preview_asset && previewKind(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-cloak class="rounded-xl border border-slate-200 bg-slate-100 max-h-[60vh] overflow-y-auto p-2 mb-3">
                             <p x-show="loading" class="text-xs text-ink-muted text-center py-8">Opening the document…</p>
                             <p x-show="failed" x-cloak class="text-xs text-rose-600 text-center py-8">This file could not be shown here. Use Download the file.</p>

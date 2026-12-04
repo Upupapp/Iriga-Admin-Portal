@@ -1,8 +1,8 @@
 # Sakuna maps: setup and limits
 
 *2026-10-26. Applies to the website (this repo), the mobile app
-(`Castilla-Mobile-App/docs/SAKUNA_MAPS.md`) and the backend
-(`castilla-backend/docs/SAKUNA_MAPS.md`).*
+(`Iriga-Mobile-App/docs/SAKUNA_MAPS.md`) and the backend
+(`iriga-backend/docs/SAKUNA_MAPS.md`).*
 
 ## What it does
 
@@ -52,14 +52,14 @@ because every `VITE_` value is published in the JavaScript bundle.
 
 - **OpenStreetMap's tile servers** (`tile.openstreetmap.org`) are free for light
   use, but their tile usage policy forbids heavy use and needs the attribution
-  (kept). A municipal portal and app are normally fine. Before a large
+  (kept). A city portal and app are normally fine. Before a large
   campaign, or if OSM throttles or blocks the site, move to a paid or
   self-hosted tile provider and set `VITE_MAP_TILE_URL`.
 - **Nominatim** (the address search) allows at most one request per second, no
   search-as-you-type, and requires identification.
   - The site searches only when the Find button is pressed, waits at least
     1.1 s between searches, and limits results to the Philippines, preferring
-    Castilla.
+    Iriga.
   - Only the staff forms offer search; residents just pin.
   - For heavy use, run your own Nominatim or use a commercial geocoder.
 - **Leaflet 1.9.4** and **leaflet.markercluster 1.5.3** are bundled through npm, as

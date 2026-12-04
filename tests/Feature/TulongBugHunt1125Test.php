@@ -43,7 +43,7 @@ class TulongBugHunt1125Test extends TestCase
 
     public function test_a_case_is_cancelled_from_every_open_stage(): void
     {
-        $transitions = config('castilla_tulong_lifecycle.transitions');
+        $transitions = config('iriga_tulong_lifecycle.transitions');
         foreach (['Submitted', 'Initial Screening', 'Needs Requirements', 'Assessment', 'For Approval', 'Returned for Reassessment', 'Assistance Processing', 'Ready for Release'] as $from) {
             $this->assertContains('Cancelled', $transitions[$from], $from);
         }

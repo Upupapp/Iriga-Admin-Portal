@@ -125,7 +125,7 @@ export function residentImport() {
 
         get scope() {
             const s = this.$store.session.account?.scope;
-            return s && s !== 'Municipal' ? s : null;
+            return s && s !== 'City' ? s : null;
         },
         get barangays() { return this.barangayOptions || []; },
         get mayUndo() { return this.$store.session.canPerm ? this.$store.session.canPerm('const_resident', 'delete') : false; },

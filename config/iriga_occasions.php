@@ -5,7 +5,7 @@
 // them from here (FrontendContract::occasions()); nothing below is typed a
 // second time on either side.
 //
-// An occasion is a pop-up residents see when they open Castilla - a
+// An occasion is a pop-up residents see when they open Iriga - a
 // birthday, a barangay or municipal fiesta, a holiday, an LGU event - on a
 // schedule, to an audience, as often as its frequency allows. Balita posts
 // are no longer split into greetings and regular posts: an occasion can
@@ -16,7 +16,7 @@ return [
     'types' => [
         ['key' => 'birthday', 'en' => 'Birthday', 'fil' => 'Kaarawan'],
         ['key' => 'barangay_fiesta', 'en' => 'Barangay Fiesta', 'fil' => 'Pista ng Barangay'],
-        ['key' => 'municipal_fiesta', 'en' => 'Municipality Fiesta', 'fil' => 'Pista ng Bayan'],
+        ['key' => 'municipal_fiesta', 'en' => 'City Fiesta', 'fil' => 'Pista ng Bayan'],
         ['key' => 'national_holiday', 'en' => 'National Holiday', 'fil' => 'Pambansang Pista Opisyal'],
         ['key' => 'lgu_event', 'en' => 'LGU Event', 'fil' => 'Kaganapan ng LGU'],
         ['key' => 'custom', 'en' => 'Custom', 'fil' => 'Iba pa'],
@@ -62,7 +62,7 @@ return [
     'popup_frequencies' => [
         ['key' => 'once', 'en' => 'Once per resident', 'fil' => 'Isang beses bawat residente'],
         ['key' => 'daily', 'en' => 'Once a day', 'fil' => 'Isang beses bawat araw'],
-        ['key' => 'every_launch', 'en' => 'Every time Castilla is opened', 'fil' => 'Tuwing bubuksan ang Castilla'],
+        ['key' => 'every_launch', 'en' => 'Every time Iriga is opened', 'fil' => 'Tuwing bubuksan ang Iriga'],
     ],
 
     // What closing it means. "seen": showing it counts, and the frequency
@@ -93,9 +93,9 @@ return [
     'image' => [
         'mime' => ['image/jpeg', 'image/png', 'image/webp'],
         // The largest picture taken, after this computer resizes it. Set per
-        // deployment (CASTILLA_MEDIA_MAX_IMAGE_MB); the server's own limit
+        // deployment (IRIGA_MEDIA_MAX_IMAGE_MB); the server's own limit
         // is the same setting, and the server's is the one that decides.
-        'max_bytes' => (int) env('CASTILLA_MEDIA_MAX_IMAGE_MB', 10) * 1024 * 1024,
+        'max_bytes' => (int) env('IRIGA_MEDIA_MAX_IMAGE_MB', 10) * 1024 * 1024,
         'extensions' => ['jpg', 'jpeg', 'png', 'webp'],
         'banner_recommended' => ['width' => 1800, 'height' => 600],
         'banner_min' => ['width' => 900, 'height' => 300],

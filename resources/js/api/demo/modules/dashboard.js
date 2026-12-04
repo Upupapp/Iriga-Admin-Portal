@@ -12,7 +12,7 @@
 //   POST /admin/reports/{key}/print|export     recorded as a run
 //   GET  /admin/notifications                  the bell and the Notifications page
 //   POST /admin/notifications/{id}/read, /admin/notifications/read-all
-//   GET  /admin/internal-forms                 the forms (config/castilla_internal_forms.php)
+//   GET  /admin/internal-forms                 the forms (config/iriga_internal_forms.php)
 //   GET  /admin/internal-forms/submissions(/{ref}), POST .../{ref}/decide, POST /admin/internal-forms/{key}/submit
 //
 // Every figure is computed from the records the other pages list: the Dokyu
@@ -146,7 +146,7 @@ function fullName(r, sex = r() < 0.55 ? 'female' : 'male') {
 
 /* ============================================================ accounts */
 
-const ACCOUNTS = fixtures.castilla_rbac?.accounts || [];
+const ACCOUNTS = fixtures.iriga_rbac?.accounts || [];
 const ADMIN = new Set(['super_admin', 'municipal_admin']);
 const DEPT_ROLES = new Set(['department_head', 'department_staff']);
 
@@ -154,34 +154,34 @@ const DEPT_ROLES = new Set(['department_head', 'department_staff']);
 function me() {
     let id = null;
     try {
-        id = localStorage.getItem('castilla_demo_v1:signed_in') || sessionStorage.getItem('castilla_demo_v1:signed_in');
+        id = localStorage.getItem('iriga_demo_v1:signed_in') || sessionStorage.getItem('iriga_demo_v1:signed_in');
     } catch {
         id = null;
     }
-    return ACCOUNTS.find((a) => a.id === id) || ACCOUNTS[0] || { id: 'SA-001', name: 'Administrator', roleKey: 'super_admin', dept: 'Office of the Municipal Mayor', scope: 'Municipal', moduleKeys: [] };
+    return ACCOUNTS.find((a) => a.id === id) || ACCOUNTS[0] || { id: 'SA-001', name: 'Administrator', roleKey: 'super_admin', dept: 'Office of the City Mayor', scope: 'City', moduleKeys: [] };
 }
 
-const brgyOf = (a) => (a.scope && a.scope !== 'Municipal' ? a.scope : null);
+const brgyOf = (a) => (a.scope && a.scope !== 'City' ? a.scope : null);
 const canModule = (a, m) => ADMIN.has(a.roleKey) || !(a.moduleKeys && a.moduleKeys.length) || a.moduleKeys.includes(m);
-const MAYOR = fixtures.castilla?.officials?.mayor || 'Hon. Municipal Mayor';
-const VICE_MAYOR = fixtures.castilla?.officials?.vice_mayor || 'Hon. Municipal Vice Mayor';
+const MAYOR = fixtures.iriga?.officials?.mayor || 'Hon. City Mayor';
+const VICE_MAYOR = fixtures.iriga?.officials?.vice_mayor || 'Hon. City Vice Mayor';
 
 /* ============================================================= offices */
 
-const TULONG_TYPES = fixtures.castilla_tulong_types?.types || [];
-const MUNI_DOCS = fixtures.castilla_municipal_documents?.documents || [];
-const BRGY_DOC_BOOK = fixtures.castilla_barangay_documents || {};
+const TULONG_TYPES = fixtures.iriga_tulong_types?.types || [];
+const MUNI_DOCS = fixtures.iriga_municipal_documents?.documents || [];
+const BRGY_DOC_BOOK = fixtures.iriga_barangay_documents || {};
 const BRGY_DOC_LIST = Object.values(BRGY_DOC_BOOK)[0]?.documents || [];
 
 const OFFICE_DEFS = [
-    { name: 'Municipal Social Welfare & Development Office', short: 'MSWDO', head: 'Corazon Villareal', head_position: 'Municipal Social Welfare and Development Officer', staff: 'Social Welfare Officer I' },
+    { name: 'City Social Welfare & Development Office', short: 'CSWDO', head: 'Corazon Villareal', head_position: 'City Social Welfare and Development Officer', staff: 'Social Welfare Officer I' },
     { name: 'Office of Senior Citizens Affairs', short: 'OSCA', head_position: 'OSCA Head', staff: 'Administrative Aide III' },
     { name: 'Public Employment Service Office', short: 'PESO', head: 'Aileen R. Labalan', head_position: 'PESO Manager', staff: 'Labor and Employment Assistant' },
-    { name: 'Office of the Municipal Civil Registrar', short: 'MCRO', head: 'Marivic Ong', head_position: 'Municipal Civil Registrar', staff: 'Registration Officer I' },
-    { name: "Municipal Treasurer's Office", short: 'MTO', head: 'Rogelio M. Gamba', head_position: 'Municipal Treasurer', staff: 'Revenue Collection Clerk II' },
+    { name: 'Office of the City Civil Registrar', short: 'CCRO', head: 'Marivic Ong', head_position: 'City Civil Registrar', staff: 'Registration Officer I' },
+    { name: "City Treasurer's Office", short: 'CTO', head: 'Rogelio M. Gamba', head_position: 'City Treasurer', staff: 'Revenue Collection Clerk II' },
     { name: 'Business Permits & Licensing Office', short: 'BPLO', head: 'Kristine A. Lanuza', head_position: 'BPLO Head', staff: 'Licensing Officer I' },
-    { name: 'Municipal Planning & Development Office', short: 'MPDO', head: 'Engr. Noel B. Lomibao', head_position: 'Municipal Planning and Development Coordinator', staff: 'Project Development Officer I' },
-    { name: 'Municipal Agriculture Office', short: 'MAO', head: 'Rodel F. Gerona', head_position: 'Municipal Agriculturist', staff: 'Agricultural Technologist' },
+    { name: 'City Planning & Development Office', short: 'CPDO', head: 'Engr. Noel B. Lomibao', head_position: 'City Planning and Development Coordinator', staff: 'Project Development Officer I' },
+    { name: 'City Agriculture Office', short: 'CAO', head: 'Rodel F. Gerona', head_position: 'City Agriculturist', staff: 'Agricultural Technologist' },
 ];
 
 // How often each is asked for, against the others of its kind.
@@ -204,7 +204,7 @@ const OFFICES = OFFICE_DEFS.map((def) => {
     const docs = MUNI_DOCS.filter((d) => d.office === def.name).map((d) => ({ key: d.key, name: d.name, type: 'dokyu', office: def.name, w: DOC_W[d.key] ?? 1, allowed: allowedDays(d.days, 5), feeText: d.fee }));
     const services = [...aid, ...docs];
     const officers = ACCOUNTS.filter((a) => a.dept === def.name && a.roleKey === 'department_staff').map((a) => a.name);
-    while (officers.length < (def.short === 'MSWDO' ? 5 : 3)) officers.push(fullName(r));
+    while (officers.length < (def.short === 'CSWDO' ? 5 : 3)) officers.push(fullName(r));
     return { ...def, head: def.head || fullName(r), services, types: [...new Set(services.map((s) => s.type))], officers };
 }).filter((o) => o.services.length);
 
@@ -239,8 +239,8 @@ const officeEntry = (o) => ({ name: o.name, short: o.short, types: o.types, serv
 /* ========================================================== barangays */
 
 // Each barangay's share of the requests over time follows its PSA 2020
-// census population (config/castilla.php barangay_profiles), 1 = the average.
-const POP_2020 = BARANGAYS.map((b) => Number(fixtures.castilla?.barangay_profiles?.[b]?.population_2020) || 0);
+// census population (config/iriga.php barangay_profiles), 1 = the average.
+const POP_2020 = BARANGAYS.map((b) => Number(fixtures.iriga?.barangay_profiles?.[b]?.population_2020) || 0);
 const POP_AVG = (POP_2020.reduce((s, n) => s + n, 0) / Math.max(1, POP_2020.filter(Boolean).length)) || 1;
 const BRGY_W = BARANGAYS.map((b, i) => (POP_2020[i] ? POP_2020[i] / POP_AVG : 0.45 + rng(7100 + i * 13)() * 1.6));
 const BRGY_TOTAL_W = BRGY_W.reduce((s, w) => s + w, 0);
@@ -253,9 +253,9 @@ function pickBrgy(r) {
     return BARANGAYS[BARANGAYS.length - 1];
 }
 
-/** PSA census population of a barangay (2020), or of the municipality (2024 if published). */
-const PROFILES = fixtures.castilla?.barangay_profiles || {};
-const CENSUS = fixtures.castilla?.population || {};
+/** PSA census population of a barangay (2020), or of the city (2024 if published). */
+const PROFILES = fixtures.iriga?.barangay_profiles || {};
+const CENSUS = fixtures.iriga?.population || {};
 const censusOf = (b) => (b ? PROFILES[b]?.population_2020 ?? null : CENSUS['2024'] ?? CENSUS['2020'] ?? null);
 const censusYear = (b) => (b ? '2020' : CENSUS['2024'] ? '2024' : '2020');
 const censusLabel = (b) => `PSA ${censusYear(b)} census`;
@@ -409,7 +409,7 @@ const ageGroup = (age) => (age < 18 ? 'child' : age < 60 ? 'adult' : 'senior');
 const AGE_LABELS = { child: 'Children (0-17)', adult: 'Adults (18-59)', senior: 'Seniors (60+)' };
 const SECTOR_LABELS = { senior: 'Senior citizens (60+)', pwd: 'Persons with disability', solo_parent: 'Solo parents', '4ps': '4Ps beneficiaries', ip: 'Indigenous peoples' };
 const SEX_LABELS = { female: 'Female', male: 'Male' };
-const SOURCE_LABELS = { filed: 'Filed in Castilla', imported: 'Imported past records' };
+const SOURCE_LABELS = { filed: 'Filed in Iriga', imported: 'Imported past records' };
 const CHANNEL_LABELS = { online: 'Online', walk_in: 'Walk-in', referral: 'Referral', record: 'Recorded after the fact', import: 'Imported past records' };
 
 function hasSector(c, sector) {
@@ -688,7 +688,7 @@ function inboxItems(a) {
     if (admin || officer || desk) {
         perType('overdue', 'Overdue requests', (c) => isOverdue(c), () => 'overdue=1', 'danger', () => 'Past the processing days allowed');
     }
-    if (admin || (officer && own?.short === 'MTO')) add('payments_to_verify', 'Payments to verify', q.payments_to_verify, '/admin/payments', 'warning');
+    if (admin || (officer && own?.short === 'CTO')) add('payments_to_verify', 'Payments to verify', q.payments_to_verify, '/admin/payments', 'warning');
     if (admin || desk || records || brgySec) {
         const scope = b ? [b] : BARANGAYS;
         add('accounts_to_verify', 'Resident accounts to verify', statSum('accounts_to_verify', scope), '/admin/constituents?tab=citizen-verification', 'warning');
@@ -705,8 +705,8 @@ function inboxItems(a) {
     }
     if (role === 'mio_staff') add('balita_sent_back', 'Your posts sent back', dashboardCommunications().posts.filter((x) => x.status === 'Rejected' && x.author_id === a.id).length, '/admin/communications?tab=balita&mine=1&status=Rejected', 'danger', 'Needs your changes');
     if (admin || desk) add('tickets_open', 'Open feedback and tickets', q.tickets_open, '/admin/settings/feedback', 'brand', `${q.tickets_mine} assigned to you`);
-    if (admin || desk || (officer && ['MCRO', 'MSWDO'].includes(own?.short))) add('appointments_today', 'Appointments today', appointmentsToday().length, '/admin/appointments', 'brand');
-    if (officer && own?.short === 'MSWDO') add('sessions_week', 'Group sessions this week', q.sessions_week, '/admin/assistance-requests?view=sessions');
+    if (admin || desk || (officer && ['CCRO', 'CSWDO'].includes(own?.short))) add('appointments_today', 'Appointments today', appointmentsToday().length, '/admin/appointments', 'brand');
+    if (officer && own?.short === 'CSWDO') add('sessions_week', 'Group sessions this week', q.sessions_week, '/admin/assistance-requests?view=sessions');
     if (admin || sakunaRole || role === 'info_officer' || brgySec) {
         const openInc = openIncidents(b);
         if (admin || sakunaRole) {
@@ -720,14 +720,14 @@ function inboxItems(a) {
             add('forms_to_approve', 'BDRRMC forms to approve', sq.forms_to_approve, '/admin/sakuna/bdrrmc-forms', 'warning');
         }
     }
-    if ((admin || (role === 'department_head' && ['MSWDO', 'OSCA'].includes(own?.short)))) add('ids_lapsing', 'Sector IDs lapsing within 30 days', idsLapsing(), '/admin/dashboard?view=department', 'warning', 'MSWDO');
+    if ((admin || (role === 'department_head' && ['CSWDO', 'OSCA'].includes(own?.short)))) add('ids_lapsing', 'Sector IDs lapsing within 30 days', idsLapsing(), '/admin/dashboard?view=department', 'warning', 'CSWDO');
     return items;
 }
 
 /* ============================================================ the overview */
 
 const INCIDENT_WORDS = { validate: 'Validated an incident report', assign: 'Assigned an incident to a responder', dispatch: 'Dispatched a response team', resolve: 'Marked an incident resolved', close: 'Closed an incident report', reject: 'Rejected a duplicate incident report', escalate: 'Raised the severity of an incident' };
-const MDRRMO_NAME = 'Municipal Disaster Risk Reduction & Management Office';
+const MDRRMO_NAME = 'City Disaster Risk Reduction & Management Office';
 
 /** What staff did, newest first, from the records' own histories. */
 function activityLog() {
@@ -781,7 +781,7 @@ on('get', '/admin/dashboard', withRegistry(() => {
     const refs = new Set(list.map((c) => c.ref));
     const paid = dokyuPayments().filter((p) => refs.has(p.request_ref) && p.status === 'Approved' && thisMonthOf(p.receipt_issued_at));
     return one({
-        scope: b || 'Municipal',
+        scope: b || 'City',
         generated_at: new Date().toISOString(),
         requests: {
             open: open.length,
@@ -802,7 +802,7 @@ on('get', '/admin/dashboard', withRegistry(() => {
                 assistance: months.map((m) => list.filter((c) => c.type === 'tulong' && monthOf(c.d) === m).length),
             },
         },
-        residents: { total: statSum('residents', b ? [b] : BARANGAYS), scope: b || 'Municipal' },
+        residents: { total: statSum('residents', b ? [b] : BARANGAYS), scope: b || 'City' },
         citizens: {
             pending_verification: statSum('accounts_to_verify', b ? [b] : BARANGAYS),
             verified: statSum('accounts', b ? [b] : BARANGAYS),
@@ -1202,8 +1202,8 @@ function officeOfWriter(id, name) {
     const acct = ACCOUNTS.find((x) => x.id === id) || ACCOUNTS.find((x) => x.name === name);
     if (!acct) return null;
     const dept = acct.dept || '';
-    if (dept === 'Office of the Municipal Mayor') return "Mayor's Office";
-    return OFFICES.find((o) => o.name === dept)?.short || (/Information/i.test(dept) ? 'MIO' : /Disaster/i.test(dept) ? 'MDRRMO' : dept) || null;
+    if (dept === 'Office of the City Mayor') return "Mayor's Office";
+    return OFFICES.find((o) => o.name === dept)?.short || (/Information/i.test(dept) ? 'CIO' : /Disaster/i.test(dept) ? 'CDRRMO' : dept) || null;
 }
 
 function balitaArea(a, b, p) {
@@ -1236,7 +1236,7 @@ function balitaArea(a, b, p) {
     const kpis = editor ? {
         waiting_review: queue.length,
         waiting_review_parts: { posts: waitingPosts, events: waitingEvents, banners: 0 },
-        review_other_offices: a.roleKey === 'info_officer' ? queue.filter((x) => x.office && x.office !== 'MIO').length : 0,
+        review_other_offices: a.roleKey === 'info_officer' ? queue.filter((x) => x.office && x.office !== 'CIO').length : 0,
         published: published[published.length - 1],
         scheduled: posts.filter((x) => x.status === 'Approved' && x.publish_at && x.publish_at > nowIso).length,
         live_now: live.length,
@@ -1445,7 +1445,7 @@ function seedRuns() {
     let ago = 0;
     return picks.map(([key, format, title], i) => {
         ago += int(r, 0, 4);
-        return { id: 9000 - i, key, title, by: who[i % who.length], scope: 'Municipal', format, row_count: int(r, 12, 260), status: 'Completed', generated: atTime(ago, r) };
+        return { id: 9000 - i, key, title, by: who[i % who.length], scope: 'City', format, row_count: int(r, 12, 260), status: 'Completed', generated: atTime(ago, r) };
     });
 }
 
@@ -1454,7 +1454,7 @@ const runs = () => collection('report_runs', seedRuns);
 function recordRun(a, key, title, format, rowCount) {
     const list = runs();
     const id = list.reduce((m, x) => Math.max(m, Number(x.id) || 0), 9000) + 1;
-    const run = { id, key, title, by: a.name, scope: brgyOf(a) || 'Municipal', format, row_count: rowCount, status: 'Completed', generated: new Date().toISOString() };
+    const run = { id, key, title, by: a.name, scope: brgyOf(a) || 'City', format, row_count: rowCount, status: 'Completed', generated: new Date().toISOString() };
     list.unshift(run);
     if (list.length > 60) list.length = 60;
     persist('report_runs');
@@ -1511,7 +1511,7 @@ function analyticsReport(key, a, query) {
         const brgyDoc = new Set(visibleCases(a).filter((c) => c.brgyDoc).map((c) => c.ref));
         const rows = {};
         dokyuPayments().filter((x) => refs.has(x.request_ref) && x.amount > 0 && !['Cancelled', 'Rejected'].includes(x.status) && (!p || inP(agoOf(x.date), p))).forEach((x) => {
-            const row = rows[x.item] || (rows[x.item] = { item: x.item, type: brgyDoc.has(x.request_ref) ? 'Barangay fee' : 'Municipal fee', count: 0, assessed: 0, collected: 0, receipts: 0 });
+            const row = rows[x.item] || (rows[x.item] = { item: x.item, type: brgyDoc.has(x.request_ref) ? 'Barangay fee' : 'City fee', count: 0, assessed: 0, collected: 0, receipts: 0 });
             row.count += 1;
             row.assessed += x.amount;
             if (x.status === 'Approved') {
@@ -1578,7 +1578,7 @@ function exportSummary(key, title, result) {
     if (key === 'document_requests_summary' || key === 'assistance_programs') {
         return [
             `${title}: ${num(t.requests)} requests on file, ${num(t.released)} ${key === 'assistance_programs' ? 'completed' : 'released'}, ${num(t.in_progress)} still in progress.`,
-            `On average a request took ${t.avg_days_to_release ?? '—'} working days from filing to release, over ${num(t.avg_days_count)} requests filed in Castilla; imported past records are left out of the average.`,
+            `On average a request took ${t.avg_days_to_release ?? '—'} working days from filing to release, over ${num(t.avg_days_count)} requests filed in Iriga; imported past records are left out of the average.`,
         ];
     }
     if (key === 'revenue_and_fees') return [`${peso(t.collected)} collected of ${peso(t.assessed)} assessed; ${peso(t.outstanding)} is still to be paid on requests in progress.`];
@@ -1617,7 +1617,7 @@ function deptSheet(key, a, query) {
     const signatories = [
         { role: 'Prepared by', name: preparer, position: a.name === o.head ? o.head_position : staffPosition(o) },
         { role: 'Noted by', name: o.head, position: o.head_position },
-        { role: 'Approved by', name: MAYOR, position: 'Municipal Mayor' },
+        { role: 'Approved by', name: MAYOR, position: 'City Mayor' },
     ];
     const subject = { office: o.name, short: o.short, barangay: query.barangay || null };
     const svcRows = serviceRows(ctx);
@@ -1716,7 +1716,7 @@ function deptSheet(key, a, query) {
         const cols = [C('barangay', 'Barangay'), C('cases', 'Cases Served', 'int'), C('persons', 'Persons', 'int'), ...(tulong ? [C('amount', 'Amount Released', 'money')] : []), C('pending', 'Still Pending', 'int')];
         return {
             ...base,
-            summary: [`All 49 barangays of Castilla: ${num(sumBy(rows, 'cases'))} cases served in ${p.label}, ${num(rows.filter((r) => r.cases > 0).length)} barangays reached, ${num(sumBy(rows, 'pending'))} cases still pending.`],
+            summary: [`All 49 barangays of Iriga: ${num(sumBy(rows, 'cases'))} cases served in ${p.label}, ${num(rows.filter((r) => r.cases > 0).length)} barangays reached, ${num(sumBy(rows, 'pending'))} cases still pending.`],
             sections: [{ title: 'Cases Served by Barangay', columns: cols, rows, totals: { barangay: 'Total', cases: sumBy(rows, 'cases'), persons: sumBy(rows, 'persons'), amount: sumBy(rows, 'amount'), pending: sumBy(rows, 'pending') } }],
         };
     }
@@ -1758,7 +1758,7 @@ function deptSheet(key, a, query) {
         const rows = Object.values(groups).sort((x, y) => y.rd - x.rd || y.clients - x.clients).map(({ rd, ...row }) => ({ ...row, remarks: row.clients > 4 ? 'Served at the office and the barangay hall' : '' }));
         return {
             ...base,
-            signatories: [{ role: 'Submitted by', name: o.head, position: o.head_position }, { role: 'Approved by', name: MAYOR, position: 'Municipal Mayor' }],
+            signatories: [{ role: 'Submitted by', name: o.head, position: o.head_position }, { role: 'Approved by', name: MAYOR, position: 'City Mayor' }],
             summary: [`Accomplishments of the ${o.name} for ${p.label}: ${num(served.length)} ${servedWord} over ${num(new Set(rows.map((r) => r.date)).size)} working days${amount ? `, ${peso(amount)} released` : ''}.`],
             sections: [{ title: null, columns: [C('date', 'Date', 'date'), C('activity', 'Activity / Service Delivered'), C('clients', 'Clients', 'int'), C('amount', tulong ? 'Amount' : 'Fees', 'money'), C('remarks', 'Remarks')], rows, totals: { date: 'Total', clients: sumBy(rows, 'clients'), amount: sumBy(rows, 'amount') } }],
         };
@@ -1797,7 +1797,7 @@ function brgySheet(key, a, query) {
             ...base,
             summary: [
                 `Barangay ${b} has ${num(people.residents)} registered residents in ${num(people.households)} households; ${people.profiling_pct}% are profiled.`,
-                `In ${p.label} the barangay issued ${num(out.documents.released)} certificates and clearances (${peso(out.documents.fees_collected)} in fees), and ${num(out.assistance.people)} residents received assistance worth ${peso(out.assistance.amount_released)} from the municipal offices.`,
+                `In ${p.label} the barangay issued ${num(out.documents.released)} certificates and clearances (${peso(out.documents.fees_collected)} in fees), and ${num(out.assistance.people)} residents received assistance worth ${peso(out.assistance.amount_released)} from the city offices.`,
             ],
             sections: [
                 tilesSection('A. At a Glance', [
@@ -1882,7 +1882,7 @@ function brgySheet(key, a, query) {
     if (key === 'brgy_assistance') {
         return {
             ...base,
-            summary: [`${num(aidServed.length)} residents of Barangay ${b} received assistance in ${p.label}, worth ${peso(sumBy(aidServed, 'amount'))}, from ${num(new Set(programRows.map((r) => r.office)).size)} municipal offices.`],
+            summary: [`${num(aidServed.length)} residents of Barangay ${b} received assistance in ${p.label}, worth ${peso(sumBy(aidServed, 'amount'))}, from ${num(new Set(programRows.map((r) => r.office)).size)} city offices.`],
             sections: [programSection('Assistance Received by Program')],
         };
     }
@@ -1921,7 +1921,7 @@ function analyticsOut(key, a, query) {
     return {
         key,
         title: def.title,
-        scope: { geographic: brgyOf(a) || 'Municipal', department: DEPT_ROLES.has(a.roleKey) ? a.dept : null },
+        scope: { geographic: brgyOf(a) || 'City', department: DEPT_ROLES.has(a.roleKey) ? a.dept : null },
         filters: Object.fromEntries(['from', 'to', 'barangay'].filter((k) => query[k]).map((k) => [k, query[k]])),
         rows: result.rows,
         totals: result.totals,
@@ -1933,7 +1933,7 @@ function analyticsOut(key, a, query) {
 on('get', '/admin/reports', () => {
     const a = me();
     const data = analyticsFor(a).map(([key, title, submodule]) => ({ key, title, submodule, can_export: a.roleKey !== 'department_staff' || key !== 'assistance_programs', can_print: true }));
-    return { data, meta: { scope: brgyOf(a) || 'Municipal', printable: printableCatalog(a), total: data.length } };
+    return { data, meta: { scope: brgyOf(a) || 'City', printable: printableCatalog(a), total: data.length } };
 });
 
 on('get', '/admin/reports/runs', ({ query }) => page([...runs()].sort((x, y) => String(y.generated).localeCompare(String(x.generated))), { per_page: query.per_page, page: query.page }));
@@ -1999,7 +1999,7 @@ function seedNotifications() {
         () => { const b = pickBrgy(r); return ['account', 'Resident account waiting for verification', 'Account ng residente na naghihintay ng beripikasyon', `${fullName(r)} of Brgy. ${b} registered and uploaded a valid ID.`, `Nagparehistro at nag-upload ng valid ID si ${fullName(r)} ng Brgy. ${b}.`, { link: '/admin/constituents?tab=citizen-verification', pill: 'For Review' }]; },
         () => { const x = pick(r, reported.length ? reported : incidents()); return ['sakuna', `Incident report: ${x.type} in Brgy. ${x.barangay}`, `Ulat ng insidente: ${x.type} sa Brgy. ${x.barangay}`, `${x.ref} was reported and waits for validation.`, `Naiulat ang ${x.ref} at naghihintay ng validation.`, { ref: x.ref, link: '/admin/sakuna/incidents' }]; },
         () => ['community', 'Balita post waiting for your review', 'Balita na naghihintay ng iyong review', (posts.length ? `"${pick(r, posts).title}" was sent for review.` : 'A post was sent for review.'), 'May ipinadalang Balita para sa review.', { link: '/admin/communications?tab=balita&status=Pending%20Review', pill: 'Pending Review' }],
-        () => ['events', 'Appointment booked for tomorrow', 'May appointment bukas', `${fullName(r)} booked 9:00 AM at the MCRO for a birth registration consultation.`, `Nag-book si ${fullName(r)} ng 9:00 AM sa MCRO.`, { link: '/admin/appointments', pill: 'Confirmed' }],
+        () => ['events', 'Appointment booked for tomorrow', 'May appointment bukas', `${fullName(r)} booked 9:00 AM at the CCRO for a birth registration consultation.`, `Nag-book si ${fullName(r)} ng 9:00 AM sa CCRO.`, { link: '/admin/appointments', pill: 'Confirmed' }],
     ];
     const rows = [];
     minutes.forEach((m, i) => {
@@ -2009,7 +2009,7 @@ function seedNotifications() {
     rows.push({ id: 4990, category: 'summary', title: { en: `Weekly summary, ${weekLabel}`, fil: `Lingguhang buod, ${weekLabel}` }, body: { en: 'Requests filed, released and still open last week, with the assistance released.', fil: 'Mga request na na-file, na-release at bukas pa noong nakaraang linggo.' }, pill: null, ref: null, link: '/admin/reports', pinned: false, unread: true, popup: false, time: minutesAgo(60 * 24 * TODAY.getDay() + 60 * 7) });
     rows.push({ id: 4989, category: 'summary', title: { en: 'Overdue requests: past the days allowed', fil: 'Mga request na lampas na sa takdang araw' }, body: { en: 'Some Dokyu and Tulong requests are past their processing days. Open the office dashboard to see them.', fil: 'May mga Dokyu at Tulong request na lampas na sa takdang araw.' }, pill: null, ref: null, link: '/admin/dashboard?view=department', pinned: false, unread: false, popup: false, time: minutesAgo(60 * 9 + 5) });
     const alert = liveAlerts()[0];
-    if (alert) rows.push({ id: 4988, category: 'sakuna', title: { en: `Public alert published: ${alert.title.en}`, fil: `Nailabas ang alerto: ${alert.title.fil}` }, body: { en: `The MDRRMO published a ${String(alert.level).toLowerCase()} for ${alert.type.toLowerCase()}.`, fil: `Naglabas ang MDRRMO ng ${String(alert.level).toLowerCase()} para sa ${alert.type.toLowerCase()}.` }, pill: alert.level, ref: alert.ref, link: '/admin/sakuna/alerts', pinned: false, unread: false, popup: false, time: alert.published_at });
+    if (alert) rows.push({ id: 4988, category: 'sakuna', title: { en: `Public alert published: ${alert.title.en}`, fil: `Nailabas ang alerto: ${alert.title.fil}` }, body: { en: `The CDRRMO published a ${String(alert.level).toLowerCase()} for ${alert.type.toLowerCase()}.`, fil: `Naglabas ang CDRRMO ng ${String(alert.level).toLowerCase()} para sa ${alert.type.toLowerCase()}.` }, pill: alert.level, ref: alert.ref, link: '/admin/sakuna/alerts', pinned: false, unread: false, popup: false, time: alert.published_at });
     return rows.sort((x, y) => String(y.time).localeCompare(String(x.time)));
 }
 
@@ -2075,10 +2075,10 @@ on('post', '/admin/notifications/:id/read', ({ params }) => {
 
 /* ======================================================= internal forms */
 
-const IF_OFFICES = fixtures.castilla_internal_forms?.offices || {};
-// The offices' names as the LGU writes them (config/castilla.php offices).
-const LGU_OFFICES = fixtures.castilla?.offices || [];
-const IF_SHORT = { hr: 'HRMO', gso: 'GSO', mswd: 'MSWDO', agriculture: 'MAO' };
+const IF_OFFICES = fixtures.iriga_internal_forms?.offices || {};
+// The offices' names as the LGU writes them (config/iriga.php offices).
+const LGU_OFFICES = fixtures.iriga?.offices || [];
+const IF_SHORT = { hr: 'HRMO', gso: 'GSO', mswd: 'CSWDO', agriculture: 'CAO' };
 const IF_MATCH = { hr: /Human Resource/, gso: /General Services/, mswd: /Social Welfare/, agriculture: /Agricultur/ };
 const ifShort = (key, off) => IF_SHORT[key] || off.shortLabel || off.label;
 const ifLabel = (key, off) => (IF_MATCH[key] && LGU_OFFICES.find((name) => IF_MATCH[key].test(name))) || off.label;
@@ -2108,7 +2108,7 @@ const FORM_DEFS = Object.entries(IF_OFFICES).flatMap(([officeKey, off]) => (off.
 })));
 const FORM_BY_KEY = Object.fromEntries(FORM_DEFS.map((f) => [f.key, f]));
 
-const PURPOSES = ['Attend the provincial coordination meeting at the Sorsogon Provincial Capitol', 'Deliver relief goods to the coastal barangays', 'Field validation of assistance applicants', 'Submit reports to the DSWD field office', 'Inspection of the municipal water system', 'Barangay visit for the livestock census'];
+const PURPOSES = ['Attend the provincial coordination meeting at the Camarines Sur Provincial Capitol', 'Deliver relief goods to the upland barangays', 'Field validation of assistance applicants', 'Submit reports to the DSWD field office', 'Inspection of the city water system', 'Barangay visit for the livestock census'];
 const ITEMS = ['Laptop computer', 'LCD projector', 'Monoblock chairs (20 pcs.)', 'Sound system with two speakers', 'Tent, 10 x 10 ft', 'Portable generator set'];
 
 /** A plausible answer to one field of a form. */
@@ -2146,9 +2146,9 @@ function sampleValue(f, r, ctx) {
     if (has('position', 'designation')) return pick(r, ['Administrative Aide IV', 'Administrative Assistant II', 'Social Welfare Assistant', 'Agricultural Technologist', 'Utility Worker I']);
     if (has('salary')) return '₱' + num(int(r, 14, 32) * 1000);
     if (has('plate', 'vehicle')) return pick(r, ['SJH 482', 'SAA 1934', 'Ambulance SKN 207', 'L300 SGP 615']);
-    if (has('address')) return `Purok ${int(r, 1, 7)}, Brgy. ${pickBrgy(r)}, Castilla, Sorsogon`;
+    if (has('address')) return `Purok ${int(r, 1, 7)}, Brgy. ${pickBrgy(r)}, Iriga City, Camarines Sur`;
     if (has('barangay')) return pickBrgy(r);
-    if (has('place', 'destination', 'venue')) return `Brgy. ${pickBrgy(r)}, Castilla`;
+    if (has('place', 'destination', 'venue')) return `Brgy. ${pickBrgy(r)}, Iriga`;
     if (has('purpose', 'reason', 'activit')) return pick(r, PURPOSES);
     if (has('item', 'property', 'article', 'equipment')) return pick(r, ITEMS);
     if (has('contact', 'mobile', 'phone', 'cellphone')) return `09${int(r, 15, 99)}${pad(int(r, 0, 9999999), 7)}`;
@@ -2178,9 +2178,9 @@ function stepData(step, r, ctx) {
 }
 
 function approverFor(step, row) {
-    if (step.by === 'submitter') return /Municipal Mayor/.test(row.submitter_dept || '') ? MAYOR : fullName(rng(hash('head' + row.submitter_dept)));
+    if (step.by === 'submitter') return /City Mayor/.test(row.submitter_dept || '') ? MAYOR : fullName(rng(hash('head' + row.submitter_dept)));
     if (/Vice Mayor|Sangguniang/i.test(step.office || '')) return VICE_MAYOR;
-    if (/Municipal Mayor|Mayor's Office|Mayor’s Office/i.test(step.office || '')) return MAYOR;
+    if (/City Mayor|Mayor's Office|Mayor’s Office/i.test(step.office || '')) return MAYOR;
     const own = ACCOUNTS.find((x) => x.roleKey === 'department_head' && x.dept && (step.office || '').length > 2 && x.dept.toLowerCase().includes(String(step.office).toLowerCase()));
     return own?.name || fullName(rng(hash('approver' + step.office + step.label)));
 }
@@ -2224,12 +2224,12 @@ function seedSubmissions() {
         delete row.ctx;
         return row;
     };
-    (fixtures.castilla_internal_forms?.submissions || []).forEach((s) => {
+    (fixtures.iriga_internal_forms?.submissions || []).forEach((s) => {
         const def = FORM_DEFS.find((f) => f.form === s.form && f.office_key === s.officeKey) || FORM_DEFS.find((f) => f.form === s.form);
         if (!def) return;
         const when = new Date(s.submitted);
         const ago = Number.isNaN(when.getTime()) ? int(r, 100, 150) : Math.max(0, Math.round((TODAY.getTime() - when.setHours(0, 0, 0, 0)) / DAY));
-        const who = staff.find((x) => x.name === s.submittedBy) || { name: s.submittedBy || fullName(r), dept: 'Office of the Municipal Mayor' };
+        const who = staff.find((x) => x.name === s.submittedBy) || { name: s.submittedBy || fullName(r), dept: 'Office of the City Mayor' };
         rows.push(build(def, s.ref, who, ago, statusOf[s.status] || 'Submitted', 2));
     });
     if (FORM_DEFS.length) {
@@ -2237,7 +2237,7 @@ function seedSubmissions() {
         const plan = Array.from({ length: 28 }, () => int(r, 0, 135)).sort((x, y) => y - x);
         plan.forEach((ago, i) => {
             const def = (r() < 0.75 ? FORM_BY_KEY[pick(r, common)] : null) || pick(r, FORM_DEFS);
-            const who = def.office_key === 'mswd' ? pick(r, staff.filter((x) => /Social Welfare/.test(x.dept)).concat([{ name: fullName(r), dept: 'Municipal Social Welfare & Development Office' }])) : def.office_key === 'agriculture' ? { name: fullName(r), dept: 'Municipal Agriculture Office' } : pick(r, staff);
+            const who = def.office_key === 'mswd' ? pick(r, staff.filter((x) => /Social Welfare/.test(x.dept)).concat([{ name: fullName(r), dept: 'City Social Welfare & Development Office' }])) : def.office_key === 'agriculture' ? { name: fullName(r), dept: 'City Agriculture Office' } : pick(r, staff);
             const n = def.approval_chain.length;
             const x = r();
             const status = ago > 14 ? (x < 0.85 ? 'Completed' : x < 0.93 ? 'Rejected' : 'Under Review') : x < 0.45 ? 'Submitted' : x < 0.85 ? 'Under Review' : 'Completed';

@@ -4,7 +4,7 @@
 // the banner it may carry.
 //
 // The lists (types, triggers, sectors, frequencies, dismissals, placements,
-// displays, picture rules) are config/castilla_occasions.php, the same list
+// displays, picture rules) are config/iriga_occasions.php, the same list
 // the server checks. The server decides everything that matters: who is in an
 // audience, whether an occasion is on, how often a pop-up shows. What is
 // checked here only spares the officer a refused save. Previewing never
@@ -17,9 +17,9 @@ import api from './api/client';
 const toast = (message, variant = 'success') => window.dispatchEvent(new CustomEvent('toast', { detail: { message, variant } }));
 const errText = (err, fallback) => (err?.explain ? err.explain('en') : (err?.localised ? err.localised('en') : fallback));
 
-/** A Y-m-d day at an HH:MM time in Castilla, as the ISO the server takes; null without a day. */
+/** A Y-m-d day at an HH:MM time in Iriga, as the ISO the server takes; null without a day. */
 const manilaIso = (ymd, hm) => (ymd ? String(ymd).slice(0, 10) + 'T' + (hm || '00:00') + ':00+08:00' : null);
-/** An instant from the server, as the day and time it is in Castilla. */
+/** An instant from the server, as the day and time it is in Iriga. */
 function manilaParts(iso) {
     const d = iso ? new Date(iso) : null;
     if (!d || Number.isNaN(d.getTime())) return { date: '', time: '' };
@@ -34,7 +34,7 @@ function when(iso, withTime = true) {
     const opts = { timeZone: 'Asia/Manila', month: 'short', day: 'numeric', year: 'numeric' };
     return d.toLocaleString('en-US', withTime ? { ...opts, hour: 'numeric', minute: '2-digit' } : opts);
 }
-/** Two instants as the days they fall on in Castilla, said once: "Oct 21–31, 2026". */
+/** Two instants as the days they fall on in Iriga, said once: "Oct 21–31, 2026". */
 function dateRange(fromIso, toIso) {
     const part = (iso) => {
         const d = iso ? new Date(iso) : null;
@@ -70,7 +70,7 @@ const STATE_TONES = {
 function audienceWords(contract, barangays, sectors) {
     const places = (barangays || []).map((b) => 'Brgy. ' + b).join(', ');
     const groups = (sectors || []).map((s) => label(contract.audience_sectors, s)).join(', ');
-    if (!places && !groups) return 'All residents of Castilla';
+    if (!places && !groups) return 'All residents of Iriga';
     if (!places) return groups + ' in all barangays';
     if (!groups) return 'Residents of ' + places;
     return groups + ' in ' + places;
@@ -659,7 +659,7 @@ function adminOccasions(contract = {}, barangayNames = [], maxImageBytes = 10485
                 return { state: 'scheduled', label: 'Scheduled', text: 'It waits, labelled Scheduled, and starts by itself ' + from + '.' };
             }
             if (this.form.trigger === 'birthday') return { state: 'active', label: 'Active', text: 'Each resident in its audience sees it on their birthday.' };
-            return { state: 'active', label: 'Active', text: 'Residents in its audience see it the next time they open Castilla.' };
+            return { state: 'active', label: 'Active', text: 'Residents in its audience see it the next time they open Iriga.' };
         },
         get scheduleSummary() {
             const f = this.form;
@@ -792,7 +792,7 @@ function adminOccasions(contract = {}, barangayNames = [], maxImageBytes = 10485
             }
         },
         doneText(o) {
-            if (o.status === 'Released') return o.state === 'active' ? 'Activated. Residents in its audience see it the next time they open Castilla.' : 'Activated. It starts by itself on ' + when(o.next_starts_at || o.starts_at) + '.';
+            if (o.status === 'Released') return o.state === 'active' ? 'Activated. Residents in its audience see it the next time they open Iriga.' : 'Activated. It starts by itself on ' + when(o.next_starts_at || o.starts_at) + '.';
             if (o.status === 'Pending Review') return 'Sent for review.';
             return 'Saved.';
         },

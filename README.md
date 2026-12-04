@@ -1,27 +1,27 @@
-# Castilla Admin Portal
+# Iriga Admin Portal
 
-The **Administrative Portal** of the Municipality of Castilla, Sorsogon. LGU
+The **Administrative Portal** of the City of Iriga, Camarines Sur. LGU
 personnel use it to:
 
 - process document requests (Dokyu) and assistance requests (Tulong)
-- manage constituents, households and resident profiling across Castilla's 34
+- manage constituents, households and resident profiling across Iriga's 36
   barangays, and the Papeles document repository
 - publish Balita posts, banners, occasions and events
 - run Sakuna, the disaster-management module (incidents, casualties, evacuation
   centres, evacuees, relief, damage assessment, BDRRMC forms, alerts, reports)
 - manage personnel, roles, permissions, departments, reports and settings
 
-It began on 2 Dec 2026 as a copy of the Esperanza admin portal
-(`Upupapp/Esperanza-Web-Platform-frontend-`, commit `43c8132`) and was then
-redesigned for Castilla: the same flows, KPI cards and chart types, with
-Castilla's red and gold, its seal, the Gothic A1 typeface, and Castilla's
-barangays and offices in the sample data. There is no citizen portal in this
-repository.
+It began on 4 Dec 2026 as a copy of the Castilla Admin Portal
+(`Upupapp/Castilla-Admin-Portal`, commit `107abc0`), itself built from the
+Esperanza admin portal, and was renamed for Iriga: the same flows, KPI cards
+and chart types, with Iriga's blue and orange, the City of Iriga seal, the
+Gothic A1 typeface, and Iriga's 36 barangays and City offices in the sample
+data. There is no citizen portal in this repository.
 
 ### Sample data
 
 The officials, hotlines, barangay populations and map points in
-`config/castilla.php` and `config/castilla_barangay_documents.php` are sample
+`config/iriga.php` and `config/iriga_barangay_documents.php` are sample
 values for the demo, not confirmed records. Replace them with the LGU's real
 figures before go-live.
 
@@ -51,24 +51,24 @@ tab, window and form is clickable.
 
   | Employee ID | Role | Scope |
   | --- | --- | --- |
-  | `SA-001` | Super Administrator | Municipal |
-  | `MA-001` | Municipal Administrator | Municipal |
-  | `DH-001` | Department Head (MSWDO) | Municipal |
-  | `DS-002` | Department Staff (MSWDO) | Municipal |
-  | `FD-002` | Front Desk | Brgy. Poblacion |
-  | `RO-001` | Records Officer | Municipal |
-  | `IO-001` | Information Officer | Municipal |
-  | `BS-001` … `BS-020` | Barangay Secretary | one barangay each (20 of the 34) |
+  | `SA-001` | Super Administrator | City |
+  | `MA-001` | City Administrator | City |
+  | `DH-001` | Department Head (CSWDO) | City |
+  | `DS-002` | Department Staff (CSWDO) | City |
+  | `FD-002` | Front Desk | Brgy. San Francisco |
+  | `RO-001` | Records Officer | City |
+  | `IO-001` | Information Officer | City |
+  | `BS-001` … `BS-020` | Barangay Secretary | one barangay each (20 of the 36) |
 
-  All personnel are in `config/castilla_rbac.php`. For now **any** Employee ID
+  All personnel are in `config/iriga_rbac.php`. For now **any** Employee ID
   and password get in: an ID not in the table signs in as the Super
   Administrator. After Sign Out, any admin address goes back to the sign-in
   page.
 - Changes you make (approvals, new records, edits) are kept in this browser's
-  localStorage. To start over, run `castillaDemoReset()` in the browser
+  localStorage. To start over, run `irigaDemoReset()` in the browser
   console and reload.
 - The demo reads config fixtures from `resources/js/api/demo/fixtures.json`.
-  After editing `config/castilla*.php` or `resources/data/admin/*.php`, run
+  After editing `config/iriga*.php` or `resources/data/admin/*.php`, run
   `php scripts/demo-fixtures.php`, then `npm run build`.
 
 ### With a real backend
@@ -110,10 +110,10 @@ running) and reload.
 - Page behaviour (Alpine) is in `resources/js/` — `scope-admin-requests.js`,
   `scope-admin-records.js`, `scope-admin-settings.js`, `dashboards.js`,
   `sakuna-*.js` and the rest, loaded per page from `resources/js/app.js`.
-- Colours and type: `resources/css/app.css` (Castilla red, seal gold,
+- Colours and type: `resources/css/app.css` (Iriga blue, Iriga orange,
   charcoal; Gothic A1 from `resources/fonts/`). See "Visual identity" in
   `CLAUDE.md`.
-- Municipality, barangays and reference data: `config/castilla*.php`.
+- City, barangays and reference data: `config/iriga*.php`.
 - Routes: `routes/web.php`. A new route is exported automatically.
 
 ## Building the deployable site

@@ -203,7 +203,7 @@
                 </div>
                 <div>
                     <label for="sf-venue" class="{{ $sdLabel }}">Venue *</label>
-                    <input id="sf-venue" type="text" x-model="sf.venue" maxlength="200" placeholder="e.g. MSWDO Conference Room, Municipal Hall" class="{{ $sdInput }}">
+                    <input id="sf-venue" type="text" x-model="sf.venue" maxlength="200" placeholder="e.g. CSWDO Conference Room, City Hall" class="{{ $sdInput }}">
                 </div>
                 <div>
                     <label for="sf-capacity" class="{{ $sdLabel }}">Capacity (participants)</label>
@@ -222,7 +222,7 @@
                     <template x-for="(f, i) in sf.facilitators" :key="i">
                         <div class="rounded-xl border border-slate-200 p-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2 relative">
                             <div><label :for="'sf-fn-' + i" class="{{ $sdLabel }}">Name</label><input :id="'sf-fn-' + i" type="text" x-model="f.name" maxlength="150" class="{{ $sdInput }}"></div>
-                            <div><label :for="'sf-fp-' + i" class="{{ $sdLabel }}">Position</label><input :id="'sf-fp-' + i" type="text" x-model="f.position" maxlength="150" placeholder="e.g. MSWDO, Municipal Health Officer" class="{{ $sdInput }}"></div>
+                            <div><label :for="'sf-fp-' + i" class="{{ $sdLabel }}">Position</label><input :id="'sf-fp-' + i" type="text" x-model="f.position" maxlength="150" placeholder="e.g. CSWDO, City Health Officer" class="{{ $sdInput }}"></div>
                             <div>
                                 <label :for="'sf-fr-' + i" class="{{ $sdLabel }}">Role</label>
                                 <select :id="'sf-fr-' + i" x-model="f.role" class="{{ $sdInput }}">

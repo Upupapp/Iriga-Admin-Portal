@@ -60,7 +60,7 @@
         </div>
     </div>
     <div class="sk-actions">
-        <button type="button" data-info class="sk-iconbtn sk-iconbtn-bare" aria-label="About response assets and resources" title="Response assets and resources: track inventory and deploy MDRRMO response resources to active incidents.">
+        <button type="button" data-info class="sk-iconbtn sk-iconbtn-bare" aria-label="About response assets and resources" title="Response assets and resources: track inventory and deploy CDRRMO response resources to active incidents.">
             <i data-lucide="info"></i>
         </button>
         <div class="sk-btngrp" role="group" aria-label="Export">
@@ -116,7 +116,7 @@
                 <template x-for="r in filteredResources" :key="r.ref">
                     <tr class="cursor-pointer group" @click="openResourceDetail(r)" tabindex="0" @keydown.enter.prevent="openResourceDetail(r)">
                         <td><div class="sk-b group-hover:text-brand-700 transition-colors" x-text="r.name"></div><div class="sk-mono" x-text="r.ref"></div></td>
-                        <td><span class="sk-tag" x-text="r.category"></span><div class="sk-sub" x-text="r.barangay || 'Municipal stock'"></div></td>
+                        <td><span class="sk-tag" x-text="r.category"></span><div class="sk-sub" x-text="r.barangay || 'City stock'"></div></td>
                         <td class="whitespace-nowrap" :aria-label="r.available + ' of ' + r.quantity + ' available, ' + r.deployed + ' deployed'">
                             <div class="tabular-nums"><span class="font-semibold text-ink" x-text="r.available"></span> <span class="sk-muted" x-text="'of ' + r.quantity + (r.unit ? ' ' + r.unit : '')"></span></div>
                             <div class="w-24 h-[5px] rounded-full bg-[#EEEFF3] overflow-hidden mt-1" aria-hidden="true"><div class="h-full rounded-full bg-emerald-600" :style="'width:' + (r.quantity ? Math.round(r.available / r.quantity * 100) : 0) + '%'"></div></div>
@@ -322,7 +322,7 @@
         <div class="p-6 grid grid-cols-2 gap-4">
             <div class="col-span-2">
                 <label class="text-xs font-medium text-ink-muted uppercase tracking-wide mb-1.5 block" for="resource-name">Resource Name <span class="text-rose-500">*</span></label>
-                <input id="resource-name" type="text" x-model="resourceForm.name" placeholder="e.g. MDRRMO Rescue Boat C"
+                <input id="resource-name" type="text" x-model="resourceForm.name" placeholder="e.g. CDRRMO Rescue Boat C"
                     class="w-full px-3 py-2.5 text-sm rounded-2xl focus:outline-none transition-colors border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100">
             </div>
             <div>
@@ -354,7 +354,7 @@
                     class="w-full px-3 py-2.5 text-sm rounded-2xl focus:outline-none transition-colors border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100">
             </div>
             <div class="col-span-2">
-                <label class="text-xs font-medium text-ink-muted uppercase tracking-wide mb-1.5 block" for="resource-barangay">Barangay (optional — leave blank for a municipal-wide asset)</label>
+                <label class="text-xs font-medium text-ink-muted uppercase tracking-wide mb-1.5 block" for="resource-barangay">Barangay (optional — leave blank for a city-wide asset)</label>
                 <select id="resource-barangay" x-model="resourceForm.barangay" class="w-full px-3 py-2.5 text-sm rounded-2xl focus:outline-none transition-colors border-0 surface-pressed-sm focus:bg-white/90 focus:ring-4 focus:ring-brand-100">
                     <option value="">— None —</option>
                     @foreach($barangays as $brgy)

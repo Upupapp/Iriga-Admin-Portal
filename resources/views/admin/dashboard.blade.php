@@ -5,7 +5,7 @@
          account has, its home first (GET /admin/dashboard/subjects views), and
          the tab bar shows only with more than one. The Front Desk lands on
          "Front desk", the Records Officer on "Records", the Information Officer
-         and MIO Staff on Balita, the MDRRMO on Sakuna, an office's head and
+         and CIO Staff on Balita, the CDRRMO on Sakuna, an office's head and
          staff on their office, a barangay's account on its barangay. Every view
          sits inside the Overview's x-data below, so its activity and Sakuna
          alerts (GET /admin/dashboard) serve every view (dashboardHost,
@@ -19,11 +19,11 @@
             dash: null,
             statusColors: {
                 'Draft': '#94a3b8', 'Submitted': '#3b82f6', 'Pending Review': '#f59e0b',
-                'Under Verification': '#6366f1', 'Assigned': '#a855f7', 'Processing': '#c81e2c',
+                'Under Verification': '#6366f1', 'Assigned': '#a855f7', 'Processing': '#0050c8',
                 'Under Review': '#f97316', 'Resubmitted': '#0ea5e9', 'Approved': '#10b981',
                 'Rejected': '#f43f5e', 'Mark to Release': '#14b8a6', 'Released': '#06b6d4',
                 'Completed': '#22c55e', 'Cancelled': '#94a3b8', 'Archived': '#cbd5e1',
-                // Tulong's own case statuses (config/castilla_tulong_lifecycle.php),
+                // Tulong's own case statuses (config/iriga_tulong_lifecycle.php),
                 // the same hues as its pages.
                 'Initial Screening': '#2563eb', 'Needs Requirements': '#f59e0b', 'Assessment': '#6366f1',
                 'For Approval': '#d97706', 'Returned for Reassessment': '#f97316',
@@ -53,7 +53,7 @@
             get waitingTulong() { return this.dash?.requests?.needing_action_by_type?.tulong ?? 0; },
             get scopeLabel() {
                 const s = this.$store.session.account?.scope;
-                return !s || s === 'Municipal' ? 'Across 34 barangays' : 'In Brgy. ' + s;
+                return !s || s === 'City' ? 'Across 36 barangays' : 'In Brgy. ' + s;
             },
             // Open requests by barangay, for the module the switch shows (README
             // 'Open requests by barangay'); the bar is relative to the busiest.
@@ -71,8 +71,8 @@
                 const t = this.dash?.requests?.trend;
                 if (!t) return { labels: [], series: [] };
                 return { labels: t.labels || [], series: [
-                    this.$store.session.can('dokyu') ? { label: 'Dokyu', values: t.documents || [], color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.38 } : null,
-                    this.$store.session.can('tulong') ? { label: 'Tulong', values: t.assistance || [], color: '#e09b07', fill: '#f5b301', fillOpacity: 0.45 } : null,
+                    this.$store.session.can('dokyu') ? { label: 'Dokyu', values: t.documents || [], color: '#0050c8', fill: '#0050c8', fillOpacity: 0.38 } : null,
+                    this.$store.session.can('tulong') ? { label: 'Tulong', values: t.assistance || [], color: '#f05a00', fill: '#fc7800', fillOpacity: 0.45 } : null,
                 ].filter(Boolean) };
             },
             // One icon per kind of action (README 'Recent activity').
@@ -151,8 +151,8 @@
 
         <!-- Greeting banner — reflects the signed-in account -->
         <div x-show="$store.session.account" x-cloak class="hero-banner animate-fade-up px-6 py-7 sm:px-8 sm:py-7">
-            {{-- The town hall, drawn in white lines (eBPCO's hall drawing). --}}
-            <img src="{{ asset('images/castilla/castilla-hall-sketch.png') }}" alt="" aria-hidden="true" class="hero-sketch hidden sm:block">
+            {{-- The city hall, drawn in white lines (eBPCO's hall drawing). --}}
+            <img src="{{ asset('images/iriga/iriga-hall-sketch.png') }}" alt="" aria-hidden="true" class="hero-sketch hidden sm:block">
             <div class="flex flex-col lg:flex-row lg:items-center gap-6">
                 <div class="flex items-center gap-4 sm:gap-5 flex-1 min-w-0">
                     <div class="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full clay-gold grid place-items-center text-xl sm:text-2xl font-extrabold shrink-0" x-text="$store.session.initials()"></div>
@@ -163,7 +163,7 @@
                         <h2 class="mt-1 text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-.01em] text-white text-balance break-words">
                             <span x-text="'Good day, ' + $store.session.account?.name"></span>
                         </h2>
-                        <p class="mt-1 text-[15px] text-[#ffe3e3] flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <p class="mt-1 text-[15px] text-[#e3edff] flex flex-wrap items-center gap-x-2 gap-y-1">
                             <span x-text="$store.session.account?.role + ' · ' + $store.session.account?.dept"></span>
                             <span class="text-white/40 hidden sm:inline">·</span>
                             <span class="font-mono text-[13.5px]" x-text="$store.session.account?.id"></span>
@@ -171,10 +171,10 @@
                     </div>
                 </div>
                 <div class="hidden md:flex items-center gap-3 self-start lg:self-center rounded-[12px] bg-white/10 border border-white/20 px-3.5 py-2.5">
-                    <img src="{{ asset('images/castilla/castilla-seal-64.png') }}" alt="" aria-hidden="true" class="w-9 h-9 rounded-full bg-white/90 p-[2px]">
+                    <img src="{{ asset('images/iriga/iriga-seal-64.png') }}" alt="" aria-hidden="true" class="w-9 h-9 rounded-full bg-white/90 p-[2px]">
                     <div class="leading-tight">
-                        <p class="text-[13px] font-extrabold text-white">Municipality of Castilla</p>
-                        <p class="text-[11.5px] text-white/75">Province of Sorsogon · 34 barangays</p>
+                        <p class="text-[13px] font-extrabold text-white">City of Iriga</p>
+                        <p class="text-[11.5px] text-white/75">Province of Camarines Sur · 36 barangays</p>
                     </div>
                 </div>
             </div>
@@ -243,7 +243,7 @@
         <div x-show="subjectsReady && ready && !failed && view === 'overview'" x-cloak class="flex flex-col gap-[22px]" x-transition:enter="transition duration-[300ms] ease-standard" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
 
             <!-- KPI cards: all six in one row on a wide screen (owner, 2026-10-09), so compact -->
-            {{-- A role with no counts (MIO, 2026-11-17) gets no empty grid: its gap left a blank band. --}}
+            {{-- A role with no counts (CIO, 2026-11-17) gets no empty grid: its gap left a blank band. --}}
             <div x-show="$store.session.can('constituents') || $store.session.can('dokyu') || $store.session.can('tulong')" class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
                 <div x-show="dash?.residents" x-cloak><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.constituents')" label="Registered residents" valueBind="(registeredResidents ?? 0).toLocaleString('en-PH')" icon="users" color="brand" sublabelBind="scopeLabel" :delay="0" /></div>
                 <div x-show="$store.session.can('dokyu')" x-cloak><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests') . '?open=1'" label="Open Dokyu requests" valueBind="openDokyu" icon="file-text" color="light" sublabelBind="docStatusTotal + ' in all, any status'" :delay="40" /></div>

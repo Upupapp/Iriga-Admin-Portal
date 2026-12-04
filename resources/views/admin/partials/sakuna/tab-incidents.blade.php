@@ -334,7 +334,7 @@
                     <select id="incident-source" x-model="incidentForm.source" class="w-full text-sm border border-slate-200 rounded-2xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-brand-400 transition-colors">
                         <option value="">Select source...</option>
                         <option>Barangay</option>
-                        <option>MDRRMO Hotline</option>
+                        <option>CDRRMO Hotline</option>
                         <option>Police</option>
                         <option>Fire</option>
                         <option>Health Office</option>

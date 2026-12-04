@@ -10,7 +10,7 @@
  * A render-time data file rather than a config file: config files are loaded in
  * filename order during bootstrap and cannot call config() on one another, and
  * several of these call config()/asset()/route(). See
- * config/castilla_citizen_avatars.php's header for the original note.
+ * config/iriga_citizen_avatars.php's header for the original note.
  *
  * Required by the view as:
  *     $__fixtures = require base_path('resources/data/admin/document-requests.php');
@@ -20,8 +20,8 @@ return [
     'barangayCatalog' => [],
 
     'requests' => [
-        ['ref' => 'DR-2026-2231', 'citizen' => 'Perla Dionisio', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. Cogon)', 'barangay' => 'Cogon', 'submitted' => 'Jul 12, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-2228', 'citizen' => 'Romeo Villaflor', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Cogon)', 'barangay' => 'Cogon', 'submitted' => 'Jul 11, 2026', 'status' => 'Mark to Release',
+        ['ref' => 'DR-2026-2231', 'citizen' => 'Perla Dionisio', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. Santo Domingo)', 'barangay' => 'Santo Domingo', 'submitted' => 'Jul 12, 2026', 'status' => 'Submitted'],
+        ['ref' => 'DR-2026-2228', 'citizen' => 'Romeo Villaflor', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Santo Domingo)', 'barangay' => 'Santo Domingo', 'submitted' => 'Jul 11, 2026', 'status' => 'Mark to Release',
             // Carries the same formSnapshot/docKey shape a citizen's own
             // wizard submission captures (see citizen/document-requests.blade.php's
             // submitRequest()) so the Process tab's own Document panel below
@@ -40,24 +40,24 @@ return [
                 'capital_figures' => '50,000.00',
             ],
         ],
-        ['ref' => 'DR-2026-2225', 'citizen' => 'Cristina Manalo', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Cogon)', 'barangay' => 'Cogon', 'submitted' => 'Jul 10, 2026', 'status' => 'Under Verification'],
-        ['ref' => 'DR-2026-2270', 'citizen' => 'Kevin Ray Dizon', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. Cogon)', 'barangay' => 'Cogon', 'submitted' => 'Jul 9, 2026', 'status' => 'Completed'],
-        ['ref' => 'DR-2026-2217', 'citizen' => 'Bienvenido Rosales', 'type' => 'Barangay Certification (Registration of Death)', 'office' => 'Barangay Hall (Brgy. Cogon)', 'barangay' => 'Cogon', 'submitted' => 'Jul 9, 2026', 'status' => 'Under Review'],
-        ['ref' => 'DR-2026-2214', 'citizen' => 'Rosemarie Tan', 'type' => 'Business Permit (New)', 'office' => 'BPLO', 'barangay' => 'Bonga', 'submitted' => 'Jul 10, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-2210', 'citizen' => 'Maria Fe Bacaltos', 'type' => 'Cedula', 'office' => "Treasurer's Office", 'barangay' => 'Poblacion', 'submitted' => 'Jul 8, 2026', 'status' => 'Under Verification'],
-        ['ref' => 'DR-2026-2201', 'citizen' => 'Elmer Bantillo', 'type' => 'Certificate of Indigency', 'office' => 'MSWDO', 'barangay' => 'San Rafael', 'submitted' => 'Jul 7, 2026', 'status' => 'Under Review', 'requirements' => [
+        ['ref' => 'DR-2026-2225', 'citizen' => 'Cristina Manalo', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Santo Domingo)', 'barangay' => 'Santo Domingo', 'submitted' => 'Jul 10, 2026', 'status' => 'Under Verification'],
+        ['ref' => 'DR-2026-2270', 'citizen' => 'Kevin Ray Dizon', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. Santo Domingo)', 'barangay' => 'Santo Domingo', 'submitted' => 'Jul 9, 2026', 'status' => 'Completed'],
+        ['ref' => 'DR-2026-2217', 'citizen' => 'Bienvenido Rosales', 'type' => 'Barangay Certification (Registration of Death)', 'office' => 'Barangay Hall (Brgy. Santo Domingo)', 'barangay' => 'Santo Domingo', 'submitted' => 'Jul 9, 2026', 'status' => 'Under Review'],
+        ['ref' => 'DR-2026-2214', 'citizen' => 'Rosemarie Tan', 'type' => 'Business Permit (New)', 'office' => 'BPLO', 'barangay' => 'Francia', 'submitted' => 'Jul 10, 2026', 'status' => 'Submitted'],
+        ['ref' => 'DR-2026-2210', 'citizen' => 'Maria Fe Bacaltos', 'type' => 'Cedula', 'office' => "Treasurer's Office", 'barangay' => 'San Francisco', 'submitted' => 'Jul 8, 2026', 'status' => 'Under Verification'],
+        ['ref' => 'DR-2026-2201', 'citizen' => 'Elmer Bantillo', 'type' => 'Certificate of Indigency', 'office' => 'CSWDO', 'barangay' => 'San Rafael', 'submitted' => 'Jul 7, 2026', 'status' => 'Under Review', 'requirements' => [
             ['key' => 'req_valid_id', 'name' => 'One (1) valid government-issued ID', 'file' => 'Elmer-Valid-ID.jpg', 'status' => 'Approved', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_indigency', 'name' => 'Barangay Certification of Indigency', 'file' => 'Brgy-Indigency-Cert.jpg', 'status' => 'Rejected', 'reject_reason' => 'Expired', 'remarks' => 'Please upload a current barangay certification (issued within the last 30 days).', 'versions' => [
                 ['file' => 'Brgy-Indigency-Cert.jpg', 'status' => 'Rejected', 'date' => 'Jul 7, 2026', 'reject_reason' => 'Expired', 'remarks' => 'Please upload a current barangay certification (issued within the last 30 days).'],
             ]],
-            ['key' => 'req_interview', 'name' => 'Brief interview / case assessment with MSWDO', 'file' => 'Interview-Notes.pdf', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
+            ['key' => 'req_interview', 'name' => 'Brief interview / case assessment with CSWDO', 'file' => 'Interview-Notes.pdf', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2187', 'citizen' => 'Maria Fe Bacaltos', 'type' => 'Barangay Clearance', 'office' => 'Barangay Hall', 'barangay' => 'Poblacion', 'submitted' => 'Jul 3, 2026', 'status' => 'Mark to Release'],
-        ['ref' => 'DR-2026-2154', 'citizen' => 'Corazon Villareal', 'type' => 'Certificate of Residency', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Caburacan', 'submitted' => 'Jun 29, 2026', 'status' => 'Approved'],
-        ['ref' => 'DR-2026-2098', 'citizen' => 'Teresita Salazar', 'type' => 'Senior Citizen ID', 'office' => 'OSCA', 'barangay' => 'Amomonting', 'submitted' => 'Jun 22, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-1998', 'citizen' => 'Josefina Marbella', 'type' => 'Certificate of Residency', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Bonga', 'submitted' => 'Jun 14, 2026', 'status' => 'Completed'],
-        ['ref' => 'DR-2026-1872', 'citizen' => 'Alvin Dagohoy', 'type' => 'Certificate of Indigency', 'office' => 'MSWDO', 'barangay' => 'Buenavista', 'submitted' => 'May 30, 2026', 'status' => 'Completed'],
-        ['ref' => 'DR-2026-1655', 'citizen' => 'Rosemarie Tan', 'type' => 'Business Permit Renewal', 'office' => 'BPLO', 'barangay' => 'Bonga', 'submitted' => 'May 12, 2026', 'status' => 'Rejected', 'remarks' => 'Missing Fire Safety Inspection Certificate. Please resubmit with this requirement attached.', 'requirements' => [
+        ['ref' => 'DR-2026-2187', 'citizen' => 'Maria Fe Bacaltos', 'type' => 'Barangay Clearance', 'office' => 'Barangay Hall', 'barangay' => 'San Francisco', 'submitted' => 'Jul 3, 2026', 'status' => 'Mark to Release'],
+        ['ref' => 'DR-2026-2154', 'citizen' => 'Corazon Villareal', 'type' => 'Certificate of Residency', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'La Purisima', 'submitted' => 'Jun 29, 2026', 'status' => 'Approved'],
+        ['ref' => 'DR-2026-2098', 'citizen' => 'Teresita Salazar', 'type' => 'Senior Citizen ID', 'office' => 'OSCA', 'barangay' => 'Antipolo', 'submitted' => 'Jun 22, 2026', 'status' => 'Submitted'],
+        ['ref' => 'DR-2026-1998', 'citizen' => 'Josefina Marbella', 'type' => 'Certificate of Residency', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'Francia', 'submitted' => 'Jun 14, 2026', 'status' => 'Completed'],
+        ['ref' => 'DR-2026-1872', 'citizen' => 'Alvin Dagohoy', 'type' => 'Certificate of Indigency', 'office' => 'CSWDO', 'barangay' => 'La Anunciacion', 'submitted' => 'May 30, 2026', 'status' => 'Completed'],
+        ['ref' => 'DR-2026-1655', 'citizen' => 'Rosemarie Tan', 'type' => 'Business Permit Renewal', 'office' => 'BPLO', 'barangay' => 'Francia', 'submitted' => 'May 12, 2026', 'status' => 'Rejected', 'remarks' => 'Missing Fire Safety Inspection Certificate. Please resubmit with this requirement attached.', 'requirements' => [
             ['key' => 'req_dti', 'name' => 'DTI or SEC Registration', 'file' => 'DTI-Registration.pdf', 'status' => 'Approved', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_business', 'name' => 'Barangay Business Clearance', 'file' => 'Brgy-Business-Clearance.jpg', 'status' => 'Approved', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_zoning', 'name' => 'Locational / Zoning Clearance', 'file' => 'Zoning-Clearance.pdf', 'status' => 'Approved', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
@@ -68,154 +68,154 @@ return [
             ['key' => 'req_cedula', 'name' => 'Cedula (Community Tax Certificate)', 'file' => 'Cedula-2026.jpg', 'status' => 'Approved', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_lease', 'name' => 'Lease contract or land title', 'file' => 'Lease-Contract.pdf', 'status' => 'Approved', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-1490', 'citizen' => 'Michael Bacus', 'type' => 'Real Property Tax Clearance', 'office' => "Treasurer's Office", 'barangay' => 'Caburacan', 'submitted' => 'Apr 20, 2026', 'status' => 'Completed'],
+        ['ref' => 'DR-2026-1490', 'citizen' => 'Michael Bacus', 'type' => 'Real Property Tax Clearance', 'office' => "Treasurer's Office", 'barangay' => 'La Purisima', 'submitted' => 'Apr 20, 2026', 'status' => 'Completed'],
         // One sample request per remaining barangay so every Barangay Secretary
         // account (BS-004 through BS-020) has something to review — otherwise
         // most of the 20 barangay-scoped roles would land on an empty table.
-        ['ref' => 'DR-2026-2240', 'citizen' => 'Joel Aranas', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. Bagalayag)', 'barangay' => 'Bagalayag', 'submitted' => 'Jul 6, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-2271', 'citizen' => 'Lorna Dimaano', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Burabod)', 'barangay' => 'Burabod', 'submitted' => 'Jul 5, 2026', 'status' => 'Under Verification'],
-        ['ref' => 'DR-2026-2242', 'citizen' => 'Divina Galvez', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Dinapa)', 'barangay' => 'Dinapa', 'submitted' => 'Jul 4, 2026', 'status' => 'Mark to Release'],
-        ['ref' => 'DR-2026-2243', 'citizen' => 'Ferdinand Hilario', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. La Union)', 'barangay' => 'La Union', 'submitted' => 'Jun 25, 2026', 'status' => 'Completed'],
-        ['ref' => 'DR-2026-2244', 'citizen' => 'Analiza Ibarra', 'type' => 'Barangay Certification (Registration of Death)', 'office' => 'Barangay Hall (Brgy. Libtong)', 'barangay' => 'Libtong', 'submitted' => 'Jul 2, 2026', 'status' => 'Under Review'],
-        ['ref' => 'DR-2026-2245', 'citizen' => 'Romulo Jacinto', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. Loreto)', 'barangay' => 'Loreto', 'submitted' => 'Jul 8, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-2246', 'citizen' => 'Danilo Lazaro', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Macalaya)', 'barangay' => 'Macalaya', 'submitted' => 'Jun 18, 2026', 'status' => 'Completed'],
-        ['ref' => 'DR-2026-2247', 'citizen' => 'Precious Manalo', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Mayon)', 'barangay' => 'Mayon', 'submitted' => 'Jul 9, 2026', 'status' => 'Under Verification'],
+        ['ref' => 'DR-2026-2240', 'citizen' => 'Joel Aranas', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. Cristo Rey)', 'barangay' => 'Cristo Rey', 'submitted' => 'Jul 6, 2026', 'status' => 'Submitted'],
+        ['ref' => 'DR-2026-2271', 'citizen' => 'Lorna Dimaano', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. La Medalla)', 'barangay' => 'La Medalla', 'submitted' => 'Jul 5, 2026', 'status' => 'Under Verification'],
+        ['ref' => 'DR-2026-2242', 'citizen' => 'Divina Galvez', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. San Agustin)', 'barangay' => 'San Agustin', 'submitted' => 'Jul 4, 2026', 'status' => 'Mark to Release'],
+        ['ref' => 'DR-2026-2243', 'citizen' => 'Ferdinand Hilario', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. San Andres)', 'barangay' => 'San Andres', 'submitted' => 'Jun 25, 2026', 'status' => 'Completed'],
+        ['ref' => 'DR-2026-2244', 'citizen' => 'Analiza Ibarra', 'type' => 'Barangay Certification (Registration of Death)', 'office' => 'Barangay Hall (Brgy. San Antonio)', 'barangay' => 'San Antonio', 'submitted' => 'Jul 2, 2026', 'status' => 'Under Review'],
+        ['ref' => 'DR-2026-2245', 'citizen' => 'Romulo Jacinto', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. San Jose)', 'barangay' => 'San Jose', 'submitted' => 'Jul 8, 2026', 'status' => 'Submitted'],
+        ['ref' => 'DR-2026-2246', 'citizen' => 'Danilo Lazaro', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. San Juan)', 'barangay' => 'San Juan', 'submitted' => 'Jun 18, 2026', 'status' => 'Completed'],
+        ['ref' => 'DR-2026-2247', 'citizen' => 'Precious Manalo', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. San Nicolas)', 'barangay' => 'San Nicolas', 'submitted' => 'Jul 9, 2026', 'status' => 'Under Verification'],
         ['ref' => 'DR-2026-2272', 'citizen' => 'Ernesto Nierva', 'type' => 'Barangay Certification (Late Registration)', 'office' => 'Barangay Hall (Brgy. San Roque)', 'barangay' => 'San Roque', 'submitted' => 'Jul 6, 2026', 'status' => 'Mark to Release'],
-        ['ref' => 'DR-2026-2273', 'citizen' => 'Ramil Pascua', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. Milagrosa)', 'barangay' => 'Milagrosa', 'submitted' => 'Jul 11, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-2250', 'citizen' => 'Liezel Quimson', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Sogoy)', 'barangay' => 'Sogoy', 'submitted' => 'Jun 30, 2026', 'status' => 'Completed'],
-        ['ref' => 'DR-2026-2251', 'citizen' => 'Dante Robles', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. Tomalaytay)', 'barangay' => 'Tomalaytay', 'submitted' => 'Jul 7, 2026', 'status' => 'Under Review'],
-        ['ref' => 'DR-2026-2252', 'citizen' => 'Cherry Ann Sarmiento', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. San Vicente)', 'barangay' => 'San Vicente', 'submitted' => 'Jul 10, 2026', 'status' => 'Mark to Release'],
+        ['ref' => 'DR-2026-2273', 'citizen' => 'Ramil Pascua', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. San Ramon)', 'barangay' => 'San Ramon', 'submitted' => 'Jul 11, 2026', 'status' => 'Submitted'],
+        ['ref' => 'DR-2026-2250', 'citizen' => 'Liezel Quimson', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Santa Teresita)', 'barangay' => 'Santa Teresita', 'submitted' => 'Jun 30, 2026', 'status' => 'Completed'],
+        ['ref' => 'DR-2026-2251', 'citizen' => 'Dante Robles', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. Santiago)', 'barangay' => 'Santiago', 'submitted' => 'Jul 7, 2026', 'status' => 'Under Review'],
+        ['ref' => 'DR-2026-2252', 'citizen' => 'Cherry Ann Sarmiento', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Santa Maria)', 'barangay' => 'Santa Maria', 'submitted' => 'Jul 10, 2026', 'status' => 'Mark to Release'],
         // Reconciled 1:1 with the same resident's Constituent Profile record
         // (same ref number) so "Open in Dokyu" from a profile always lands on
         // real, matching data instead of an empty search result. Ronaldo
         // Panganiban Bautista's own DR-2026-2241 (Barangay Residency) was
-        // deliberately removed from here: his citizen account (CST-RES-2024-1102,
-        // config/castilla_citizens.php) is 'Pending Review', which the mobile
+        // deliberately removed from here: his citizen account (IRG-RES-2024-1102,
+        // config/iriga_citizens.php) is 'Pending Review', which the mobile
         // app's own access-tier rule (CitizenSessionService.accessLevel) maps
         // to Unverified — and an Unverified account cannot reach the Dokyu tab
         // to submit a request at all. The account itself, and its Constituent
         // Profile record, are kept — only the request that could never have
-        // legitimately existed was removed (see castilla_constituents.php's
+        // legitimately existed was removed (see iriga_constituents.php's
         // matching RES-2026-101 record, whose document_requests is now empty).
-        ['ref' => 'DR-2026-2288', 'citizen' => 'Joel Villanueva Aranas', 'type' => 'Barangay Clearance', 'office' => 'Barangay Hall (Brgy. Bagalayag)', 'barangay' => 'Bagalayag', 'submitted' => 'Jul 22, 2026', 'status' => 'Processing'],
+        ['ref' => 'DR-2026-2288', 'citizen' => 'Joel Villanueva Aranas', 'type' => 'Barangay Clearance', 'office' => 'Barangay Hall (Brgy. Cristo Rey)', 'barangay' => 'Cristo Rey', 'submitted' => 'Jul 22, 2026', 'status' => 'Processing'],
         // Reset to Submitted (rather than their normal Released/Under
         // Verification/Under Review progression) so a live demo can
         // walk through "citizen submits on mobile → admin sees and processes
         // it" from a genuinely fresh state — see the same reset on Cristy's
-        // Constituent Profile record below and in castilla_constituents.php.
-        ['ref' => 'DR-2026-2233', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Bonga)', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'requirements' => [
-            ['key' => 'req_valid_id', 'name' => 'One (1) Valid Government-Issued ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        // Constituent Profile record below and in iriga_constituents.php.
+        ['ref' => 'DR-2026-2233', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Francia)', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'requirements' => [
+            ['key' => 'req_valid_id', 'name' => 'One (1) Valid Government-Issued ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_business_location', 'name' => 'Proof of Business Location (Lease Contract or Land Title)', 'file' => 'Cristy-proof-of-business-location.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        // Paid via GCash (see config/castilla_payments.php) — advanced past
-        ['ref' => 'DR-2026-2255', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Barangay Clearance', 'office' => 'Barangay Hall (Brgy. Bonga)', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'requirements' => [
-            ['key' => 'req_valid_id', 'name' => 'One (1) Valid Government-Issued ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        // Paid via GCash (see config/iriga_payments.php) — advanced past
+        ['ref' => 'DR-2026-2255', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Barangay Clearance', 'office' => 'Barangay Hall (Brgy. Francia)', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'requirements' => [
+            ['key' => 'req_valid_id', 'name' => 'One (1) Valid Government-Issued ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_proof_residency', 'name' => 'Proof of Residency', 'file' => 'Cristy-proof-of-residency.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2312', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Barangay Certification (General Purpose)', 'office' => 'Barangay Hall (Brgy. Bonga)', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For submission as a requirement for a local government transaction'],
+        ['ref' => 'DR-2026-2312', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Barangay Certification (General Purpose)', 'office' => 'Barangay Hall (Brgy. Francia)', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For submission as a requirement for a local government transaction'],
         // Full-catalog demo set — one submission per remaining Dokyu service
-        // type (see config/castilla_validation_guide.php) on Cristy's own
+        // type (see config/iriga_validation_guide.php) on Cristy's own
         // account, each with real per-type eligibility feedback rather than
         // a generic "not eligible" — freshly Submitted where her actual
-        // profile (25 years old, Single, Student, Brgy. Bonga, no property/
+        // profile (25 years old, Single, Student, Brgy. Francia, no property/
         // business/disability/children of her own) plausibly qualifies, and
         // Rejected with the specific disqualifying reason (age, civil
         // status, no property, etc.) where it clearly doesn't. Certificate
         // of Fetal Death is deliberately omitted — there's no factual basis
         // in her profile for that scenario and it isn't appropriate to
         // fabricate one just for catalog completeness.
-        ['ref' => 'DR-2026-2350', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Cedula', 'office' => "Treasurer's Office", 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For submission as a government transaction requirement', 'requirements' => [
-            ['key' => 'req_identity', 'name' => 'Valid Government-Issued ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        ['ref' => 'DR-2026-2350', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Cedula', 'office' => "Treasurer's Office", 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For submission as a government transaction requirement', 'requirements' => [
+            ['key' => 'req_identity', 'name' => 'Valid Government-Issued ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_income_basis', 'name' => 'Proof of Income / Certificate of Employment', 'file' => 'Cristy-proof-of-income-certificate-of-employment.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_assessment', 'name' => "Treasurer's Assessment & Payment", 'file' => 'Cristy-treasurer-s-assessment-payment.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2331', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Certificate of Residency', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For submission to a requesting government agency', 'requirements' => [
-            ['key' => 'req_valid_id', 'name' => 'Valid Government-Issued ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        ['ref' => 'DR-2026-2331', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Certificate of Residency', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For submission to a requesting government agency', 'requirements' => [
+            ['key' => 'req_valid_id', 'name' => 'Valid Government-Issued ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_brgy_clearance', 'name' => 'Barangay Clearance', 'file' => 'Cristy-barangay-clearance.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_proof_residency', 'name' => 'Proof of Residency (Utility Bill / Lease Contract)', 'file' => 'Cristy-proof-of-residency-utility-bill-lease-contract.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2332', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Certificate of Indigency', 'office' => 'MSWDO', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For scholarship and financial assistance application requirement', 'requirements' => [
-            ['key' => 'req_valid_id', 'name' => 'Valid Government-Issued ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        ['ref' => 'DR-2026-2332', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Certificate of Indigency', 'office' => 'CSWDO', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For scholarship and financial assistance application requirement', 'requirements' => [
+            ['key' => 'req_valid_id', 'name' => 'Valid Government-Issued ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_brgy_indigency', 'name' => 'Barangay Indigency Certification', 'file' => 'Cristy-barangay-indigency-certification.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
-            ['key' => 'req_interview', 'name' => 'MSWDO Interview / Case Assessment', 'file' => 'Cristy-mswdo-interview-case-assessment.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
+            ['key' => 'req_interview', 'name' => 'CSWDO Interview / Case Assessment', 'file' => 'Cristy-mswdo-interview-case-assessment.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2333', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Business Permit (New)', 'office' => 'BPLO', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'New business permit application', 'requirements' => [
+        ['ref' => 'DR-2026-2333', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Business Permit (New)', 'office' => 'BPLO', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'New business permit application', 'requirements' => [
             ['key' => 'req_dti', 'name' => 'DTI or SEC Registration', 'file' => 'Cristy-dti-or-sec-registration.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_business', 'name' => 'Barangay Business Clearance', 'file' => 'Cristy-barangay-business-clearance.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_zoning', 'name' => 'Locational / Zoning Clearance', 'file' => 'Cristy-locational-zoning-clearance.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_sanitary', 'name' => 'Sanitary Permit', 'file' => 'Cristy-sanitary-permit.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_cedula', 'name' => 'Cedula', 'file' => 'Cristy-cedula.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2334', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Real Property Tax Clearance', 'office' => "Treasurer's Office", 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Real property tax clearance for a property transaction', 'requirements' => [
+        ['ref' => 'DR-2026-2334', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Real Property Tax Clearance', 'office' => "Treasurer's Office", 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Real property tax clearance for a property transaction', 'requirements' => [
             ['key' => 'req_tax_dec', 'name' => 'Tax Declaration', 'file' => 'Cristy-tax-declaration.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_rpt_receipt', 'name' => 'Last RPT Official Receipt', 'file' => 'Cristy-last-rpt-official-receipt.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
-            ['key' => 'req_identity_authority', 'name' => 'Identity / Authority over Property', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+            ['key' => 'req_identity_authority', 'name' => 'Identity / Authority over Property', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
         ]],
-        ['ref' => 'DR-2026-2335', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Certificate of Live Birth (Certified Copy)', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For submission as a scholarship and school enrollment requirement', 'requirements' => [
-            ['key' => 'req_requester_id', 'name' => 'Requester ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        ['ref' => 'DR-2026-2335', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Certificate of Live Birth (Certified Copy)', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For submission as a scholarship and school enrollment requirement', 'requirements' => [
+            ['key' => 'req_requester_id', 'name' => 'Requester ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_record_details', 'name' => 'Record-Locating Details', 'file' => 'Cristy-record-locating-details.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2336', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. Bonga)', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For local job application requirement', 'requirements' => [
-            ['key' => 'req_identity', 'name' => 'Identity / Birth Record', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        ['ref' => 'DR-2026-2336', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. Francia)', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For local job application requirement', 'requirements' => [
+            ['key' => 'req_identity', 'name' => 'Identity / Birth Record', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_residency', 'name' => 'Barangay Residency', 'file' => 'Cristy-barangay-residency.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_first_time', 'name' => 'First-Time Status Declaration', 'file' => 'Cristy-first-time-status-declaration.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2337', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Application for Marriage License', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Application for marriage license', 'requirements' => [
+        ['ref' => 'DR-2026-2337', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Application for Marriage License', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Application for marriage license', 'requirements' => [
             ['key' => 'req_psa_birth_both', 'name' => 'PSA Birth Certificates (Both Parties)', 'file' => 'Cristy-psa-birth-certificates-both-parties.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_cedula_both', 'name' => 'Cedula of Both Parties', 'file' => 'Cristy-cedula-of-both-parties.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_cenomar', 'name' => 'CENOMAR', 'file' => 'Cristy-cenomar.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_photos', 'name' => 'Photos / Identity Consistency', 'file' => 'Cristy-photos-identity-consistency.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2338', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Certified Copy of Marriage Certificate', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For submission as proof of civil status', 'requirements' => [
-            ['key' => 'req_requester_id', 'name' => 'Requester ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        ['ref' => 'DR-2026-2338', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Certified Copy of Marriage Certificate', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'For submission as proof of civil status', 'requirements' => [
+            ['key' => 'req_requester_id', 'name' => 'Requester ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_record_details', 'name' => 'Marriage Record Details', 'file' => 'Cristy-marriage-record-details.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2339', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Delayed Registration of Birth', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Delayed registration of birth', 'requirements' => [
+        ['ref' => 'DR-2026-2339', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Delayed Registration of Birth', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Delayed registration of birth', 'requirements' => [
             ['key' => 'req_non_registration', 'name' => 'PSA Non-Registration Certification', 'file' => 'Cristy-psa-non-registration-certification.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_late_reg', 'name' => 'Barangay Late-Registration Certification', 'file' => 'Cristy-barangay-late-registration-certification.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_supporting_records', 'name' => 'Supporting Early-Life Records', 'file' => 'Cristy-supporting-early-life-records.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_affidavit', 'name' => 'Affidavit of Two Disinterested Persons', 'file' => 'Cristy-affidavit-of-two-disinterested-persons.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2340', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Delayed Registration of Death', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => "Delayed registration of a deceased grandparent's death for civil registry purposes", 'requirements' => [
+        ['ref' => 'DR-2026-2340', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Delayed Registration of Death', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => "Delayed registration of a deceased grandparent's death for civil registry purposes", 'requirements' => [
             ['key' => 'req_non_registration', 'name' => 'PSA Non-Registration Certification', 'file' => 'Cristy-psa-non-registration-certification.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_death_reg', 'name' => 'Barangay Death-Registration Certification', 'file' => 'Cristy-barangay-death-registration-certification.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_medical_records', 'name' => 'Medical / Death Records', 'file' => 'Cristy-medical-death-records.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_affidavit', 'name' => 'Affidavit of Two Disinterested Persons', 'file' => 'Cristy-affidavit-of-two-disinterested-persons.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2341', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Barangay Certification (Late Registration)', 'office' => 'Barangay Hall (Brgy. Bonga)', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => "Supporting certification for a family member's late birth registration", 'requirements' => [
-            ['key' => 'req_valid_id', 'name' => 'Valid ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        ['ref' => 'DR-2026-2341', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Barangay Certification (Late Registration)', 'office' => 'Barangay Hall (Brgy. Francia)', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => "Supporting certification for a family member's late birth registration", 'requirements' => [
+            ['key' => 'req_valid_id', 'name' => 'Valid ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_birth_corroboration', 'name' => 'Birth Corroboration (Baptismal / School Record)', 'file' => 'Cristy-birth-corroboration-baptismal-school-record.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_verification', 'name' => 'Barangay Knowledge / Verification', 'file' => 'Cristy-barangay-knowledge-verification.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2342', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Barangay Certification (Registration of Death)', 'office' => 'Barangay Hall (Brgy. Bonga)', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => "Barangay-level supporting certification for a deceased grandparent's death registration", 'requirements' => [
-            ['key' => 'req_claimant_id', 'name' => 'Claimant ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        ['ref' => 'DR-2026-2342', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Barangay Certification (Registration of Death)', 'office' => 'Barangay Hall (Brgy. Francia)', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => "Barangay-level supporting certification for a deceased grandparent's death registration", 'requirements' => [
+            ['key' => 'req_claimant_id', 'name' => 'Claimant ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_relationship', 'name' => 'Relationship Proof', 'file' => 'Cristy-relationship-proof.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_verification', 'name' => 'Barangay Verification', 'file' => 'Cristy-barangay-verification.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2343', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Pet Registration', 'office' => 'Municipal Agriculture Office', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Registration of household pet dog for the municipal pet registry', 'requirements' => [
-            ['key' => 'req_owner_id', 'name' => 'Owner ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        ['ref' => 'DR-2026-2343', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Pet Registration', 'office' => 'City Agriculture Office', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Registration of household pet dog for the city pet registry', 'requirements' => [
+            ['key' => 'req_owner_id', 'name' => 'Owner ID', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_rabies_vaccination', 'name' => 'Rabies Vaccination Proof', 'file' => 'Cristy-rabies-vaccination-proof.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_pet_details', 'name' => 'Pet Details', 'file' => 'Cristy-pet-details.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2344', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Locational Clearance', 'office' => 'Municipal Planning & Development Office (MPDO)', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Locational clearance for a proposed structure', 'requirements' => [
+        ['ref' => 'DR-2026-2344', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Locational Clearance', 'office' => 'City Planning & Development Office (CPDO)', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Locational clearance for a proposed structure', 'requirements' => [
             ['key' => 'req_property_right', 'name' => 'Property Right', 'file' => 'Cristy-property-right.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_clearance', 'name' => 'Barangay Clearance', 'file' => 'Cristy-barangay-clearance.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_vicinity_map', 'name' => 'Location / Vicinity Map', 'file' => 'Cristy-location-vicinity-map.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2345', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Senior Citizen ID', 'office' => 'OSCA', 'barangay' => 'Bonga', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Senior Citizen ID / OSCA membership application', 'requirements' => [
-            ['key' => 'req_age_dob', 'name' => 'Age / Date of Birth Proof', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/castilla/residents/cristy-id.png')],
+        ['ref' => 'DR-2026-2345', 'citizen' => 'Cristy Pareja Bonghanoy', 'type' => 'Senior Citizen ID', 'office' => 'OSCA', 'barangay' => 'Francia', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'purpose' => 'Senior Citizen ID / OSCA membership application', 'requirements' => [
+            ['key' => 'req_age_dob', 'name' => 'Age / Date of Birth Proof', 'file' => 'Cristy-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => [], 'preview_asset' => asset('images/iriga/residents/cristy-id.png')],
             ['key' => 'req_photo', 'name' => 'Recent ID Photo', 'file' => 'Cristy-recent-id-photo.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_certification', 'name' => 'Barangay Certification', 'file' => 'Cristy-barangay-certification.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
-        ['ref' => 'DR-2026-2295', 'citizen' => 'Lorna Reyes Dimaano', 'type' => 'Certificate of Widowhood', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Burabod', 'submitted' => 'Jul 24, 2026', 'status' => 'Approved'],
-        ['ref' => 'DR-2026-2248', 'citizen' => 'Bayani Cruz Espinosa', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Caburacan)', 'barangay' => 'Caburacan', 'submitted' => 'Jul 9, 2026', 'status' => 'Under Review'],
-        ['ref' => 'DR-2026-2301', 'citizen' => 'Divina Torres Galvez', 'type' => 'Certificate of Good Moral Character', 'office' => 'Barangay Hall (Brgy. Dinapa)', 'barangay' => 'Dinapa', 'submitted' => 'Jul 8, 2026', 'status' => 'Released'],
-        ['ref' => 'DR-2026-2219', 'citizen' => 'Analiza Bautista Ibarra', 'type' => 'Certificate of Residency', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Libtong', 'submitted' => 'Jun 15, 2026', 'status' => 'Completed'],
-        ['ref' => 'DR-2026-2309', 'citizen' => 'Grace Mendoza Kalaw', 'type' => 'Certificate of Residency', 'office' => 'Office of the Municipal Civil Registrar', 'barangay' => 'Poblacion', 'submitted' => 'Jun 30, 2026', 'status' => 'Released'],
-        ['ref' => 'DR-2026-2261', 'citizen' => 'Precious Domingo Manalo', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. Mayon)', 'barangay' => 'Mayon', 'submitted' => 'Jul 16, 2026', 'status' => 'Submitted'],
+        ['ref' => 'DR-2026-2295', 'citizen' => 'Lorna Reyes Dimaano', 'type' => 'Certificate of Widowhood', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'La Medalla', 'submitted' => 'Jul 24, 2026', 'status' => 'Approved'],
+        ['ref' => 'DR-2026-2248', 'citizen' => 'Bayani Cruz Espinosa', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. La Purisima)', 'barangay' => 'La Purisima', 'submitted' => 'Jul 9, 2026', 'status' => 'Under Review'],
+        ['ref' => 'DR-2026-2301', 'citizen' => 'Divina Torres Galvez', 'type' => 'Certificate of Good Moral Character', 'office' => 'Barangay Hall (Brgy. San Agustin)', 'barangay' => 'San Agustin', 'submitted' => 'Jul 8, 2026', 'status' => 'Released'],
+        ['ref' => 'DR-2026-2219', 'citizen' => 'Analiza Bautista Ibarra', 'type' => 'Certificate of Residency', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'San Antonio', 'submitted' => 'Jun 15, 2026', 'status' => 'Completed'],
+        ['ref' => 'DR-2026-2309', 'citizen' => 'Grace Mendoza Kalaw', 'type' => 'Certificate of Residency', 'office' => 'Office of the City Civil Registrar', 'barangay' => 'San Francisco', 'submitted' => 'Jun 30, 2026', 'status' => 'Released'],
+        ['ref' => 'DR-2026-2261', 'citizen' => 'Precious Domingo Manalo', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. San Nicolas)', 'barangay' => 'San Nicolas', 'submitted' => 'Jul 16, 2026', 'status' => 'Submitted'],
         ['ref' => 'DR-2026-2277', 'citizen' => 'Ernesto Salazar Nierva', 'type' => 'Certificate of Good Moral Character', 'office' => 'Barangay Hall (Brgy. San Roque)', 'barangay' => 'San Roque', 'submitted' => 'Jul 18, 2026', 'status' => 'Under Verification'],
         ['ref' => 'DR-2026-2313', 'citizen' => 'Josephine Castro Olivar', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. San Rafael)', 'barangay' => 'San Rafael', 'submitted' => 'Jul 20, 2026', 'status' => 'Mark to Release'],
-        ['ref' => 'DR-2026-2249', 'citizen' => 'Dante Marquez Robles', 'type' => 'Barangay Certification (General Purpose)', 'office' => 'Barangay Hall (Brgy. Tomalaytay)', 'barangay' => 'Tomalaytay', 'submitted' => 'Jul 10, 2026', 'status' => 'Mark to Release'],
+        ['ref' => 'DR-2026-2249', 'citizen' => 'Dante Marquez Robles', 'type' => 'Barangay Certification (General Purpose)', 'office' => 'Barangay Hall (Brgy. Santiago)', 'barangay' => 'Santiago', 'submitted' => 'Jul 10, 2026', 'status' => 'Mark to Release'],
     ],
 
     'typeToServiceGuideKey' => [
@@ -257,18 +257,18 @@ return [
         'Barangay Clearance' => ['category' => 'Barangay Certificates', 'office' => 'Barangay Office', 'level' => 'Barangay'],
         'Business Permit (New)' => ['category' => 'Business & Permits', 'office' => 'Business Permits & Licensing Office', 'level' => 'Multi-Office'],
         'Business Permit Renewal' => ['category' => 'Business & Permits', 'office' => 'Business Permits & Licensing Office', 'level' => 'Multi-Office'],
-        'Cedula' => ['category' => 'Tax & Property', 'office' => "Municipal Treasurer's Office", 'level' => 'Municipal'],
-        'Real Property Tax Clearance' => ['category' => 'Tax & Property', 'office' => "Municipal Treasurer's Office", 'level' => 'Municipal'],
-        'Certificate of Indigency' => ['category' => 'Social Services', 'office' => 'Municipal Social Welfare & Development Office', 'level' => 'Municipal'],
-        'Certificate of Residency' => ['category' => 'Civil Registry', 'office' => 'Office of the Municipal Civil Registrar', 'level' => 'Municipal'],
-        'Senior Citizen ID' => ['category' => 'Senior Citizen / PWD', 'office' => 'Office of Senior Citizens Affairs', 'level' => 'Municipal'],
-        'Certificate of Live Birth (Certified Copy)' => ['category' => 'Civil Registry', 'office' => 'Office of the Municipal Civil Registrar', 'level' => 'Municipal'],
-        'Application for Marriage License' => ['category' => 'Civil Registry', 'office' => 'Office of the Municipal Civil Registrar', 'level' => 'Municipal'],
-        'Certified Copy of Marriage Certificate' => ['category' => 'Civil Registry', 'office' => 'Office of the Municipal Civil Registrar', 'level' => 'Municipal'],
-        'Delayed Registration of Birth' => ['category' => 'Civil Registry', 'office' => 'Office of the Municipal Civil Registrar', 'level' => 'Municipal'],
-        'Delayed Registration of Death' => ['category' => 'Civil Registry', 'office' => 'Office of the Municipal Civil Registrar', 'level' => 'Municipal'],
-        'Pet Registration' => ['category' => 'Other Municipal Services', 'office' => 'Municipal Agriculture Office', 'level' => 'Municipal'],
-        'Locational Clearance' => ['category' => 'Business & Permits', 'office' => 'Municipal Planning & Development Office (MPDO)', 'level' => 'Municipal'],
+        'Cedula' => ['category' => 'Tax & Property', 'office' => "City Treasurer's Office", 'level' => 'City'],
+        'Real Property Tax Clearance' => ['category' => 'Tax & Property', 'office' => "City Treasurer's Office", 'level' => 'City'],
+        'Certificate of Indigency' => ['category' => 'Social Services', 'office' => 'City Social Welfare & Development Office', 'level' => 'City'],
+        'Certificate of Residency' => ['category' => 'Civil Registry', 'office' => 'Office of the City Civil Registrar', 'level' => 'City'],
+        'Senior Citizen ID' => ['category' => 'Senior Citizen / PWD', 'office' => 'Office of Senior Citizens Affairs', 'level' => 'City'],
+        'Certificate of Live Birth (Certified Copy)' => ['category' => 'Civil Registry', 'office' => 'Office of the City Civil Registrar', 'level' => 'City'],
+        'Application for Marriage License' => ['category' => 'Civil Registry', 'office' => 'Office of the City Civil Registrar', 'level' => 'City'],
+        'Certified Copy of Marriage Certificate' => ['category' => 'Civil Registry', 'office' => 'Office of the City Civil Registrar', 'level' => 'City'],
+        'Delayed Registration of Birth' => ['category' => 'Civil Registry', 'office' => 'Office of the City Civil Registrar', 'level' => 'City'],
+        'Delayed Registration of Death' => ['category' => 'Civil Registry', 'office' => 'Office of the City Civil Registrar', 'level' => 'City'],
+        'Pet Registration' => ['category' => 'Other City Services', 'office' => 'City Agriculture Office', 'level' => 'City'],
+        'Locational Clearance' => ['category' => 'Business & Permits', 'office' => 'City Planning & Development Office (CPDO)', 'level' => 'City'],
     ],
 
     'assignedByRef' => [
@@ -297,14 +297,14 @@ return [
     'idRequirementNames' => ['Valid Government-Issued ID', 'Valid ID', 'Valid Government ID', 'Requester ID', 'Claimant ID', 'Owner ID', 'Identity / Birth Record', 'Age / Date of Birth Proof', 'Identity'],
 
     'idPreviewAssetByCitizen' => [
-        'Cristy Pareja Bonghanoy' => asset('images/castilla/residents/cristy-id.png'),
-        'Ronaldo Panganiban Bautista' => asset('images/castilla/residents/ronaldo-id.png'),
+        'Cristy Pareja Bonghanoy' => asset('images/iriga/residents/cristy-id.png'),
+        'Ronaldo Panganiban Bautista' => asset('images/iriga/residents/ronaldo-id.png'),
     ],
 
     'tabs' => ['all' => 'All', 'action' => 'Needs Action', 'release' => 'Mark to Release', 'done' => 'Completed'],
 
     // Waiting on the office, the same set as the dashboard's Needs Action tile
-    // (castilla-backend DepartmentDashboard::NEEDS_ACTION, QA 2026-11-18 #237):
+    // (iriga-backend DepartmentDashboard::NEEDS_ACTION, QA 2026-11-18 #237):
     // Under Review is the resident's turn (a document was flagged for them to
     // replace), and an Approved document is still the office's to prepare.
     // The sidebar badge (components/admin/sidebar.blade.php) reads this too.
@@ -314,40 +314,40 @@ return [
 
     'dokyuTemplates' => [
         [
-            'key' => 'castilla_standard',
-            'name' => 'Castilla Standard',
+            'key' => 'iriga_standard',
+            'name' => 'Iriga Standard',
             'description' => 'Default municipal design',
-            'thumbnail' => asset('images/castilla/castilla-seal.png'),
-            'leftSeal' => asset('images/castilla/castilla-seal.png'),
-            'rightSeal' => asset('images/castilla/castilla-seal.png'),
-            'watermarkSrc' => asset('images/castilla/castilla-seal.png'),
+            'thumbnail' => asset('images/iriga/iriga-seal.png'),
+            'leftSeal' => asset('images/iriga/iriga-seal.png'),
+            'rightSeal' => asset('images/iriga/iriga-seal.png'),
+            'watermarkSrc' => asset('images/iriga/iriga-seal.png'),
             'watermarkOpacity' => 5,
             'paperColor' => '#FFFFFF',
             'decorative' => null,
         ],
         [
-            'key' => 'barangay_cogon',
-            'name' => 'Barangay Cogon',
-            'description' => 'Official Cogon letterhead',
-            'thumbnail' => asset('images/castilla/templates/castilla-municipal-seal.png'),
-            'leftSeal' => asset('images/castilla/templates/castilla-municipal-seal.png'),
-            'rightSeal' => asset('images/castilla/templates/castilla-municipal-seal.png'),
-            'watermarkSrc' => asset('images/castilla/templates/castilla-municipal-seal.png'),
+            'key' => 'barangay_santo_domingo',
+            'name' => 'Barangay Santo Domingo',
+            'description' => 'Official Santo Domingo letterhead',
+            'thumbnail' => asset('images/iriga/templates/iriga-municipal-seal.png'),
+            'leftSeal' => asset('images/iriga/templates/iriga-municipal-seal.png'),
+            'rightSeal' => asset('images/iriga/templates/iriga-municipal-seal.png'),
+            'watermarkSrc' => asset('images/iriga/templates/iriga-municipal-seal.png'),
             'watermarkOpacity' => 18,
             'paperColor' => '#FFFFFF',
-            'decorative' => 'cogon',
+            'decorative' => 'santo-domingo',
         ],
         [
             'key' => 'barangay_san_vicente',
-            'name' => 'Barangay San Vicente',
-            'description' => 'Official San Vicente letterhead',
-            'thumbnail' => asset('images/castilla/templates/castilla-municipal-seal.png'),
-            'leftSeal' => asset('images/castilla/templates/castilla-municipal-seal.png'),
-            'rightSeal' => asset('images/castilla/templates/castilla-municipal-seal.png'),
-            'watermarkSrc' => asset('images/castilla/templates/castilla-municipal-seal.png'),
+            'name' => 'Barangay Santa Maria',
+            'description' => 'Official Santa Maria letterhead',
+            'thumbnail' => asset('images/iriga/templates/iriga-municipal-seal.png'),
+            'leftSeal' => asset('images/iriga/templates/iriga-municipal-seal.png'),
+            'rightSeal' => asset('images/iriga/templates/iriga-municipal-seal.png'),
+            'watermarkSrc' => asset('images/iriga/templates/iriga-municipal-seal.png'),
             'watermarkOpacity' => 18,
             'paperColor' => '#FFFFFF',
-            'decorative' => 'san-vicente',
+            'decorative' => 'santa-maria',
         ],
     ],
 ];

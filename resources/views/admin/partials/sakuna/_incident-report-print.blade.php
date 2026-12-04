@@ -4,7 +4,7 @@
      logs each one. The sheet is the portal's printed report (rep-paper, A4
      portrait, as components/admin/report-sheet.blade.php); logic:
      incidentReportPrint() in resources/js/sakuna-report.js. Times are
-     Castilla time. LANGUAGE (TAB 09): staff site, English only. --}}
+     Iriga time. LANGUAGE (TAB 09): staff site, English only. --}}
 {{-- incidentReportOpen (the page's): Escape closes this window, not the incident's behind it. --}}
 <div x-data="incidentReportPrint" @sakuna-print-incident.window="show($event.detail.ref)" x-effect="incidentReportOpen = open">
     <x-ui.modal title="Incident Report" maxWidth="4xl" :fullscreen="true">
@@ -22,12 +22,12 @@
                 <div id="dp-print-area">
                     <article class="rep-paper" data-incident-report>
                         <header class="rep-letterhead">
-                            <img src="{{ asset('images/castilla/castilla-seal.png') }}" alt="Seal of the Municipality of Castilla" class="rep-seal">
+                            <img src="{{ asset('images/iriga/iriga-seal.png') }}" alt="Seal of the City of Iriga" class="rep-seal">
                             <div class="rep-lgu">
                                 <p>Republic of the Philippines</p>
-                                <p>Province of Sorsogon</p>
-                                <p class="rep-muni">Municipality of Castilla</p>
-                                <p class="rep-office">Municipal Disaster Risk Reduction and Management Office</p>
+                                <p>Province of Camarines Sur</p>
+                                <p class="rep-muni">City of Iriga</p>
+                                <p class="rep-office">City Disaster Risk Reduction and Management Office</p>
                             </div>
                             <span class="rep-seal" aria-hidden="true"></span>
                         </header>

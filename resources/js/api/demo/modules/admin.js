@@ -3,7 +3,7 @@
 // Direktoryo, and Settings (general, branding, notifications, site content,
 // system status, audit log, staff access).
 //
-// The personnel list and the roles are config/castilla_rbac.php (fixtures).
+// The personnel list and the roles are config/iriga_rbac.php (fixtures).
 // Every list is seeded once, deterministically, and kept in localStorage by
 // core.js; each change is written back and recorded in the audit log.
 import { on, collection, persist, page, one, fail, find, nextId, rng, pick, int, daysAgo, dateOnly, person, BARANGAYS, fixtures } from '../core';
@@ -12,10 +12,10 @@ import { on, collection, persist, page, one, fail, find, nextId, rng, pick, int,
 /* Shared helpers                                                          */
 /* ====================================================================== */
 
-const IMG = '/images/castilla/';
-const STOCK = ['rectangle_beach.jpg', 'rectangle_coconut.jpg', 'rectangle_ocean.jpg', 'rectangle_sunset.jpg', 'rectangle_trees.jpg', 'rectangle_ocean.jpg', 'castilla-town-hall.jpg'];
-const SEAL = IMG + 'castilla-seal.png';
-const ME_KEY = 'castilla_demo_v1:signed_in';
+const IMG = '/images/iriga/';
+const STOCK = ['rectangle_beach.jpg', 'rectangle_coconut.jpg', 'rectangle_ocean.jpg', 'rectangle_sunset.jpg', 'rectangle_trees.jpg', 'rectangle_ocean.jpg', 'iriga-town-hall.jpg'];
+const SEAL = IMG + 'iriga-seal.png';
+const ME_KEY = 'iriga_demo_v1:signed_in';
 const TZ = 'Asia/Manila';
 const CHUNK = 4 * 1024 * 1024;
 
@@ -43,16 +43,16 @@ function checkMove(from, to, what) {
     if (!TRANSITIONS[from] || !(to in TRANSITIONS[from])) fail(422, `This ${what} cannot move from ${from} to ${to}.`, { to: [`Not allowed from ${from}.`] });
 }
 
-const ACCOUNTS = fixtures.castilla_rbac.accounts;
-const RBAC_ROLES = fixtures.castilla_rbac.roles;
-// The sitting officials (config/castilla.php officials); everyone else is fictional.
-const MAYOR = fixtures.castilla?.officials?.mayor || 'Hon. Municipal Mayor';
-const VICE_MAYOR = fixtures.castilla?.officials?.vice_mayor || 'Hon. Municipal Vice Mayor';
-const MDRRMO_HOTLINE = (fixtures.castilla?.hotlines || []).find((h) => /MDRRMO/.test(h.office) && !/Province/.test(h.office))?.number || '(056) 333-1090';
-const CITIZENS = (fixtures.castilla_citizens?.accounts || []).map((c) => ({ account_no: c.id, name: c.fullName || `${c.firstName} ${c.lastName}`, barangay: c.barangay, mobile: c.mobile || null }));
+const ACCOUNTS = fixtures.iriga_rbac.accounts;
+const RBAC_ROLES = fixtures.iriga_rbac.roles;
+// The sitting officials (config/iriga.php officials); everyone else is fictional.
+const MAYOR = fixtures.iriga?.officials?.mayor || 'Hon. City Mayor';
+const VICE_MAYOR = fixtures.iriga?.officials?.vice_mayor || 'Hon. City Vice Mayor';
+const MDRRMO_HOTLINE = (fixtures.iriga?.hotlines || []).find((h) => /CDRRMO/.test(h.office) && !/Province/.test(h.office))?.number || '(054) 333-1090';
+const CITIZENS = (fixtures.iriga_citizens?.accounts || []).map((c) => ({ account_no: c.id, name: c.fullName || `${c.firstName} ${c.lastName}`, barangay: c.barangay, mobile: c.mobile || null }));
 
 /* ====================================================================== */
-/* Personnel and roles (config/castilla_rbac.php)                             */
+/* Personnel and roles (config/iriga_rbac.php)                             */
 /* ====================================================================== */
 
 const users = () => collection('admin_users', () => {
@@ -60,7 +60,7 @@ const users = () => collection('admin_users', () => {
     return ACCOUNTS.map((a, i) => ({
         employee_id: a.id,
         name: a.name,
-        email: a.email || `${a.id.toLowerCase()}@castilla.gov.ph`,
+        email: a.email || `${a.id.toLowerCase()}@iriga.gov.ph`,
         role: a.roleKey,
         dept: a.dept,
         scope: a.scope,
@@ -80,7 +80,7 @@ function me() {
     const all = users();
     return all.find((u) => u.employee_id === id) || all[0];
 }
-const nameOf = (employeeId) => users().find((u) => u.employee_id === employeeId)?.name || 'Castilla LGU';
+const nameOf = (employeeId) => users().find((u) => u.employee_id === employeeId)?.name || 'Iriga LGU';
 
 const roles = () => collection('admin_roles', () => RBAC_ROLES.map((role) => ({
     key: role.key,
@@ -133,19 +133,19 @@ const audits = () => collection('admin_audit_logs', () => {
         [2.6, 'DS-002', 'tulong', 'assessment.submitted', 'tulong_request', 'TUL-2026-000421', null, { recommended_amount: 3000 }],
         [3.0, 'IO-001', 'communications', 'event.published', 'event', 'Medical and Dental Mission', { status: 'Approved' }, { status: 'Released' }],
         [3.4, 'SA-001', 'user_management', 'role.permissions_updated', 'role', 'front_desk', { granted: 41 }, { granted: 44 }],
-        [4.0, 'BS-003', 'sakuna', 'incident.reported', 'incident', 'INC-2026-00087', null, { type: 'Flooding', barangay: 'Cogon' }],
+        [4.0, 'BS-003', 'sakuna', 'incident.reported', 'incident', 'INC-2026-00087', null, { type: 'Flooding', barangay: 'Santo Domingo' }],
         [4.4, 'DH-003', 'tulong', 'request.rejected', 'tulong_request', 'TUL-2026-000399', { status: 'Under Review' }, { status: 'Rejected', remarks: 'Medical abstract is older than 3 months.' }],
         [5.1, 'MA-001', 'communications', 'banner.transitioned', 'banner', 'Tulong Assistance Programs Now Open', { status: 'Approved' }, { status: 'Released' }],
         [5.7, 'FD-003', 'appointments', 'appointment.checked_in', 'appointment', 'APT-2026-00342', null, { checked_in: true }],
-        [6.2, 'SA-001', 'settings', 'office.created', 'office', 'Municipal Tourism Office', null, { name: 'Municipal Tourism Office', short: 'Tourism' }],
+        [6.2, 'SA-001', 'settings', 'office.created', 'office', 'City Tourism Office', null, { name: 'City Tourism Office', short: 'Tourism' }],
         [7.0, 'DH-002', 'dokyu', 'request.returned', 'dokyu_request', 'DOK-2026-001150', { status: 'Under Review' }, { status: 'Returned', remarks: 'Please upload a clearer copy of the PSA birth certificate.' }],
         [8.3, 'IO-001', 'settings', 'site_content.published', 'site_content', 'faqs', { version: 1 }, { version: 2 }],
-        [9.1, 'RO-002', 'constituents', 'resident.updated', 'resident', 'Milagrosa household 0142', { purok: 'Purok 3' }, { purok: 'Purok 4' }],
+        [9.1, 'RO-002', 'constituents', 'resident.updated', 'resident', 'San Ramon household 0142', { purok: 'Purok 3' }, { purok: 'Purok 4' }],
         [10.4, 'SA-001', 'user_management', 'user.archived', 'personnel', 'DS-001', { status: 'Approved' }, { status: 'Archived' }],
-        [11.2, 'DH-001', 'tulong', 'payout.scheduled', 'tulong_session', 'Social pension payout, Q4', null, { venue: 'LGU Complex, Cogon', slots: 320 }],
+        [11.2, 'DH-001', 'tulong', 'payout.scheduled', 'tulong_session', 'Social pension payout, Q4', null, { venue: 'LGU Complex, Santo Domingo', slots: 320 }],
         [12.8, 'MA-001', 'reports', 'report.exported', 'report', 'Monthly Dokyu summary', null, null, { format: 'pdf', rows: 386 }],
-        [14.0, 'SA-001', 'settings', 'branding.published', 'branding', 'version 2', { theme: 'Navy' }, { theme: 'Castilla Red' }],
-        [16.5, 'IO-001', 'communications', 'facebook.connected', 'integration', 'Facebook Page', null, { page_name: 'Castilla Municipal Information Office' }],
+        [14.0, 'SA-001', 'settings', 'branding.published', 'branding', 'version 2', { theme: 'Navy' }, { theme: 'Iriga Blue' }],
+        [16.5, 'IO-001', 'communications', 'facebook.connected', 'integration', 'Facebook Page', null, { page_name: 'Iriga City Information Office' }],
         [19.0, 'SA-001', 'settings', 'catalog.service_updated', 'service', 'barangay_clearance', { fee: 50 }, { fee: 75 }],
         [22.0, 'DH-003', 'communications', 'announcement.submitted', 'announcement', 'Rabies awareness month', { status: 'Draft' }, { status: 'Pending Review' }],
     ];
@@ -298,7 +298,7 @@ on('delete', '/admin/balita/media/:id', ({ params }) => one({ id: Number(params.
 /* ====================================================================== */
 
 const facebook = () => collection('admin_facebook', () => ({
-    connected: true, page_id: '100094000012345', page_name: 'Castilla Municipal Information Office', page_link: null,
+    connected: true, page_id: '100094000012345', page_name: 'Iriga City Information Office', page_link: null,
     connected_by_name: 'Paolo Reyes', connected_at: daysAgo(17, rng(5)), auto_post: true, default_share: 'municipal',
     status: 'ok', last_error: null, last_checked_at: daysAgo(0, rng(6)),
 }));
@@ -313,7 +313,7 @@ on('put', '/admin/integrations/facebook', ({ body }) => {
     if (!/^\d{5,20}$/.test(pageId)) fail(422, 'Enter the Page ID: the number in the Page’s About section.', { page_id: ['The Page ID is a number.'] });
     if (String(body.access_token || '').trim().length < 20) fail(422, 'The Page access token looks too short.', { access_token: ['Paste the whole Page access token.'] });
     Object.assign(facebook(), {
-        connected: true, page_id: pageId, page_name: 'Castilla Municipal Information Office', page_link: null,
+        connected: true, page_id: pageId, page_name: 'Iriga City Information Office', page_link: null,
         connected_by_name: me().name, connected_at: nowIso(), status: 'ok', last_error: null, last_checked_at: nowIso(),
     });
     persist('admin_facebook');
@@ -348,7 +348,7 @@ on('delete', '/admin/integrations/facebook', () => {
 /* ====================================================================== */
 
 const COMMENT_POOL = [
-    'Salamat po sa paalala!', 'Dios mabalos po sa LGU Castilla.', 'Anong oras po magsisimula?', 'Pwede po ba ang walk-in?',
+    'Salamat po sa paalala!', 'Dios mabalos po sa LGU Iriga.', 'Anong oras po magsisimula?', 'Pwede po ba ang walk-in?',
     'Ang ganda po ng programa, sana tuloy-tuloy.', 'Saan po ang venue sa Brgy. namin?', 'Noted po, ishare ko sa grupo namin.',
     'Kailangan po ba ng ID?', 'Thank you po, very helpful.', 'Sana po may schedule din para sa mga taga-isla.',
     'Ingat po tayong lahat.', 'Salamat po Mayor at sa mga staff!',
@@ -356,68 +356,68 @@ const COMMENT_POOL = [
 
 const ANNOUNCEMENTS = [
     // [status, category, title, body, author, barangay, days ago, images, extra]
-    ['Released', 'Advisory', 'Typhoon preparedness: pre-emptive evacuation for coastal barangays',
-        'The MDRRMO advises families in low-lying and coastal puroks to prepare go-bags and be ready for pre-emptive evacuation once Signal No. 2 is raised over Sorsogon. Evacuation centers are open at Castilla I Central School (Poblacion), Castilla II Central School (Macalaya) and in every barangay hall. Fishing boats are asked to stay ashore until the advisory is lifted. For rescue, call the MDRRMO hotline ' + MDRRMO_HOTLINE + '.',
+    ['Released', 'Advisory', 'Typhoon preparedness: pre-emptive evacuation for low-lying and upland barangays',
+        'The CDRRMO advises families in low-lying, riverside and landslide-prone puroks to prepare go-bags and be ready for pre-emptive evacuation once Signal No. 2 is raised over Camarines Sur. Evacuation centers are open at Iriga Central School (San Francisco), Iriga II Central School (San Juan) and in every barangay hall. Residents on the slopes of Mt. Iriga are asked to watch for cracks and rockfall. For rescue, call the CDRRMO hotline ' + MDRRMO_HOTLINE + '.',
         'IO-001', null, 2, ['rectangle_ocean.jpg'], { likes: 318, shares: 141 }],
     ['Released', 'Public Service', 'Social pension payout for indigent senior citizens',
-        'The MSWDO will release the social pension of indigent senior citizens this week at the LGU Complex in Barangay Cogon, by barangay schedule posted at each barangay hall. Bring your Senior Citizen ID or any valid ID. Authorized representatives must bring an authorization letter and the senior citizen’s ID.',
+        'The CSWDO will release the social pension of indigent senior citizens this week at the LGU Complex in Barangay Santo Domingo, by barangay schedule posted at each barangay hall. Bring your Senior Citizen ID or any valid ID. Authorized representatives must bring an authorization letter and the senior citizen’s ID.',
         'DH-001', null, 4, ['rectangle_coconut.jpg'], { likes: 206, shares: 77 }],
     ['Released', 'Health', 'Libreng bakuna: supplemental immunization for children 0 to 59 months',
-        'Ang Municipal Health Office at RHU Castilla (LGU Complex, Cogon) ay magsasagawa ng house-to-house at fixed-post na bakuna kontra Measles-Rubella at Polio. Libre ito para sa lahat ng batang 0 hanggang 59 buwan. Dalhin ang baby book o immunization card.',
+        'Ang City Health Office at RHU Iriga (LGU Complex, Santo Domingo) ay magsasagawa ng house-to-house at fixed-post na bakuna kontra Measles-Rubella at Polio. Libre ito para sa lahat ng batang 0 hanggang 59 buwan. Dalhin ang baby book o immunization card.',
         'DH-003', null, 6, ['rectangle_trees.jpg'], { likes: 154, shares: 63 }],
     ['Released', 'Public Service', 'Iskolar ng Bayan: applications open for the second semester',
-        'Graduating senior high school students and college students from Castilla may apply for the municipal educational assistance program. Requirements: certificate of enrollment or registration, latest grades, barangay certificate of residency, and a certificate of indigency. Submit at the MSWDO or apply through Tulong.',
+        'Graduating senior high school students and college students from Iriga may apply for the city educational assistance program. Requirements: certificate of enrollment or registration, latest grades, barangay certificate of residency, and a certificate of indigency. Submit at the CSWDO or apply through Tulong.',
         'IO-001', null, 9, ['rectangle_sunset.jpg'], { likes: 233, shares: 98 }],
-    ['Released', 'Advisory', 'Gale warning: small fishing boats advised not to sail',
-        'PAGASA has raised a gale warning over the seaboards of Sorsogon. Fisherfolk with small motorized and non-motorized bancas are advised not to go out to sea until the warning is lifted. Sea trips from Castilla Port to Sorsogon City and Mobo are suspended. The Coast Guard and MDRRMO are monitoring Sorsogon Bay and the coastline.',
+    ['Released', 'Advisory', 'Landslide watch: upland roads on Mt. Iriga',
+        'After three days of heavy rain, PAGASA and the MGB warn of possible landslides and rockfall on the slopes of Mt. Iriga. Upland roads are closed to tricycles and motorcycles until they are cleared. The CDRRMO and the barangay tanods are monitoring the upland puroks and the river crossings.',
         'IO-001', null, 11, ['rectangle_ocean.jpg'], { likes: 97, shares: 58, fbFailed: true }],
-    ['Released', 'Livelihood', 'Fisherfolk registration (FishR) and boat engine distribution',
-        'The Municipal Agriculture Office is updating the FishR registry. Registered fisherfolk may qualify for the distribution of marine engines and fishing gear from the provincial and national government. Bring a valid ID and your barangay certificate to the MAO, Municipal Hall.',
+    ['Released', 'Livelihood', 'Farmer and fisherfolk registration (RSBSA and FishR)',
+        'The City Agriculture Office is updating the RSBSA and FishR registries. Registered rice farmers and fishpond operators may qualify for seeds, fertilizer and tilapia fingerlings from the provincial and national government. Bring a valid ID and your barangay certificate to the CAO, City Hall.',
         'MA-001', null, 14, ['rectangle_ocean.jpg', 'rectangle_beach.jpg'], { likes: 121, shares: 40 }],
-    ['Released', 'Governance', 'Business permit renewal: Business One-Stop Shop at the Municipal Hall',
-        'The Business Permits and Licensing Office will open the Business One-Stop Shop for the renewal of business permits. Treasurer, Assessor, BFP and Sanitary desks will be in one place at the Municipal Hall lobby. Renewal without surcharge until the 20th of January.',
+    ['Released', 'Governance', 'Business permit renewal: Business One-Stop Shop at the City Hall',
+        'The Business Permits and Licensing Office will open the Business One-Stop Shop for the renewal of business permits. Treasurer, Assessor, BFP and Sanitary desks will be in one place at the City Hall lobby. Renewal without surcharge until the 20th of January.',
         'MA-001', null, 16, ['rectangle_sunset.jpg'], { likes: 64, shares: 22 }],
-    ['Released', 'Health', 'Barangay Cogon: free blood pressure and blood sugar screening',
-        'Every Wednesday morning, the Barangay Health Station of Cogon offers free blood pressure and blood sugar screening for adults. Fasting is required for the blood sugar test.',
-        'BS-003', 'Cogon', 18, ['rectangle_coconut.jpg'], { likes: 45, shares: 9 }],
-    ['Released', 'Community', 'Barangay Milagrosa coastal clean-up this Saturday',
-        'Join the barangay coastal clean-up along the Sorsogon Bay shoreline of Milagrosa, 6:00 AM, assembly at the barangay hall. Bring gloves and sacks; snacks will be served. Students may log community service hours.',
-        'BS-002', 'Milagrosa', 21, ['rectangle_beach.jpg'], { likes: 58, shares: 14 }],
+    ['Released', 'Health', 'Barangay Santo Domingo: free blood pressure and blood sugar screening',
+        'Every Wednesday morning, the Barangay Health Station of Santo Domingo offers free blood pressure and blood sugar screening for adults. Fasting is required for the blood sugar test.',
+        'BS-003', 'Santo Domingo', 18, ['rectangle_coconut.jpg'], { likes: 45, shares: 9 }],
+    ['Released', 'Community', 'Barangay San Ramon river clean-up this Saturday',
+        'Join the barangay clean-up along the riverbanks of San Ramon, 6:00 AM, assembly at the barangay hall. Bring gloves and sacks; snacks will be served. Students may log community service hours.',
+        'BS-002', 'San Ramon', 21, ['rectangle_beach.jpg'], { likes: 58, shares: 14 }],
     ['Released', 'Advisory', 'Road repair along the national highway: one-lane traffic',
-        'Road concreting along the national highway between Brgy. Poblacion and Brgy. Cogon continues. Expect one-lane traffic from 7:00 AM to 5:00 PM. Motorists are asked to follow the flag persons and to slow down near the work area.',
+        'Road concreting along the national highway between Brgy. San Francisco and Brgy. Santo Domingo continues. Expect one-lane traffic from 7:00 AM to 5:00 PM. Motorists are asked to follow the flag persons and to slow down near the work area.',
         'IO-001', null, 25, ['rectangle_trees.jpg'], { likes: 39, shares: 26 }],
-    ['Released', 'Community', 'Salamat sa isang masayang Fiesta ng Castilla!',
-        'Maraming salamat sa lahat ng nakiisa sa Fiesta ng Castilla (Agosto 14–21): sa mga barangay na sumali sa street dancing, sa ating parokya, sa mga vendor ng trade fair sa municipal plaza, at sa ating PNP, BFP at MDRRMO na nagbantay sa kaligtasan ng lahat. Hanggang sa susunod na taon!',
-        'IO-001', null, 49, ['castilla-town-hall.jpg', 'rectangle_sunset.jpg', 'rectangle_beach.jpg'], { likes: 512, shares: 167 }],
-    ['Approved', 'Community', 'Christmas tree lighting at the Municipal Plaza',
-        'Everyone is invited to the lighting of the municipal Christmas tree at the Municipal Plaza. Program starts at 6:00 PM with performances from our schools and barangays.',
+    ['Released', 'Community', 'Salamat sa isang masayang Fiesta ng Iriga!',
+        'Maraming salamat sa lahat ng nakiisa sa Fiesta ng Iriga (Agosto 14–21): sa mga barangay na sumali sa street dancing, sa ating parokya, sa mga vendor ng trade fair sa city plaza, at sa ating PNP, BFP at CDRRMO na nagbantay sa kaligtasan ng lahat. Hanggang sa susunod na taon!',
+        'IO-001', null, 49, ['iriga-town-hall.jpg', 'rectangle_sunset.jpg', 'rectangle_beach.jpg'], { likes: 512, shares: 167 }],
+    ['Approved', 'Community', 'Christmas tree lighting at the City Plaza',
+        'Everyone is invited to the lighting of the city Christmas tree at the City Plaza. Program starts at 6:00 PM with performances from our schools and barangays.',
         'IO-001', null, 1, ['rectangle_sunset.jpg'], { schedule: 3 }],
     ['Pending Review', 'Health', 'Rabies awareness: free anti-rabies vaccination for dogs and cats',
-        'The Municipal Agriculture Office and the Municipal Health Office will hold free anti-rabies vaccination for dogs and cats, three months old and above, in all barangays. Pet owners are reminded to keep their pets leashed.',
+        'The City Agriculture Office and the City Health Office will hold free anti-rabies vaccination for dogs and cats, three months old and above, in all barangays. Pet owners are reminded to keep their pets leashed.',
         'DH-003', null, 1, ['rectangle_trees.jpg'], {}],
     ['Pending Review', 'Public Service', 'AICS payout schedule for approved beneficiaries',
-        'Approved beneficiaries of the Assistance to Individuals in Crisis Situation (AICS) may claim their assistance at the MSWDO office. Please bring the claim stub and one valid ID. Schedules are by barangay.',
+        'Approved beneficiaries of the Assistance to Individuals in Crisis Situation (AICS) may claim their assistance at the CSWDO office. Please bring the claim stub and one valid ID. Schedules are by barangay.',
         'DS-002', null, 0, [], {}],
-    ['Pending Review', 'Governance', 'Barangay Poblacion: barangay assembly day',
-        'All residents of Barangay Poblacion are invited to the barangay assembly at the barangay covered court, 2:00 PM. Agenda: the barangay financial report and the barangay development plan.',
-        'BS-001', 'Poblacion', 0, [], {}],
+    ['Pending Review', 'Governance', 'Barangay San Francisco: barangay assembly day',
+        'All residents of Barangay San Francisco are invited to the barangay assembly at the barangay covered court, 2:00 PM. Agenda: the barangay financial report and the barangay development plan.',
+        'BS-001', 'San Francisco', 0, [], {}],
     ['Draft', 'Public Service', 'Civil registry: free late registration of birth',
-        'The Office of the Municipal Civil Registrar will hold a free late registration of birth for unregistered residents. Requirements will be posted soon.',
+        'The Office of the City Civil Registrar will hold a free late registration of birth for unregistered residents. Requirements will be posted soon.',
         'DH-002', null, 0, [], {}],
     ['Draft', 'Public Service', 'Senior citizen ID validation in the barangays',
-        'The OSCA and the MSWDO will visit the barangays to validate and replace damaged senior citizen IDs. Schedule to follow.',
+        'The OSCA and the CSWDO will visit the barangays to validate and replace damaged senior citizen IDs. Schedule to follow.',
         'IO-001', null, 2, ['rectangle_coconut.jpg'], {}],
     ['Rejected', 'Advisory', 'Price freeze on basic goods',
-        'A price freeze on basic necessities is in effect in Castilla. Report overpricing to the Municipal Hall.',
+        'A price freeze on basic necessities is in effect in Iriga. Report overpricing to the City Hall.',
         'DS-002', null, 3, [], { remarks: 'Please cite the DTI order and its effective dates, and the hotline for complaints, before this goes out.' }],
     ['Archived', 'Advisory', 'Class suspension: all levels, public and private',
-        'Classes at all levels, public and private, are suspended today in Castilla due to the tropical depression. Stay indoors and monitor official announcements.',
+        'Classes at all levels, public and private, are suspended today in Iriga due to the tropical depression. Stay indoors and monitor official announcements.',
         'IO-001', null, 38, ['rectangle_ocean.jpg'], { likes: 402, shares: 210 }],
-    ['Archived', 'Community', 'Anibersaryo ng Pagkakatatag ng Castilla',
-        'Ipinagdiriwang ng Bayan ng Castilla ang anibersaryo ng pagkakatatag nito. Inaanyayahan ang lahat sa misa ng pasasalamat sa simbahan ng parokya, 7:00 AM, at sa programa sa municipal plaza kasunod ng civic parade ng mga barangay at paaralan.',
-        'IO-001', null, 118, ['castilla-town-hall.jpg', 'rectangle_sunset.jpg'], { likes: 389, shares: 121 }],
+    ['Archived', 'Community', 'Anibersaryo ng Pagkakatatag ng Iriga',
+        'Ipinagdiriwang ng Lungsod ng Iriga ang anibersaryo ng pagkakatatag nito. Inaanyayahan ang lahat sa misa ng pasasalamat sa simbahan ng parokya, 7:00 AM, at sa programa sa city plaza kasunod ng civic parade ng mga barangay at paaralan.',
+        'IO-001', null, 118, ['iriga-town-hall.jpg', 'rectangle_sunset.jpg'], { likes: 389, shares: 121 }],
     ['Archived', 'Health', 'Summer swimming safety reminder',
-        'Parents are reminded to watch over their children at the beach, along Sorsogon Bay and at the Macalaya River. Lifeguards are posted on weekends at the public beach areas.',
+        'Parents are reminded to watch over their children at the river and at the spring resorts at the foot of Mt. Iriga. Lifeguards are posted on weekends at the public resort areas.',
         'IO-001', null, 190, ['rectangle_beach.jpg'], { likes: 88, shares: 12 }],
 ];
 
@@ -650,8 +650,8 @@ on('get', '/announcements/:id', ({ params }) => {
 
 const BANNER_PLAN = [
     // status, start offset, end offset, image (null offsets: the occasion's
-    // own dates in config/castilla_site_content.php)
-    ['Archived', null, null, 'castilla-town-hall.jpg'],
+    // own dates in config/iriga_site_content.php)
+    ['Archived', null, null, 'iriga-town-hall.jpg'],
     ['Released', -150, 30, 'rectangle_coconut.jpg'],
     ['Released', -20, 45, 'rectangle_sunset.jpg'],
     ['Released', -40, 60, 'rectangle_ocean.jpg'],
@@ -659,12 +659,12 @@ const BANNER_PLAN = [
 ];
 const banners = () => collection('admin_banners', () => {
     const r = rng(1401);
-    return (fixtures.castilla_site_content?.banners || []).map((b, i) => {
+    return (fixtures.iriga_site_content?.banners || []).map((b, i) => {
         const [status, start, end, image] = BANNER_PLAN[i] || ['Draft', 0, 30, STOCK[i % STOCK.length]];
         return {
-            id: b.id, title: b.title, subtitle: b.subtitle, alt_text: `${b.title}: photo of Castilla, Sorsogon`,
+            id: b.id, title: b.title, subtitle: b.subtitle, alt_text: `${b.title}: photo of Iriga City, Camarines Sur`,
             media_id: stockId(image), cta_label: b.cta_label, cta_route: b.cta_route, theme: b.theme,
-            placement: 'home', status, audience: b.audience || 'Municipal', barangays: [], sectors: [],
+            placement: 'home', status, audience: b.audience || 'City', barangays: [], sectors: [],
             start_date: start === null ? b.start_date : dayOffset(start), end_date: end === null ? b.end_date : dayOffset(end), order: b.order ?? i + 1,
             created_by: b.created_by, created_at: daysAgo(150 - i * 10, r), review_remarks: null,
         };
@@ -694,7 +694,7 @@ function applyBanner(b, body) {
     if (Array.isArray(body.sectors)) b.sectors = body.sectors;
     if ('order' in body) b.order = Number(body.order) || 0;
     if ('media_id' in body) b.media_id = body.media_id ? Number(body.media_id) : null;
-    b.audience = b.barangays?.length ? 'Barangay' : 'Municipal';
+    b.audience = b.barangays?.length ? 'Barangay' : 'City';
 }
 on('get', '/admin/banners', ({ query }) => page([...banners()].sort((a, b) => a.order - b.order).map(shapeBanner), query));
 on('get', '/admin/banners/:id', ({ params }) => one(shapeBanner(findBanner(params.id))));
@@ -734,52 +734,52 @@ on('post', '/admin/banners/:id/transition', ({ params, body }) => {
 const CERT_BODY = 'This is to certify that :name actively participated in :event held on :date at :venue.';
 const EVENT_PLAN = [
     {
-        key: 'christmas-tree-lighting-plaza', title: 'Christmas Tree Lighting at the Municipal Plaza', category: 'Community', status: 'Released', day: 5,
-        start: '18:00', end: '21:00', venue: 'Municipal Plaza, Castilla', barangay: null, images: ['rectangle_sunset.jpg'], reminders: 143,
-        description: 'The lighting of the municipal Christmas tree, with performances from Castilla schools and barangays, a parol-making contest and food stalls.',
+        key: 'christmas-tree-lighting-plaza', title: 'Christmas Tree Lighting at the City Plaza', category: 'Community', status: 'Released', day: 5,
+        start: '18:00', end: '21:00', venue: 'City Plaza, Iriga', barangay: null, images: ['rectangle_sunset.jpg'], reminders: 143,
+        description: 'The lighting of the city Christmas tree, with performances from Iriga schools and barangays, a parol-making contest and food stalls.',
     },
     {
         key: 'medical-dental-mission', title: 'Medical and Dental Mission', category: 'Health', status: 'Released', day: 12,
-        start: '08:00', end: '15:00', venue: 'Rural Health Unit, LGU Complex, Cogon', barangay: null, images: ['rectangle_trees.jpg'], reminders: 86,
-        description: 'Free consultations, tooth extraction, blood pressure and blood sugar checks, and free medicines while supplies last. Brought by the Municipal Health Office and the Castilla Rural Health Unit with partner doctors and dentists.',
+        start: '08:00', end: '15:00', venue: 'Rural Health Unit, LGU Complex, Santo Domingo', barangay: null, images: ['rectangle_trees.jpg'], reminders: 86,
+        description: 'Free consultations, tooth extraction, blood pressure and blood sugar checks, and free medicines while supplies last. Brought by the City Health Office and the Iriga Rural Health Unit with partner doctors and dentists.',
         registration: { open: true, capacity: 150, regs: 18 },
     },
     {
         key: 'community-disaster-drill', title: 'Community-Based Disaster Preparedness Drill', category: 'Advisory', status: 'Released', day: -9,
-        start: '08:00', end: '12:00', venue: 'Castilla I Central School, Barangay Poblacion', barangay: null, images: ['rectangle_ocean.jpg'], reminders: 41,
-        description: 'A tsunami and storm-surge evacuation drill for the bay-front barangays of Sorsogon Bay (Poblacion, San Roque and their neighbours), with first-aid and basic life support training by the MDRRMO.',
+        start: '08:00', end: '12:00', venue: 'Iriga Central School, Barangay San Francisco', barangay: null, images: ['rectangle_ocean.jpg'], reminders: 41,
+        description: 'An earthquake and landslide evacuation drill for the barangays at the foot of Mt. Iriga (San Francisco, San Roque and their neighbours), with first-aid and basic life support training by the CDRRMO.',
         registration: { open: true, capacity: 60, regs: 34, attended: true }, certificate: true,
     },
     {
         key: 'fish-processing-training', title: 'Livelihood Training: Fish Drying and Tinapa Making', category: 'Livelihood', status: 'Pending Review', day: 20,
-        start: '09:00', end: '16:00', venue: 'Barangay Milagrosa Multi-Purpose Hall', barangay: 'Milagrosa', images: ['rectangle_ocean.jpg'], reminders: 0,
-        description: 'A one-day hands-on training for fisherfolk families on fish drying, smoking (tinapa) and packaging, with the Municipal Agriculture Office.',
+        start: '09:00', end: '16:00', venue: 'Barangay San Ramon Multi-Purpose Hall', barangay: 'San Ramon', images: ['rectangle_ocean.jpg'], reminders: 0,
+        description: 'A one-day hands-on training for fisherfolk families on fish drying, smoking (tinapa) and packaging, with the City Agriculture Office.',
         registration: { open: true, capacity: 40, regs: 0 }, certificate: true,
     },
     {
-        key: 'youth-sports-festival', title: 'Castilla Youth Sports Festival', category: 'Community', status: 'Draft', day: 35,
-        start: '07:00', end: null, venue: 'Castilla National Comprehensive High School, Caburacan', barangay: null, images: ['rectangle_beach.jpg'], reminders: 0,
+        key: 'youth-sports-festival', title: 'Iriga Youth Sports Festival', category: 'Community', status: 'Draft', day: 35,
+        start: '07:00', end: null, venue: 'Iriga City National High School, La Purisima', barangay: null, images: ['rectangle_beach.jpg'], reminders: 0,
         description: 'Basketball, volleyball and athletics for the youth of all 49 barangays.',
     },
     {
-        key: 'mangrove-tree-planting', title: 'Mangrove Tree Planting', category: 'Community', status: 'Rejected', day: 25,
-        start: '06:00', end: '10:00', venue: 'Coastal area, Barangay Cogon', barangay: 'Cogon', images: ['rectangle_coconut.jpg'], reminders: 0,
-        description: 'Planting of mangrove propagules along the Sorsogon Bay shoreline.', remarks: 'Please coordinate the site with the MENRO first and add the assembly point.',
+        key: 'mangrove-tree-planting', title: 'Mt. Iriga Tree Planting', category: 'Community', status: 'Rejected', day: 25,
+        start: '06:00', end: '10:00', venue: 'Upland area, Barangay Santo Domingo', barangay: 'Santo Domingo', images: ['rectangle_coconut.jpg'], reminders: 0,
+        description: 'Planting of native tree seedlings on the lower slopes of Mt. Iriga.', remarks: 'Please coordinate the site with the CENRO first and add the assembly point.',
     },
     {
-        key: 'fiesta-mass-and-procession', title: 'Fiesta ng Castilla: Fiesta Mass and Procession', category: 'Community', status: 'Archived', day: -50,
-        start: '07:00', end: '11:00', venue: 'Parish Church, Castilla', barangay: null, images: ['castilla-town-hall.jpg'], reminders: 212,
-        description: 'The town fiesta: the Mass at the parish church and the procession, closing the Fiesta ng Castilla.',
+        key: 'fiesta-mass-and-procession', title: 'Fiesta ng Iriga: Fiesta Mass and Procession', category: 'Community', status: 'Archived', day: -50,
+        start: '07:00', end: '11:00', venue: 'Parish Church, Iriga', barangay: null, images: ['iriga-town-hall.jpg'], reminders: 212,
+        description: 'The town fiesta: the Mass at the parish church and the procession, closing the Fiesta ng Iriga.',
     },
     {
-        key: 'fiesta-street-dancing', title: 'Fiesta ng Castilla 2026: Street Dancing and Float Parade', category: 'Community', status: 'Archived', day: -51,
-        start: '07:00', end: '12:00', venue: 'Municipal Plaza, Castilla', barangay: null, images: ['castilla-town-hall.jpg', 'rectangle_ocean.jpg'], reminders: 187,
-        description: 'The barangays\' street dancing and float parade from Castilla Port to the municipal plaza, the highlight of the Fiesta ng Castilla (14–21 August).',
+        key: 'fiesta-street-dancing', title: 'Fiesta ng Iriga 2026: Street Dancing and Float Parade', category: 'Community', status: 'Archived', day: -51,
+        start: '07:00', end: '12:00', venue: 'City Plaza, Iriga', barangay: null, images: ['iriga-town-hall.jpg', 'rectangle_ocean.jpg'], reminders: 187,
+        description: 'The barangays\' street dancing and float parade to the city plaza, the highlight of the Iriga City Charter Day celebration (3 September).',
     },
     {
-        key: 'founding-anniversary', title: 'Founding Anniversary of Castilla', category: 'Community', status: 'Archived', day: -117,
-        start: '07:00', end: '12:00', venue: 'Municipal Plaza, Castilla', barangay: null, images: ['rectangle_sunset.jpg'], reminders: 164,
-        description: 'Thanksgiving Mass at the parish church, civic parade and program marking the founding of Castilla.',
+        key: 'founding-anniversary', title: 'Founding Anniversary of Iriga', category: 'Community', status: 'Archived', day: -117,
+        start: '07:00', end: '12:00', venue: 'City Plaza, Iriga', barangay: null, images: ['rectangle_sunset.jpg'], reminders: 164,
+        description: 'Thanksgiving Mass at the parish church, civic parade and program marking the founding of Iriga.',
     },
 ];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -797,7 +797,7 @@ const events = () => collection('admin_events', () => {
         registration_open: !!p.registration?.open, capacity: p.registration?.capacity ?? null, registration_closes_at: null,
         certificate: p.certificate ? {
             enabled: true, title: 'Certificate of Participation', body: CERT_BODY,
-            signatories: [{ name: mayor, position: 'Municipal Mayor' }, { name: 'Arnel D. Bonto', position: 'MDRRM Officer' }],
+            signatories: [{ name: mayor, position: 'City Mayor' }, { name: 'Arnel D. Bonto', position: 'CDRRM Officer' }],
         } : null,
         certificates_issued_at: null, reminders_count: p.reminders, cancelled_reason: null,
         created_at: daysAgo(Math.max(1, -p.day + 30), r), created_by: 'Paolo Reyes', balita_post_id: null,
@@ -907,7 +907,7 @@ function postEventToBalita(e) {
     const when = new Date(manilaAt(e.date, e.start_time || '08:00')).toLocaleDateString('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric' });
     const a = {
         id: nextId(rows), title: e.title, category: e.category || 'Community', barangay: e.barangay || null, official: true,
-        body: `${e.description || ''}\n\nWhen: ${when}${e.start_time ? ', ' + clockWords(e.start_time) : ''}\nWhere: ${e.venue || 'Castilla, Sorsogon'}`.trim(),
+        body: `${e.description || ''}\n\nWhen: ${when}${e.start_time ? ', ' + clockWords(e.start_time) : ''}\nWhere: ${e.venue || 'Iriga City, Camarines Sur'}`.trim(),
         author: u.name, author_id: u.employee_id, status: 'Released', created_at: nowIso(), published_at: nowIso(), publish_at: null,
         likes: 0, shares: 0, review_remarks: null, media_ids: [...(e.media_ids || [])],
         event: { key: e.key, title: e.title, date: e.date }, facebook: null, archived_at: null,
@@ -1076,7 +1076,7 @@ const BLOTTER = [
     ['Noise complaint', 'Videoke past 10:00 PM reported by neighbors; parties reminded of the barangay ordinance on quiet hours.', 'Completed'],
     ['Boundary dispute', 'Two lot owners disagree on the fence line between their lots. Referred to the Lupon Tagapamayapa for mediation.', 'Under Review'],
     ['Dog bite', 'A minor was bitten by a neighbor’s dog. The child was brought to the RHU animal bite center; the owner agreed to pay for the vaccine.', 'Completed'],
-    ['Theft of fishing net', 'A fisherman reported his gill net missing from his banca overnight. Barangay tanods are checking with neighboring fishers.', 'Under Review'],
+    ['Theft of fishing net', 'A fisherman reported his gill net missing from the riverbank overnight. Barangay tanods are checking with neighboring fishers.', 'Under Review'],
     ['Unpaid debt', 'Complaint over an unpaid loan of ₱8,000. Both parties summoned for conciliation on the next Lupon session.', 'Submitted'],
     ['Stray livestock', 'Carabao entered and damaged a vegetable plot. Owner agreed to pay for the damaged crops.', 'Completed'],
     ['Verbal altercation', 'Neighbors quarreled over a shared water line. Both parties signed an agreement to share the line on alternate days.', 'Completed'],
@@ -1124,29 +1124,29 @@ on('post', '/admin/blotter', ({ body }) => {
 
 const OFFICES = [
     // name, short, head, position, phone, email, services, active.
-    // The LGU's offices (config/castilla.php offices). A name that is also an
+    // The LGU's offices (config/iriga.php offices). A name that is also an
     // account's department or a catalog office stays exactly as those spell it.
-    ['Office of the Municipal Mayor', 'Mayor’s Office', MAYOR, 'Municipal Mayor', '(056) 311-1001', 'mayor@castilla.gov.ph', 3, true],
-    ['Office of the Municipal Vice Mayor / Sangguniang Bayan', 'SB', VICE_MAYOR, 'Municipal Vice Mayor and Presiding Officer, Sangguniang Bayan', '(056) 311-1002', 'sb@castilla.gov.ph', 1, true],
-    ['Municipal Social Welfare & Development Office', 'MSWDO', 'Corazon Villareal', 'Municipal Social Welfare and Development Officer', '(056) 311-1003', 'mswdo@castilla.gov.ph', 25, true],
-    ['Municipal Disaster Risk Reduction and Management Office', 'MDRRMO', 'Arnel D. Bonto', 'MDRRM Officer', MDRRMO_HOTLINE, 'mdrrmo@castilla.gov.ph', 2, true],
-    ['Office of the Municipal Civil Registrar', 'MCR', 'Marivic Ong', 'Municipal Civil Registrar', '(056) 311-1005', 'mcr@castilla.gov.ph', 7, true],
-    ["Municipal Treasurer's Office", 'MTO', 'Rogelio M. Gamba', 'Municipal Treasurer', '(056) 311-1006', 'treasury@castilla.gov.ph', 2, true],
-    ["Municipal Assessor's Office", 'Assessor', 'Analyn P. Habla', 'Municipal Assessor', '(056) 311-1007', 'assessor@castilla.gov.ph', 2, true],
-    ['Municipal Accounting Office', 'Accounting', 'Lorna B. Gallanosa', 'Municipal Accountant', '(056) 311-1017', 'accounting@castilla.gov.ph', 0, true],
-    ['Municipal Budget Office', 'Budget', 'Josephine D. Hamor', 'Municipal Budget Officer', '(056) 311-1018', 'budget@castilla.gov.ph', 0, true],
-    ['Municipal Planning & Development Office', 'MPDO', 'Engr. Noel B. Lomibao', 'Municipal Planning and Development Coordinator', '(056) 311-1008', 'mpdo@castilla.gov.ph', 1, true],
-    ['Municipal Engineering Office', 'MEO', 'Engr. Danilo S. Furio', 'Municipal Engineer', '(056) 311-1011', 'engineering@castilla.gov.ph', 2, true],
-    ['Municipal Health Office', 'RHU', 'Dr. Leilani Domingo', 'Municipal Health Officer, Rural Health Unit (LGU Complex, Cogon)', '(056) 311-1009', 'rhu@castilla.gov.ph', 4, true],
-    ['Municipal Agriculture Office', 'MAO', 'Rodel F. Gerona', 'Municipal Agriculturist', '(056) 311-1010', 'agri@castilla.gov.ph', 1, true],
-    ['Human Resource Management Office', 'HRMO', 'Rowena T. Ocfemia', 'HRM Officer', '(056) 311-1013', 'hrmo@castilla.gov.ph', 0, true],
-    ['General Services Office', 'GSO', 'Ernesto P. Dasco', 'General Services Officer', '(056) 311-1019', 'gso@castilla.gov.ph', 0, true],
-    ['Municipal Environment and Natural Resources Office', 'MENRO', 'Marlon G. Golpeo', 'Municipal Environment and Natural Resources Officer', '(056) 311-1020', 'menro@castilla.gov.ph', 0, true],
-    ['Municipal Tourism Office', 'Tourism', 'Grace M. Tolosa', 'Tourism Officer', '(056) 311-1016', 'tourism@castilla.gov.ph', 1, true],
-    ['Public Employment Service Office', 'PESO', 'Aileen R. Labalan', 'PESO Manager', '(056) 311-1021', 'peso@castilla.gov.ph', 5, true],
-    ['Business Permits & Licensing Office', 'BPLO', 'Kristine A. Lanuza', 'BPLO Head', '(056) 311-1012', 'bplo@castilla.gov.ph', 2, true],
-    ['Municipal Information Office', 'MIO', 'Jerome C. Berdin', 'Municipal Information Officer', '(056) 311-1014', 'info@castilla.gov.ph', 0, true],
-    ['ICT Office', 'ICT', 'Paolo Reyes', 'ICT Officer', '(056) 333-1099', 'support@castilla.gov.ph', 0, true],
+    ['Office of the City Mayor', 'Mayor’s Office', MAYOR, 'City Mayor', '(054) 311-1001', 'mayor@iriga.gov.ph', 3, true],
+    ['Office of the City Vice Mayor / Sangguniang Panlungsod', 'SB', VICE_MAYOR, 'City Vice Mayor and Presiding Officer, Sangguniang Panlungsod', '(054) 311-1002', 'sp@iriga.gov.ph', 1, true],
+    ['City Social Welfare & Development Office', 'CSWDO', 'Corazon Villareal', 'City Social Welfare and Development Officer', '(054) 311-1003', 'cswdo@iriga.gov.ph', 25, true],
+    ['City Disaster Risk Reduction and Management Office', 'CDRRMO', 'Arnel D. Bonto', 'CDRRM Officer', MDRRMO_HOTLINE, 'cdrrmo@iriga.gov.ph', 2, true],
+    ['Office of the City Civil Registrar', 'CCR', 'Marivic Ong', 'City Civil Registrar', '(054) 311-1005', 'ccr@iriga.gov.ph', 7, true],
+    ["City Treasurer's Office", 'CTO', 'Rogelio M. Gamba', 'City Treasurer', '(054) 311-1006', 'treasury@iriga.gov.ph', 2, true],
+    ["City Assessor's Office", 'Assessor', 'Analyn P. Habla', 'City Assessor', '(054) 311-1007', 'assessor@iriga.gov.ph', 2, true],
+    ['City Accounting Office', 'Accounting', 'Lorna B. Gallanosa', 'City Accountant', '(054) 311-1017', 'accounting@iriga.gov.ph', 0, true],
+    ['City Budget Office', 'Budget', 'Josephine D. Hamor', 'City Budget Officer', '(054) 311-1018', 'budget@iriga.gov.ph', 0, true],
+    ['City Planning & Development Office', 'CPDO', 'Engr. Noel B. Lomibao', 'City Planning and Development Coordinator', '(054) 311-1008', 'cpdo@iriga.gov.ph', 1, true],
+    ['City Engineering Office', 'MEO', 'Engr. Danilo S. Furio', 'City Engineer', '(054) 311-1011', 'engineering@iriga.gov.ph', 2, true],
+    ['City Health Office', 'RHU', 'Dr. Leilani Domingo', 'City Health Officer, Rural Health Unit (LGU Complex, Santo Domingo)', '(054) 311-1009', 'rhu@iriga.gov.ph', 4, true],
+    ['City Agriculture Office', 'CAO', 'Rodel F. Gerona', 'City Agriculturist', '(054) 311-1010', 'agri@iriga.gov.ph', 1, true],
+    ['Human Resource Management Office', 'HRMO', 'Rowena T. Ocfemia', 'HRM Officer', '(054) 311-1013', 'hrmo@iriga.gov.ph', 0, true],
+    ['General Services Office', 'GSO', 'Ernesto P. Dasco', 'General Services Officer', '(054) 311-1019', 'gso@iriga.gov.ph', 0, true],
+    ['City Environment and Natural Resources Office', 'CENRO', 'Marlon G. Golpeo', 'City Environment and Natural Resources Officer', '(054) 311-1020', 'cenro@iriga.gov.ph', 0, true],
+    ['City Tourism Office', 'Tourism', 'Grace M. Tolosa', 'Tourism Officer', '(054) 311-1016', 'tourism@iriga.gov.ph', 1, true],
+    ['Public Employment Service Office', 'PESO', 'Aileen R. Labalan', 'PESO Manager', '(054) 311-1021', 'peso@iriga.gov.ph', 5, true],
+    ['Business Permits & Licensing Office', 'BPLO', 'Kristine A. Lanuza', 'BPLO Head', '(054) 311-1012', 'bplo@iriga.gov.ph', 2, true],
+    ['City Information Office', 'CIO', 'Jerome C. Berdin', 'City Information Officer', '(054) 311-1014', 'info@iriga.gov.ph', 0, true],
+    ['ICT Office', 'ICT', 'Paolo Reyes', 'ICT Officer', '(054) 333-1099', 'support@iriga.gov.ph', 0, true],
 ];
 
 const offices = () => collection('admin_offices', () => OFFICES.map(([name, short, , , , , services, active], i) => ({
@@ -1257,13 +1257,13 @@ on('post', '/admin/users', ({ body }) => {
     else if (users().some((u) => u.email.toLowerCase() === email)) errors.email = ['Another account already uses this email.'];
     if (String(body.password || '').length < 10) errors.password = ['The password needs at least 10 characters.'];
     if (!liveRoles().some((r) => r.key === body.role_key)) errors.role_key = ['Choose a role.'];
-    if (body.role_key === 'barangay_secretary' && (!body.scope || body.scope === 'Municipal')) errors.scope = ['A Barangay Secretary works for one barangay: choose the barangay.'];
+    if (body.role_key === 'barangay_secretary' && (!body.scope || body.scope === 'City')) errors.scope = ['A Barangay Secretary works for one barangay: choose the barangay.'];
     if (Object.keys(errors).length) fail(422, Object.values(errors)[0][0], errors);
     const prefix = ID_PREFIX[body.role_key] || 'PR';
     const n = users().filter((u) => u.employee_id.startsWith(prefix + '-')).reduce((m, u) => Math.max(m, Number(u.employee_id.split('-')[1]) || 0), 0) + 1;
     const u = {
         employee_id: `${prefix}-${pad(n, 3)}`, name: String(body.name).trim(), email, role: body.role_key,
-        dept: body.dept || 'Office of the Municipal Mayor', scope: body.scope || 'Municipal', status: 'Approved', created_at: nowIso(), last_login_at: null,
+        dept: body.dept || 'Office of the City Mayor', scope: body.scope || 'City', status: 'Approved', created_at: nowIso(), last_login_at: null,
     };
     users().push(u);
     persist('admin_users');
@@ -1276,7 +1276,7 @@ on('put', '/admin/users/:id', ({ params, body }) => {
     const before = userRow(u);
     const role = body.role_key ?? body.role ?? u.role;
     const scope = body.scope ?? u.scope;
-    if (role === 'barangay_secretary' && scope === 'Municipal') fail(422, 'A Barangay Secretary works for one barangay: choose the barangay, not Municipality-wide.', { scope: ['Choose the barangay.'] });
+    if (role === 'barangay_secretary' && scope === 'City') fail(422, 'A Barangay Secretary works for one barangay: choose the barangay, not City-wide.', { scope: ['Choose the barangay.'] });
     if (body.email) {
         const email = String(body.email).trim().toLowerCase();
         if (users().some((x) => x !== u && x.email.toLowerCase() === email)) fail(422, 'Another account already uses this email.', { email: ['Already in use.'] });
@@ -1366,11 +1366,11 @@ const STEPS = [
     ['import', 'Import past records', 'Bring in the office’s past records from a file. These change the office’s official figures.'],
 ];
 const staffAccess = () => collection('admin_staff_access', () => ({
-    'Municipal Social Welfare & Development Office': {
+    'City Social Welfare & Development Office': {
         screen: { enabled: true, updated_by: 'Corazon Villareal', updated_at: daysAgo(12, rng(31)) },
         assess: { enabled: true, updated_by: 'Corazon Villareal', updated_at: daysAgo(12, rng(32)) },
     },
-    'Office of the Municipal Civil Registrar': { screen: { enabled: true, updated_by: 'Marivic Ong', updated_at: daysAgo(20, rng(33)) } },
+    'Office of the City Civil Registrar': { screen: { enabled: true, updated_by: 'Marivic Ong', updated_at: daysAgo(20, rng(33)) } },
 }));
 function describeAccess(office) {
     const held = staffAccess()[office] || {};
@@ -1391,7 +1391,7 @@ function accessOffice(asked) {
     const u = me();
     const admin = ['super_admin', 'municipal_admin'].includes(u.role);
     if (!admin && u.role !== 'department_head') fail(403, 'Only a Department Head sets what the office’s Staff may do.');
-    if (admin) return asked || 'Municipal Social Welfare & Development Office';
+    if (admin) return asked || 'City Social Welfare & Development Office';
     return u.dept;
 }
 // /admin/staff-access is served by dokyu.js (per-office step availability).
@@ -1404,19 +1404,19 @@ const TICKET_CATEGORIES = ['Account & Login', 'Dokyu', 'Tulong', 'Technical Issu
 const TICKETS = [
     // category, subject, body, status, office, assignee, days ago, request ref, staff reply
     ['Account & Login', 'Hindi ko ma-receive ang OTP sa number ko', 'Good day po. Tatlong beses ko na pong sinubukan mag-sign in pero walang dumarating na OTP sa Globe number ko. Ano po ang dapat kong gawin?', 'Submitted', 'ICT Office', null, 0.2, null, null],
-    ['Dokyu', 'Barangay Clearance still under review after 5 days', 'I applied for a barangay clearance last week for my job application. It still says Under Review. Is there anything missing?', 'Under Review', 'Office of the Municipal Mayor', 'FD-001', 1, 'DOK-2026-001211', 'Good day! We have forwarded your request to your barangay. The secretary will review it today.'],
-    ['Tulong', 'Follow-up on burial assistance for my father', 'Nagsumite po ako ng burial assistance noong isang linggo. Kailan po kaya ma-release? Salamat po.', 'Under Review', 'Municipal Social Welfare & Development Office', 'DS-002', 2, 'TUL-2026-000431', null],
+    ['Dokyu', 'Barangay Clearance still under review after 5 days', 'I applied for a barangay clearance last week for my job application. It still says Under Review. Is there anything missing?', 'Under Review', 'Office of the City Mayor', 'FD-001', 1, 'DOK-2026-001211', 'Good day! We have forwarded your request to your barangay. The secretary will review it today.'],
+    ['Tulong', 'Follow-up on burial assistance for my father', 'Nagsumite po ako ng burial assistance noong isang linggo. Kailan po kaya ma-release? Salamat po.', 'Under Review', 'City Social Welfare & Development Office', 'DS-002', 2, 'TUL-2026-000431', null],
     ['Technical Issue', 'Upload of valid ID keeps failing', 'Every time I upload my PhilSys ID the page says the upload failed. The photo is from my phone camera.', 'Submitted', null, null, 0.5, null, null],
     ['App Problem', 'The app closes when I open Balita', 'Sa phone ko po, nagsasara ang app pag binubuksan ko ang Balita. Android po gamit ko.', 'Submitted', 'ICT Office', 'IO-001', 3, null, null],
     ['Other', 'Suggestion: add a Bikol (Sorsoganon) language option', 'Mas madali po para sa mga lolo at lola kung may Bikol na option ang app.', 'Completed', 'ICT Office', 'IO-001', 12, null, 'Thank you for the suggestion! We have added it to our list for the next update.'],
-    ['Dokyu', 'Wrong spelling of my middle name on the Certificate of Residency', 'The certificate I received spells my middle name as "Gordula" but it should be "Gordola". Can this be corrected?', 'Completed', 'Office of the Municipal Mayor', 'FD-001', 9, 'DOK-2026-001174', 'We corrected your middle name and issued a new certificate. You can download it from Dokyu.'],
-    ['Tulong', 'Medical assistance: is a photocopy of the PhilHealth ID okay?', 'For medical assistance, pwede po ba ang photocopy lang ng PhilHealth ID ng pasyente?', 'Completed', 'Municipal Social Welfare & Development Office', 'DS-002', 6, null, 'Yes, a clear photocopy is accepted. Please bring the original when you claim the assistance.'],
+    ['Dokyu', 'Wrong spelling of my middle name on the Certificate of Residency', 'The certificate I received spells my middle name as "Gordula" but it should be "Gordola". Can this be corrected?', 'Completed', 'Office of the City Mayor', 'FD-001', 9, 'DOK-2026-001174', 'We corrected your middle name and issued a new certificate. You can download it from Dokyu.'],
+    ['Tulong', 'Medical assistance: is a photocopy of the PhilHealth ID okay?', 'For medical assistance, pwede po ba ang photocopy lang ng PhilHealth ID ng pasyente?', 'Completed', 'City Social Welfare & Development Office', 'DS-002', 6, null, 'Yes, a clear photocopy is accepted. Please bring the original when you claim the assistance.'],
     ['Account & Login', 'Changed my mobile number, cannot sign in', 'Nagpalit po ako ng SIM. Paano ko po mapapalitan ang number sa account ko?', 'Under Review', 'ICT Office', 'IO-001', 4, null, null],
-    ['Dokyu', 'Cedula: where do I pay?', 'Saan po magbabayad ng cedula, sa barangay o sa munisipyo?', 'Completed', "Municipal Treasurer's Office", 'RO-001', 15, null, 'You can pay at the Municipal Treasurer’s Office, window 2, Monday to Friday, 8:00 AM to 5:00 PM.'],
+    ['Dokyu', 'Cedula: where do I pay?', 'Saan po magbabayad ng cedula, sa barangay o sa munisipyo?', 'Completed', "City Treasurer's Office", 'RO-001', 15, null, 'You can pay at the City Treasurer’s Office, window 2, Monday to Friday, 8:00 AM to 5:00 PM.'],
     ['Other', 'Streetlight broken near the covered court', 'Madilim na po sa may covered court namin, sira ang ilaw ng poste. Delikado po sa gabi.', 'Cancelled', null, null, 20, null, 'This is for the barangay to fix. Please report it to your barangay hall. We are closing this ticket.'],
-    ['Technical Issue', 'Payment reference not recognized', 'I paid my business permit fee at the cashier but the request still says unpaid.', 'Under Review', "Municipal Treasurer's Office", 'RO-001', 2, 'DOK-2026-001190', null],
-    ['Tulong', 'When is the educational assistance released?', 'Kailan po ang release ng educational assistance para sa mga college students?', 'Submitted', 'Municipal Social Welfare & Development Office', null, 1.5, null, null],
-    ['Dokyu', 'Can I renew my business permit online?', 'Is the renewal of business permits available online through Dokyu?', 'Completed', 'Office of the Municipal Mayor', null, 25, null, 'Yes. Choose Business Permit (Renewal) in Dokyu and upload last year’s permit.'],
+    ['Technical Issue', 'Payment reference not recognized', 'I paid my business permit fee at the cashier but the request still says unpaid.', 'Under Review', "City Treasurer's Office", 'RO-001', 2, 'DOK-2026-001190', null],
+    ['Tulong', 'When is the educational assistance released?', 'Kailan po ang release ng educational assistance para sa mga college students?', 'Submitted', 'City Social Welfare & Development Office', null, 1.5, null, null],
+    ['Dokyu', 'Can I renew my business permit online?', 'Is the renewal of business permits available online through Dokyu?', 'Completed', 'Office of the City Mayor', null, 25, null, 'Yes. Choose Business Permit (Renewal) in Dokyu and upload last year’s permit.'],
     ['App Problem', 'Notifications are not showing', 'I do not get any notification when my request is updated. I only see it when I open the app.', 'Submitted', null, null, 0.1, null, null],
 ];
 const shortOf = (office) => offices().find((o) => o.name === office)?.short || null;
@@ -1530,14 +1530,14 @@ const FAQS = [
     ['How do I request a Barangay Clearance online?', 'Open Dokyu, choose Barangay Clearance, fill in the purpose and upload a valid ID. You are told when it is ready to claim or download.', 'Dokyu', 48, 3],
     ['How long does a document request take?', 'Most barangay documents are ready within 1 to 3 working days. Civil registry documents may take longer when the record has to be checked.', 'Dokyu', 37, 9],
     ['What IDs are accepted?', 'Any government-issued ID with your photo: PhilSys (National ID), driver’s license, passport, UMID, postal ID, voter’s ID or senior citizen ID.', 'Account', 29, 2],
-    ['How do I apply for medical or burial assistance?', 'Open Tulong, choose the type of assistance and upload the requirements listed on the form. The MSWDO reviews it and tells you when to claim.', 'Tulong', 33, 6],
+    ['How do I apply for medical or burial assistance?', 'Open Tulong, choose the type of assistance and upload the requirements listed on the form. The CSWDO reviews it and tells you when to claim.', 'Tulong', 33, 6],
     ['I did not receive my OTP. What should I do?', 'Wait one minute and tap Resend. Check that your number is correct and has signal. If it still does not arrive, send a support ticket.', 'Account', 21, 11],
-    ['Where do I pay the fees?', 'Fees are paid at the Municipal Treasurer’s Office or at your barangay hall for barangay documents. The cashier issues the official receipt.', 'Payments', 18, 4],
+    ['Where do I pay the fees?', 'Fees are paid at the City Treasurer’s Office or at your barangay hall for barangay documents. The cashier issues the official receipt.', 'Payments', 18, 4],
     ['Can someone else claim my document?', 'Yes, with an authorization letter, your ID and their own ID.', 'Dokyu', 12, 1],
     ['How do I change my mobile number?', 'Go to Profile, then Account, and change your number. You will receive an OTP on the new number to confirm it.', 'Account', 9, 5],
 ];
 const TUTORIALS = [
-    ['Creating your Castilla account', 'Getting started', '2:45', 'user-round-check', 'Sign up, confirm your number and complete your profile.', 31, 2],
+    ['Creating your Iriga account', 'Getting started', '2:45', 'user-round-check', 'Sign up, confirm your number and complete your profile.', 31, 2],
     ['Requesting a document in Dokyu', 'Dokyu', '3:10', 'file-text', 'From choosing a document to downloading or claiming it.', 26, 3],
     ['Applying for assistance in Tulong', 'Tulong', '3:40', 'hand-heart', 'What to prepare and how to follow up your application.', 19, 1],
     ['Reporting an incident', 'Sakuna', '1:55', 'bell', 'Report flooding, landslides and other incidents in your barangay.', 11, 0],
@@ -1545,19 +1545,19 @@ const TUTORIALS = [
 ];
 const rateKey = (text) => Array.from(String(text || '').trim()).slice(0, 160).join('');
 const siteContent = () => collection('admin_site_content', () => {
-    const sc = fixtures.castilla_site_content || {};
+    const sc = fixtures.iriga_site_content || {};
     const help = (rows, keyIndex, yesIndex) => Object.fromEntries(rows.map((row) => [rateKey(row[keyIndex]), { helpful: row[yesIndex], not_helpful: row[yesIndex + 1] }]));
     return {
         privacy: { ...clone(sc.privacy_policy || {}), version: 3 },
         terms: { ...clone(sc.terms_conditions || {}), version: 2 },
         support: { title: 'Support Information', effective_date: sc.support?.last_updated || dayOffset(-60), ...clone(sc.support || {}), version: 4, sections: [] },
         faqs: {
-            title: 'Frequently Asked Questions', intro: 'Answers to what residents ask most about Castilla’s online services.', version: 2,
+            title: 'Frequently Asked Questions', intro: 'Answers to what residents ask most about Iriga’s online services.', version: 2,
             effective_date: dayOffset(-40), last_updated: dayOffset(-40), last_updated_by: 'Paolo Reyes',
             sections: FAQS.map(([q, a, category]) => ({ q, a, category })), helpfulness: help(FAQS, 0, 3),
         },
         tutorials: {
-            title: 'Video Tutorials', intro: 'Short videos on using the Castilla app and website.', version: 1,
+            title: 'Video Tutorials', intro: 'Short videos on using the Iriga app and website.', version: 1,
             effective_date: dayOffset(-75), last_updated: dayOffset(-75), last_updated_by: 'Paolo Reyes',
             sections: TUTORIALS.map(([title, category, duration, icon, description]) => ({ title, category, duration, icon, url: '', description })),
             helpfulness: help(TUTORIALS, 0, 5),
@@ -1624,11 +1624,11 @@ const settings = () => collection('admin_settings', () => ({
         new_document_requests: true, new_assistance_requests: true, new_incident_reports: true,
         overdue_requests: true, weekly_summary: false, balita_reviews: true,
     },
-    branding: { theme: 'Castilla Red', municipality_name: null, version: 2, effective_date: dayOffset(-14), published_by: 'Ricardo Villanueva', seal_url: SEAL },
+    branding: { theme: 'Iriga Blue', municipality_name: null, version: 2, effective_date: dayOffset(-14), published_by: 'Ricardo Villanueva', seal_url: SEAL },
 }));
-const THEMES = ['Castilla Red', 'Navy', 'Gold', 'Emerald'];
+const THEMES = ['Iriga Blue', 'Iriga Orange', 'Navy', 'Emerald'];
 
-on('get', '/admin/settings/general', () => one({ municipality: 'Castilla', province: 'Sorsogon', region: fixtures.castilla?.region || 'Region V (Bicol Region)', settings: clone(settings().general) }));
+on('get', '/admin/settings/general', () => one({ municipality: 'Iriga', province: 'Camarines Sur', region: fixtures.iriga?.region || 'Region V (Bicol Region)', settings: clone(settings().general) }));
 on('put', '/admin/settings/general', ({ body }) => {
     const g = settings().general;
     const entries = body.key ? [[body.key, body.value]] : Object.entries(body);
@@ -1639,7 +1639,7 @@ on('put', '/admin/settings/general', ({ body }) => {
         audit('settings', 'settings.updated', 'setting', k, { value: before }, { value: v });
     });
     persist('admin_settings');
-    return one({ municipality: 'Castilla', province: 'Sorsogon', settings: clone(g) });
+    return one({ municipality: 'Iriga', province: 'Camarines Sur', settings: clone(g) });
 });
 on('get', '/admin/settings/notifications', () => one(clone(settings().notifications)));
 on('put', '/admin/settings/notifications', ({ body }) => {
@@ -1671,7 +1671,7 @@ on('get', '/portal-settings', () => {
     return one({
         default_language: s.general.default_language === 'Filipino' ? 'fil' : 'en',
         branding: { theme: s.branding.theme, municipality_name: s.branding.municipality_name, version: s.branding.version, seal_url: SEAL },
-        municipality: 'Castilla', province: 'Sorsogon',
+        municipality: 'Iriga', province: 'Camarines Sur',
     });
 });
 
@@ -1700,13 +1700,13 @@ on('get', '/admin/system/status', () => {
         background: {
             scheduler_last_run: new Date(now - 35000).toISOString(), queued_jobs: 0, failed_jobs: 0,
             scheduled: [
-                { task: 'castilla:notifications deliver', expression: '* * * * *', next_due: nextAt(60000) },
+                { task: 'iriga:notifications deliver', expression: '* * * * *', next_due: nextAt(60000) },
                 { task: 'scheduler-heartbeat', expression: '* * * * *', next_due: nextAt(60000) },
-                { task: 'castilla:identity-checks', expression: '*/5 * * * *', next_due: nextAt(300000) },
-                { task: 'castilla:event-reminders', expression: '0 * * * *', next_due: nextAt(3600000) },
-                { task: 'castilla:notifications overdue', expression: '0 8 * * *', next_due: nextDaily(8) },
-                { task: 'castilla:appointment-reminders', expression: '0 8 * * *', next_due: nextDaily(8) },
-                { task: 'castilla:notifications weekly', expression: '0 8 * * 1', next_due: nextDaily(8, 1) },
+                { task: 'iriga:identity-checks', expression: '*/5 * * * *', next_due: nextAt(300000) },
+                { task: 'iriga:event-reminders', expression: '0 * * * *', next_due: nextAt(3600000) },
+                { task: 'iriga:notifications overdue', expression: '0 8 * * *', next_due: nextDaily(8) },
+                { task: 'iriga:appointment-reminders', expression: '0 8 * * *', next_due: nextDaily(8) },
+                { task: 'iriga:notifications weekly', expression: '0 8 * * 1', next_due: nextDaily(8, 1) },
             ],
         },
         notifications_24h: {
@@ -1716,7 +1716,7 @@ on('get', '/admin/system/status', () => {
             sms: { Cancelled: 18 },
         },
         integrations: {
-            mail: { driver: 'smtp', from: 'no-reply@castilla.gov.ph', sends: true },
+            mail: { driver: 'smtp', from: 'no-reply@iriga.gov.ph', sends: true },
             sms: { driver: null, sends: false, note: 'No SMS gateway is connected: residents are told in the app and by email.' },
             identity_checks: { driver: 'didit', key_set: true, environment: 'live' },
             upload_scanning: { mode: 'clamav', note: 'Every upload is scanned before it is kept.', stub_allowed: false },
@@ -1726,7 +1726,7 @@ on('get', '/admin/system/status', () => {
         storage: { free_bytes: 171.4 * 1024 ** 3, total_bytes: 256 * 1024 ** 3 },
         backup: {
             status: 'ok', finished_at: backupAt.toISOString(), size_bytes: 1.86 * 1024 ** 3,
-            file: `castilla-${backupAt.toLocaleDateString('en-CA', { timeZone: TZ })}.sql.gz`, destination: 'Off-site storage',
+            file: `iriga-${backupAt.toLocaleDateString('en-CA', { timeZone: TZ })}.sql.gz`, destination: 'Off-site storage',
         },
     });
 });

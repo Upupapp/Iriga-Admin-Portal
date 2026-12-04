@@ -14,7 +14,7 @@
     familyDetail() was write-response-only), POST /sakuna/centers/{ref}/check-in,
     POST /sakuna/evacuees/{ref}/transfer, POST /sakuna/evacuees/{ref}/check-out.
     GET/PUT /sakuna/evacuees/{ref}/faced: the DSWD FACED card - the family's
-    registration side and its Family Assistance Record (MSWDO forms, 2026-10-26).
+    registration side and its Family Assistance Record (CSWDO forms, 2026-10-26).
 
     Evacuees are tracked BY FAMILY, not by individual (SakunaEvacueeFamily). The real
     status axis has exactly two values -- Processing (checked in) and Completed
@@ -327,7 +327,7 @@
                     <h4 class="text-xs font-bold text-ink-muted uppercase tracking-[.07em] flex items-center gap-1.5"><i data-lucide="id-card" class="w-3.5 h-3.5"></i> FACED Card (DSWD)</h4>
                     <button type="button" x-show="can('sakuna_evacuees','check_in') && !facedEditing && !selectedEvacuee?.faced_restricted" @click="editFaced()" class="text-xs font-medium text-brand-600 hover:text-brand-700">Edit</button>
                 </div>
-                <p x-show="selectedEvacuee?.faced_restricted" x-cloak class="text-xs text-ink-muted rounded-xl bg-slate-50 p-3 flex items-center gap-1.5" data-faced-restricted><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> FACED details are kept by the family's home barangay (<span x-text="selectedEvacuee?.barangay"></span>) and the municipality.</p>
+                <p x-show="selectedEvacuee?.faced_restricted" x-cloak class="text-xs text-ink-muted rounded-xl bg-slate-50 p-3 flex items-center gap-1.5" data-faced-restricted><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i> FACED details are kept by the family's home barangay (<span x-text="selectedEvacuee?.barangay"></span>) and the city.</p>
                 <div x-show="!facedEditing && !selectedEvacuee?.faced_restricted" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div class="bg-slate-50 rounded-xl p-3"><p class="text-xs text-ink-muted">Serial No.</p><p class="text-sm font-mono font-medium text-ink-body mt-0.5" x-text="selectedEvacuee?.faced?.serial || '—'"></p></div>
                     <div class="bg-slate-50 rounded-xl p-3"><p class="text-xs text-ink-muted">Contact No.</p><p class="text-sm font-medium text-ink-body mt-0.5" x-text="selectedEvacuee?.faced?.contact || '—'"></p></div>
@@ -602,8 +602,8 @@
                         <p>Serial No. <span class="font-mono font-semibold" x-text="facedCard.faced?.serial || '__________'"></span></p>
                     </div>
                     <div class="text-center">
-                        <p>Republic of the Philippines · Municipality of Castilla</p>
-                        <p class="font-bold">MUNICIPAL SOCIAL WELFARE AND DEVELOPMENT OFFICE</p>
+                        <p>Republic of the Philippines · City of Iriga</p>
+                        <p class="font-bold">CITY SOCIAL WELFARE AND DEVELOPMENT OFFICE</p>
                         <p class="text-[14px] font-bold mt-1 leading-tight">FAMILY ASSISTANCE CARD IN EMERGENCIES AND DISASTERS (FACED)</p>
                     </div>
                     <p class="text-right">Ref. <span class="font-mono" x-text="facedCard.ref"></span></p>
@@ -652,7 +652,7 @@
                 <div class="faced-signs">
                     <p>Signature / thumbmark of the family head</p>
                     <p>Barangay Captain</p>
-                    <p>MSWDO / LSWDO</p>
+                    <p>CSWDO / LSWDO</p>
                     <p>Date registered</p>
                 </div>
             </div>

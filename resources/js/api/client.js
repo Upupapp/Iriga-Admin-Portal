@@ -31,7 +31,7 @@ import { ApiError, toApiError } from './errors';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 const TIMEOUT_MS = Number(import.meta.env.VITE_API_TIMEOUT_MS || 15000);
-const TOKEN_KEY = 'castilla_token';
+const TOKEN_KEY = 'iriga_token';
 
 /** Named groups of in-flight requests, so navigation can cancel a whole screen. */
 const controllers = new Map();

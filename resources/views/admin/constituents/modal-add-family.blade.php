@@ -16,7 +16,7 @@
         programs: []
     },
     programOptions: ['4Ps (Pantawid Pamilyang Pilipino Program)', 'OSCA (Senior Citizen)', 'PWD Assistance', 'Solo Parent Welfare', 'Other Government Assistance'],
-    barangayOptions: @js(config('castilla.barangays')),
+    barangayOptions: @js(config('iriga.barangays')),
     get canProceed() {
         if (addFamilyStep === 1) {
             return this.form.surname.trim() !== '' && this.form.family_type !== '' && this.form.barangay !== ''
@@ -63,7 +63,7 @@
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <h2 class="text-lg font-bold text-ink">Add New Family</h2>
-                    <p class="text-sm text-ink-muted mt-0.5">Municipality of Castilla, Sorsogon</p>
+                    <p class="text-sm text-ink-muted mt-0.5">City of Iriga, Camarines Sur</p>
                 </div>
                 <button aria-label="Close" @click="showAddFamily = false; addFamilyStep = 1" class="p-2 rounded-xl text-ink-muted hover:text-slate-600 hover:bg-slate-100 transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>

@@ -44,7 +44,7 @@
         <div class="flex flex-col gap-[22px] transition-opacity duration-200" :class="loading && 'opacity-60'">
 
             {{-- The barangay's own account (the Barangay Secretary, 18 Nov): what
-                 waits on the barangay hall first. Municipal accounts keep the
+                 waits on the barangay hall first. City accounts keep the
                  overview of the barangay. --}}
             <div x-show="own" class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
                 <div x-show="docs"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.document-requests') . '?open=1'" label="Certificates to act on" valueBind="num(docs && docs.needs_action)" icon="inbox" color="orange" sublabelBind="docs ? num(docs.open) + ' open in all' : ''" :delay="0" /></div>

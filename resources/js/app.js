@@ -28,7 +28,7 @@ window.Alpine = Alpine;
 // same reason html2pdf is: inline Alpine expressions call it
 // directly. Do NOT add a per-page fetch() -- base URL, auth header, request id,
 // timeout, cancellation and the 401/403/422/5xx mapping all live in there.
-window.CastillaApi = api;
+window.IrigaApi = api;
 // TAB 11: html2pdf.js is loaded ON DEMAND, not on every page. It was a static
 // import, so the login screen shipped a PDF engine (html2pdf bundles jsPDF and
 // html2canvas) it can never use. The loader caches its promise, so concurrent
@@ -56,7 +56,7 @@ window.tablePdf = (rows, options) => tablePdfLoad().then((m) => m.tablePdf(rows,
 window.reportPdf = (sections, options) => tablePdfLoad().then((m) => m.reportPdf(sections, options));
 window.rowsFromCsv = (csv) => tablePdfLoad().then((m) => m.rowsFromCsv(csv));
 
-// Reading an uploaded PDF inside the portal (Castilla bugs QA, 2026-10-06:
+// Reading an uploaded PDF inside the portal (Iriga bugs QA, 2026-10-06:
 // staff had to download every document to read it). The backend serves
 // uploads as downloads only ("never serve an uploaded file inline from the
 // application origin", the backend master command's file-upload section), and
@@ -92,7 +92,7 @@ window.previewKind = (url, mime) => {
     return m ? image(m[1]) : null;
 };
 
-// An uploaded photo, shown in the portal (Castilla bugs QA follow-up,
+// An uploaded photo, shown in the portal (Iriga bugs QA follow-up,
 // 2026-10-06: the eye icon showed "cannot be shown here" for every image).
 // The API sends each file as a download (octet-stream, nosniff) from its own
 // origin, so the page reads the bytes and shows them as the raster type the
@@ -106,7 +106,7 @@ window.imageBlobUrl = async (url, type) => {
 // An <img> source for a photo that may be the API's file (a download, which a
 // plain <img> will not draw) or one just taken here (data: or blob:, drawn as
 // is). The reopened proof of release was blank for exactly that reason
-// (Castilla QA, 2026-10-07).
+// (Iriga QA, 2026-10-07).
 window.viewableImage = async (url, mime) => {
     if (!url) return '';
     if (/^(data|blob):/.test(url)) return url;
@@ -205,7 +205,7 @@ window.closesOnEscape = (layer) => openLayers[openLayers.length - 1] === layer
     && ![...document.querySelectorAll('[data-modal-overlay]')].some((o) => o.getClientRects().length > 0);
 
 // "Take Photo" for Proof of Release. A desktop browser ignores <input capture>,
-// so the button opened the file picker like "Upload Photo" (Castilla bugs QA,
+// so the button opened the file picker like "Upload Photo" (Iriga bugs QA,
 // 2026-10-06). On a computer this opens the webcam in a dialog and resolves
 // with the captured JPEG, or null when cancelled. It resolves undefined when
 // the caller should fall back to the file input instead: on a phone (whose
@@ -310,7 +310,7 @@ function endSession() {
     const token = api.getToken();
     api.setToken(null);
     // The next sign-in opens with the full loading screen again.
-    try { sessionStorage.removeItem('cst_booted'); } catch { /* storage blocked */ }
+    try { sessionStorage.removeItem('irg_booted'); } catch { /* storage blocked */ }
     // Demo mode has no server session to end.
     if (!token || DEMO_MODE) return;
     try {
@@ -361,8 +361,8 @@ function endSession() {
  * show immediately after login, independent of what that account can see.
  */
 // A role whose label is not its key in words (owner, 2026-10-21); the
-// MDRRMO's roles, in the role contract since 2026-11-05, keep their acronym (2026-10-28).
-const ROLE_LABELS = { info_officer: 'Municipal Information Officer', mio_staff: 'MIO Staff', mdrrmo_head: 'MDRRMO Head', mdrrmo_staff: 'MDRRMO Staff' };
+// CDRRMO's roles, in the role contract since 2026-11-05, keep their acronym (2026-10-28).
+const ROLE_LABELS = { info_officer: 'City Information Officer', mio_staff: 'CIO Staff', mdrrmo_head: 'CDRRMO Head', mdrrmo_staff: 'CDRRMO Staff' };
 
 function formatRoleLabel(roleKey) {
     if (!roleKey) return '';
@@ -380,7 +380,7 @@ function formatRoleLabel(roleKey) {
 // the municipal admin included, lost every action button behind canPerm()
 // (Verify Account, Sakuna's create buttons...). Accepts either shape, so an
 // account cached before this fix is read correctly too.
-/** An office's short name from its full one: "Municipal Social Welfare & Development Office" is MSWDO. */
+/** An office's short name from its full one: "City Social Welfare & Development Office" is CSWDO. */
 function officeShort(name) {
     const s = String(name || '');
     const inBrackets = /\(([A-Z]{2,})\)/.exec(s);
@@ -419,7 +419,7 @@ function profileDefaults(fields, account) {
         if (months < 0 || (months === 0 && today.getDate() < dob.getDate())) years--;
         return years;
     })();
-    // The MSWDO forms name the same details their own way (the OSCA paper's
+    // The CSWDO forms name the same details their own way (the OSCA paper's
     // "Marital Status", the PRPWD's "Residence Address"): those names are
     // filled too (2026-10-26).
     const byKey = {
@@ -447,7 +447,7 @@ function profileDefaults(fields, account) {
     for (const field of fields || []) {
         // A detail of someone else on the record (the deceased's sex and birth
         // date, the child's, the person on a delayed registration) is never
-        // the resident's own: the form marks it 'prefill: false' (MCRO papers,
+        // the resident's own: the form marks it 'prefill: false' (CCRO papers,
         // 2026-11-03).
         if (field.prefill === false) continue;
         const value = byKey[field.key];
@@ -465,7 +465,7 @@ function profileDefaults(fields, account) {
 
 // The profile's word and the paper's can differ: the profile says
 // "Widowed", the PRPWD form "Widow/er", and the box was left empty
-// (20 Nov MSWDO guide). The same word ignoring case and marks, else the one
+// (20 Nov CSWDO guide). The same word ignoring case and marks, else the one
 // option that starts the same way; none when it is not clear.
 function matchOption(options, value) {
     const list = (options || []).filter((o) => typeof o === 'string');
@@ -489,7 +489,7 @@ window.sectorTagLabel = (tag) => SECTOR_TAG_LABELS[tag] || String(tag || '').rep
 
 // The site may not be framed, its own PDFs included (X-Frame-Options DENY,
 // frame-ancestors 'none' on every path), so a reference form shown in an
-// iframe was the browser's broken-page icon for everyone (20 Nov MSWDO
+// iframe was the browser's broken-page icon for everyone (20 Nov CSWDO
 // guide). Fetched and shown from a blob: URL instead, which frame-src allows.
 const pdfFrames = new WeakMap();
 window.framePdf = async (frame, url) => {
@@ -629,7 +629,7 @@ window.fileNotice = fileNotice;
 // 'office': a step the office or the hall does (an interview, a thumbmark
 // taken at the hall, 'None'); 'optional': the line says it is conditional;
 // otherwise 'required'. The resident could not tell which they owed
-// (Castilla bugs QA, 2026-10-06).
+// (Iriga bugs QA, 2026-10-06).
 function reqKind(label) {
     const l = String(label || '');
     if (/interview|case study|case assessment|details of the record being requested|thumbmark|to be taken at|^\s*none\b/i.test(l)) return 'office';
@@ -668,15 +668,15 @@ window.ageFromBirthDate = (iso, today = new Date()) => {
     return age >= 0 ? age : null;
 };
 
-// A path the API hands back unprefixed (`images/castilla/...`), because the
+// A path the API hands back unprefixed (`images/iriga/...`), because the
 // file it names is one of THIS site's own bundled static assets (public/...),
 // not something the backend hosts. An <img> given that raw string resolves it
 // against the current page instead of the site root and 404s — only visible
 // once a row actually carries a path, which is why it went unnoticed: of the
-// 34 barangays only Cogon has ever had a seal file (B-finding
+// 36 barangays only Santo Domingo has ever had a seal file (B-finding
 // 2026-10-05). Already-absolute values (http(s):// or a leading /) pass through.
 // A Philippine mobile number, as every citizen form takes it: 11 digits,
-// 09XXXXXXXXX, numbers only (Castilla QA, 2026-10-07: contact fields took
+// 09XXXXXXXXX, numbers only (Iriga QA, 2026-10-07: contact fields took
 // letters and any length). The API checks the same rule (PhilippineMobile).
 window.phMobile = {
     // What may stay in the box as it is typed: digits, at most 11.
@@ -730,12 +730,12 @@ function writeJson(key, value) {
 // beside the sign-in: in localStorage only when the sign-in is ("Remember me"
 // ticked), else for the tab only, so it goes when the tab closes on a shared
 // or internet-cafe computer. It used to stay in localStorage for good (sweep
-// 2026-11-18). 'castilla_token' is api/client.js's TOKEN_KEY.
-const CITIZEN_CACHE_KEY = 'castilla_citizen_session';
+// 2026-11-18). 'iriga_token' is api/client.js's TOKEN_KEY.
+const CITIZEN_CACHE_KEY = 'iriga_citizen_session';
 function citizenCacheStorage() {
     try {
-        if (localStorage.getItem('castilla_token')) return localStorage;
-        if (sessionStorage.getItem('castilla_token')) return sessionStorage;
+        if (localStorage.getItem('iriga_token')) return localStorage;
+        if (sessionStorage.getItem('iriga_token')) return sessionStorage;
     } catch { /* storage blocked */ }
     return null;
 }
@@ -833,10 +833,10 @@ document.addEventListener('alpine:init', () => {
     // Filipino with a Filipino voice (live test 2026-10-07, UX-6).
     const applyDocumentLang = (lang) => { document.documentElement.lang = lang === 'en' ? 'en' : 'fil'; };
     Alpine.store('lang', {
-        current: staffSite ? 'en' : (localStorage.getItem('castilla_lang') || 'fil'),
+        current: staffSite ? 'en' : (localStorage.getItem('iriga_lang') || 'fil'),
         set(lang) {
             this.current = lang;
-            localStorage.setItem('castilla_lang', lang);
+            localStorage.setItem('iriga_lang', lang);
             applyDocumentLang(lang);
         },
     });
@@ -847,7 +847,7 @@ document.addEventListener('alpine:init', () => {
     api.get('/portal-settings')
         .then((res) => {
             const lang = res?.data?.default_language;
-            if (!staffSite && (lang === 'en' || lang === 'fil') && !localStorage.getItem('castilla_lang')) { Alpine.store('lang').current = lang; applyDocumentLang(lang); }
+            if (!staffSite && (lang === 'en' || lang === 'fil') && !localStorage.getItem('iriga_lang')) { Alpine.store('lang').current = lang; applyDocumentLang(lang); }
             applyBranding(res?.data?.branding ?? null, true);
         })
         .catch(() => {});
@@ -865,7 +865,7 @@ document.addEventListener('alpine:init', () => {
     // enforces every permission triple, and a check here must never be
     // presented as protection.
     Alpine.store('session', {
-        account: withPermissionMap(readJson('castilla_session')),
+        account: withPermissionMap(readJson('iriga_session')),
         booting: false,
 
         setAccount(raw) {
@@ -887,7 +887,7 @@ document.addEventListener('alpine:init', () => {
                 // asks for the officer's own before anything else (PR-8).
                 mustChangePassword: !!raw.must_change_password,
             };
-            writeJson('castilla_session', this.account);
+            writeJson('iriga_session', this.account);
         },
 
         /** Step 1 (and, if MFA is required, step 2) of personnel sign-in. */
@@ -939,7 +939,7 @@ document.addEventListener('alpine:init', () => {
 
         clear() {
             this.account = null;
-            writeJson('castilla_session', null);
+            writeJson('iriga_session', null);
             // Sakuna's last copies (kept for a weak connection) leave with the person.
             try { Object.keys(sessionStorage).filter((k) => k.startsWith('sakuna-copy:')).forEach((k) => sessionStorage.removeItem(k)); } catch { /* storage blocked */ }
         },
@@ -991,13 +991,13 @@ document.addEventListener('alpine:init', () => {
         inScope(barangay) {
             if (!this.account) return false;
             if (this.account.roleKey === 'super_admin') return true;
-            if (this.account.scope === 'Municipal') return true;
+            if (this.account.scope === 'City') return true;
             return this.account.scope === barangay;
         },
         // Department-based row visibility for Dokyu/Tulong, mirroring inScope()
-        // above. Only Department Head / Department Staff (and the MDRRMO's own
-        // roles, 2026-10-28, and MIO Staff, 2026-11-02) are office-restricted — Front Desk, Records
-        // Officer, Municipal/Super Admin see across offices (per the Dokyu &
+        // above. Only Department Head / Department Staff (and the CDRRMO's own
+        // roles, 2026-10-28, and CIO Staff, 2026-11-02) are office-restricted — Front Desk, Records
+        // Officer, City/Super Admin see across offices (per the Dokyu &
         // Tulong routing plan's role x scope matrix; backend Scope.php).
         inDeptScope(office) {
             if (!this.account) return false;
@@ -1016,19 +1016,19 @@ document.addEventListener('alpine:init', () => {
             return !!this.account && ['department_head', 'department_staff', 'mdrrmo_head', 'mdrrmo_staff', 'mio_staff'].includes(this.account.roleKey);
         },
         // The scope pill under the name (sidebar, top bar). An office-bound
-        // account read "Municipality-wide" (18 Nov); it is held to its office,
-        // in every barangay: "MSWDO · all barangays".
+        // account read "City-wide" (18 Nov); it is held to its office,
+        // in every barangay: "CSWDO · all barangays".
         scopePill() {
             const a = this.account;
             if (!a) return '';
-            if (a.scope && a.scope !== 'Municipal') return 'Brgy. ' + a.scope;
+            if (a.scope && a.scope !== 'City') return 'Brgy. ' + a.scope;
             if (this.deptRestricted() && a.dept) return officeShort(a.dept) + ' · all barangays';
-            return 'Municipality-wide';
+            return 'City-wide';
         },
         // Report-download gate: true if the account has 'export' on any
         // Reports & Analytics submodule (rep_population/assistance/document/
-        // financial). Matches config/castilla_rbac.php's 'reports' grant —
-        // Super Admin, Municipal Admin, Department Head, and Records Officer
+        // financial). Matches config/iriga_rbac.php's 'reports' grant —
+        // Super Admin, City Admin, Department Head, and Records Officer
         // get it via the 'full'/'view_export' preset; Information Officer
         // (view-only) and everyone else without the reports module do not.
         canExportReports() {
@@ -1136,9 +1136,9 @@ document.addEventListener('alpine:init', () => {
     // brand colours to --color-brand-* variables, so a theme is a set of those.
     // The last branding seen is kept so the next page opens in it at once.
     const BRAND_THEMES = {
-        'Castilla Red': null,
+        'Iriga Blue': null,
         Navy: ['#eef2f9', '#dbe3f2', '#b9c7e4', '#8ea3cf', '#5f78b2', '#3d5795', '#2c437a', '#243766', '#1d2c52', '#172340'],
-        Gold: ['#fdf9e7', '#fbf0c2', '#f7e28a', '#f2d24f', '#ecc02a', '#c99716', '#a57a12', '#8a6412', '#6f4f10', '#5a400e'],
+        'Iriga Orange': ['#fff4ea', '#ffe6cf', '#ffc999', '#ffab5c', '#ff8a1f', '#fc7800', '#e06200', '#b84d00', '#8a3a00', '#6b2d00'],
         Emerald: ['#ecfdf5', '#d1fae5', '#a7f3d0', '#6ee7b7', '#34d399', '#10b981', '#059669', '#047857', '#065f46', '#064e3b'],
     };
     function applyBranding(branding, remember = false) {
@@ -1152,15 +1152,15 @@ document.addEventListener('alpine:init', () => {
         const name = branding?.municipality_name;
         if (name) {
             document.querySelectorAll('[data-brand-name]').forEach((el) => { el.textContent = name + ' LGU'; });
-            document.title = document.title.replace(/Castilla LGU/g, name + ' LGU');
+            document.title = document.title.replace(/Iriga LGU/g, name + ' LGU');
         }
         if (remember) {
-            try { localStorage.setItem('castilla_branding', JSON.stringify(branding)); } catch { /* applied for this page only */ }
+            try { localStorage.setItem('iriga_branding', JSON.stringify(branding)); } catch { /* applied for this page only */ }
         }
     }
-    try { applyBranding(JSON.parse(localStorage.getItem('castilla_branding') || 'null')); } catch { /* nothing remembered */ }
+    try { applyBranding(JSON.parse(localStorage.getItem('iriga_branding') || 'null')); } catch { /* nothing remembered */ }
     document.addEventListener('DOMContentLoaded', () => {
-        try { applyBranding(JSON.parse(localStorage.getItem('castilla_branding') || 'null')); } catch { /* nothing remembered */ }
+        try { applyBranding(JSON.parse(localStorage.getItem('iriga_branding') || 'null')); } catch { /* nothing remembered */ }
     });
 
     // The bell, the pop-ups and the Notifications pages: resources/js/notifications.js.
@@ -1309,7 +1309,7 @@ document.addEventListener('alpine:init', () => {
             } else {
                 if (!Alpine.store('citizenSession').account) return;
                 // Still open, in each type's own vocabulary (Tulong's is
-                // config/castilla_tulong_lifecycle.php, not the fifteen).
+                // config/iriga_tulong_lifecycle.php, not the fifteen).
                 const open = {
                     dokyu: 'Submitted,Under Verification,Under Review,Resubmitted,Approved,Mark to Release',
                     tulong: 'Submitted,Initial Screening,Needs Requirements,Assessment,For Approval,Returned for Reassessment,Assistance Processing,Ready for Release',
@@ -1321,12 +1321,12 @@ document.addEventListener('alpine:init', () => {
     });
 
     // Per-barangay directory (see components/layouts/citizen.blade.php, which
-    // injects window.__barangayCatalog from config/castilla_barangay_documents.php).
+    // injects window.__barangayCatalog from config/iriga_barangay_documents.php).
     // `.mine` lets any Citizen Portal page show the signed-in resident's own
     // barangay seal/officials/contact without re-declaring the catalog per view.
     // The per-barangay directory (seal, officials, contact, history), read
     // from GET /barangays instead of a window.__barangayCatalog the layout
-    // used to inject from config/castilla_barangay_documents.php
+    // used to inject from config/iriga_barangay_documents.php
     // (production-readiness programme, 2026-09-25). Public and unauthenticated
     // — a resident chooses their barangay before they have an account (see
     // auth/citizen-register.blade.php). `officials` here is the two-name
@@ -1485,7 +1485,7 @@ document.addEventListener('alpine:init', () => {
         return el;
     };
     // Chart palette, largest slice first (§3.13).
-    const CLAY_PALETTE = ['#c81e2c', '#f5a30b', '#1f2430', '#2563eb', '#0f9f6e', '#e5646d', '#8a5a00', '#7c3aed', '#9297a3', '#f2a0a5'];
+    const CLAY_PALETTE = ['#0050c8', '#fc7800', '#1f2430', '#0891b2', '#0f9f6e', '#ffab5c', '#9a4100', '#7c3aed', '#9297a3', '#8ab0fb'];
 
     // <x-ui.clay-donut rows="..."> -- rounded arcs with even ~10px gaps, a 16°
     // minimum slice (the legend keeps the exact share), the hovered slice pops
@@ -1540,7 +1540,7 @@ document.addEventListener('alpine:init', () => {
         },
         // Residents come from the server for each search (sweep 2026-11-18).
         // The registry list is sorted by name from Z, and a load stops at
-        // 2,000 rows, so once a municipality was imported the names early in
+        // 2,000 rows, so once a city was imported the names early in
         // the alphabet were never there to match. GET /admin/residents?q=
         // matches a name or a ref across the whole registry. A request list
         // longer than its load is asked by reference the same way (?q= matches
@@ -1834,7 +1834,7 @@ document.addEventListener('alpine:init', () => {
                 svg.append(defs);
                 for (let t = 0; t <= 4; t++) {
                     const v = step * t, yy = y(v);
-                    svg.append(svgEl('line', { x1: left, x2: W - right, y1: yy, y2: yy, stroke: 'rgba(200,30,44,.12)', 'stroke-dasharray': '4 6' }));
+                    svg.append(svgEl('line', { x1: left, x2: W - right, y1: yy, y2: yy, stroke: 'rgba(0,80,200,.12)', 'stroke-dasharray': '4 6' }));
                     const label = svgEl('text', { x: left - 10, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#6b7080' });
                     label.textContent = String(v);
                     svg.append(label);
@@ -2000,20 +2000,20 @@ const LOADER_MIN_MS = 3000;
 const LOADER_INTRO_MS = 3000; // the opening splash before sign-in
 function liftLoadingScreen() {
     const html = document.documentElement;
-    const intro = document.getElementById('cst-splash')?.classList.contains('is-intro');
-    const first = intro ? !html.classList.contains('cst-intro-seen') : !html.classList.contains('cst-booted');
+    const intro = document.getElementById('irg-splash')?.classList.contains('is-intro');
+    const first = intro ? !html.classList.contains('irg-intro-seen') : !html.classList.contains('irg-booted');
     const wait = first ? Math.max(0, (intro ? LOADER_INTRO_MS : LOADER_MIN_MS) - performance.now()) : 0;
     setTimeout(() => {
-        const splash = document.getElementById('cst-splash');
-        document.querySelector('.cst-topbar')?.classList.add('is-done');
+        const splash = document.getElementById('irg-splash');
+        document.querySelector('.irg-topbar')?.classList.add('is-done');
         // Raised on purpose since (sign-in, on success): leave it up.
         if (!splash || splash.classList.contains('is-shown')) return;
         // The sign-in page's opening splash is remembered on its own. Signing
         // in marks the session booted, so the dashboard opens with the thin
         // bar only (owner, 2026-12-03: no full splash after sign-in).
         try {
-            if (splash.classList.contains('is-intro')) sessionStorage.setItem('cst_intro', '1');
-            else if (!splash.classList.contains('is-idle')) sessionStorage.setItem('cst_booted', '1');
+            if (splash.classList.contains('is-intro')) sessionStorage.setItem('irg_intro', '1');
+            else if (!splash.classList.contains('is-idle')) sessionStorage.setItem('irg_booted', '1');
         } catch { /* storage blocked */ }
         splash.classList.add('is-done');
     }, wait);
@@ -2023,9 +2023,9 @@ document.addEventListener('alpine:initialized', () => {
     Promise.race([fonts, new Promise((r) => setTimeout(r, 1500))]).finally(liftLoadingScreen);
 });
 /** Raise the full loading screen with a message (sign-in, on success). */
-window.castillaLoading = {
+window.irigaLoading = {
     show(message) {
-        const el = document.getElementById('cst-splash');
+        const el = document.getElementById('irg-splash');
         if (!el) return;
         const msg = el.querySelector('[data-splash-message]');
         if (msg && message) msg.textContent = message;
@@ -2041,10 +2041,10 @@ document.addEventListener('click', (e) => {
     try { url = new URL(a.href, location.href); } catch { return; }
     if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
     if (url.pathname === location.pathname && url.search === location.search) return; // same page / anchor
-    document.documentElement.classList.add('cst-navigating');
+    document.documentElement.classList.add('irg-navigating');
 });
 // Back to a page from the browser's cache: nothing is loading.
-window.addEventListener('pageshow', (e) => { if (e.persisted) document.documentElement.classList.remove('cst-navigating'); });
+window.addEventListener('pageshow', (e) => { if (e.persisted) document.documentElement.classList.remove('irg-navigating'); });
 
 // Rows and cards Alpine draws later (a list that loads from the API, a tab
 // opened later) bring new <i data-lucide> placeholders, which stayed blank

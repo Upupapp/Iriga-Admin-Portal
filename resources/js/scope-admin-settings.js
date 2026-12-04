@@ -48,7 +48,7 @@ function toDate(value) {
     return Number.isNaN(d.getTime()) ? null : d;
 }
 
-/** "Oct 15, 2026, 9:30 AM", in Castilla's time. */
+/** "Oct 15, 2026, 9:30 AM", in Iriga's time. */
 function fmtWhen(value) {
     const d = toDate(value);
     return d ? d.toLocaleString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
@@ -73,7 +73,7 @@ function fmtAgo(value) {
     return n + ' ' + unit + (n === 1 ? '' : 's') + ' ago';
 }
 
-/** Today in Castilla, Y-m-d. */
+/** Today in Iriga, Y-m-d. */
 function today() {
     return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
@@ -393,7 +393,7 @@ function templatesTab() {
                 this.loaded = true;
             } catch { this.failed = true; } finally { this.loading = false; }
         },
-        typeLabel(t) { return t === 'barangay' ? 'Barangay certificate' : (t === 'municipal' ? 'Municipal document' : (t || 'Document')); },
+        typeLabel(t) { return t === 'barangay' ? 'Barangay certificate' : (t === 'municipal' ? 'City document' : (t || 'Document')); },
         get types() { return [...new Set(this.rows.map((r) => r.preview_type).filter(Boolean))].sort(); },
         get shown() {
             const q = this.search.trim().toLowerCase();
@@ -1015,7 +1015,7 @@ function auditLogTab() {
         actorLine(row) {
             if (!row) return '';
             const who = row.user || (row.actor_type === 'system' ? 'System' : (row.actor_type === 'citizen' ? 'A resident' : 'Unknown'));
-            return who + (row.role ? ' · ' + fieldLabel(row.role) : '') + (row.scope ? ' · ' + (row.scope === 'Municipal' ? 'Municipality-wide' : row.scope) : '');
+            return who + (row.role ? ' · ' + fieldLabel(row.role) : '') + (row.scope ? ' · ' + (row.scope === 'City' ? 'City-wide' : row.scope) : '');
         },
         targetLine(row) {
             if (!row) return '';
@@ -1075,7 +1075,7 @@ function auditLogTab() {
 // ------------------------------------------------------------- departments
 
 /**
- * The municipal offices staff belong to and services are handled by
+ * The city offices staff belong to and services are handled by
  * (DepartmentsController; um_personnel view / create / edit). A rename is
  * carried into everything that names the office, in one transaction.
  */
@@ -1230,10 +1230,10 @@ function officesStore() {
 
 /**
  * Settings › Direktoryo (owner, 2026-10-21): the directory residents read,
- * kept here and laid out like the residents' Direktoryo: a search, Municipal
+ * kept here and laid out like the residents' Direktoryo: a search, City
  * Offices | Barangays, a count, the cards. It was Balita's Offices and
  * Barangays tabs. Each half is for whoever holds it: the offices for
- * comm_directory (the Municipal Information Office and the administrators),
+ * comm_directory (the City Information Office and the administrators),
  * the barangays for comm_barangay_directory (also each Barangay Secretary,
  * who sees and edits their own barangay only).
  */
@@ -1358,13 +1358,13 @@ function directoryTab() {
 
 // The scheduler's jobs in plain words (routes/console.php in the backend).
 const SCHEDULE_TASKS = {
-    'castilla:notifications deliver': 'Sends waiting email and SMS notifications',
+    'iriga:notifications deliver': 'Sends waiting email and SMS notifications',
     'scheduler-heartbeat': 'Writes the heartbeat above',
-    'castilla:identity-checks': 'Retries identity checks Didit could not run',
-    'castilla:notifications overdue': 'The overdue-requests digest',
-    'castilla:appointment-reminders': "Tomorrow's appointment reminders",
-    'castilla:notifications weekly': 'The weekly summary',
-    'castilla:event-reminders': 'Reminds residents of the events they asked about, the day before',
+    'iriga:identity-checks': 'Retries identity checks Didit could not run',
+    'iriga:notifications overdue': 'The overdue-requests digest',
+    'iriga:appointment-reminders': "Tomorrow's appointment reminders",
+    'iriga:notifications weekly': 'The weekly summary',
+    'iriga:event-reminders': 'Reminds residents of the events they asked about, the day before',
 };
 const SCHEDULE_WHEN = {
     '* * * * *': 'Every minute',

@@ -30,7 +30,7 @@
                 internal_forms_submissions: { icon: 'clipboard-list', color: 'text-indigo-600 bg-indigo-50', desc: 'Staff form activity by office.' },
                 sakuna_incident_reports: { icon: 'triangle-alert', color: 'text-orange-600 bg-orange-50', desc: 'Disaster incident volume and severity by barangay.' },
             },
-            officeColors: { MHRMO: '#c81e2c', MGSO: '#f59e0b', Agriculture: '#22c55e', MSWD: '#a855f7' },
+            officeColors: { CHRMO: '#0050c8', CGSO: '#f59e0b', Agriculture: '#22c55e', CSWD: '#a855f7' },
             severityColors: { Critical: '#e11d48', High: '#f97316', Medium: '#f59e0b', Low: '#64748b' },
             get mayRuns() { return this.$store.session.canPerm('rep_population', 'view'); },
             async init() {
@@ -174,8 +174,8 @@
                 const t = this.dash?.requests?.trend;
                 if (!t) return { labels: [], series: [] };
                 return { labels: t.labels || [], series: [
-                    { label: 'Dokyu', values: t.documents || [], color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.38 },
-                    { label: 'Tulong', values: t.assistance || [], color: '#e09b07', fill: '#f5b301', fillOpacity: 0.45 },
+                    { label: 'Dokyu', values: t.documents || [], color: '#0050c8', fill: '#0050c8', fillOpacity: 0.38 },
+                    { label: 'Tulong', values: t.assistance || [], color: '#f05a00', fill: '#fc7800', fillOpacity: 0.45 },
                 ] };
             },
             get incidentSeveritySplit() {
@@ -214,7 +214,7 @@
 
         <div x-show="$store.session.can('reports')" x-cloak>
 
-        <div x-show="$store.session.account && $store.session.account.scope !== 'Municipal'" x-cloak class="flex items-center gap-2.5 rounded-xl bg-purple-50 border border-purple-100 px-3.5 py-2.5 mb-4">
+        <div x-show="$store.session.account && $store.session.account.scope !== 'City'" x-cloak class="flex items-center gap-2.5 rounded-xl bg-purple-50 border border-purple-100 px-3.5 py-2.5 mb-4">
             <i data-lucide="map-pin" class="w-4 h-4 text-purple-500 shrink-0"></i>
             <p class="text-xs text-purple-700">Reports below are scoped to your assigned barangay where applicable.</p>
         </div>
@@ -328,7 +328,7 @@
             </div>
 
             <h3 class="text-base font-extrabold text-ink mb-1">Data Exports</h3>
-            <p class="text-[13px] text-ink-muted mb-3">The raw figures across the municipality, as a CSV file for Excel or as a PDF table. Each copy is recorded under your name.</p>
+            <p class="text-[13px] text-ink-muted mb-3">The raw figures across the city, as a CSV file for Excel or as a PDF table. Each copy is recorded under your name.</p>
             <div class="card-flow gap-3 mb-4">
                 <template x-for="(report, i) in reports" :key="report.key">
                     <x-ui.card

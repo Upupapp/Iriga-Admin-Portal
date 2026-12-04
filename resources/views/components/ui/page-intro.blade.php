@@ -13,8 +13,8 @@
 <div
     x-data="{
         show: false,
-        init() { this.show = !localStorage.getItem('castilla_intro_{{ $id }}'); },
-        dismiss() { this.show = false; localStorage.setItem('castilla_intro_{{ $id }}', '1'); },
+        init() { this.show = !localStorage.getItem('iriga_intro_{{ $id }}'); },
+        dismiss() { this.show = false; localStorage.setItem('iriga_intro_{{ $id }}', '1'); },
     }"
     x-show="show"
     x-cloak

@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "upupapp/castilla-admin-portal",
+    "name": "upupapp/iriga-admin-portal",
     "type": "project",
-    "description": "Castilla LGU Administrative Portal (frontend), duplicated from the Castilla admin portal.",
+    "description": "Iriga LGU Administrative Portal (frontend), duplicated from the Iriga admin portal.",
     "keywords": [
         "laravel",
         "framework"

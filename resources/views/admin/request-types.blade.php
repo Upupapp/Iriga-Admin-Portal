@@ -7,7 +7,7 @@
      reached from the view switch beside the tab's title: the Dokyu page is
      near its page-weight budget, and the editor's script loads only here
      (resources/js/catalog-editor.js, by path in app.js). For whoever holds
-     set_service_catalog view: the Super Administrator, the Municipal
+     set_service_catalog view: the Super Administrator, the City
      Administrator, and each Department Head for their own office's types.
      LANGUAGE (TAB 09): staff site, English only by owner ruling.
      ============================================================ --}}

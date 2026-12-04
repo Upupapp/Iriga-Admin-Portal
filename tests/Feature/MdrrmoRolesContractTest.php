@@ -5,10 +5,10 @@ namespace Tests\Feature;
 use Tests\TestCase;
 
 /**
- * Sprint 1, access and roles (owner, 2026-11-05). The MDRRMO's two roles are
+ * Sprint 1, access and roles (owner, 2026-11-05). The CDRRMO's two roles are
  * part of the role contract, with the grants they held on staging; Missing
- * Persons is read only by the MDRRMO, the Super Administrator, the Municipal
- * Administrator and the Municipal Information Officer; and an MDRRMO Head
+ * Persons is read only by the CDRRMO, the Super Administrator, the City
+ * Administrator and the City Information Officer; and an CDRRMO Head
  * changes only the posts the server says it may (can_change).
  */
 class MdrrmoRolesContractTest extends TestCase
@@ -73,13 +73,13 @@ class MdrrmoRolesContractTest extends TestCase
 
     public function test_both_mdrrmo_roles_are_in_the_contract_with_their_staging_grants(): void
     {
-        $roles = collect(config('castilla_rbac.roles'))->keyBy('key');
+        $roles = collect(config('iriga_rbac.roles'))->keyBy('key');
         $keys = $roles->keys()->all();
-        $this->assertSame(array_search('mio_staff', $keys) + 1, array_search('mdrrmo_head', $keys), 'right after MIO Staff');
+        $this->assertSame(array_search('mio_staff', $keys) + 1, array_search('mdrrmo_head', $keys), 'right after CIO Staff');
         $this->assertSame(array_search('mdrrmo_head', $keys) + 1, array_search('mdrrmo_staff', $keys));
 
-        $this->assertSame('MDRRMO Head', $roles['mdrrmo_head']['name']);
-        $this->assertSame('MDRRMO Staff', $roles['mdrrmo_staff']['name']);
+        $this->assertSame('CDRRMO Head', $roles['mdrrmo_head']['name']);
+        $this->assertSame('CDRRMO Staff', $roles['mdrrmo_staff']['name']);
         $this->assertSame($this->canonical(self::MDRRMO_HEAD), $this->canonical($roles['mdrrmo_head']['permissions']));
         $this->assertSame($this->canonical(self::MDRRMO_STAFF), $this->canonical($roles['mdrrmo_staff']['permissions']));
         $this->assertSame(87, $this->triples($roles['mdrrmo_head']['permissions']));
@@ -87,7 +87,7 @@ class MdrrmoRolesContractTest extends TestCase
 
         // Every grant is a submodule and action the contract declares.
         $declared = [];
-        foreach (config('castilla_rbac.permission_modules') as $module) {
+        foreach (config('iriga_rbac.permission_modules') as $module) {
             foreach ($module['submodules'] as $sub) {
                 $declared[$sub['key']] = $sub['perms'];
             }
@@ -102,13 +102,13 @@ class MdrrmoRolesContractTest extends TestCase
 
     public function test_only_the_owners_list_reads_missing_persons(): void
     {
-        $viewers = collect(config('castilla_rbac.roles'))
+        $viewers = collect(config('iriga_rbac.roles'))
             ->filter(fn ($role) => in_array('view', $role['permissions']['sakuna_missing'] ?? [], true))
             ->pluck('key')->sort()->values()->all();
 
         $this->assertSame(['info_officer', 'mdrrmo_head', 'mdrrmo_staff', 'municipal_admin', 'super_admin'], $viewers);
 
-        $roles = collect(config('castilla_rbac.roles'))->keyBy('key');
+        $roles = collect(config('iriga_rbac.roles'))->keyBy('key');
         foreach (['department_head', 'department_staff', 'front_desk'] as $key) {
             $this->assertArrayNotHasKey('sakuna_missing', $roles[$key]['permissions'], $key);
         }
@@ -131,9 +131,9 @@ class MdrrmoRolesContractTest extends TestCase
         $this->assertStringContainsString('moderate: this.approver && this.mayChange(post) }', $js, 'comment moderation');
         $this->assertStringContainsString('<div x-show="bcModerate" class="shrink-0">', file_get_contents(base_path('resources/views/admin/communications.blade.php')));
 
-        // MDRRMO Staff are told their own head approves, in the note and after sending.
-        $this->assertStringContainsString("roleKey === 'mdrrmo_staff' ? 'Your MDRRMO Head approves it.'", $js);
+        // CDRRMO Staff are told their own head approves, in the note and after sending.
+        $this->assertStringContainsString("roleKey === 'mdrrmo_staff' ? 'Your CDRRMO Head approves it.'", $js);
         $balita = file_get_contents(base_path('resources/views/admin/communications/balita.blade.php'));
-        $this->assertStringContainsString("roleKey === 'mdrrmo_staff' ? 'Your MDRRMO Head approves and publishes them.' : 'Your Department Head or the Municipal Information Office approves and publishes them.'", $balita);
+        $this->assertStringContainsString("roleKey === 'mdrrmo_staff' ? 'Your CDRRMO Head approves and publishes them.' : 'Your Department Head or the City Information Office approves and publishes them.'", $balita);
     }
 }

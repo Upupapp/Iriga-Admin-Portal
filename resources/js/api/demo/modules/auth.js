@@ -1,13 +1,13 @@
 // Sign-in and the session (GET /auth/me). Any password works. The identifier
-// picks the account: a personnel id, email or name from config/castilla_rbac.php
+// picks the account: a personnel id, email or name from config/iriga_rbac.php
 // (SA-001, MA-001, DH-001, BS-...) signs in as that person, with that role's
 // permissions; ANY other identifier signs in as the Super Administrator (owner,
 // 2026-12-03: "let me log in with any credentials for now"). Archived and
 // pending accounts sign in too while that holds.
 import { on, fixtures, fail } from '../core';
 
-const ACCOUNTS = fixtures.castilla_rbac.accounts;
-const KEY = 'castilla_demo_v1:signed_in';
+const ACCOUNTS = fixtures.iriga_rbac.accounts;
+const KEY = 'iriga_demo_v1:signed_in';
 
 function findAccount(identifier) {
     const id = String(identifier || '').trim().toLowerCase();
@@ -22,7 +22,7 @@ function shape(a) {
     return {
         employee_id: a.id,
         name: a.name,
-        email: a.email || `${a.id.toLowerCase()}@castilla.gov.ph`,
+        email: a.email || `${a.id.toLowerCase()}@iriga.gov.ph`,
         role: a.roleKey,
         dept: a.dept,
         scope: a.scope,

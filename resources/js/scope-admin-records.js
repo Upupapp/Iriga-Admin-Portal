@@ -181,12 +181,12 @@ const sameIds = (a, b) => a.length === b.length && a.every((id, i) => id === b[i
 
 // One feed (owner, 2026-10-21): Balita is the LGU's posts, with no greeting
 // kind; the pop-ups residents see on an occasion are kept in Banners &
-// Occasions. Any post can be scheduled. Times are Castilla's (UTC+8, no
+// Occasions. Any post can be scheduled. Times are Iriga's (UTC+8, no
 // daylight saving), whatever the officer's computer is set to.
 
-/** A Y-m-d day at an HH:MM time in Castilla, as the ISO the server takes; null without a day. */
+/** A Y-m-d day at an HH:MM time in Iriga, as the ISO the server takes; null without a day. */
 const manilaIso = (ymd, hm) => (ymd ? String(ymd).slice(0, 10) + 'T' + (hm || '00:00') + ':00+08:00' : null);
-/** An instant from the server, as the day and time it is in Castilla. */
+/** An instant from the server, as the day and time it is in Iriga. */
 function manilaParts(iso) {
     const d = iso ? new Date(iso) : null;
     if (!d || Number.isNaN(d.getTime())) return { date: '', time: '' };
@@ -202,7 +202,7 @@ function postForm(post = null, barangays = [], ownBarangay = null) {
         title: post?.title || '',
         category: post?.category || 'Community',
         body: post?.body || '',
-        audience: ownBarangay || post?.barangay ? 'Barangay' : 'Municipal',
+        audience: ownBarangay || post?.barangay ? 'Barangay' : 'City',
         barangay: ownBarangay || post?.barangay || barangays[0] || '',
         schedule: !!post?.publish_at && instant(post.publish_at) > Date.now(),
         publish_date: at.date,
@@ -328,7 +328,7 @@ function adminBalita(barangays = []) {
                 (a.barangay === null || this.$store.session.inScope(a.barangay))
                 && (!this.mineOnly || !!a.mine)
                 && (this.scheduledOnly ? this.isScheduled(a) : (this.status === 'All' || a.status === this.status))
-                && (this.scope === 'All' || (this.scope === 'Municipal' ? !a.barangay : a.barangay === this.scope))
+                && (this.scope === 'All' || (this.scope === 'City' ? !a.barangay : a.barangay === this.scope))
                 && (this.category === 'All' || a.category === this.category)
                 && (!q || (a.title || '').toLowerCase().includes(q) || (a.body || '').toLowerCase().includes(q)));
         },
@@ -400,7 +400,7 @@ function adminBalita(barangays = []) {
         can(action) { return this.$store.session.canPerm('comm_news', action); },
         get approver() { return this.can('approve'); },
         // The server's can_change (owner, 2026-11-05) is false where this
-        // officer may not touch the post, e.g. an MDRRMO Head looking at
+        // officer may not touch the post, e.g. an CDRRMO Head looking at
         // another office's post. Absent (an older server), nothing changes.
         mayChange(post) { return post.can_change !== false && (this.approver || !!post.mine); },
         canMove(post, to) {
@@ -413,12 +413,12 @@ function adminBalita(barangays = []) {
         // A barangay officer writes for their own barangay only.
         get ownBarangay() {
             const account = this.$store.session.account;
-            if (!account || account.roleKey === 'super_admin' || !account.scope || account.scope === 'Municipal') return null;
+            if (!account || account.roleKey === 'super_admin' || !account.scope || account.scope === 'City') return null;
             return account.scope;
         },
         get audienceText() {
             if (this.ownBarangay) return 'Brgy. ' + this.ownBarangay;
-            return this.form.audience === 'Barangay' ? 'Brgy. ' + this.form.barangay : 'All of Castilla';
+            return this.form.audience === 'Barangay' ? 'Brgy. ' + this.form.barangay : 'All of Iriga';
         },
 
         // -- Writing (Facebook-like: who it is for, the words, the photos, and
@@ -467,7 +467,7 @@ function adminBalita(barangays = []) {
             this.scheduleEditing = false;
         },
         toggleBarangay() {
-            this.form.audience = this.form.audience === 'Barangay' ? 'Municipal' : 'Barangay';
+            this.form.audience = this.form.audience === 'Barangay' ? 'City' : 'Barangay';
             if (this.form.audience === 'Barangay') this.$nextTick(() => document.getElementById('balita-barangay')?.focus());
         },
         formState() { return JSON.stringify([this.form, this.media.ids]); },
@@ -554,9 +554,9 @@ function adminBalita(barangays = []) {
                         : status === 'Released' ? 'Published. ' + where + ' are notified.'
                             : status === 'Approved' ? 'Scheduled for ' + when(this.scheduleIso) + '. It goes out by itself then.'
                                 : 'Sent for review. ' + (this.approver ? 'The officers who approve Balita are notified.'
-                                    : this.$store.session.account?.roleKey === 'mio_staff' ? 'Your MIO Head is notified to review it.'
-                                        : this.$store.session.account?.roleKey === 'mdrrmo_staff' ? 'Your MDRRMO Head approves it.'
-                                        : 'Your Department Head or the Municipal Information Office approves it.'),
+                                    : this.$store.session.account?.roleKey === 'mio_staff' ? 'Your CIO Head is notified to review it.'
+                                        : this.$store.session.account?.roleKey === 'mdrrmo_staff' ? 'Your CDRRMO Head approves it.'
+                                        : 'Your Department Head or the City Information Office approves it.'),
                 );
                 await this.load();
             } catch (err) {
@@ -667,7 +667,7 @@ function adminBalita(barangays = []) {
         // releases only approved ones), then the editor opens on it, where
         // the text or the time can change, or the time be cleared. It could
         // not be changed or stopped at all before (flow guide 2026-11-13,
-        // MIO bug 5).
+        // CIO bug 5).
         async changeScheduled(post) {
             if (this.processing) return;
             this.processing = true;
@@ -771,14 +771,14 @@ const WATERMARK_GEOMETRY = {
 };
 // The sample photo's own size, so the preview is the photo as uploaded.
 // No people in the sample (a review found identifiable residents in the first one, 2026-10-29).
-const SAMPLE_PHOTO = { src: '/images/castilla/castilla-town-hall.jpg', width: 2000, height: 1500 };
+const SAMPLE_PHOTO = { src: '/images/iriga/iriga-town-hall.jpg', width: 2000, height: 1500 };
 // backend resources/branding/watermark-wordmark.png (seal + two lines of words).
 const WORDMARK_ASPECT = 1053 / 228;
 
 /**
  * Balita settings (welfare round 2026-10-29), for the officers who approve
  * Balita (comm_news approve): the watermark the server puts on every photo an
- * officer uploads - on or off, the seal or the seal with the municipality's
+ * officer uploads - on or off, the seal or the seal with the city's
  * name, and its size - with a preview drawn to the server's numbers.
  * GET/PUT /admin/balita/watermark {enabled, mark, size}.
  */
@@ -950,9 +950,9 @@ function clock(hm) {
     return (h % 12 || 12) + ':' + m[2] + (h < 12 ? ' AM' : ' PM');
 }
 
-// Registration and certificates (Castilla round 2, 2026-10-30; owner: "the
+// Registration and certificates (Iriga round 2, 2026-10-30; owner: "the
 // e-certifications also should be in the Event screen ... have also buttons
-// for users to register to the posted events so that the municipality will
+// for users to register to the posted events so that the city will
 // have record of those who attended"). The event form sets who may register
 // (and how many, until when) and the certificate those who attend receive:
 // its title, its wording with :name, :event, :date and :venue filled in for
@@ -1036,7 +1036,7 @@ function extrasPayload(f) {
 function adminEvents(barangays = []) {
     // A start and an end time (owner, Sprint 4 2026-11-06), "HH:MM" each;
     // the server writes the words residents read (`time`) from them.
-    const blank = () => ({ name: '', description: '', category: 'Community', date: '', start_time: '', end_time: '', venue: '', audience: 'Municipal', barangay: barangays[0] || '', post_to_balita: true, ...eventExtras() });
+    const blank = () => ({ name: '', description: '', category: 'Community', date: '', start_time: '', end_time: '', venue: '', audience: 'City', barangay: barangays[0] || '', post_to_balita: true, ...eventExtras() });
     return {
         loading: true,
         failed: false,
@@ -1108,7 +1108,7 @@ function adminEvents(barangays = []) {
             return this.events.filter((e) =>
                 (!e.barangay || this.$store.session.inScope(e.barangay))
                 && (this.status === 'All' || e.status === this.status)
-                && (this.scope === 'All' || (this.scope === 'Municipal' ? !e.barangay : e.barangay === this.scope))
+                && (this.scope === 'All' || (this.scope === 'City' ? !e.barangay : e.barangay === this.scope))
                 && (this.category === 'All' || e.category === this.category)
                 && (!q || (e.title || e.name || '').toLowerCase().includes(q)));
         },
@@ -1155,7 +1155,7 @@ function adminEvents(barangays = []) {
             this.form = {
                 name: e.title || e.name || '', description: e.description || '', category: e.category || 'Community',
                 date: e.date || '', start_time: start, end_time: end, venue: e.venue || '',
-                audience: e.barangay ? 'Barangay' : 'Municipal', barangay: e.barangay || barangays[0] || '',
+                audience: e.barangay ? 'Barangay' : 'City', barangay: e.barangay || barangays[0] || '',
                 post_to_balita: e.post_to_balita !== false,
                 ...eventExtras(e),
             };

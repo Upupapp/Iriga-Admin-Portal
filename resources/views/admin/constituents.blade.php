@@ -1,8 +1,8 @@
 @php
     // All four Constituents tabs now load from the real API in loadRegistry()
-    // below -- nothing in this file reads config('castilla_constituents')
+    // below -- nothing in this file reads config('iriga_constituents')
     // any more.
-    $barangayOptions = config('castilla.barangays');
+    $barangayOptions = config('iriga.barangays');
     $tab  = $tab  ?? 'registry';
     $view = $view ?? 'individuals';
 @endphp
@@ -132,7 +132,7 @@
                     may('um_personnel') ? $api.getAll('/admin/users').catch(() => ({ data: [] }))
                         : (this.can('const_data_quality', 'assign') ? $api.get('/admin/data-quality/assignees').catch(() => ({ data: [] })) : none()),
                     {{-- Profiling Coverage tab. `meta.municipal` is only present for
-                         a municipality-scoped actor -- null for a barangay-scoped one. --}}
+                         a city-scoped actor -- null for a barangay-scoped one. --}}
                     may('const_barangay') ? $api.get('/admin/coverage').catch(() => ({ data: [], meta: null })) : none({ meta: null }),
                 ]);
                 const citizensByRef = {};
@@ -298,7 +298,7 @@
 
         get isMunicipalScope() {
             const s = this.$store.session.account?.scope;
-            return !s || s === 'Municipal';
+            return !s || s === 'City';
         },
         {{-- Loaded, the lists give the counts, so a change made here shows at
              once; past one load the server's whole-scope counts do. Until then
@@ -1049,7 +1049,7 @@
     <div x-show="$store.session.can('constituents')" x-cloak>
 
         {{-- Scope banner --}}
-        <div x-show="$store.session.account && $store.session.account.scope !== 'Municipal'" x-cloak
+        <div x-show="$store.session.account && $store.session.account.scope !== 'City'" x-cloak
              class="flex items-center gap-2.5 rounded-xl bg-purple-50 border border-purple-100 px-3.5 py-2.5 mb-4">
             <i data-lucide="map-pin" class="w-4 h-4 text-purple-500 shrink-0"></i>
             <p class="text-xs text-purple-700">Barangay-scoped access — data outside <strong x-text="'Brgy. '+$store.session.account?.scope"></strong> is hidden.</p>

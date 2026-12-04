@@ -1,6 +1,6 @@
 {{-- The Sakuna dashboard (owner, 18 Nov): GET /admin/dashboard/summary?area=sakuna,
-     the MDRRMO's home and a tab for the Information Officer and the
-     administrators. Sakuna is scoped by barangay only (the MDRRMO is
+     the CDRRMO's home and a tab for the Information Officer and the
+     administrators. Sakuna is scoped by barangay only (the CDRRMO is
      municipal here); each block needs its own submodule. The head's wording
      where the account publishes alerts, the staff's otherwise.
 

@@ -1,5 +1,5 @@
 {{-- The period a dashboard or a printed report covers: this month, last
-     month, the quarter, the year, or two dates. Days are Castilla's. Reads
+     month, the quarter, the year, or two dates. Days are Iriga's. Reads
      periods, period, from and to from the surrounding x-data. --}}
 <div class="flex flex-wrap items-end gap-2">
     <div class="inline-flex flex-wrap p-1 rounded-2xl surface-pressed-sm" role="group" aria-label="Period">

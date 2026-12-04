@@ -1,6 +1,6 @@
 @props(['href' => '#', 'icon', 'label', 'labelEn' => null, 'active' => false, 'badge' => null, 'badgeBind' => null, 'badgeTitle' => null, 'dense' => false, 'moduleKey' => null, 'showIf' => null])
 
-{{-- Castilla design: 40px items, charcoal-grey at rest; the open page in a
+{{-- Iriga design: 40px items, charcoal-grey at rest; the open page in a
      light red with a red rail on its left. `dense` is still accepted; every
      sidebar item has the same size. --}}
 <a

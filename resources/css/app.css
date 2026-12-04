@@ -2,7 +2,7 @@
 @import './sakuna-ui.css';
 
 /* Gothic A1 (SIL OFL 1.1, resources/fonts/gothic-a1/OFL.txt), the face of
-   Castilla's eBPCO portal, served from this site: no call to Google.
+   Iriga's eBPCO portal, served from this site: no call to Google.
    The face's own metrics (ascent 80%, descent 20%) seat its figures about
    0.18em above the middle of their line, so every count in a pill or badge
    read as floating high. 89% / 11% (same total, so no line box changes
@@ -26,8 +26,8 @@
 @source '../**/*.js';
 
 /*
-  Design tokens: Castilla red (2026-12-02). eBPCO-Web's protected brand red
-  #c81e2c is primary; the seal's gold marks attention and identity, never
+  Design tokens: Iriga blue and orange (2026-12-04). Iriga blue #0050c8 is
+  primary; Iriga orange (the gold-* variables) marks attention and identity, never
   success or error; charcoal ink on a neutral canvas. Surfaces are flat white
   cards on a hairline border with soft shadows, corners 10-16px. The universal
   status colours (badge.blade.php) are unchanged.
@@ -43,7 +43,7 @@
 
     /*
       Typography scale — hierarchy discipline ported from the same reference
-      audit as the motion tokens (sizes/weights/line-heights only; Castilla
+      audit as the motion tokens (sizes/weights/line-heights only; Iriga
       keeps its own Inter/Lora font identity, nothing here changes that).
       Consumed via the .type-* classes in @layer components below, since
       Tailwind's own `text-*` namespace is already claimed for color+size.
@@ -88,27 +88,27 @@
     --color-navy-700: #3a3f4c;
     --color-navy-600: #454a58;
 
-    /* Castilla red, from eBPCO-Web's tokens (brand-600 = #c81e2c). */
-    --color-brand-50: #fdf4f4;
-    --color-brand-100: #fde4e4;
-    --color-brand-200: #f9c9cb;
-    --color-brand-300: #f2a0a5;
-    --color-brand-400: #e5646d;
-    --color-brand-500: #dc2f3c;
-    --color-brand-600: #c81e2c;
-    --color-brand-700: #a5182a;
-    --color-brand-800: #861627;
-    --color-brand-900: #6e1524;
+    /* Iriga blue, from the City of Iriga's colours (brand-600 = #0050c8). */
+    --color-brand-50: #f2f7ff;
+    --color-brand-100: #dbe7ff;
+    --color-brand-200: #b9d0ff;
+    --color-brand-300: #8ab0fb;
+    --color-brand-400: #4c86f0;
+    --color-brand-500: #0060e4;
+    --color-brand-600: #0050c8;
+    --color-brand-700: #003ca8;
+    --color-brand-800: #003090;
+    --color-brand-900: #002478;
 
-    /* The seal's gold. */
-    --color-gold-50: #fff8e6;
-    --color-gold-100: #ffefc2;   /* light tile background */
-    --color-gold-200: #ffe08a;
-    --color-gold-300: #ffd25a;
-    --color-gold-400: #f8b818;   /* accent: dots, counts, text on charcoal */
-    --color-gold-500: #f5b301;
-    --color-gold-600: #e09b07;   /* lines, strokes */
-    --color-gold-700: #7a4f00;   /* text and icons on gold-100 */
+    /* Iriga orange (the names stay gold-*). */
+    --color-gold-50: #fff4ea;
+    --color-gold-100: #ffe6cf;   /* light tile background */
+    --color-gold-200: #ffc999;
+    --color-gold-300: #ffab5c;
+    --color-gold-400: #ff8a1f;   /* accent: dots, counts, text on charcoal */
+    --color-gold-500: #fc7800;
+    --color-gold-600: #f05a00;   /* lines, strokes */
+    --color-gold-700: #8a3a00;   /* text and icons on gold-100 */
 
     /* Surfaces and ink (contrast floor 4.5:1: body #454a58, muted #565c6b). */
     --color-canvas: #f4f5f7;     /* page background */
@@ -131,9 +131,9 @@
     --shadow-pressed: inset 0 0 0 1px rgb(20 20 40 / .05);
     --shadow-pressed-sm: inset 0 0 0 1px rgb(20 20 40 / .04);
     --shadow-pressed-dark: inset 0 1px 2px rgb(20 20 40 / .25);
-    --shadow-clay-blue: 0 1px 2px rgb(200 30 44 / .25), 0 4px 10px -2px rgb(200 30 44 / .25);
-    --shadow-clay-gold: 0 1px 2px rgb(170 110 0 / .18);
-    --shadow-clay-light: 0 1px 2px rgb(200 30 44 / .08);
+    --shadow-clay-blue: 0 1px 2px rgb(0 80 200 / .25), 0 4px 10px -2px rgb(0 80 200 / .25);
+    --shadow-clay-gold: 0 1px 2px rgb(180 77 0 / .18);
+    --shadow-clay-light: 0 1px 2px rgb(0 80 200 / .08);
     --shadow-clay-navy: 0 1px 3px rgb(20 20 40 / .2);
     --shadow-clay-rose: 0 1px 3px rgb(225 29 72 / .18);
     --shadow-float: 0 14px 36px rgb(20 20 40 / .16);
@@ -350,13 +350,13 @@
     .surface-glass-sm, .glass-panel { background: #fff; border: 1px solid var(--color-line); box-shadow: 0 1px 2px rgb(20 20 40 / .04); }
     .surface-pressed { background: var(--color-well); box-shadow: var(--shadow-pressed); }
     .surface-pressed-sm { background: var(--color-well); box-shadow: var(--shadow-pressed-sm); }
-    /* Solid fills for what you press or what signals (clay-blue is Castilla red). */
+    /* Solid fills for what you press or what signals (clay-blue is Iriga blue). */
     .clay-blue { background: var(--color-brand-600); color: #fff; box-shadow: var(--shadow-clay-blue); }
     .clay-gold { background: var(--color-gold-400); color: var(--color-navy-900); box-shadow: var(--shadow-clay-gold); }
     .clay-light { background: var(--color-brand-50); color: var(--color-brand-700); box-shadow: inset 0 0 0 1px var(--color-brand-100); }
     .clay-navy { background: var(--color-navy-900); color: #fff; box-shadow: var(--shadow-clay-navy); }
     .clay-rose { background: #e11d48; color: #fff; box-shadow: var(--shadow-clay-rose); }
-    .clay-gold-light { background: var(--color-gold-100); color: var(--color-gold-700); box-shadow: inset 0 0 0 1px rgb(224 155 7 / .25); }
+    .clay-gold-light { background: var(--color-gold-100); color: var(--color-gold-700); box-shadow: inset 0 0 0 1px rgb(240 90 0 / .25); }
     /* Windows (x-ui.modal): an opaque light surface, white cards inside. */
     .modal-panel { background: #f7f7f9; }
     .modal-panel .surface-glass, .modal-panel .surface-glass-sm, .modal-panel .glass-panel {
@@ -373,19 +373,19 @@
     }
     .choice-card:hover { border-color: var(--color-brand-300); box-shadow: 0 6px 16px rgb(20 20 40 / .06); transform: translateY(-1px); }
     .choice-card:focus-visible, .choice-card:has(input:focus-visible) { outline: none; box-shadow: 0 0 0 4px var(--color-brand-100); }
-    .choice-card.is-selected { border-color: var(--color-brand-500); background: var(--color-brand-50); box-shadow: 0 0 0 3px rgb(200 30 44 / .12); transform: none; }
+    .choice-card.is-selected { border-color: var(--color-brand-500); background: var(--color-brand-50); box-shadow: 0 0 0 3px rgb(0 80 200 / .12); transform: none; }
     .choice-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; background: var(--color-brand-50); color: var(--color-brand-600); transition: background .18s, color .18s, box-shadow .18s; }
     .choice-card.is-selected .choice-icon { background: var(--color-brand-600); color: #fff; box-shadow: var(--shadow-clay-blue); }
     /* The sidebar: white, full height, a hairline on its right. */
     .sidebar-glass { background: #fff; border-right: 1px solid var(--color-line); }
     .sidebar-well { background: var(--color-well); border: 1px solid var(--color-line); }
     /* The page canvas: neutral, with a faint warm light at the top. */
-    .canvas-washed { background: radial-gradient(900px 320px at 100% -10%, rgb(200 30 44 / .05), transparent 70%), radial-gradient(700px 300px at 0% 110%, rgb(248 184 24 / .06), transparent 70%), var(--color-canvas); }
-    /* The seal's three colours, as a thin rule (top bar, sign-in, banner). */
-    .seal-stripe { background: linear-gradient(90deg, var(--color-brand-700) 0 46%, var(--color-gold-400) 46% 72%, #2563eb 72% 100%); }
-    /* The greeting banner: Castilla red, deepest at the left, the town hall
-       drawn in white lines on the right (x-ui markup), a gold rule below. */
-    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 16px; color: #fff; background: linear-gradient(105deg, #5c111d 0%, #8f1424 38%, #c81e2c 100%); box-shadow: 0 10px 26px -10px rgb(134 22 39 / .45); }
+    .canvas-washed { background: radial-gradient(900px 320px at 100% -10%, rgb(0 80 200 / .05), transparent 70%), radial-gradient(700px 300px at 0% 110%, rgb(255 138 31 / .06), transparent 70%), var(--color-canvas); }
+    /* Iriga's two colours, blue and orange, as a thin rule (top bar, sign-in, banner). */
+    .seal-stripe { background: linear-gradient(90deg, var(--color-brand-600) 0 58%, var(--color-gold-500) 58% 100%); }
+    /* The greeting banner: Iriga blue, deepest at the left, Mt. Iriga
+       drawn in white lines on the right (x-ui markup), an orange rule below. */
+    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 16px; color: #fff; background: linear-gradient(105deg, #001a5c 0%, #00349a 38%, #0050c8 100%); box-shadow: 0 10px 26px -10px rgb(0 48 144 / .45); }
     .hero-banner::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 0; background: linear-gradient(90deg, var(--color-gold-400), var(--color-gold-200) 60%, transparent); pointer-events: none; }
     .hero-sketch { position: absolute; right: -24px; bottom: -6px; height: 118%; width: auto; max-width: none; z-index: -1; opacity: .22; filter: brightness(0) invert(1); pointer-events: none; }
     @media (prefers-reduced-transparency: reduce) {
@@ -417,7 +417,7 @@
        in the tone, the number in the tone's deep ink, a faint icon in the
        corner. --kpi the tone, --kpi-wash the tint, --kpi-line the border,
        --kpi-deep the number, --kpi-soft/--kpi-ink the trend chip. */
-    .kpi { --kpi: #c81e2c; --kpi-wash: #fdf4f4; --kpi-line: #fde4e4; --kpi-deep: #861627; --kpi-soft: #fde4e4; --kpi-ink: #a5182a;
+    .kpi { --kpi: #0050c8; --kpi-wash: #f2f7ff; --kpi-line: #dbe7ff; --kpi-deep: #003090; --kpi-soft: #dbe7ff; --kpi-ink: #003ca8;
         background: linear-gradient(160deg, var(--kpi-wash) 0%, #fff 78%); border: 1px solid var(--kpi-line); }
     .kpi:hover { box-shadow: 0 12px 26px -10px color-mix(in oklch, var(--kpi) 32%, transparent); border-color: color-mix(in oklch, var(--kpi) 30%, var(--kpi-line)); }
     .kpi-glyph { color: var(--kpi); }
@@ -425,14 +425,14 @@
     .kpi-mark { color: var(--kpi); opacity: .09; }
     .kpi-mark svg { stroke-width: 1.5; }
     .kpi-icon { background: var(--kpi-soft); color: var(--kpi-ink); }
-    .kpi-red    { --kpi: #c81e2c; --kpi-wash: #fdf4f4; --kpi-line: #fde4e4; --kpi-deep: #861627; --kpi-soft: #fde4e4; --kpi-ink: #a5182a; }
-    .kpi-blue   { --kpi: #2563eb; --kpi-wash: #eff6ff; --kpi-line: #dbeafe; --kpi-deep: #1e40af; --kpi-soft: #dbeafe; --kpi-ink: #1d4ed8; }
-    .kpi-maroon { --kpi: #861627; --kpi-wash: #f9eeee; --kpi-line: #f1dcdc; --kpi-deep: #6e1524; --kpi-soft: #f1dcdc; --kpi-ink: #861627; }
+    .kpi-red    { --kpi: #0050c8; --kpi-wash: #f2f7ff; --kpi-line: #dbe7ff; --kpi-deep: #003090; --kpi-soft: #dbe7ff; --kpi-ink: #003ca8; }
+    .kpi-blue   { --kpi: #0891b2; --kpi-wash: #ecfeff; --kpi-line: #cffafe; --kpi-deep: #155e75; --kpi-soft: #cffafe; --kpi-ink: #0e7490; }
+    .kpi-maroon { --kpi: #003090; --kpi-wash: #eef2fb; --kpi-line: #dce4f5; --kpi-deep: #002478; --kpi-soft: #dce4f5; --kpi-ink: #003090; }
     .kpi-ink    { --kpi: #3a3f4c; --kpi-wash: #f4f5f7; --kpi-line: #e6e8ed; --kpi-deep: #1f2430; --kpi-soft: #e6e8ed; --kpi-ink: #2b2f3a; }
     .kpi-violet { --kpi: #7c3aed; --kpi-wash: #f5f3ff; --kpi-line: #ede9fe; --kpi-deep: #4c1d95; --kpi-soft: #ede9fe; --kpi-ink: #6d28d9; }
     .kpi-green  { --kpi: #0f9f6e; --kpi-wash: #ecfdf5; --kpi-line: #d1fae5; --kpi-deep: #065f46; --kpi-soft: #d1fae5; --kpi-ink: #047857; }
-    .kpi-gold   { --kpi: #d18a00; --kpi-wash: #fff8e6; --kpi-line: #ffefc2; --kpi-deep: #7a4f00; --kpi-soft: #ffefc2; --kpi-ink: #8a5a00; }
-    .kpi-orange { --kpi: #ea580c; --kpi-wash: #fff7ed; --kpi-line: #ffedd5; --kpi-deep: #9a3412; --kpi-soft: #ffedd5; --kpi-ink: #c2410c; }
+    .kpi-gold   { --kpi: #f06000; --kpi-wash: #fff4ea; --kpi-line: #ffe6cf; --kpi-deep: #8a3a00; --kpi-soft: #ffe6cf; --kpi-ink: #9a4100; }
+    .kpi-orange { --kpi: #d97706; --kpi-wash: #fffbeb; --kpi-line: #fef3c7; --kpi-deep: #92400e; --kpi-soft: #fef3c7; --kpi-ink: #b45309; }
     .kpi-rose   { --kpi: #e11d48; --kpi-wash: #fff1f2; --kpi-line: #ffe4e6; --kpi-deep: #9f1239; --kpi-soft: #ffe4e6; --kpi-ink: #be123c; }
     @media (prefers-reduced-motion: reduce) { .kpi, .kpi-mark { transition: none; } }
 }
@@ -1357,7 +1357,7 @@ body.dp-printing .doc-field-input {
    extra print-specific hiding rule is needed for these beyond the existing
    .dp-no-print one above. Sizing here (padding/font-size/min-height) is
    deliberately a bit more generous than a typical compact toolbar — the
-   intended users include older municipal/barangay staff, and a 12px
+   intended users include older city/barangay staff, and a 12px
    icon-only button is a genuinely small target to click reliably. This is
    an accessibility pass on the CONTROLS, not the document itself — the A4
    paper's own size is untouched; Zoom/Fit Page/Full View (Milestone 3)
@@ -1407,7 +1407,7 @@ body.dp-printing .doc-field-input {
 }
 
 /* Document Templates (document-editor-template-sidebar.blade.php /
-   applyTemplate() in document-requests.blade.php). Cogon's official
+   applyTemplate() in document-requests.blade.php). Santo Domingo's official
    letterhead is a real full-page composition (dark/bright blue corner
    geometry, a diagonal grid-line accent, mirrored top-right/bottom-left) —
    traced from the actual reference document and rendered as a plain <img>
@@ -1945,7 +1945,7 @@ body.dp-printing .doc-paper.faced-sheet {
    The full splash the first time the portal opens in a session (and after
    signing in); the thin bar along the top while moving between screens after
    that. Unlayered, so no utility on the page can show or hide it by accident. */
-.cst-splash {
+.irg-splash {
     position: fixed;
     inset: 0;
     z-index: 300;
@@ -1954,95 +1954,95 @@ body.dp-printing .doc-paper.faced-sheet {
     justify-content: center;
     overflow: hidden;
     color: #fff;
-    background: linear-gradient(145deg, #2a070d 0%, #5c111d 34%, #8f1424 68%, #b81b2b 100%);
+    background: linear-gradient(145deg, #000c2e 0%, #001a5c 34%, #00349a 68%, #0050c8 100%);
     transition: opacity .55s cubic-bezier(.2, .8, .2, 1), visibility .55s;
     /* Failsafe: gone after 8 s even if no script ever lifts it. */
-    animation: cst-splash-failsafe 0s linear 8s forwards;
+    animation: irg-splash-failsafe 0s linear 8s forwards;
 }
-.cst-splash.is-done,
-.cst-splash.is-idle { opacity: 0; visibility: hidden; pointer-events: none; }
-.cst-splash.is-done .cst-splash__inner { transform: scale(1.06); opacity: 0; }
-.cst-splash.is-idle { transition: none; animation: none; }
-.cst-splash.is-shown { opacity: 1; visibility: visible; pointer-events: auto; animation: none; transition: opacity .25s ease; }
-html.cst-booted .cst-splash:not(.is-shown):not(.is-intro) { display: none; }
-html.cst-intro-seen .cst-splash.is-intro:not(.is-shown) { display: none; }
-@keyframes cst-splash-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.irg-splash.is-done,
+.irg-splash.is-idle { opacity: 0; visibility: hidden; pointer-events: none; }
+.irg-splash.is-done .irg-splash__inner { transform: scale(1.06); opacity: 0; }
+.irg-splash.is-idle { transition: none; animation: none; }
+.irg-splash.is-shown { opacity: 1; visibility: visible; pointer-events: auto; animation: none; transition: opacity .25s ease; }
+html.irg-booted .irg-splash:not(.is-shown):not(.is-intro) { display: none; }
+html.irg-intro-seen .irg-splash.is-intro:not(.is-shown) { display: none; }
+@keyframes irg-splash-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 
-/* Two soft glows drifting behind, and the town hall sketch along the bottom. */
-.cst-splash__glow { position: absolute; border-radius: 9999px; filter: blur(60px); pointer-events: none; mix-blend-mode: screen; }
-.cst-splash__glow--gold { width: 46vmax; height: 46vmax; left: -12vmax; top: -16vmax; background: radial-gradient(circle, rgb(255 200 60 / .34), transparent 65%); animation: cst-drift-a 9s ease-in-out infinite alternate; }
-.cst-splash__glow--red { width: 52vmax; height: 52vmax; right: -16vmax; bottom: -22vmax; background: radial-gradient(circle, rgb(229 100 109 / .45), transparent 65%); animation: cst-drift-b 11s ease-in-out infinite alternate; }
-.cst-splash__sketch { position: absolute; left: 50%; bottom: 0; width: min(760px, 92vw); transform: translateX(-50%); opacity: .12; filter: brightness(0) invert(1); pointer-events: none; animation: cst-sketch-in 1.2s .1s cubic-bezier(.2, .8, .2, 1) both; }
+/* Two soft glows drifting behind, and the city hall sketch along the bottom. */
+.irg-splash__glow { position: absolute; border-radius: 9999px; filter: blur(60px); pointer-events: none; mix-blend-mode: screen; }
+.irg-splash__glow--gold { width: 46vmax; height: 46vmax; left: -12vmax; top: -16vmax; background: radial-gradient(circle, rgb(76 134 240 / .42), transparent 65%); animation: irg-drift-a 9s ease-in-out infinite alternate; }
+.irg-splash__glow--red { width: 52vmax; height: 52vmax; right: -16vmax; bottom: -22vmax; background: radial-gradient(circle, rgb(252 120 0 / .40), transparent 65%); animation: irg-drift-b 11s ease-in-out infinite alternate; }
+.irg-splash__sketch { position: absolute; left: 50%; bottom: 0; width: min(760px, 92vw); transform: translateX(-50%); opacity: .12; filter: brightness(0) invert(1); pointer-events: none; animation: irg-sketch-in 1.2s .1s cubic-bezier(.2, .8, .2, 1) both; }
 
-.cst-splash__inner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; transition: transform .55s cubic-bezier(.2, .8, .2, 1), opacity .45s ease; }
+.irg-splash__inner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; transition: transform .55s cubic-bezier(.2, .8, .2, 1), opacity .45s ease; }
 
 /* The seal: a white disc with a gold halo, two rings, three orbiting dots. */
-.cst-splash__mark { position: relative; width: 176px; height: 176px; display: grid; place-items: center; animation: cst-pop .7s cubic-bezier(.2, .9, .25, 1.15) both; }
-.cst-splash__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.cst-splash__ring circle { fill: none; transform-origin: 80px 80px; }
-.cst-splash__track { stroke: rgb(255 255 255 / .14); stroke-width: 2; }
-.cst-splash__arc { stroke: var(--color-gold-400); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 120 345; filter: drop-shadow(0 0 6px rgb(248 184 24 / .8)); animation: cst-spin 1.6s cubic-bezier(.55, .15, .45, .85) infinite; }
-.cst-splash__dash { stroke: rgb(255 255 255 / .45); stroke-width: 1.5; stroke-dasharray: 2 9; stroke-linecap: round; animation: cst-spin-back 14s linear infinite; }
-.cst-splash__orbit { position: absolute; inset: 7px; animation: cst-spin 3.2s linear infinite; }
-.cst-splash__orbit i { position: absolute; width: 9px; height: 9px; border-radius: 9999px; top: 50%; left: 50%; margin: -4.5px; box-shadow: 0 0 10px currentColor; }
-.cst-splash__orbit i:nth-child(1) { background: #ff4d5a; color: #ff4d5a; transform: rotate(0deg) translateY(-81px); }
-.cst-splash__orbit i:nth-child(2) { background: var(--color-gold-400); color: var(--color-gold-400); transform: rotate(120deg) translateY(-81px); }
-.cst-splash__orbit i:nth-child(3) { background: #4f8bff; color: #4f8bff; transform: rotate(240deg) translateY(-81px); }
-.cst-splash__disc { position: relative; width: 114px; height: 114px; border-radius: 9999px; background: #fff; display: grid; place-items: center; animation: cst-halo 2.4s ease-in-out infinite; }
-.cst-splash__seal { width: 96px; height: 96px; border-radius: 9999px; }
+.irg-splash__mark { position: relative; width: 176px; height: 176px; display: grid; place-items: center; animation: irg-pop .7s cubic-bezier(.2, .9, .25, 1.15) both; }
+.irg-splash__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.irg-splash__ring circle { fill: none; transform-origin: 80px 80px; }
+.irg-splash__track { stroke: rgb(255 255 255 / .14); stroke-width: 2; }
+.irg-splash__arc { stroke: var(--color-gold-400); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 120 345; filter: drop-shadow(0 0 6px rgb(255 138 31 / .8)); animation: irg-spin 1.6s cubic-bezier(.55, .15, .45, .85) infinite; }
+.irg-splash__dash { stroke: rgb(255 255 255 / .45); stroke-width: 1.5; stroke-dasharray: 2 9; stroke-linecap: round; animation: irg-spin-back 14s linear infinite; }
+.irg-splash__orbit { position: absolute; inset: 7px; animation: irg-spin 3.2s linear infinite; }
+.irg-splash__orbit i { position: absolute; width: 9px; height: 9px; border-radius: 9999px; top: 50%; left: 50%; margin: -4.5px; box-shadow: 0 0 10px currentColor; }
+.irg-splash__orbit i:nth-child(1) { background: #ffffff; color: #ffffff; transform: rotate(0deg) translateY(-81px); }
+.irg-splash__orbit i:nth-child(2) { background: var(--color-gold-400); color: var(--color-gold-400); transform: rotate(120deg) translateY(-81px); }
+.irg-splash__orbit i:nth-child(3) { background: #4f8bff; color: #4f8bff; transform: rotate(240deg) translateY(-81px); }
+.irg-splash__disc { position: relative; width: 114px; height: 114px; border-radius: 9999px; background: #fff; display: grid; place-items: center; animation: irg-halo 2.4s ease-in-out infinite; }
+.irg-splash__seal { width: 96px; height: 96px; border-radius: 9999px; }
 
-.cst-splash__eyebrow { margin-top: 26px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--color-gold-300); animation: cst-rise .6s .15s cubic-bezier(.2, .8, .2, 1) both; }
-.cst-splash__name { margin-top: 8px; font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; text-shadow: 0 2px 18px rgb(0 0 0 / .3); animation: cst-rise .6s .22s cubic-bezier(.2, .8, .2, 1) both; }
-.cst-splash__sub { margin-top: 4px; font-size: 16px; font-weight: 600; color: rgb(255 255 255 / .78); animation: cst-rise .6s .28s cubic-bezier(.2, .8, .2, 1) both; }
+.irg-splash__eyebrow { margin-top: 26px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--color-gold-300); animation: irg-rise .6s .15s cubic-bezier(.2, .8, .2, 1) both; }
+.irg-splash__name { margin-top: 8px; font-size: clamp(28px, 3.2vw, 36px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; text-shadow: 0 2px 18px rgb(0 0 0 / .3); animation: irg-rise .6s .22s cubic-bezier(.2, .8, .2, 1) both; }
+.irg-splash__sub { margin-top: 4px; font-size: 16px; font-weight: 600; color: rgb(255 255 255 / .78); animation: irg-rise .6s .28s cubic-bezier(.2, .8, .2, 1) both; }
 
 /* A gold bar sliding in a faint track, with a shimmer running over it. */
-.cst-splash__bar { position: relative; width: 248px; height: 5px; margin-top: 28px; border-radius: 9999px; background: rgb(255 255 255 / .16); overflow: hidden; animation: cst-rise .6s .34s cubic-bezier(.2, .8, .2, 1) both; }
-.cst-splash__bar span { position: absolute; inset: 0 auto 0 0; width: 46%; border-radius: inherit; background: linear-gradient(90deg, var(--color-gold-500), #ffe08a, #fff); box-shadow: 0 0 12px rgb(255 224 138 / .8); animation: cst-slide 1.3s cubic-bezier(.65, 0, .35, 1) infinite; }
+.irg-splash__bar { position: relative; width: 248px; height: 5px; margin-top: 28px; border-radius: 9999px; background: rgb(255 255 255 / .16); overflow: hidden; animation: irg-rise .6s .34s cubic-bezier(.2, .8, .2, 1) both; }
+.irg-splash__bar span { position: absolute; inset: 0 auto 0 0; width: 46%; border-radius: inherit; background: linear-gradient(90deg, var(--color-gold-500), #ffc999, #fff); box-shadow: 0 0 12px rgb(255 201 153 / .8); animation: irg-slide 1.3s cubic-bezier(.65, 0, .35, 1) infinite; }
 
 /* Status lines taking turns (CSS only, so they run before any script). */
-.cst-splash__msg { position: relative; height: 20px; width: 280px; margin-top: 14px; font-size: 13.5px; color: rgb(255 255 255 / .85); animation: cst-rise .6s .4s cubic-bezier(.2, .8, .2, 1) both; }
-.cst-splash__msg span { position: absolute; inset: 0; opacity: 0; animation: cst-msg 4.8s infinite; }
-.cst-splash__msg span:nth-child(2) { animation-delay: 1.2s; }
-.cst-splash__msg span:nth-child(3) { animation-delay: 2.4s; }
-.cst-splash__msg span:nth-child(4) { animation-delay: 3.6s; }
-.cst-splash__msg span::after { content: '…'; }
+.irg-splash__msg { position: relative; height: 20px; width: 280px; margin-top: 14px; font-size: 13.5px; color: rgb(255 255 255 / .85); animation: irg-rise .6s .4s cubic-bezier(.2, .8, .2, 1) both; }
+.irg-splash__msg span { position: absolute; inset: 0; opacity: 0; animation: irg-msg 4.8s infinite; }
+.irg-splash__msg span:nth-child(2) { animation-delay: 1.2s; }
+.irg-splash__msg span:nth-child(3) { animation-delay: 2.4s; }
+.irg-splash__msg span:nth-child(4) { animation-delay: 3.6s; }
+.irg-splash__msg span::after { content: '…'; }
 
 /* The seal's colours sliding along the bottom edge. */
-.cst-splash__stripe { position: absolute; inset: auto 0 0 0; height: 6px; background: linear-gradient(90deg, var(--color-brand-600), var(--color-gold-500), #2563eb, var(--color-brand-600), var(--color-gold-500), #2563eb); background-size: 200% 100%; animation: cst-stripe 3s linear infinite; }
+.irg-splash__stripe { position: absolute; inset: auto 0 0 0; height: 6px; background: linear-gradient(90deg, var(--color-brand-600), var(--color-gold-500), var(--color-brand-800), var(--color-brand-600), var(--color-gold-500), var(--color-brand-800)); background-size: 200% 100%; animation: irg-stripe 3s linear infinite; }
 
-@keyframes cst-spin { to { transform: rotate(360deg); } }
-@keyframes cst-spin-back { to { transform: rotate(-360deg); } }
-@keyframes cst-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
-@keyframes cst-halo { 0%, 100% { box-shadow: 0 0 0 0 rgb(248 184 24 / .45), 0 10px 30px -8px rgb(0 0 0 / .45); } 50% { box-shadow: 0 0 0 14px rgb(248 184 24 / 0), 0 10px 30px -8px rgb(0 0 0 / .45); } }
-@keyframes cst-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes cst-slide { from { transform: translateX(-100%); } to { transform: translateX(230%); } }
-@keyframes cst-msg { 0% { opacity: 0; transform: translateY(6px); } 5%, 22% { opacity: 1; transform: none; } 27%, 100% { opacity: 0; transform: translateY(-6px); } }
-@keyframes cst-stripe { to { background-position: -200% 0; } }
-@keyframes cst-drift-a { to { transform: translate(8vmax, 6vmax) scale(1.08); } }
-@keyframes cst-drift-b { to { transform: translate(-7vmax, -5vmax) scale(1.1); } }
-@keyframes cst-sketch-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: .12; transform: translate(-50%, 0); } }
+@keyframes irg-spin { to { transform: rotate(360deg); } }
+@keyframes irg-spin-back { to { transform: rotate(-360deg); } }
+@keyframes irg-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes irg-halo { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 138 31 / .45), 0 10px 30px -8px rgb(0 0 0 / .45); } 50% { box-shadow: 0 0 0 14px rgb(255 138 31 / 0), 0 10px 30px -8px rgb(0 0 0 / .45); } }
+@keyframes irg-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes irg-slide { from { transform: translateX(-100%); } to { transform: translateX(230%); } }
+@keyframes irg-msg { 0% { opacity: 0; transform: translateY(6px); } 5%, 22% { opacity: 1; transform: none; } 27%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes irg-stripe { to { background-position: -200% 0; } }
+@keyframes irg-drift-a { to { transform: translate(8vmax, 6vmax) scale(1.08); } }
+@keyframes irg-drift-b { to { transform: translate(-7vmax, -5vmax) scale(1.1); } }
+@keyframes irg-sketch-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: .12; transform: translate(-50%, 0); } }
 
 /* The thin bar along the top: while a later page loads, and from the moment
    a link to another screen is clicked. */
-.cst-topbar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 301; pointer-events: none; opacity: 0; transition: opacity .3s ease .15s; }
-.cst-topbar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--color-brand-600), var(--color-gold-500)); box-shadow: 0 0 10px rgb(200 30 44 / .45); border-radius: 0 9999px 9999px 0; }
-html.cst-booted .cst-topbar:not(.is-done),
-html.cst-navigating .cst-topbar { opacity: 1; transition: none; }
-html.cst-booted .cst-topbar:not(.is-done) span { animation: cst-grow 1.6s cubic-bezier(.1, .7, .2, 1) forwards; }
-html.cst-navigating .cst-topbar span { animation: cst-grow 3s cubic-bezier(.1, .7, .2, 1) forwards; }
-.cst-topbar.is-done span { width: 100%; transition: width .25s ease; }
-@keyframes cst-grow { from { width: 0; } to { width: 82%; } }
+.irg-topbar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 301; pointer-events: none; opacity: 0; transition: opacity .3s ease .15s; }
+.irg-topbar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--color-brand-600), var(--color-gold-500)); box-shadow: 0 0 10px rgb(0 80 200 / .45); border-radius: 0 9999px 9999px 0; }
+html.irg-booted .irg-topbar:not(.is-done),
+html.irg-navigating .irg-topbar { opacity: 1; transition: none; }
+html.irg-booted .irg-topbar:not(.is-done) span { animation: irg-grow 1.6s cubic-bezier(.1, .7, .2, 1) forwards; }
+html.irg-navigating .irg-topbar span { animation: irg-grow 3s cubic-bezier(.1, .7, .2, 1) forwards; }
+.irg-topbar.is-done span { width: 100%; transition: width .25s ease; }
+@keyframes irg-grow { from { width: 0; } to { width: 82%; } }
 
 @media (prefers-reduced-motion: reduce) {
-    .cst-splash__arc, .cst-splash__dash, .cst-splash__orbit, .cst-splash__disc, .cst-splash__glow,
-    .cst-splash__bar span, .cst-splash__stripe, .cst-topbar span { animation: none !important; }
-    .cst-splash__msg span { animation: none; }
-    .cst-splash__msg span:first-child { opacity: 1; }
-    .cst-splash__bar span { width: 100%; }
-    .cst-topbar span { width: 60%; }
+    .irg-splash__arc, .irg-splash__dash, .irg-splash__orbit, .irg-splash__disc, .irg-splash__glow,
+    .irg-splash__bar span, .irg-splash__stripe, .irg-topbar span { animation: none !important; }
+    .irg-splash__msg span { animation: none; }
+    .irg-splash__msg span:first-child { opacity: 1; }
+    .irg-splash__bar span { width: 100%; }
+    .irg-topbar span { width: 60%; }
 }
 @media print {
-    .cst-splash, .cst-topbar { display: none !important; }
+    .irg-splash, .irg-topbar { display: none !important; }
 }
 
 /* Card rows (owner, 4 Dec 2026: "fix the sizes of cards ... check all screens").

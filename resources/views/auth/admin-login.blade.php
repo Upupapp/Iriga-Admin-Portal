@@ -1,5 +1,5 @@
-{{-- LGU personnel sign-in, the only way into the Castilla Administrative Portal. --}}
-<x-layouts.guest title="LGU Personnel Login" image="castilla-town-hall-front.jpg" fullscreen bare intro :lang-switch="false">
+{{-- LGU personnel sign-in, the only way into the Iriga Administrative Portal. --}}
+<x-layouts.guest title="LGU Personnel Login" image="iriga-town-hall-front.jpg" fullscreen bare intro :lang-switch="false">
     <div
         x-data="{
             barangayNames: [],
@@ -17,7 +17,7 @@
             loading: false,
             error: '',
             notice: '',
-            scopeLabel(s) { return s === 'Municipal' ? 'Municipal-wide access' : 'Brgy. ' + s; },
+            scopeLabel(s) { return s === 'City' ? 'City-wide access' : 'Brgy. ' + s; },
             async init() {
                 // What the browser or a password manager filled in before the page's
                 // scripts ran stays: x-model would otherwise empty the fields (2026-11-12).
@@ -66,8 +66,8 @@
                     }
                     // No full splash after sign-in (owner, 2026-12-03): the dashboard
                     // opens with the thin bar along the top only.
-                    try { sessionStorage.setItem('cst_booted', '1'); } catch (e) {}
-                    document.documentElement.classList.add('cst-navigating');
+                    try { sessionStorage.setItem('irg_booted', '1'); } catch (e) {}
+                    document.documentElement.classList.add('irg-navigating');
                     window.location.href = '{{ route('admin.dashboard') }}';
                 } catch (err) {
                     this.loading = false;
@@ -100,27 +100,27 @@
     >
         {{-- On a phone the photo panel is hidden, so the seal and name lead the form. --}}
         <div class="flex items-center gap-3 mb-10 lg:hidden animate-fade-up">
-            <img src="{{ asset('images/castilla/castilla-seal-128.png') }}" alt="Municipality of Castilla Seal" class="w-11 h-11 rounded-full shrink-0">
+            <img src="{{ asset('images/iriga/iriga-seal-128.png') }}" alt="City of Iriga Seal" class="w-11 h-11 rounded-full shrink-0">
             <div class="min-w-0">
-                <p class="text-[15px] font-extrabold text-ink leading-tight">Castilla LGU</p>
+                <p class="text-[15px] font-extrabold text-ink leading-tight">Iriga LGU</p>
                 <p class="text-[11px] font-bold uppercase tracking-[.09em] text-brand-700">Administrative Portal</p>
             </div>
         </div>
 
         <p class="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[.12em] text-brand-700 animate-fade-up"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Restricted access</p>
         <h1 class="mt-3 text-[30px] sm:text-[32px] leading-[1.15] font-extrabold tracking-[-.02em] text-ink animate-fade-up" style="animation-delay: 40ms">LGU Personnel Login</h1>
-        <p class="text-ink-muted text-[15px] mt-2 animate-fade-up" style="animation-delay: 60ms" x-text="step === 'scope' ? 'First, select your assigned access scope.' : (step === 'mfa' ? 'Enter the 6-digit code sent to confirm it is you.' : (!scope ? 'Sign in with your Employee ID and password.' : 'Signing in to ' + (scope === 'Municipal' ? 'Municipal-wide access.' : 'Brgy. ' + scope + '.')))"></p>
+        <p class="text-ink-muted text-[15px] mt-2 animate-fade-up" style="animation-delay: 60ms" x-text="step === 'scope' ? 'First, select your assigned access scope.' : (step === 'mfa' ? 'Enter the 6-digit code sent to confirm it is you.' : (!scope ? 'Sign in with your Employee ID and password.' : 'Signing in to ' + (scope === 'City' ? 'City-wide access.' : 'Brgy. ' + scope + '.')))"></p>
 
         <!-- Step 1: choose access scope (informational only — the server returns the account's real scope) -->
         <div x-show="step === 'scope'" x-transition:leave="transition duration-[150ms] ease-exit" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="mt-5 animate-fade-up" style="animation-delay: 90ms">
             <button
-                type="button" @click="chooseScope('Municipal')"
+                type="button" @click="chooseScope('City')"
                 class="w-full flex items-center gap-2.5 text-left rounded-[10px] border border-slate-200 bg-white hover:border-brand-300 hover:bg-brand-50/40 hover:-translate-y-0.5 px-3.5 py-3 text-sm shadow-sm hover:shadow-card transition-all duration-[220ms] ease-standard mb-2.5"
             >
                 <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center shrink-0"><i data-lucide="landmark" class="w-4 h-4"></i></span>
                 <span>
-                    <span class="block text-xs font-semibold text-ink">Municipal-wide</span>
-                    <span class="block text-[10.5px] text-ink-muted">Municipal Hall departments &amp; offices</span>
+                    <span class="block text-xs font-semibold text-ink">City-wide</span>
+                    <span class="block text-[10.5px] text-ink-muted">City Hall departments &amp; offices</span>
                 </span>
             </button>
 
@@ -151,8 +151,8 @@
                 class="w-full flex items-center justify-between gap-2 rounded-[10px] border border-brand-200 bg-brand-50/60 px-3.5 py-2.5 text-left hover:bg-brand-50 transition-colors mb-3.5 animate-fade-up"
             >
                 <span class="flex items-center gap-2 text-sm font-medium text-brand-800 min-w-0">
-                    <i :data-lucide="scope === 'Municipal' ? 'landmark' : 'map-pin'" class="w-4 h-4 shrink-0"></i>
-                    <span class="truncate" x-text="scope === 'Municipal' ? 'Municipal-wide' : 'Brgy. ' + scope"></span>
+                    <i :data-lucide="scope === 'City' ? 'landmark' : 'map-pin'" class="w-4 h-4 shrink-0"></i>
+                    <span class="truncate" x-text="scope === 'City' ? 'City-wide' : 'Brgy. ' + scope"></span>
                 </span>
                 <span class="text-[11px] font-medium text-brand-600 flex items-center gap-0.5 shrink-0">Change <i data-lucide="chevron-right" class="w-3 h-3"></i></span>
             </button>
@@ -249,7 +249,7 @@
 
     <x-slot:footer>
         <div class="hidden sm:flex items-center justify-between gap-4">
-            <span>© {{ date('Y') }} Municipality of Castilla, Sorsogon</span>
+            <span>© {{ date('Y') }} City of Iriga, Camarines Sur</span>
             <span class="inline-flex items-center gap-1.5"><i data-lucide="life-buoy" class="w-3.5 h-3.5"></i> Need help? Contact the ICT Office</span>
         </div>
     </x-slot:footer>

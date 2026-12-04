@@ -20,7 +20,7 @@
         </h3>
         <span x-show="loaded" class="{{ $ui['pill'] }}" :class="@js($tones)[stateTone]" x-text="stateLabel"></span>
     </div>
-    <p class="text-xs text-ink-muted mb-4">Published Balita posts are copied to the municipality's Facebook Page, with a link back to the post on the website.</p>
+    <p class="text-xs text-ink-muted mb-4">Published Balita posts are copied to the city's Facebook Page, with a link back to the post on the website.</p>
 
     <div x-show="loading && !loaded" class="space-y-2" aria-busy="true"><x-ui.skeleton class="h-14" /><x-ui.skeleton class="h-24 opacity-80" /></div>
     <div x-show="failed && !loading" x-cloak><x-ui.error-state messageExpr="'Could not read the Facebook connection.'" retryExpr="load()" :retryable="true" /></div>
@@ -58,7 +58,7 @@
             <div>
                 <label for="fb-default-share" class="{{ $ui['label'] }}">Default sharing</label>
                 <select id="fb-default-share" :value="fb.default_share" @change="setDefaultShare($event.target.value)" :disabled="!canManage || patching" class="{{ $ui['select'] }} w-full sm:w-auto">
-                    <option value="municipal" :selected="fb.default_share === 'municipal'">Municipal-wide posts</option>
+                    <option value="municipal" :selected="fb.default_share === 'municipal'">City-wide posts</option>
                     <option value="all" :selected="fb.default_share === 'all'">All posts, barangay posts too</option>
                     <option value="none" :selected="fb.default_share === 'none'">None: only when the writer ticks it</option>
                 </select>
@@ -94,7 +94,7 @@
             <details class="rounded-xl border border-brand-600/10 bg-white/60 p-3 text-xs text-ink-body" :open="state === 'none'">
                 <summary class="cursor-pointer select-none text-sm font-semibold text-ink">How to get the Page ID and an access token</summary>
                 <ol class="mt-2 space-y-1.5 list-decimal pl-5">
-                    <li>Open <span class="font-semibold">Meta Business Suite</span> (business.facebook.com) with an account that manages the LGU's business portfolio, then <span class="font-semibold">Settings › Business settings</span>. The municipality's Facebook Page and its Meta app must both belong to that portfolio.</li>
+                    <li>Open <span class="font-semibold">Meta Business Suite</span> (business.facebook.com) with an account that manages the LGU's business portfolio, then <span class="font-semibold">Settings › Business settings</span>. The city's Facebook Page and its Meta app must both belong to that portfolio.</li>
                     <li>Under <span class="font-semibold">Users › System users</span>, add a system user (Admin). Use <span class="font-semibold">Assign assets</span> to give it the Page, with permission to create content, and the app.</li>
                     <li>Press <span class="font-semibold">Generate token</span>, choose the app, set it to <span class="font-semibold">Never</span> expire, and tick <span class="font-mono">pages_manage_posts</span>, <span class="font-mono">pages_read_engagement</span> and <span class="font-mono">pages_show_list</span>. Copy the token at once: it is shown only once.</li>
                     <li>Find the <span class="font-semibold">Page ID</span>: on the Page, <span class="font-semibold">About › Page transparency</span>. It is a long number.</li>

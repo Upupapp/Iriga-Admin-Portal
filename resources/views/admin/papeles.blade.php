@@ -13,7 +13,7 @@
     resident keeps in their Digital ID wallet (category "Government ID",
     2026-10-13) can also go Submitted/Approved -> Rejected via return, with
     the reason the resident reads; nothing else can be returned. Verifying
-    one puts the Castilla seal on it in the resident's wallet ("Verified by
+    one puts the Iriga seal on it in the resident's wallet ("Verified by
     the LGU"). It never changes the resident's identity status and never
     checks the ID with the agency that issued it, and the page says so where
     the officer decides. No Under Verification/Under
@@ -22,7 +22,7 @@
     reason) are both trimmed accordingly.
 --}}
 @php
-    $barangayOptions = config('castilla.barangays');
+    $barangayOptions = config('iriga.barangays');
 @endphp
 
 <x-layouts.admin title="Papeles" active="papeles">
@@ -198,7 +198,7 @@
                     this.$dispatch('toast', { message: err.localised ? err.localised('en') : 'Could not archive this document.', variant: 'error' });
                 } finally { this.processingDoc = null; }
             },
-            // Read in the portal (Castilla bugs QA, 2026-10-06: staff had to
+            // Read in the portal (Iriga bugs QA, 2026-10-06: staff had to
             // download a document to see it). GET .../view needs only view, and
             // returns the same short-lived link with the file type.
             viewing: null,
@@ -515,7 +515,7 @@
                                 </template>
                             </dl>
                         </div>
-                        <p x-show="isWalletId(previewDoc)" x-cloak class="text-xs text-ink-muted rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">An ID the resident keeps in their Digital ID wallet. Verifying it puts the Castilla seal on it in their wallet. It does not change the resident's identity status, and it does not check the ID with the agency that issued it. "Checked by Didit" means Didit read and approved the ID; the seal is still only yours to give.</p>
+                        <p x-show="isWalletId(previewDoc)" x-cloak class="text-xs text-ink-muted rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">An ID the resident keeps in their Digital ID wallet. Verifying it puts the Iriga seal on it in their wallet. It does not change the resident's identity status, and it does not check the ID with the agency that issued it. "Checked by Didit" means Didit read and approved the ID; the seal is still only yours to give.</p>
                         <p x-show="previewDoc.status === 'Rejected' && previewDoc.review_remarks" x-cloak class="text-xs text-rose-700" x-text="'Returned: ' + (previewDoc.review_remarks || '')"></p>
                         <div class="flex items-center justify-between gap-3">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold tracking-[0.02em] ring-1 ring-inset whitespace-nowrap" :class="(statusStyles[previewDoc.status] || statusStyles['Submitted'])[0]">

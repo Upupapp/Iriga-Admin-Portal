@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use Tests\TestCase;
 
 /**
- * Fixes found while mapping the MSWDO, MIO, MDRRMO and resident flows for the
+ * Fixes found while mapping the CSWDO, CIO, CDRRMO and resident flows for the
  * office guides (2026-11-13).
  */
 class FlowGuideFixesTest extends TestCase

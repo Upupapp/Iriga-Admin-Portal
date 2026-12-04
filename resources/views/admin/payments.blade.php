@@ -14,10 +14,10 @@
             rejectReason: '',
             showRejectReason: false,
             processing: false,
-            barangays: @js(config('castilla.barangays')),
+            barangays: @js(config('iriga.barangays')),
             get isMunicipalScope() {
                 const s = this.$store.session.account?.scope;
-                return !s || s === 'Municipal';
+                return !s || s === 'City';
             },
             async loadPayments() {
                 this.loading = true;
@@ -131,7 +131,7 @@
                     <button type="button" @click="tab = 'paid'" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="tab === 'paid' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">Paid</button>
                     <button type="button" @click="tab = 'rejected'" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="tab === 'rejected' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'">Rejected</button>
                     <button type="button" @click="tab = 'closed'" class="px-3 py-1.5 text-[11px] font-medium rounded-xl transition-colors whitespace-nowrap" :class="tab === 'closed' ? 'bg-white text-ink shadow-sm' : 'text-ink-muted hover:text-slate-700'" title="Unpaid payments of requests that were rejected or cancelled">Request closed</button>
-                    <button type="button" x-show="payments.some((p) => refundToDecide(p))" x-cloak @click="tab = 'refund'" class="px-3 py-1.5 text-[11px] font-medium rounded-lg transition-colors whitespace-nowrap" :class="tab === 'refund' ? 'bg-white text-ink shadow-sm' : 'text-amber-700 hover:text-amber-800'">Refund to decide <span x-text="payments.filter((p) => refundToDecide(p)).length"></span></button>
+                    <button type="button" x-show="payments.some((p) => refundToDecide(p))" x-cloak @click="tab = 'refund'" class="px-3 py-1.5 text-[11px] font-medium rounded-lg transition-colors whitespace-nowrap" :class="tab === 'refund' ? 'bg-white text-ink shadow-sm' : 'text-amber-800 hover:text-amber-900'">Refund to decide <span x-text="payments.filter((p) => refundToDecide(p)).length"></span></button>
                 </div>
                 <p class="text-[11px] text-ink-muted shrink-0" x-text="visibleCount + ' of ' + payments.length + ' payments'"></p>
             </div>
@@ -221,7 +221,7 @@
                             <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/5 pointer-events-none"></div>
                             <div class="relative flex items-center justify-between gap-3">
                                 <div class="min-w-0">
-                                    <p class="text-[8px] uppercase tracking-widest text-white/50">Republic of the Philippines · Municipality of Castilla, Sorsogon</p>
+                                    <p class="text-[8px] uppercase tracking-widest text-white/50">Republic of the Philippines · City of Iriga, Camarines Sur</p>
                                     <p class="text-xs font-bold uppercase tracking-wide mt-0.5">Invoice Summary</p>
                                 </div>
                                 <span class="inline-flex items-center gap-1 text-[10px] font-medium text-white/70 bg-white/10 rounded-full px-2 py-1 shrink-0">

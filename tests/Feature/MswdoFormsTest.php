@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use Tests\TestCase;
 
 /**
- * The MSWD's own forms, checked into the catalog (2026-10-26): the Solo
+ * The CSWD's own forms, checked into the catalog (2026-10-26): the Solo
  * Parent ID (DSWD Annex B, 2023) with its category documents, the PRPWD
  * and FACED items the catalog lacked, the OSCA attestation step, and the
  * citizen wizards that ask only what applies and fill the family from the
@@ -20,14 +20,14 @@ class MswdoFormsTest extends TestCase
 
     private function document(string $key): array
     {
-        return collect(config('castilla_municipal_documents.documents'))->firstWhere('key', $key);
+        return collect(config('iriga_municipal_documents.documents'))->firstWhere('key', $key);
     }
 
     public function test_the_solo_parent_id_follows_annex_b(): void
     {
         $spic = $this->document('msw_solo_parent_id');
         $this->assertNotNull($spic, 'the Solo Parent ID is a Dokyu service');
-        $this->assertSame('msw_pwd_id', $spic['submodule'], 'it shares the MSWDO ID desk permissions');
+        $this->assertSame('msw_pwd_id', $spic['submodule'], 'it shares the CSWDO ID desk permissions');
         $fields = collect($spic['fields'])->keyBy('key');
 
         $this->assertSame(['New', 'Renewal', 'Lost ID (replacement)'], $fields['application_type']['options']);
@@ -56,7 +56,7 @@ class MswdoFormsTest extends TestCase
         $this->assertSame('select', $pwd['occupation']['type'], 'the PRPWD occupation groups');
         $this->assertSame(['field' => 'employment_status', 'contains' => 'Employed'], $pwd['employment_type']['showIf']);
 
-        $faced = collect(collect(config('castilla_tulong_types.types'))->firstWhere('key', 'tulong_food')['fields'])->keyBy('key');
+        $faced = collect(collect(config('iriga_tulong_types.types'))->firstWhere('key', 'tulong_food')['fields'])->keyBy('key');
         foreach (['district', 'occupation', 'house_block_lot', 'street', 'zip_code'] as $key) {
             $this->assertArrayHasKey($key, $faced->all(), "FACED item {$key}");
         }
@@ -101,7 +101,7 @@ class MswdoFormsTest extends TestCase
         $this->assertStringContainsString('commandBoard.counts.houses_totally_damaged', $this->source('resources/views/admin/partials/sakuna/tab-command.blade.php'));
     }
 
-    /** ERPAT & KALIPI as a view inside the MSWDO tab, not a sidebar entry. */
+    /** ERPAT & KALIPI as a view inside the CSWDO tab, not a sidebar entry. */
     public function test_the_associations_view_sits_in_the_mswdo_tab(): void
     {
         $forms = $this->source('resources/views/admin/internal-forms.blade.php');

@@ -58,19 +58,19 @@
                 }
             },
             // Who does what here, for the roles that run Balita (owner,
-            // 2026-10-21: who is the Municipal Information Officer's lead?).
+            // 2026-10-21: who is the City Information Officer's lead?).
             // The review alerts follow the same chain (StaffAlerts::reviewChain).
             get roleNote() {
                 return {
-                    super_admin: 'Super Administrator: you can do everything here. Day to day the Municipal Information Office runs Balita and the Municipal Administrator leads it, so posts and events sent for review reach you only when neither is set up.',
-                    municipal_admin: 'Municipal Administrator: for the Office of the Mayor, you lead the Municipal Information Office. You can do everything here, and what the Information Office sends for a second look comes to you.',
-                    info_officer: 'Municipal Information Officer: you head the Municipal Information Office. You publish Balita, banners, occasions and events for the whole municipality, and review what your MIO Staff and the offices send. Your lead is the Municipal Administrator: save a draft and send it for review to get their second look.',
-                    mio_staff: 'MIO Staff: you write Balita posts, banners, occasions and events and send them for review. Your MIO Head, the Municipal Information Officer, approves and publishes them; the bell tells you when something is published or sent back. You can change only your own work.',
-                    department_head: 'Department Head: you approve and publish your office’s Balita posts; the Municipal Information Office can too.',
-                    mdrrmo_head: 'MDRRMO Head: you approve and publish the MDRRMO’s own Balita posts, such as disaster updates, and posts about missing persons; your MDRRMO Staff write them and send them for review. Other offices’ posts are for their own head or the Municipal Information Office. An urgent warning belongs in Sakuna > Alerts, which also reaches residents on their phones.',
+                    super_admin: 'Super Administrator: you can do everything here. Day to day the City Information Office runs Balita and the City Administrator leads it, so posts and events sent for review reach you only when neither is set up.',
+                    municipal_admin: 'City Administrator: for the Office of the Mayor, you lead the City Information Office. You can do everything here, and what the Information Office sends for a second look comes to you.',
+                    info_officer: 'City Information Officer: you head the City Information Office. You publish Balita, banners, occasions and events for the whole municipality, and review what your CIO Staff and the offices send. Your lead is the City Administrator: save a draft and send it for review to get their second look.',
+                    mio_staff: 'CIO Staff: you write Balita posts, banners, occasions and events and send them for review. Your CIO Head, the City Information Officer, approves and publishes them; the bell tells you when something is published or sent back. You can change only your own work.',
+                    department_head: 'Department Head: you approve and publish your office’s Balita posts; the City Information Office can too.',
+                    mdrrmo_head: 'CDRRMO Head: you approve and publish the CDRRMO’s own Balita posts, such as disaster updates, and posts about missing persons; your CDRRMO Staff write them and send them for review. Other offices’ posts are for their own head or the City Information Office. An urgent warning belongs in Sakuna > Alerts, which also reaches residents on their phones.',
                 }[this.$store.session.account?.roleKey] || '';
             },
-            barangayNames: @js(config('castilla.barangays')),
+            barangayNames: @js(config('iriga.barangays')),
             initials(name) { return (name || '').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase(); },
         }"
         x-init="landOnAllowedTab()"
@@ -113,7 +113,7 @@
              day itself is its Registrations window (event-desk partial). --}}
         <div
             x-show="tab === 'events'" x-cloak
-            x-data="adminEvents(@js(config('castilla.barangays')))"
+            x-data="adminEvents(@js(config('iriga.barangays')))"
             x-init="$store.session.whenReady().then(() => tabAllowed('events') && load())"
             x-on:events-edit.window="editByKey($event.detail)"
         >
@@ -140,7 +140,7 @@
                     </select>
                     <select aria-label="Events scope" x-model="scope" class="text-xs rounded-2xl py-2 px-3 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                         <option value="All">All Audiences</option>
-                        <option value="Municipal">Municipal-wide</option>
+                        <option value="City">City-wide</option>
                         <template x-for="b in barangayNames" :key="b"><option :value="b" x-text="'Brgy. ' + b"></option></template>
                     </select>
                     <div class="w-px h-6 bg-slate-200 hidden sm:block"></div>
@@ -181,7 +181,7 @@
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <span class="inline-flex items-center gap-1 text-[10px] font-medium rounded-full px-2 py-0.5" :class="e.barangay ? 'bg-purple-50 text-purple-700' : 'bg-brand-50 text-brand-700'">
                                     <i :data-lucide="e.barangay ? 'map-pin' : 'landmark'" class="w-2.5 h-2.5"></i>
-                                    <span x-text="e.barangay ? 'Brgy. ' + e.barangay : 'Municipality-wide'"></span>
+                                    <span x-text="e.barangay ? 'Brgy. ' + e.barangay : 'City-wide'"></span>
                                 </span>
                                 <a x-show="e.balita_post_id" :href="'/admin/communications/?tab=balita&post=' + e.balita_post_id" class="inline-flex items-center gap-1 text-[10px] font-medium rounded-full px-2 py-0.5 bg-amber-50 text-amber-700 hover:underline"><i data-lucide="newspaper" class="w-2.5 h-2.5"></i>In Balita</a>
                                 <span x-show="!e.balita_post_id && e.post_to_balita && !['Released', 'Archived'].includes(e.status)" class="inline-flex items-center gap-1 text-[10px] font-medium rounded-full px-2 py-0.5 bg-slate-100 text-ink-muted"><i data-lucide="newspaper" class="w-2.5 h-2.5"></i>Goes into Balita when published</span>
@@ -226,7 +226,7 @@
                 <div class="space-y-4">
                     <p x-show="editing && editing.status !== 'Released'" x-cloak class="text-xs text-ink-muted flex items-center gap-1.5"><i data-lucide="pencil" class="w-3.5 h-3.5 shrink-0"></i><span x-text="'Editing an event in ' + (editing?.status || '') + '. It stays there until it is sent on.'"></span></p>
                     <p x-show="editing && editing.status === 'Released'" x-cloak class="text-xs text-amber-800 bg-amber-50 rounded-xl px-3 py-2 flex items-start gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i><span>This event is published. Residents who can see it are told of a new date, time or venue, and its Balita post is updated too.</span></p>
-                    <x-ui.input name="event_title" label="Event Title" placeholder="e.g. Free Medical Mission — Brgy. Poblacion" x-model="form.name" />
+                    <x-ui.input name="event_title" label="Event Title" placeholder="e.g. Free Medical Mission — Brgy. San Francisco" x-model="form.name" />
                     {{-- A start and an end time (owner, Sprint 4 2026-11-06): the event is
                          over once it ends. Both optional; an end needs a start. An older
                          event's time in words is shown until a start time replaces it. --}}
@@ -237,7 +237,7 @@
                     </div>
                     <p x-show="legacyTime && !form.start_time" x-cloak class="text-xs text-ink-muted -mt-2">Time on record: <span class="font-medium text-ink-body" x-text="legacyTime"></span>. Set a start time to replace it, or leave the pickers empty to keep it.</p>
                     <p x-show="timeProblem()" x-cloak role="alert" class="text-xs text-rose-600 -mt-2" x-text="timeProblem()"></p>
-                    <x-ui.input name="event_venue" label="Venue" placeholder="e.g. Municipal Plaza" x-model="form.venue" />
+                    <x-ui.input name="event_venue" label="Venue" placeholder="e.g. City Plaza" x-model="form.venue" />
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5" for="event-description">What it is about <span class="text-ink-muted font-normal">(optional)</span></label>
                         <textarea id="event-description" x-model="form.description" rows="4" maxlength="2000" placeholder="Who it is for, what to bring, who to ask" class="w-full rounded-2xl border-0 surface-pressed py-2.5 px-4 text-sm text-slate-700 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard"></textarea>
@@ -255,9 +255,9 @@
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5">Audience</label>
                         <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button" @click="form.audience = 'Municipal'" :aria-pressed="form.audience === 'Municipal'" class="text-left rounded-2xl border p-3 transition-all duration-[160ms] ease-standard" :class="form.audience === 'Municipal' ? 'border-brand-400 bg-brand-50/60 ring-2 ring-brand-100' : 'border-slate-200 hover:border-slate-300'">
+                            <button type="button" @click="form.audience = 'City'" :aria-pressed="form.audience === 'City'" class="text-left rounded-2xl border p-3 transition-all duration-[160ms] ease-standard" :class="form.audience === 'City' ? 'border-brand-400 bg-brand-50/60 ring-2 ring-brand-100' : 'border-slate-200 hover:border-slate-300'">
                                 <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center mb-1.5"><i data-lucide="landmark" class="w-4 h-4"></i></span>
-                                <p class="text-xs font-semibold text-ink">Municipal-wide</p>
+                                <p class="text-xs font-semibold text-ink">City-wide</p>
                                 <p class="text-[10.5px] text-ink-muted mt-0.5">Every resident sees it and is told</p>
                             </button>
                             <button type="button" @click="form.audience = 'Barangay'" :aria-pressed="form.audience === 'Barangay'" class="text-left rounded-2xl border p-3 transition-all duration-[160ms] ease-standard" :class="form.audience === 'Barangay' ? 'border-brand-400 bg-brand-50/60 ring-2 ring-brand-100' : 'border-slate-200 hover:border-slate-300'">
@@ -304,7 +304,7 @@
                         <img x-show="selected.image_url" :src="selected.image_url" alt="" class="w-full max-h-48 object-cover rounded-xl mb-3">
                         <div class="flex items-center gap-3 mb-3">
                             <div class="min-w-0 flex-1">
-                                <p class="text-xs text-ink-muted" x-text="(selected.barangay ? 'Brgy. ' + selected.barangay : 'Municipality-wide') + (selected.date ? (' · ' + dayLabel(selected.date)) : '')"></p>
+                                <p class="text-xs text-ink-muted" x-text="(selected.barangay ? 'Brgy. ' + selected.barangay : 'City-wide') + (selected.date ? (' · ' + dayLabel(selected.date)) : '')"></p>
                             </div>
                             <span class="text-[10px] font-medium text-white rounded-full px-2 py-0.5 shrink-0" :class="categoryColor[selected.category] || 'bg-slate-400'" x-text="selected.category"></span>
                         </div>
@@ -440,7 +440,7 @@
                 entries: [],
                 search: '', barangayFilter: 'All',
                 showAdd: false, processing: false, entryTried: false,
-                newEntry: { barangay: '{{ config('castilla.barangays')[0] ?? '' }}', incident_date: '', incident_type: '', narrative: '' },
+                newEntry: { barangay: '{{ config('iriga.barangays')[0] ?? '' }}', incident_date: '', incident_type: '', narrative: '' },
                 // What Log entry still needs, said under the form: a click on an
                 // empty field used to do nothing at all (QA 2026-11-18).
                 get entryMissing() {

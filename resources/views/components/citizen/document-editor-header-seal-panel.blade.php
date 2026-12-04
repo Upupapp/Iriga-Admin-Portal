@@ -10,7 +10,7 @@
      header-seal--left / header-seal--right class (see
      barangay-certificate-preview.blade.php / municipal-request-preview.blade.php)
      so this panel can find and adjust them generically across every Dokyu
-     paper without any per-docKey logic. Municipal papers only ever render a
+     paper without any per-docKey logic. City papers only ever render a
      left seal, so the Right Seal block hides itself automatically when
      there's nothing to control. dp-no-print (on the root element) keeps it
      out of Print/PDF like every other editor chrome piece.

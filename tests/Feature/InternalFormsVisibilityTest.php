@@ -54,10 +54,10 @@ class InternalFormsVisibilityTest extends TestCase
         $this->assertStringNotContainsString('x-show="viewing?.can_decide"', $page);
         $this->assertStringContainsString('x-show="!mayDecide(s) && s.step"', $page);
 
-        // Municipal accounts and the Super Administrator are not held to one.
-        $this->assertStringContainsString("if (!a || a.roleKey === 'super_admin' || a.scope === 'Municipal') return null;", $page);
+        // City accounts and the Super Administrator are not held to one.
+        $this->assertStringContainsString("if (!a || a.roleKey === 'super_admin' || a.scope === 'City') return null;", $page);
         $this->assertStringContainsString('x-show="ownBarangay !== null"', $page);
-        $this->assertStringContainsString("Municipal forms show here, but their steps are decided by municipal staff. Other barangays' forms are hidden.", $page);
+        $this->assertStringContainsString("City forms show here, but their steps are decided by city staff. Other barangays' forms are hidden.", $page);
         $this->assertStringContainsString('x-show="isAuthority && !isOfficeHead && ownBarangay === null"', $page, 'no "Full visibility" for a barangay account');
         $this->assertStringContainsString('x-text="\'Brgy. \' + s.barangay"', $page, 'a row names its barangay');
     }

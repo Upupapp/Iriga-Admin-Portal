@@ -6,7 +6,7 @@
      look="composer": the staff's Create post (2026-10-26). No drop zone; a
      button outside opens the picker with a `balita-add-media` event, and the
      files show as large tiles with Add more and the count below.
-     A photo the server put the municipal seal on (media row `watermarked`,
+     A photo the server put the city seal on (media row `watermarked`,
      welfare round 2026-10-29) says so on its tile; the tile itself shows the
      photo as picked, before the seal. --}}
 @props(['base', 'model', 'existing' => '[]', 'english' => false, 'look' => 'drop'])

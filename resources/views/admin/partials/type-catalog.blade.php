@@ -168,7 +168,7 @@
                             <template x-if="isBarangayService">
                                 <p class="text-sm text-slate-700 py-2.5 px-4 rounded-2xl bg-slate-50">Barangay Office (each barangay's own hall)</p>
                             </template>
-                            <p class="text-[11px] text-ink-muted mt-1" x-text="isBarangayService ? 'A barangay certificate stays with the barangays: it cannot move to a municipal office.' : (officeLocked ? 'The office you work in: it stays there.' : 'From the Departments list under User Management.')"></p>
+                            <p class="text-[11px] text-ink-muted mt-1" x-text="isBarangayService ? 'A barangay certificate stays with the barangays: it cannot move to a city office.' : (officeLocked ? 'The office you work in: it stays there.' : 'From the Departments list under User Management.')"></p>
                         </div>
                         <div>
                             <label for="svc-category" class="{{ $ui['label'] }}">Category</label>

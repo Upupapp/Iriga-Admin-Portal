@@ -5,10 +5,10 @@
      a bilingual certificate would not match the paper it stands in for.
      Any surrounding CONTROLS (editor toolbar, zoom, panels) are bilingual;
      see document-editor-toolbar.blade.php. --}}
-{{-- Municipal document request-slip preview — this represents the CITIZEN'S
+{{-- City document request-slip preview — this represents the CITIZEN'S
      REQUEST, not the final certificate itself (only the Civil Registrar /
      issuing office can produce that, after verifying it against the actual
-     civil registry). Section layout recreates the real PSA/LCRO Municipal
+     civil registry). Section layout recreates the real PSA/LCRO City
      Form's boxed grid (Child/Mother/Father cells for Form 102, Husband/Wife
      cells for Form 97, bulleted blanks for the Pet Registration Form) with
      the citizen's typed answers sitting directly inside each box/blank —
@@ -34,7 +34,7 @@
     // See barangay-certificate-preview.blade.php's own header comment on
     // this exact prop — same {src, opacity, size, position, paperColor,
     // decorative} shape, same default, same reasoning.
-    'background' => "{ src: '" . asset('images/castilla/castilla-seal.png') . "', opacity: 5, size: 'large', position: 'center', paperColor: '#FFFFFF', decorative: null }",
+    'background' => "{ src: '" . asset('images/iriga/iriga-seal.png') . "', opacity: 5, size: 'large', position: 'center', paperColor: '#FFFFFF', decorative: null }",
 ])
 
 {{-- A4 page proportions (210mm × 297mm) — see barangay-certificate-preview.blade.php's
@@ -69,11 +69,11 @@
             <div class="absolute inset-0 rounded-full bg-slate-50 border-2 border-gold-400 flex items-center justify-center text-slate-300">
                 <i data-lucide="shield" class="w-6 h-6"></i>
             </div>
-            <img src="{{ asset('images/castilla/castilla-seal.png') }}" data-default-src="{{ asset('images/castilla/castilla-seal.png') }}" alt="Municipality of Castilla Seal" x-on:error="$el.style.display='none'" class="header-seal header-seal--left absolute inset-0 w-full h-full rounded-full object-cover border-2 border-gold-400">
+            <img src="{{ asset('images/iriga/iriga-seal.png') }}" data-default-src="{{ asset('images/iriga/iriga-seal.png') }}" alt="City of Iriga Seal" x-on:error="$el.style.display='none'" class="header-seal header-seal--left absolute inset-0 w-full h-full rounded-full object-cover border-2 border-gold-400">
         </div>
         <div class="min-w-0 flex-1">
-            <p class="text-[11px] text-slate-500">Republic of the Philippines · Province of Sorsogon</p>
-            <p class="text-xs font-semibold text-slate-700 uppercase tracking-wide">Municipality of Castilla</p>
+            <p class="text-[11px] text-slate-500">Republic of the Philippines · Province of Camarines Sur</p>
+            <p class="text-xs font-semibold text-slate-700 uppercase tracking-wide">City of Iriga</p>
             <p class="text-sm font-bold text-navy-900" x-text="{{ $office }}"></p>
         </div>
         <div class="text-right shrink-0">
@@ -121,7 +121,7 @@
                         <x-citizen.doc-field :bind="$bind" field="is_delayed" fallback=" " tag="p" class="font-medium" :editing="$editing" />
                     </div>
                 </div>
-                {{-- Form 97's other items, asked only for a new or delayed registration (MCRO papers, 2026-11-03). --}}
+                {{-- Form 97's other items, asked only for a new or delayed registration (CCRO papers, 2026-11-03). --}}
                 <div class="border border-slate-300 rounded-sm overflow-hidden" x-show="String({{ $bind }}.is_delayed || '').startsWith('Yes') || {{ $editing }}" x-cloak>
                     <p class="text-[8px] font-bold uppercase tracking-wider text-white bg-navy-800 px-3 py-1">Registration Details</p>
                     <div class="grid grid-cols-2">
@@ -209,7 +209,7 @@
                             <x-citizen.doc-field :bind="$bind" field="bride_civil_status" fallback=" " tag="p" class="font-medium" :editing="$editing" />
                         </div>
                     </div>
-                    {{-- Form 90's other items for each party (MCRO papers, 2026-11-03). --}}
+                    {{-- Form 90's other items for each party (CCRO papers, 2026-11-03). --}}
                     @foreach ([
                         'Place of Birth' => ['groom_place_of_birth', 'bride_place_of_birth'],
                         'Religion' => ['groom_religion', 'bride_religion'],
@@ -292,7 +292,7 @@
                 </div>
                 <p class="text-xs px-1" x-show="{{ $bind }}.registry_no || {{ $editing }}" x-cloak><span class="text-slate-500">Registry No.:</span> <x-citizen.doc-field :bind="$bind" field="registry_no" fallback="—" class="font-medium" :editing="$editing" /></p>
 
-                {{-- Form 102's other items, asked only for a new or delayed registration (MCRO papers, 2026-11-03). --}}
+                {{-- Form 102's other items, asked only for a new or delayed registration (CCRO papers, 2026-11-03). --}}
                 <div class="border border-slate-300 rounded-sm overflow-hidden" x-show="String({{ $bind }}.is_delayed || '').startsWith('Yes') || {{ $editing }}" x-cloak>
                     <p class="text-[8px] font-bold uppercase tracking-wider text-white bg-navy-800 px-3 py-1">Registration Details</p>
                     <div class="grid grid-cols-2">
@@ -403,7 +403,7 @@
                     <p><span class="text-slate-500">Status:</span> <x-citizen.doc-field :bind="$bind" field="is_delayed" fallback="—" class="font-medium" :editing="$editing" /></p>
                 </div>
                 <p class="text-xs px-1" x-show="{{ $bind }}.registry_no || {{ $editing }}" x-cloak><span class="text-slate-500">Registry No.:</span> <x-citizen.doc-field :bind="$bind" field="registry_no" fallback="—" class="font-medium" :editing="$editing" /></p>
-                {{-- Form 103's other informant items, asked only for a new or delayed registration (MCRO papers, 2026-11-03). --}}
+                {{-- Form 103's other informant items, asked only for a new or delayed registration (CCRO papers, 2026-11-03). --}}
                 <div class="border border-slate-300 rounded-sm overflow-hidden" x-show="String({{ $bind }}.is_delayed || '').startsWith('Yes') || {{ $editing }}" x-cloak>
                     <p class="text-[8px] font-bold uppercase tracking-wider text-white bg-navy-800 px-3 py-1">Registration Details</p>
                     <div class="grid grid-cols-2">
@@ -426,7 +426,7 @@
             </div>
         </template>
 
-        <!-- Certificate of Fetal Death: Fetus / Mother / Father boxed grid, matching Municipal Form No. 103A (MCRO papers, 2026-11-03) -->
+        <!-- Certificate of Fetal Death: Fetus / Mother / Father boxed grid, matching Municipal Form No. 103A (CCRO papers, 2026-11-03) -->
         <template x-if="{{ $docKey }} === 'mcro_fetal_death'">
             <div class="space-y-3">
                 @foreach ([
@@ -491,7 +491,7 @@
         <!-- Delayed Registration: sworn-affidavit format, matching the real "Affidavit for Delayed Registration" -->
         <template x-if="{{ $docKey }} === 'mcro_delayed_registration'">
             <div class="space-y-3">
-                <p class="text-xs text-slate-500">Republic of the Philippines · Municipality of Castilla</p>
+                <p class="text-xs text-slate-500">Republic of the Philippines · City of Iriga</p>
                 <p class="leading-relaxed">
                     That I am the applicant for the delayed registration of
                     <x-citizen.doc-field :bind="$bind" field="registration_type" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> of
@@ -502,17 +502,17 @@
                     <x-citizen.doc-field :bind="$bind" field="reason_for_delay" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />.
                 </p>
                 <p class="leading-relaxed">That I am executing this affidavit to attest to the truthfulness of the foregoing statements for all legal intents and purposes.</p>
-                {{-- The MCRO's Affidavit of Two Disinterested Persons, worded for a delayed
-                     registration of birth only (MCRO papers, 2026-11-03). --}}
+                {{-- The CCRO's Affidavit of Two Disinterested Persons, worded for a delayed
+                     registration of birth only (CCRO papers, 2026-11-03). --}}
                 <div class="space-y-2 pt-3 border-t border-dashed border-slate-200" x-show="String({{ $bind }}.registration_type || '').includes('Birth') || {{ $editing }}" x-cloak>
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-600">Affidavit of Two Disinterested Persons (Delayed Registration of Birth)</p>
                     <p class="leading-relaxed">
                         We, <x-citizen.doc-field :bind="$bind" field="disinterested_person_1" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />
                         and <x-citizen.doc-field :bind="$bind" field="disinterested_person_2" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
-                        residents of <x-citizen.doc-field :bind="$bind" field="disinterested_persons_residence" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Castilla, Sorsogon,
+                        residents of <x-citizen.doc-field :bind="$bind" field="disinterested_persons_residence" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Iriga City, Camarines Sur,
                         personally know <x-citizen.doc-field :bind="$bind" field="subject_name" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
                         who was born on <x-citizen.doc-field :bind="$bind" field="subject_date_of_birth" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />
-                        at <x-citizen.doc-field :bind="$bind" field="subject_place_of_birth" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Castilla, Sorsogon,
+                        at <x-citizen.doc-field :bind="$bind" field="subject_place_of_birth" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Iriga City, Camarines Sur,
                         to parents <x-citizen.doc-field :bind="$bind" field="subject_father_name" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />
                         and <x-citizen.doc-field :bind="$bind" field="subject_mother_name" fallback="_______________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
                         who were <x-citizen.doc-field :bind="$bind" field="parents_marital_status" fallback="_______" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />.
@@ -691,8 +691,8 @@
             </div>
         </template>
 
-        <!-- Certificate of Residency (Municipal / Civil Registrar) — same
-             content shape as the barangay-issued version, MCRO letterhead. -->
+        <!-- Certificate of Residency (City / Civil Registrar) — same
+             content shape as the barangay-issued version, CCRO letterhead. -->
         <template x-if="{{ $docKey }} === 'dokyu_residency'">
             <div class="space-y-2.5 leading-relaxed">
                 <p class="font-semibold">TO WHOM IT MAY CONCERN:</p>
@@ -701,15 +701,15 @@
                     <x-citizen.doc-field :bind="$bind" field="age" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years of age,
                     <x-citizen.doc-field :bind="$bind" field="civil_status" fallback="___" transform="lowercase" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />,
                     <x-citizen.doc-field :bind="$bind" field="citizenship" fallback="Filipino" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> citizen, is a bonafide resident of
-                    <x-citizen.doc-field :bind="$bind" field="address" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, Municipality of Castilla, Province of Sorsogon,
+                    <x-citizen.doc-field :bind="$bind" field="address" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, City of Iriga, Province of Camarines Sur,
                     for <x-citizen.doc-field :bind="$bind" field="years_of_residency" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years.
                 </p>
                 <p>This certification is being issued upon request of the above-named person for <x-citizen.doc-field :bind="$bind" field="purpose" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> purposes.</p>
             </div>
         </template>
 
-        <!-- Certificate of Indigency (Municipal / MSWDO) — same content shape
-             as the barangay-issued version, MSWDO letterhead. -->
+        <!-- Certificate of Indigency (City / CSWDO) — same content shape
+             as the barangay-issued version, CSWDO letterhead. -->
         <template x-if="{{ $docKey }} === 'dokyu_indigency'">
             <div class="space-y-2.5 leading-relaxed">
                 <p class="font-semibold">TO WHOM IT MAY CONCERN:</p>
@@ -718,7 +718,7 @@
                     <x-citizen.doc-field :bind="$bind" field="age" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> years of age, residing at
                     <x-citizen.doc-field :bind="$bind" field="address" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, lives in a household of
                     <x-citizen.doc-field :bind="$bind" field="family_size" fallback="___" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> member(s) with a monthly household income of
-                    <x-citizen.doc-field :bind="$bind" field="monthly_income" fallback="___" transform="peso" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, and belongs to the indigent sector of this municipality.
+                    <x-citizen.doc-field :bind="$bind" field="monthly_income" fallback="___" transform="peso" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" />, and belongs to the indigent sector of this city.
                 </p>
                 <p>This certification is being issued upon request of the above-named person for <x-citizen.doc-field :bind="$bind" field="purpose" fallback="_______________________" class="font-semibold underline decoration-dotted underline-offset-2" :editing="$editing" /> purposes.</p>
             </div>
@@ -867,7 +867,7 @@
              Placeholders/Dokyu/CPDO-Application-for-Locational-Clearance.pdf —
              that file is itself another LGU's (Naga City CPDO) own branded
              form, so only its FIELD STRUCTURE is reused here; the letterhead
-             above is always Castilla's own MPDO, never Naga's. -->
+             above is always Iriga's own CPDO, never Naga's. -->
         <template x-if="{{ $docKey }} === 'locational_clearance'">
             <div class="space-y-3">
                 <div class="border border-slate-300 rounded-sm overflow-hidden">
@@ -978,7 +978,7 @@
         {{-- Not on the Certificate of Indigency: it is the office's own paper,
              issued as it stands, not a request for one (as the Request Slip
              badge above). It printed "not the final certificate" on the issued
-             certificate (sweep 2026-11-18). Only the MCRO papers are checked
+             certificate (sweep 2026-11-18). Only the CCRO papers are checked
              against the civil registry. --}}
         <div x-show="{{ $docKey }} !== 'dokyu_indigency'" class="flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-100 px-3.5 py-2.5 mt-5">
             <i data-lucide="info" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5"></i>

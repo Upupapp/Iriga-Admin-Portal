@@ -88,7 +88,7 @@ class Sweep1118web7Test extends TestCase
     /** "Please upload: [required document]." reached residents word for word. */
     public function test_no_standard_rejection_reason_carries_a_placeholder(): void
     {
-        $reasons = config('castilla_validation_guide.standard_reasons');
+        $reasons = config('iriga_validation_guide.standard_reasons');
 
         $this->assertNotEmpty($reasons);
         foreach ($reasons as $reason) {

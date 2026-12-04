@@ -1,7 +1,7 @@
-// An event's Registrations window, on Balita > Events (Castilla round 2,
+// An event's Registrations window, on Balita > Events (Iriga round 2,
 // 2026-10-30; owner: "the e-certificates will be sent to residents who
 // attended, have also buttons for users to register to the posted events so
-// that the municipality will have record of those who attended").
+// that the city will have record of those who attended").
 //
 // Before the day it is the list of who registered (online in the portal or
 // the app, or added by staff). On the day it is the door: an officer, often
@@ -44,7 +44,7 @@ function says(err, fallback) {
 const can = (action) => !!window.Alpine?.store('session')?.canPerm('comm_events', action);
 const icons = () => window.Alpine?.nextTick(() => window.renderIcons?.());
 
-/** Today in Castilla, as Y-m-d. */
+/** Today in Iriga, as Y-m-d. */
 const manilaToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 /** 'Thu, Nov 12, 2026' for a Y-m-d day. */
@@ -54,7 +54,7 @@ function day(value) {
     return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
-/** 'Nov 12, 9:02 AM' in Castilla time; with the year for the file. */
+/** 'Nov 12, 9:02 AM' in Iriga time; with the year for the file. */
 function stamp(iso, withYear = false) {
     if (!iso) return '';
     const d = new Date(iso);
@@ -147,7 +147,7 @@ export function eventDesk() {
         edDay: day,
         edCanEdit() { return !!this.edEvent && can('edit') && this.edEvent.status === 'Released'; },
         edCanIssue() { return !!this.edEvent && can('approve') && ['Released', 'Archived'].includes(this.edEvent.status); },
-        /** Check-in and attendance open on the event's day (Castilla's). */
+        /** Check-in and attendance open on the event's day (Iriga's). */
         edDayCome() { return !!this.edEvent?.date && manilaToday() >= String(this.edEvent.date).slice(0, 10); },
 
         edShow(e) {
@@ -499,7 +499,7 @@ export function eventDesk() {
                     .replace(/:names?\b/g, r.name || '')
                     .replace(/:event\b/g, title)
                     .replace(/:date\b/g, longDate(e.date))
-                    .replace(/:venue\b/g, e.venue || 'Castilla, Sorsogon');
+                    .replace(/:venue\b/g, e.venue || 'Iriga City, Camarines Sur');
             }
             const doc = c.document || {
                 control_number: c.control_number,

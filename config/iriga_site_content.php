@@ -3,7 +3,7 @@
 // Citizen-facing static/promotional content managed from the Web Admin:
 // Banners (Communications > Banners), Privacy Policy, Terms & Conditions,
 // and Support contact info (Settings > Site Content). Same category as
-// config/castilla.php — shared display data consumed by Blade views, not
+// config/iriga.php — shared display data consumed by Blade views, not
 // a database-backed model. Editing these values from the admin screens is
 // a frontend preview only, same as the rest of this admin's mock CRUD.
 
@@ -18,14 +18,14 @@ return [
     'banners' => [
         [
             'id' => 'BNR-2026-001',
-            'title' => 'Fiesta ng Castilla 2026',
-            'subtitle' => 'Join the week-long celebration — opening program starts August 14 at the Municipal Plaza.',
-            'image' => 'castilla-town-hall.jpg',
+            'title' => 'Fiesta ng Iriga 2026',
+            'subtitle' => 'Join the week-long celebration — opening program starts August 14 at the City Plaza.',
+            'image' => 'iriga-town-hall.jpg',
             'cta_label' => 'View Schedule',
             'cta_route' => 'citizen.events',
             'theme' => 'from-gold-500 to-orange-600',
             'status' => 'Approved',
-            'audience' => 'Municipal',
+            'audience' => 'City',
             'start_date' => '2026-08-01',
             'end_date' => '2026-08-21',
             'order' => 1,
@@ -36,12 +36,12 @@ return [
             'id' => 'BNR-2026-002',
             'title' => 'Request Your Documents Online',
             'subtitle' => 'Skip the line — apply for Barangay Clearance, Certificate of Residency, and more through Dokyu.',
-            'image' => 'castilla-town-hall.jpg',
+            'image' => 'iriga-town-hall.jpg',
             'cta_label' => 'Request Now',
             'cta_route' => 'citizen.document-requests',
             'theme' => 'from-brand-600 to-navy-800',
             'status' => 'Approved',
-            'audience' => 'Municipal',
+            'audience' => 'City',
             'start_date' => '2026-06-01',
             'end_date' => '2026-12-31',
             'order' => 2,
@@ -57,7 +57,7 @@ return [
             'cta_route' => 'citizen.assistance-requests',
             'theme' => 'from-emerald-600 to-teal-700',
             'status' => 'Approved',
-            'audience' => 'Municipal',
+            'audience' => 'City',
             'start_date' => '2026-07-01',
             'end_date' => '2026-09-30',
             'order' => 3,
@@ -73,7 +73,7 @@ return [
             'cta_route' => 'citizen.announcements',
             'theme' => 'from-cyan-700 to-navy-900',
             'status' => 'Approved',
-            'audience' => 'Municipal',
+            'audience' => 'City',
             'start_date' => '2026-06-01',
             'end_date' => '2026-10-31',
             'order' => 4,
@@ -89,7 +89,7 @@ return [
             'cta_route' => 'citizen.announcements',
             'theme' => 'from-purple-600 to-navy-800',
             'status' => 'Draft',
-            'audience' => 'Municipal',
+            'audience' => 'City',
             'start_date' => '2026-09-15',
             'end_date' => '2026-10-05',
             'order' => 5,
@@ -108,7 +108,7 @@ return [
         'effective_date' => '2026-01-15',
         'last_updated' => '2026-07-01',
         'last_updated_by' => 'Paolo Reyes',
-        'intro' => 'The Municipality of Castilla, Sorsogon ("the Municipality," "we," "us") is committed to protecting the privacy of every citizen who uses the Castilla Web Platform and Castilla Mobile app ("the Platform"). This Privacy Policy explains what information we collect, how we use it, and the rights you have over your personal data under the Data Privacy Act of 2012 (Republic Act No. 10173).',
+        'intro' => 'The City of Iriga, Camarines Sur ("the City," "we," "us") is committed to protecting the privacy of every citizen who uses the Iriga Web Platform and Iriga Mobile app ("the Platform"). This Privacy Policy explains what information we collect, how we use it, and the rights you have over your personal data under the Data Privacy Act of 2012 (Republic Act No. 10173).',
         'sections' => [
             [
                 'heading' => '1. Information We Collect',
@@ -120,7 +120,7 @@ return [
             ],
             [
                 'heading' => '3. Data Sharing and Disclosure',
-                'body' => 'Your information is shared only with the specific municipal or barangay office relevant to your request (for example, the Office of the Municipal Civil Registrar for civil registry documents, or MSWDO for assistance programs). We may disclose information when required by law, court order, or a lawful request from a government authority. We do not share your data with private third parties for marketing purposes.',
+                'body' => 'Your information is shared only with the specific city or barangay office relevant to your request (for example, the Office of the City Civil Registrar for civil registry documents, or CSWDO for assistance programs). We may disclose information when required by law, court order, or a lawful request from a government authority. We do not share your data with private third parties for marketing purposes.',
             ],
             [
                 'heading' => '4. Data Retention',
@@ -136,7 +136,7 @@ return [
             ],
             [
                 'heading' => '7. Children\'s Information',
-                'body' => 'Where a resident profile includes information about a minor (for example, as a family member in a household record), such information is collected and processed only for legitimate civil registry and social welfare purposes, with appropriate safeguards, and is never used for any purpose beyond delivering municipal services.',
+                'body' => 'Where a resident profile includes information about a minor (for example, as a family member in a household record), such information is collected and processed only for legitimate civil registry and social welfare purposes, with appropriate safeguards, and is never used for any purpose beyond delivering city services.',
             ],
             [
                 'heading' => '8. Changes to This Policy',
@@ -144,7 +144,7 @@ return [
             ],
             [
                 'heading' => '9. Contact Us',
-                'body' => "For questions, concerns, or requests regarding your personal data, please contact the Municipality of Castilla's Data Protection Officer through the ICT Office at (056) 333-1099 or support@castilla.gov.ph, or visit the Municipal Hall, Barangay Poblacion, Castilla, Sorsogon.",
+                'body' => "For questions, concerns, or requests regarding your personal data, please contact the City of Iriga's Data Protection Officer through the ICT Office at (054) 333-1099 or support@iriga.gov.ph, or visit the City Hall, Barangay San Francisco, Iriga City, Camarines Sur.",
             ],
         ],
     ],
@@ -158,7 +158,7 @@ return [
         'effective_date' => '2026-01-15',
         'last_updated' => '2026-07-01',
         'last_updated_by' => 'Paolo Reyes',
-        'intro' => 'These Terms and Conditions ("Terms") govern your access to and use of the Castilla Web Platform and Castilla Mobile app ("the Platform"), operated by the Municipality of Castilla, Sorsogon. By creating an account or using any service on the Platform, you agree to be bound by these Terms.',
+        'intro' => 'These Terms and Conditions ("Terms") govern your access to and use of the Iriga Web Platform and Iriga Mobile app ("the Platform"), operated by the City of Iriga, Camarines Sur. By creating an account or using any service on the Platform, you agree to be bound by these Terms.',
         'sections' => [
             [
                 'heading' => '1. Acceptance of Terms',
@@ -166,11 +166,11 @@ return [
             ],
             [
                 'heading' => '2. Eligibility and Account Registration',
-                'body' => 'The Platform is intended for residents of the Municipality of Castilla, Sorsogon. You must provide accurate, current, and complete information during registration and keep your account information updated. You are responsible for maintaining the confidentiality of your login credentials and for all activity that occurs under your account.',
+                'body' => 'The Platform is intended for residents of the City of Iriga, Camarines Sur. You must provide accurate, current, and complete information during registration and keep your account information updated. You are responsible for maintaining the confidentiality of your login credentials and for all activity that occurs under your account.',
             ],
             [
                 'heading' => '3. Use of Services',
-                'body' => 'The Platform allows you to submit Dokyu (document) and Tulong (assistance) requests, report incidents through Sakuna, view municipal announcements and events, and communicate with LGU personnel regarding your requests. Services are provided subject to verification, applicable fees, and processing timelines set by the responsible municipal or barangay office.',
+                'body' => 'The Platform allows you to submit Dokyu (document) and Tulong (assistance) requests, report incidents through Sakuna, view municipal announcements and events, and communicate with LGU personnel regarding your requests. Services are provided subject to verification, applicable fees, and processing timelines set by the responsible city or barangay office.',
             ],
             [
                 'heading' => '4. User Responsibilities and Prohibited Conduct',
@@ -178,15 +178,15 @@ return [
             ],
             [
                 'heading' => '5. Document and Payment Processing',
-                'body' => "Processing times and fees for Dokyu and Tulong requests are set by the responsible municipal or barangay office and are subject to change without prior notice, though we will make reasonable efforts to keep published fees and timelines current. Payment confirmations, once verified, are final; refunds for erroneous or duplicate payments are handled on a case-by-case basis by the Municipal Treasurer's Office.",
+                'body' => "Processing times and fees for Dokyu and Tulong requests are set by the responsible city or barangay office and are subject to change without prior notice, though we will make reasonable efforts to keep published fees and timelines current. Payment confirmations, once verified, are final; refunds for erroneous or duplicate payments are handled on a case-by-case basis by the City Treasurer's Office.",
             ],
             [
                 'heading' => '6. Intellectual Property',
-                'body' => 'All content on the Platform — including the Castilla municipal seal, logos, layouts, and original text — is the property of the Municipality of Castilla and may not be reproduced or used for commercial purposes without written consent, except as necessary for your own personal use of municipal services.',
+                'body' => 'All content on the Platform — including the Iriga city seal, logos, layouts, and original text — is the property of the City of Iriga and may not be reproduced or used for commercial purposes without written consent, except as necessary for your own personal use of city services.',
             ],
             [
                 'heading' => '7. Service Availability and Limitations',
-                'body' => 'We strive to keep the Platform available and accurate, but we do not guarantee uninterrupted access. The Platform may be temporarily unavailable for maintenance, upgrades, or reasons beyond our control. In such cases, citizens may transact in person at the Municipal Hall or their barangay hall.',
+                'body' => 'We strive to keep the Platform available and accurate, but we do not guarantee uninterrupted access. The Platform may be temporarily unavailable for maintenance, upgrades, or reasons beyond our control. In such cases, citizens may transact in person at the City Hall or their barangay hall.',
             ],
             [
                 'heading' => '8. Termination of Access',
@@ -194,7 +194,7 @@ return [
             ],
             [
                 'heading' => '9. Limitation of Liability',
-                'body' => 'The Municipality of Castilla is not liable for delays, errors, or service interruptions arising from circumstances beyond its reasonable control, including but not limited to power outages, internet connectivity issues, natural disasters, or third-party payment gateway failures.',
+                'body' => 'The City of Iriga is not liable for delays, errors, or service interruptions arising from circumstances beyond its reasonable control, including but not limited to power outages, internet connectivity issues, natural disasters, or third-party payment gateway failures.',
             ],
             [
                 'heading' => '10. Governing Law',
@@ -206,7 +206,7 @@ return [
             ],
             [
                 'heading' => '12. Contact Information',
-                'body' => 'For questions about these Terms, please contact the ICT Office at (056) 333-1099, support@castilla.gov.ph, or visit the Municipal Hall, Barangay Poblacion, Castilla, Sorsogon.',
+                'body' => 'For questions about these Terms, please contact the ICT Office at (054) 333-1099, support@iriga.gov.ph, or visit the City Hall, Barangay San Francisco, Iriga City, Camarines Sur.',
             ],
         ],
     ],
@@ -218,9 +218,9 @@ return [
     'support' => [
         'intro' => 'Need help with a request or running into an issue? Reach us through any of the channels below, or submit a support ticket.',
         'channels' => [
-            ['key' => 'phone', 'icon' => 'phone', 'label' => 'Call the ICT Office', 'label_fil' => 'Tawagan ang ICT Office', 'value' => '(056) 333-1099', 'color' => 'text-brand-600 bg-brand-50'],
-            ['key' => 'email', 'icon' => 'mail', 'label' => 'Email Support', 'label_fil' => 'Mag-email sa Suporta', 'value' => 'support@castilla.gov.ph', 'color' => 'text-purple-600 bg-purple-50'],
-            ['key' => 'visit', 'icon' => 'map-pin', 'label' => 'Visit Us', 'label_fil' => 'Bisitahin Kami', 'value' => 'Municipal Hall, Brgy. Poblacion, Castilla', 'color' => 'text-emerald-600 bg-emerald-50'],
+            ['key' => 'phone', 'icon' => 'phone', 'label' => 'Call the ICT Office', 'label_fil' => 'Tawagan ang ICT Office', 'value' => '(054) 333-1099', 'color' => 'text-brand-600 bg-brand-50'],
+            ['key' => 'email', 'icon' => 'mail', 'label' => 'Email Support', 'label_fil' => 'Mag-email sa Suporta', 'value' => 'support@iriga.gov.ph', 'color' => 'text-purple-600 bg-purple-50'],
+            ['key' => 'visit', 'icon' => 'map-pin', 'label' => 'Visit Us', 'label_fil' => 'Bisitahin Kami', 'value' => 'City Hall, Brgy. San Francisco, Iriga', 'color' => 'text-emerald-600 bg-emerald-50'],
         ],
         'office_hours' => 'Monday – Friday, 8:00 AM – 5:00 PM',
         'office_hours_fil' => 'Lunes – Biyernes, 8:00 AM – 5:00 PM',

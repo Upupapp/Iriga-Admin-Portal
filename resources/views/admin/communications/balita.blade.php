@@ -6,7 +6,7 @@
      (available_transitions) and the officer may make. --}}
 <div
     x-show="tab === 'balita'"
-    x-data="adminBalita(@js(config('castilla.barangays')))"
+    x-data="adminBalita(@js(config('iriga.barangays')))"
     x-init="$store.session.whenReady().then(() => tabAllowed('balita') && load())"
 >
     <div x-show="loading" class="space-y-2"><x-ui.skeleton class="h-24" /><x-ui.skeleton class="h-24 opacity-80" /></div>
@@ -70,7 +70,7 @@
     <div class="w-full max-w-[680px] min-w-0 space-y-4">
         {{-- Share an update: opens the composer, with photos, a time or an advisory to start --}}
         <div x-show="can('create')" class="bg-white rounded-[14px] border border-slate-200 shadow-sm px-3 sm:px-4 py-3 flex items-center gap-1 sm:gap-3">
-            <img src="{{ asset('images/castilla/castilla-seal-128.png') }}" alt="" class="hidden sm:block w-[42px] h-[42px] rounded-full object-cover shrink-0">
+            <img src="{{ asset('images/iriga/iriga-seal-128.png') }}" alt="" class="hidden sm:block w-[42px] h-[42px] rounded-full object-cover shrink-0">
             <button type="button" @click="openNew()" class="flex-1 min-w-0 h-11 px-[18px] rounded-full bg-slate-100 hover:bg-slate-200 text-left text-base text-ink-muted truncate focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors">Share an update with residents…</button>
             <button type="button" @click="compose('media')" aria-label="Post with photos or videos" title="Post with photos or videos" class="w-11 h-11 rounded-full grid place-items-center shrink-0 text-emerald-600 hover:bg-emerald-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-100 transition-colors"><i data-lucide="images" class="w-6 h-6"></i></button>
             <button type="button" @click="compose('schedule')" aria-label="Schedule a post" title="Schedule a post" class="w-11 h-11 rounded-full grid place-items-center shrink-0 text-brand-600 hover:bg-brand-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors"><i data-lucide="calendar-clock" class="w-6 h-6"></i></button>
@@ -78,10 +78,10 @@
         </div>
 
         {{-- Every officer writes Balita; a writer's post waits for a head (2026-10-19).
-             MIO Staff read their own note above the tabs instead (2026-11-02). --}}
+             CIO Staff read their own note above the tabs instead (2026-11-02). --}}
         <p x-show="can('create') && !approver && $store.session.account?.roleKey !== 'mio_staff'" x-cloak class="rounded-[14px] bg-sky-50 border border-sky-100 px-3.5 py-2.5 text-xs text-sky-900 flex items-start gap-2">
             <i data-lucide="info" class="w-4 h-4 shrink-0 mt-px"></i>
-            <span>You can write Balita posts with photos and videos and send them for review, with a time for them to go out if you like. <span x-text="$store.session.account?.roleKey === 'mdrrmo_staff' ? 'Your MDRRMO Head approves and publishes them.' : 'Your Department Head or the Municipal Information Office approves and publishes them.'">Your Department Head or the Municipal Information Office approves and publishes them.</span> You can change only your own posts<span x-show="ownBarangay" x-text="', and they go to Brgy. ' + ownBarangay + ' residents'"></span>.</span>
+            <span>You can write Balita posts with photos and videos and send them for review, with a time for them to go out if you like. <span x-text="$store.session.account?.roleKey === 'mdrrmo_staff' ? 'Your CDRRMO Head approves and publishes them.' : 'Your Department Head or the City Information Office approves and publishes them.'">Your Department Head or the City Information Office approves and publishes them.</span> You can change only your own posts<span x-show="ownBarangay" x-text="', and they go to Brgy. ' + ownBarangay + ' residents'"></span>.</span>
         </p>
 
         {{-- Filters: one row (redesign 2026-10-26); the status is a pill like the others. --}}
@@ -103,7 +103,7 @@
                 <span class="relative inline-flex items-center shrink-0">
                     <select aria-label="Balita audience" x-model="scope" class="appearance-none h-10 rounded-full border-0 bg-slate-100 hover:bg-slate-200 pl-3 pr-7 text-[13px] font-medium text-ink-body whitespace-nowrap cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
                         <option value="All">All audiences</option>
-                        <option value="Municipal">Municipality-wide</option>
+                        <option value="City">City-wide</option>
                         <template x-for="b in barangayNames" :key="b"><option :value="b" x-text="'Brgy. ' + b"></option></template>
                     </select>
                     <i data-lucide="chevron-down" class="absolute right-2.5 w-3.5 h-3.5 text-ink-body pointer-events-none"></i>
@@ -131,7 +131,7 @@
                         <p class="text-[15px] font-semibold text-ink truncate" x-text="a.author"></p>
                         <p class="text-[13px] text-ink-muted flex flex-wrap items-center gap-x-1">
                             <span x-text="postWhen(a)"></span><span aria-hidden="true">·</span>
-                            <span class="inline-flex items-center gap-1" :class="a.barangay && 'text-purple-700 font-medium'"><i :data-lucide="!a.barangay ? 'landmark' : 'map-pin'" class="w-3.5 h-3.5"></i><span x-text="!a.barangay ? 'Municipality-wide' : 'Brgy. ' + a.barangay + ' only'"></span></span><span aria-hidden="true">·</span>
+                            <span class="inline-flex items-center gap-1" :class="a.barangay && 'text-purple-700 font-medium'"><i :data-lucide="!a.barangay ? 'landmark' : 'map-pin'" class="w-3.5 h-3.5"></i><span x-text="!a.barangay ? 'City-wide' : 'Brgy. ' + a.barangay + ' only'"></span></span><span aria-hidden="true">·</span>
                             <span x-text="a.category"></span>
                         </p>
                     </div>
@@ -155,7 +155,7 @@
                     <button type="button" x-show="a.status === 'Approved' && canMove(a, 'Released') && !isScheduled(a)" @click="quick(a, 'Released', 'Published. Residents are notified.')" class="flex-1 h-10 rounded-lg inline-flex items-center justify-center gap-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 whitespace-nowrap"><i data-lucide="upload" class="w-[18px] h-[18px]"></i>Publish</button>
                     {{-- An approved post with a time waits for it; the server puts it out then. --}}
                     <p x-show="isScheduled(a)" class="flex-1 h-10 inline-flex items-center justify-center gap-2 px-2 text-sm font-medium text-sky-800 text-center"><i data-lucide="calendar-clock" class="w-[18px] h-[18px] shrink-0"></i><span x-text="goesLiveText(a)"></span></p>
-                    {{-- Change it, its time, or stop it: back to Drafts, then the editor (MIO bug 5). --}}
+                    {{-- Change it, its time, or stop it: back to Drafts, then the editor (CIO bug 5). --}}
                     <button type="button" x-show="isScheduled(a) && canMove(a, 'Draft') && can('edit')" @click="changeScheduled(a)" :disabled="processing" title="Takes it back to Drafts so it does not go out at its time, and opens it to change" class="flex-1 h-10 rounded-lg inline-flex items-center justify-center gap-2 text-sm font-semibold text-brand-700 hover:bg-slate-100 disabled:opacity-50 whitespace-nowrap"><i data-lucide="pencil" class="w-[18px] h-[18px]"></i>Change</button>
                     <button type="button" x-show="canMove(a, 'Archived')" @click="archivePost(a)" :disabled="processing" class="flex-1 h-10 rounded-lg inline-flex items-center justify-center gap-2 text-sm font-semibold text-ink-body hover:bg-slate-100 whitespace-nowrap"><i data-lucide="archive" class="w-[18px] h-[18px]"></i>Archive</button>
                     <button type="button" x-show="can('create')" @click="useAsTemplate(a)" :disabled="processing" class="flex-1 h-10 rounded-lg inline-flex items-center justify-center gap-2 text-sm font-semibold text-ink-body hover:bg-slate-100 disabled:opacity-50 whitespace-nowrap"><i data-lucide="copy" class="w-[18px] h-[18px]"></i>Use as template</button>
@@ -192,15 +192,15 @@
 
             {{-- Posting as the LGU, to an audience, under a category --}}
             <div class="flex items-center gap-3">
-                <img src="{{ asset('images/castilla/castilla-seal-128.png') }}" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
+                <img src="{{ asset('images/iriga/iriga-seal-128.png') }}" alt="" class="w-12 h-12 rounded-full object-cover shrink-0">
                 <div class="min-w-0 flex-1">
-                    <p class="text-[15px] font-semibold text-ink flex items-center gap-1">Castilla LGU <i data-lucide="badge-check" class="w-4 h-4 text-brand-500"></i></p>
+                    <p class="text-[15px] font-semibold text-ink flex items-center gap-1">Iriga LGU <i data-lucide="badge-check" class="w-4 h-4 text-brand-500"></i></p>
                     <div class="mt-1 flex flex-wrap items-center gap-1.5">
                         <span x-show="ownBarangay" x-cloak class="inline-flex items-center gap-1.5 h-7 rounded-md bg-slate-100 px-2 text-[13px] font-semibold text-ink"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span x-text="'Brgy. ' + ownBarangay"></span></span>
                         <span x-show="!ownBarangay" class="relative inline-flex items-center">
                             <i data-lucide="users" class="absolute left-2 w-3.5 h-3.5 text-ink pointer-events-none"></i>
                             <select aria-label="Who sees it" x-model="form.audience" class="appearance-none h-7 rounded-md border-0 bg-slate-100 hover:bg-slate-200 pl-7 pr-7 text-[13px] font-semibold text-ink cursor-pointer focus:ring-4 focus:ring-brand-100 outline-none">
-                                <option value="Municipal">All of Castilla</option>
+                                <option value="City">All of Iriga</option>
                                 <option value="Barangay">One barangay</option>
                             </select>
                             <i data-lucide="chevron-down" class="absolute right-2 w-3.5 h-3.5 text-ink pointer-events-none"></i>
@@ -252,10 +252,10 @@
                     <legend class="sr-only">When it goes out</legend>
                     <label for="balita-publish-date" class="sr-only">Day</label>
                     <input id="balita-publish-date" type="date" x-model="form.publish_date" class="rounded-lg border border-brand-200 bg-white py-1.5 px-2.5 text-sm text-ink focus:ring-4 focus:ring-brand-100 outline-none">
-                    <label for="balita-publish-time" class="sr-only">Time (Castilla)</label>
+                    <label for="balita-publish-time" class="sr-only">Time (Iriga)</label>
                     <input id="balita-publish-time" type="time" x-model="form.publish_time" class="rounded-lg border border-brand-200 bg-white py-1.5 px-2.5 text-sm text-ink focus:ring-4 focus:ring-brand-100 outline-none">
                     <button type="button" x-show="!scheduleProblem" @click="scheduleEditing = false" class="h-8 px-3 rounded-md bg-white text-sm font-semibold hover:bg-brand-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200">Done</button>
-                    <p class="w-full text-[11px] text-brand-700/80" x-text="approver ? 'Castilla time (Asia/Manila). It goes out by itself then.' : 'Castilla time (Asia/Manila). Once approved, it goes out by itself then.'"></p>
+                    <p class="w-full text-[11px] text-brand-700/80" x-text="approver ? 'Iriga time (Asia/Manila). It goes out by itself then.' : 'Iriga time (Asia/Manila). Once approved, it goes out by itself then.'"></p>
                     <p x-show="scheduleProblem" class="w-full text-[11px] text-rose-700" x-text="scheduleProblem"></p>
                 </fieldset>
             </div>
@@ -267,7 +267,7 @@
                 <div class="flex items-center gap-1">
                     <button type="button" @click="$dispatch('balita-add-media')" :disabled="media.ids.length >= 10" aria-label="Photos or videos" title="Photos or videos" class="w-10 h-10 rounded-full grid place-items-center text-emerald-600 hover:bg-emerald-50 disabled:opacity-40 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-100 transition-colors" :class="media.ids.length && 'bg-emerald-50'"><i data-lucide="images" class="w-6 h-6"></i></button>
                     <button type="button" @click="form.schedule && !scheduleEditing ? removeSchedule() : addSchedule()" :aria-pressed="form.schedule ? 'true' : 'false'" :aria-label="form.schedule ? 'Remove schedule, post now' : 'Schedule it'" :title="form.schedule ? 'Remove schedule, post now' : 'Schedule it'" class="w-10 h-10 rounded-full grid place-items-center text-brand-600 hover:bg-brand-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100 transition-colors" :class="form.schedule && 'bg-brand-50'"><i data-lucide="calendar-clock" class="w-6 h-6"></i></button>
-                    <button type="button" x-show="!ownBarangay" @click="toggleBarangay()" :aria-pressed="form.audience === 'Barangay' ? 'true' : 'false'" :aria-label="form.audience === 'Barangay' ? 'Send to all of Castilla' : 'Send to one barangay'" :title="form.audience === 'Barangay' ? 'Send to all of Castilla' : 'Send to one barangay'" class="w-10 h-10 rounded-full grid place-items-center text-rose-600 hover:bg-rose-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-rose-100 transition-colors" :class="form.audience === 'Barangay' && 'bg-rose-50'"><i data-lucide="map-pin" class="w-6 h-6"></i></button>
+                    <button type="button" x-show="!ownBarangay" @click="toggleBarangay()" :aria-pressed="form.audience === 'Barangay' ? 'true' : 'false'" :aria-label="form.audience === 'Barangay' ? 'Send to all of Iriga' : 'Send to one barangay'" :title="form.audience === 'Barangay' ? 'Send to all of Iriga' : 'Send to one barangay'" class="w-10 h-10 rounded-full grid place-items-center text-rose-600 hover:bg-rose-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-rose-100 transition-colors" :class="form.audience === 'Barangay' && 'bg-rose-50'"><i data-lucide="map-pin" class="w-6 h-6"></i></button>
                 </div>
             </div>
 
@@ -302,7 +302,7 @@
             <div class="space-y-3">
                 <div class="rounded-2xl border border-brand-600/10 bg-white overflow-hidden">
                     <div class="flex items-center gap-2.5 p-3.5 pb-2">
-                        <img src="{{ asset('images/castilla/castilla-seal-128.png') }}" alt="" class="w-9 h-9 rounded-full object-cover">
+                        <img src="{{ asset('images/iriga/iriga-seal-128.png') }}" alt="" class="w-9 h-9 rounded-full object-cover">
                         <div class="min-w-0 flex-1">
                             <p class="text-sm font-semibold text-ink flex items-center gap-1"><span x-text="selected.author"></span><i data-lucide="badge-check" class="w-3.5 h-3.5 text-brand-500"></i></p>
                             <p class="text-[11px] text-ink-muted" x-text="(!selected.barangay ? 'All barangays' : 'Brgy. ' + selected.barangay + ' only') + ' · ' + selected.category"></p>

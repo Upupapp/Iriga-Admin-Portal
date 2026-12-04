@@ -31,7 +31,7 @@
     // ── Operational Context ─────────────────────────────────────────────────
 
     // ── Barangays ────────────────────────────────────────────────────────────
-    $barangays = config('castilla.barangays');
+    $barangays = config('iriga.barangays');
 
     // Vulnerability now loads from GET /sakuna/vulnerability -- the
     // vulnerabilityProfiles fixture key is no longer read by anything.
@@ -698,7 +698,7 @@
         // The DSWD Family Assistance Card in Emergencies and Disasters (FACED):
         // the family's registration side is kept on the evacuee family and
         // every relief it receives lands on its Family Assistance Record
-        // (MSWDO forms, 2026-10-26).
+        // (CSWDO forms, 2026-10-26).
         houseOwnershipChoices: ['Owner', 'Renter', 'Sharer', 'Informal Settler'],
         shelterDamageChoices: ['None', 'Partially Damaged', 'Totally Damaged'],
         facedEditing: false,
@@ -1362,7 +1362,7 @@
                 if (idx !== -1) this.alertsList[idx] = { ...this.alertsList[idx], ...res.data };
                 if (this.selectedAlert?.ref === res.data.ref) this.selectedAlert = { ...this.selectedAlert, ...res.data };
                 // The list's own word and unit: Released, residents (flow guide
-                // 2026-11-13, MDRRMO bug 9).
+                // 2026-11-13, CDRRMO bug 9).
                 const n = res.data.recipients;
                 this.toast(a.ref + ' released to ' + n + (n === 1 ? ' resident.' : ' residents.'), 'success');
             } catch (err) {
@@ -1384,7 +1384,7 @@
                 if (idx !== -1) this.alertsList[idx] = { ...this.alertsList[idx], ...res.data };
                 this.showCancelAlert = false;
                 // People, as the list counts them; the server counted rows per
-                // channel before (MDRRMO bug 4).
+                // channel before (CDRRMO bug 4).
                 const n = res.data.cancellation_reached;
                 this.toast('Cancellation sent to ' + n + (n === 1 ? ' resident.' : ' residents.'), 'success');
             } catch (err) {
@@ -1504,7 +1504,7 @@
         // The Assign picker's people outside the Command Center: each tab is
         // its own page, so the Incidents tab asks when Assign is first opened.
         // Sakuna's own list, held to assign rather than Personnel, so an
-        // MDRRMO Head assigns without User Management (owner, 2026-10-28).
+        // CDRRMO Head assigns without User Management (owner, 2026-10-28).
         async loadPersonnel() {
             if (this.personnel.length) return;
             try {
@@ -1634,7 +1634,7 @@
         incidentRejectReason: '',
         incidentDetailFailed: false,
         // Assigning (critique 2026-11-03, fourth run): the people who can take
-        // the incident, MDRRMO first, grouped by role, searchable, each with the
+        // the incident, CDRRMO first, grouped by role, searchable, each with the
         // open incidents already on their hands.
         assignSearch: '',
         assignShowOthers: false,

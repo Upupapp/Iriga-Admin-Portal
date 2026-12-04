@@ -19,7 +19,7 @@
     column; `sector` is the one real free-text field), no assessor name, no
     priority-needs list, and no Population/Housing/Infrastructure/Agriculture/
     Financial/Certification breakdown -- the mock's 7-subtab detail modal and its
-    "Municipal Consolidated Summary" table (a fully invented per-barangay Housing/
+    "City Consolidated Summary" table (a fully invented per-barangay Housing/
     Infrastructure/Agriculture peso split) had nothing behind either. The real
     status axis is whatever `recordDamage()` actually sets, which today is only
     ever Submitted -- the mock's 8-value kanban (Draft/Submitted/For Validation/

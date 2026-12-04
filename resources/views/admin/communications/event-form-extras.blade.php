@@ -1,5 +1,5 @@
 {{-- ============================================================
-     The event form's Registration and Certificate boxes (Castilla round 2,
+     The event form's Registration and Certificate boxes (Iriga round 2,
      2026-10-30; owner: residents register for a posted event, the
      municipality keeps a record of who attended, and those who attended
      receive an e-certificate).
@@ -83,7 +83,7 @@
                     <template x-for="(s, si) in form.cert.signatories" :key="s.k">
                         <div class="flex items-center gap-2">
                             <input type="text" x-model="s.name" maxlength="120" placeholder="Name, e.g. Hon. Maria L. Santos" :aria-label="'Signatory ' + (si + 1) + ', name'" class="{{ $exInput }}">
-                            <input type="text" x-model="s.position" maxlength="120" placeholder="Position, e.g. Municipal Mayor" :aria-label="'Signatory ' + (si + 1) + ', position'" class="{{ $exInput }}">
+                            <input type="text" x-model="s.position" maxlength="120" placeholder="Position, e.g. City Mayor" :aria-label="'Signatory ' + (si + 1) + ', position'" class="{{ $exInput }}">
                             <button type="button" x-show="form.cert.signatories.length > 1" @click="removeSignatory(s)" :aria-label="'Remove signatory ' + (si + 1)" class="shrink-0 w-9 h-9 rounded-xl grid place-items-center text-ink-muted hover:text-rose-600 hover:bg-rose-50 transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
                         </div>
                     </template>

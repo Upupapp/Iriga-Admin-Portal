@@ -8,7 +8,7 @@ use Tests\TestCase;
  * The directory moved from Balita to Settings (owner, 2026-10-21: "move it to
  * the settings screen ... name the offices + barangays as direktoryo, as same
  * as how it flows in user side"). Everyone who kept it before keeps it: the
- * administrators, the Municipal Information Officer and each Barangay
+ * administrators, the City Information Officer and each Barangay
  * Secretary (their own barangay), who reach it from the profile menu.
  */
 class DirektoryoInSettingsTest extends TestCase
@@ -28,9 +28,9 @@ class DirektoryoInSettingsTest extends TestCase
         $this->assertStringContainsString("@include('admin.settings.directory')", $settings);
         $this->assertStringContainsString('x-data="directoryTab()"', $tab);
         $this->assertStringContainsString("Alpine.data('directoryTab', directoryTab)", $js);
-        // The residents' flow: a search, Municipal Offices | Barangays, a count, the cards.
+        // The residents' flow: a search, City Offices | Barangays, a count, the cards.
         $this->assertStringContainsString('aria-label="Search the directory"', $tab);
-        $this->assertStringContainsString('Municipal Offices', $tab);
+        $this->assertStringContainsString('City Offices', $tab);
         $this->assertStringContainsString('x-text="countLine"', $tab);
         $this->assertStringContainsString("api.get('/admin/directory', { params: { scope: 'government' } })", $js);
         $this->assertStringContainsString("api.put('/admin/directory/barangay/' + encodeURIComponent(b.name)", $js);

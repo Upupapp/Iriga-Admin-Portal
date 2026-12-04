@@ -388,7 +388,7 @@
                         <span class="w-1.5 h-1.5 mt-1.5 rounded-full bg-brand-600 shrink-0"></span>
                         <div class="flex-grow min-w-0 text-xs leading-relaxed">
                             <div>
-                                <span class="sk-mono" style="color: #A5182A;" x-text="item.incident"></span>
+                                <span class="sk-mono" style="color: #003CA8;" x-text="item.incident"></span>
                                 <span class="sk-b" x-text="({ validate: 'validated', assign: 'assigned', dispatch: 'dispatched', escalate: 'escalated', resolve: 'resolved', close: 'closed' })[item.verb] || item.verb"></span>
                             </div>
                             <div class="sk-sub" x-show="item.note" x-text="item.note"></div>

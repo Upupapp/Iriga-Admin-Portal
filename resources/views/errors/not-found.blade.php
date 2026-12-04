@@ -1,11 +1,11 @@
-<x-layouts.guest title="Page not found" image="castilla-town-hall-front.jpg" fullscreen>
+<x-layouts.guest title="Page not found" image="iriga-town-hall-front.jpg" fullscreen>
     {{-- Any address that is not a page lands here (netlify.toml). It used to be
          the welcome page with no explanation (live test 2026-10-07, PR-3). --}}
     <div class="lg:hidden flex items-center gap-3 mb-8">
-        <img src="{{ asset('images/castilla/castilla-seal-128.png') }}" class="w-11 h-11 rounded-full ring-2 ring-slate-200 object-cover" alt="Seal">
+        <img src="{{ asset('images/iriga/iriga-seal-128.png') }}" class="w-11 h-11 rounded-full ring-2 ring-slate-200 object-cover" alt="Seal">
         <div>
-            <p class="font-semibold text-ink leading-tight">Municipality of Castilla</p>
-            <p class="text-xs text-ink-muted">Province of Sorsogon</p>
+            <p class="font-semibold text-ink leading-tight">City of Iriga</p>
+            <p class="text-xs text-ink-muted">Province of Camarines Sur</p>
         </div>
     </div>
 

@@ -484,7 +484,7 @@
         <div class="px-6 py-5 space-y-4">
             <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1.5" for="center-name">Center Name <span class="text-rose-500">*</span></label>
-                <input id="center-name" type="text" x-model="centerForm.name" placeholder="e.g. Poblacion Elementary School"
+                <input id="center-name" type="text" x-model="centerForm.name" placeholder="e.g. San Francisco Elementary School"
                     class="w-full text-sm border border-slate-200 rounded-2xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-brand-400 transition-colors">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -505,7 +505,7 @@
             </div>
             <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1.5" for="center-address">Address</label>
-                <input id="center-address" type="text" x-model="centerForm.address" placeholder="Street / Sitio, Barangay, Castilla, Sorsogon"
+                <input id="center-address" type="text" x-model="centerForm.address" placeholder="Street / Sitio, Barangay, Iriga City, Camarines Sur"
                     class="w-full text-sm border border-slate-200 rounded-2xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-brand-400 transition-colors">
             </div>
             {{-- Where it stands (2026-10-26): required to register, so residents can find it. --}}

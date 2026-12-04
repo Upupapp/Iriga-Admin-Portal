@@ -105,7 +105,7 @@
                                     <option value="{{ $b }}">{{ $b }}</option>
                                 @endforeach
                             </select>
-                            <p x-show="!isMunicipalScope" class="text-[11px] text-ink-muted mt-1">Only the municipal office can move an account to another barangay.</p>
+                            <p x-show="!isMunicipalScope" class="text-[11px] text-ink-muted mt-1">Only the city office can move an account to another barangay.</p>
                         </div>
                     </div>
                     <div x-show="icRequests.length">

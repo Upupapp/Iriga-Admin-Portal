@@ -113,7 +113,7 @@ class Sweep1118webLeftoversTest extends TestCase
         $this->assertStringContainsString('@click="pickRole(role.key)"', $page);
         $this->assertStringContainsString("if (key === 'barangay_secretary') {\n                            this.form.scope = 'barangay';", $page);
         $this->assertStringContainsString('@click="form.scope = \'municipal\'" :disabled="barangayOnlyRole"', $page);
-        $this->assertStringContainsString("<option value=\"Municipal\" :disabled=\"edit.roleKey === 'barangay_secretary'\">", $page);
+        $this->assertStringContainsString("<option value=\"City\" :disabled=\"edit.roleKey === 'barangay_secretary'\">", $page);
         $this->assertStringContainsString('if (this.editScopeProblem) { this.editError = this.editScopeProblem; return; }', $page);
     }
 

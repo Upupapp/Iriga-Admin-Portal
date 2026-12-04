@@ -10,7 +10,7 @@
  * A render-time data file rather than a config file: config files are loaded in
  * filename order during bootstrap and cannot call config() on one another, and
  * several of these call config()/asset()/route(). See
- * config/castilla_citizen_avatars.php's header for the original note.
+ * config/iriga_citizen_avatars.php's header for the original note.
  *
  * Required by the view as:
  *     $__fixtures = require base_path('resources/data/citizen/document-requests.php');
@@ -19,7 +19,7 @@
 return [
     'requests' => [
         ['ref' => 'DR-2026-2098', 'type' => 'Barangay Clearance', 'office' => 'Barangay Hall', 'purpose' => 'Proof of Residency, Local Employment', 'submitted' => 'Aug 20, 2026', 'status' => 'Mark to Release',
-            'previewType' => 'barangay', 'docKey' => 'brgy_clearance', 'certTitle' => 'BARANGAY CLEARANCE', 'certSubtitle' => null, 'barangay' => 'Bonga',
+            'previewType' => 'barangay', 'docKey' => 'brgy_clearance', 'certTitle' => 'BARANGAY CLEARANCE', 'certSubtitle' => null, 'barangay' => 'Francia',
             'formSnapshot' => [
                 'requester_name' => 'Cristy Pareja Bonghanoy',
                 'age' => '34',
@@ -30,8 +30,8 @@ return [
         ],
         ['ref' => 'DR-2026-2210', 'type' => 'Cedula (Community Tax Certificate)', 'office' => "Treasurer's Office", 'purpose' => 'Employment requirement', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted'],
         ['ref' => 'DR-2026-2187', 'type' => 'Barangay Clearance', 'office' => 'Barangay Hall', 'purpose' => 'Proof of Residency', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-1998', 'type' => 'Certificate of Residency', 'office' => 'Office of the Municipal Civil Registrar', 'purpose' => 'School enrollment', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-1872', 'type' => 'Certificate of Indigency', 'office' => 'MSWDO', 'purpose' => 'Medical assistance application', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted'],
+        ['ref' => 'DR-2026-1998', 'type' => 'Certificate of Residency', 'office' => 'Office of the City Civil Registrar', 'purpose' => 'School enrollment', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted'],
+        ['ref' => 'DR-2026-1872', 'type' => 'Certificate of Indigency', 'office' => 'CSWDO', 'purpose' => 'Medical assistance application', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted'],
         ['ref' => 'DR-2026-1655', 'type' => 'Business Permit (New)', 'office' => 'BPLO', 'purpose' => 'Sari-sari store registration', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'requirements' => [
             ['key' => 'req_dti', 'name' => 'DTI or SEC Registration', 'file' => 'DTI-Registration.pdf', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_business', 'name' => 'Barangay Business Clearance', 'file' => 'Brgy-Business-Clearance.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
@@ -42,10 +42,10 @@ return [
             ['key' => 'req_lease', 'name' => 'Lease contract or land title', 'file' => 'Lease-Contract.pdf', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
         ['ref' => 'DR-2026-1490', 'type' => 'Real Property Tax Clearance', 'office' => "Treasurer's Office", 'purpose' => 'Lot sale requirement', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-2201', 'type' => 'Certificate of Indigency', 'office' => 'MSWDO', 'purpose' => 'Medical assistance application', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'requirements' => [
+        ['ref' => 'DR-2026-2201', 'type' => 'Certificate of Indigency', 'office' => 'CSWDO', 'purpose' => 'Medical assistance application', 'submitted' => 'Aug 24, 2026', 'status' => 'Submitted', 'requirements' => [
             ['key' => 'req_valid_id', 'name' => 'One (1) valid government-issued ID', 'file' => 'My-Valid-ID.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
             ['key' => 'req_brgy_indigency', 'name' => 'Barangay Certification of Indigency', 'file' => 'Brgy-Indigency-Cert.jpg', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
-            ['key' => 'req_interview', 'name' => 'Brief interview / case assessment with MSWDO', 'file' => 'Interview-Notes.pdf', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
+            ['key' => 'req_interview', 'name' => 'Brief interview / case assessment with CSWDO', 'file' => 'Interview-Notes.pdf', 'status' => 'Submitted', 'reject_reason' => null, 'remarks' => null, 'versions' => []],
         ]],
     ],
 

@@ -3,10 +3,10 @@
 // Static reference data for barangay-issued documents. The certification
 // formats below (fields, requirements, legal wording rendered by
 // x-citizen.barangay-certificate-preview) were standardized from Barangay
-// Cogon's actual document templates — the Municipality of Castilla
+// Santo Domingo's actual document templates — the City of Iriga
 // uses the same 7 form formats across every barangay, only the letterhead
 // (barangay name, seal, officials) changes per barangay. Not a model/business
-// logic file — same category as config/castilla.php: shared display data
+// logic file — same category as config/iriga.php: shared display data
 // consumed by the citizen Dokyu wizard (dynamic form fields) and the
 // barangay certificate preview component (legal template + letterhead).
 //
@@ -15,8 +15,8 @@
 //
 // Seals: no barangay seal file is on disk yet, so every barangay's 'seal'
 // is null and the certificate preview and directory pages fall back to the
-// municipal seal or a placeholder icon. Drop a real seal at
-// public/images/castilla/barangays/{slug}-seal.png and set 'seal' to use it.
+// city seal or a placeholder icon. Drop a real seal at
+// public/images/iriga/barangays/{slug}-seal.png and set 'seal' to use it.
 
 $standardDocuments = [
     [
@@ -273,251 +273,265 @@ $standardDocuments = [
 ];
 
 return [
-    'cogon' => [
-        'label' => 'Cogon',
+    'santo-domingo' => [
+        'label' => 'Santo Domingo',
         // Demo barangay whose papers carry the letterhead artwork
-        // (templates/barangay-cogon-artwork.svg). The names are placeholders
+        // (templates/barangay-santo-domingo-artwork.svg). The names are placeholders
         // until the barangay's real roster, history and seal are supplied.
         'officials' => [
             'punong_barangay' => 'Hon. Rogelio B. Dematera',
             'barangay_secretary' => 'Maricel A. Gamba',
         ],
         'seal' => null,
-        'contact' => '(056) 333-2001',
+        'contact' => '(054) 333-2001',
         'documents' => $standardDocuments,
     ],
-    'amomonting' => [
-        'label' => 'Amomonting',
+    'antipolo' => [
+        'label' => 'Antipolo',
         'officials' => ['punong_barangay' => 'Hon. Eduardo M. Villaflor', 'barangay_secretary' => 'Rosalinda T. Bagsic'],
         'seal' => null,
-        'contact' => '(056) 333-2002',
+        'contact' => '(054) 333-2002',
         'documents' => $standardDocuments,
     ],
-    'bagalayag' => [
-        'label' => 'Bagalayag',
+    'cristo-rey' => [
+        'label' => 'Cristo Rey',
         'officials' => ['punong_barangay' => 'Hon. Ramon P. Casis', 'barangay_secretary' => 'Milagros D. Fernandez'],
         'seal' => null,
-        'contact' => '(056) 333-2003',
+        'contact' => '(054) 333-2003',
         'documents' => $standardDocuments,
     ],
-    'bonga' => [
-        'label' => 'Bonga',
+    'francia' => [
+        'label' => 'Francia',
         'officials' => ['punong_barangay' => 'Hon. Danilo S. Manalastas', 'barangay_secretary' => 'Corazon B. Ilagan'],
         'seal' => null,
-        'contact' => '(056) 333-2004',
+        'contact' => '(054) 333-2004',
         'documents' => $standardDocuments,
     ],
-    'buenavista' => [
-        'label' => 'Buenavista',
+    'la-anunciacion' => [
+        'label' => 'La Anunciacion',
         'officials' => ['punong_barangay' => 'Hon. Wilfredo A. Cabusas', 'barangay_secretary' => 'Teresita M. Ronquillo'],
         'seal' => null,
-        'contact' => '(056) 333-2005',
+        'contact' => '(054) 333-2005',
         'documents' => $standardDocuments,
     ],
-    'burabod' => [
-        'label' => 'Burabod',
+    'la-medalla' => [
+        'label' => 'La Medalla',
         'officials' => ['punong_barangay' => 'Hon. Arnulfo T. Delfin', 'barangay_secretary' => 'Susana R. Palma'],
         'seal' => null,
-        'contact' => '(056) 333-2006',
+        'contact' => '(054) 333-2006',
         'documents' => $standardDocuments,
     ],
-    'caburacan' => [
-        'label' => 'Caburacan',
+    'la-purisima' => [
+        'label' => 'La Purisima',
         'officials' => ['punong_barangay' => 'Hon. Rogelio C. Espina', 'barangay_secretary' => 'Anabelle F. Torion'],
         'seal' => null,
-        'contact' => '(056) 333-2007',
+        'contact' => '(054) 333-2007',
         'documents' => $standardDocuments,
     ],
-    'dinapa' => [
-        'label' => 'Dinapa',
+    'san-agustin' => [
+        'label' => 'San Agustin',
         'officials' => ['punong_barangay' => 'Hon. Nestor V. Bantillo', 'barangay_secretary' => 'Marilou G. Sarona'],
         'seal' => null,
-        'contact' => '(056) 333-2008',
+        'contact' => '(054) 333-2008',
         'documents' => $standardDocuments,
     ],
-    'la-union' => [
-        'label' => 'La Union',
+    'san-andres' => [
+        'label' => 'San Andres',
         'officials' => ['punong_barangay' => 'Hon. Cesar D. Malabanan', 'barangay_secretary' => 'Josefina L. Roxas'],
         'seal' => null,
-        'contact' => '(056) 333-2009',
+        'contact' => '(054) 333-2009',
         'documents' => $standardDocuments,
     ],
-    'libtong' => [
-        'label' => 'Libtong',
+    'san-antonio' => [
+        'label' => 'San Antonio',
         'officials' => ['punong_barangay' => 'Hon. Rodolfo P. Batislaong', 'barangay_secretary' => 'Erlinda C. Nacario'],
         'seal' => null,
-        'contact' => '(056) 333-2010',
+        'contact' => '(054) 333-2010',
         'documents' => $standardDocuments,
     ],
-    'loreto' => [
-        'label' => 'Loreto',
+    'san-jose' => [
+        'label' => 'San Jose',
         'officials' => ['punong_barangay' => 'Hon. Alfredo M. Dagohoy', 'barangay_secretary' => 'Perla S. Villaruel'],
         'seal' => null,
-        'contact' => '(056) 333-2011',
+        'contact' => '(054) 333-2011',
         'documents' => $standardDocuments,
     ],
-    // Poblacion and San Rafael already have Barangay Secretary admin accounts
+    // San Francisco and San Rafael already have Barangay Secretary admin accounts
     // (BS-001, BS-002) from earlier RBAC seeding — Punong Barangay names
     // added here to complete their letterhead.
-    'poblacion' => [
-        'label' => 'Poblacion',
+    'san-francisco' => [
+        'label' => 'San Francisco',
         'officials' => ['punong_barangay' => 'Hon. Ricardo T. Bonifacio', 'barangay_secretary' => 'Leonora Batac'],
         'seal' => null,
-        'contact' => '(056) 333-2012',
+        'contact' => '(054) 333-2012',
         'documents' => $standardDocuments,
     ],
-    'macalaya' => [
-        'label' => 'Macalaya',
+    'san-juan' => [
+        'label' => 'San Juan',
         'officials' => ['punong_barangay' => 'Hon. Reynaldo B. Casipong', 'barangay_secretary' => 'Gloria T. Manlangit'],
         'seal' => null,
-        'contact' => '(056) 333-2013',
+        'contact' => '(054) 333-2013',
         'documents' => $standardDocuments,
     ],
-    'mayon' => [
-        'label' => 'Mayon',
+    'san-nicolas' => [
+        'label' => 'San Nicolas',
         'officials' => ['punong_barangay' => 'Hon. Federico A. Solano', 'barangay_secretary' => 'Lourdes M. Abrenica'],
         'seal' => null,
-        'contact' => '(056) 333-2014',
+        'contact' => '(054) 333-2014',
         'documents' => $standardDocuments,
     ],
     'san-roque' => [
         'label' => 'San Roque',
         'officials' => ['punong_barangay' => 'Hon. Herminio S. Domalanta', 'barangay_secretary' => 'Adelina R. Cortez'],
         'seal' => null,
-        'contact' => '(056) 333-2015',
+        'contact' => '(054) 333-2015',
         'documents' => $standardDocuments,
     ],
     'san-rafael' => [
         'label' => 'San Rafael',
         'officials' => ['punong_barangay' => 'Hon. Antonio B. Villaester', 'barangay_secretary' => 'Herminia Cordova'],
         'seal' => null,
-        'contact' => '(056) 333-2016',
+        'contact' => '(054) 333-2016',
         'documents' => $standardDocuments,
     ],
-    'milagrosa' => [
-        'label' => 'Milagrosa',
+    'san-ramon' => [
+        'label' => 'San Ramon',
         'officials' => ['punong_barangay' => 'Hon. Bonifacio T. Estopin', 'barangay_secretary' => 'Remedios A. Pantoja'],
         'seal' => null,
-        'contact' => '(056) 333-2017',
+        'contact' => '(054) 333-2017',
         'documents' => $standardDocuments,
     ],
-    'sogoy' => [
-        'label' => 'Sogoy',
+    'santa-teresita' => [
+        'label' => 'Santa Teresita',
         'officials' => ['punong_barangay' => 'Hon. Marcelo D. Buenaflor', 'barangay_secretary' => 'Victoria C. Salceda'],
         'seal' => null,
-        'contact' => '(056) 333-2018',
+        'contact' => '(054) 333-2018',
         'documents' => $standardDocuments,
     ],
-    'tomalaytay' => [
-        'label' => 'Tomalaytay',
+    'santiago' => [
+        'label' => 'Santiago',
         'officials' => ['punong_barangay' => 'Hon. Domingo R. Casipe', 'barangay_secretary' => 'Felicidad B. Marasigan'],
         'seal' => null,
-        'contact' => '(056) 333-2019',
+        'contact' => '(054) 333-2019',
         'documents' => $standardDocuments,
     ],
-    'san-vicente' => [
-        'label' => 'San Vicente',
+    'santa-maria' => [
+        'label' => 'Santa Maria',
         'officials' => ['punong_barangay' => 'Hon. Gerardo M. Tampos', 'barangay_secretary' => 'Consolacion S. Empuerto'],
         'seal' => null,
-        'contact' => '(056) 333-2020',
+        'contact' => '(054) 333-2020',
         'documents' => $standardDocuments,
     ],
-    'bagong-sirang' => [
-        'label' => 'Bagong Sirang',
+    'del-rosario' => [
+        'label' => 'Del Rosario',
         'officials' => ['punong_barangay' => 'Hon. Felipe R. Gotladera', 'barangay_secretary' => 'Rowena C. Habla'],
         'seal' => null,
-        'contact' => '(056) 333-2021',
+        'contact' => '(054) 333-2021',
         'documents' => $standardDocuments,
     ],
-    'canjela' => [
-        'label' => 'Canjela',
+    'la-trinidad' => [
+        'label' => 'La Trinidad',
         'officials' => ['punong_barangay' => 'Hon. Arnel D. Espinas', 'barangay_secretary' => 'Jocelyn M. Berdin'],
         'seal' => null,
-        'contact' => '(056) 333-2022',
+        'contact' => '(054) 333-2022',
         'documents' => $standardDocuments,
     ],
-    'cumadcad' => [
-        'label' => 'Cumadcad',
+    'perpetual-help' => [
+        'label' => 'Perpetual Help',
         'officials' => ['punong_barangay' => 'Hon. Noel S. Ferreras', 'barangay_secretary' => 'Grace L. Dioneda'],
         'seal' => null,
-        'contact' => '(056) 333-2023',
+        'contact' => '(054) 333-2023',
         'documents' => $standardDocuments,
     ],
-    'dangcalan' => [
-        'label' => 'Dangcalan',
+    'sagrada' => [
+        'label' => 'Sagrada',
         'officials' => ['punong_barangay' => 'Hon. Romeo A. Gerona', 'barangay_secretary' => 'Analyn B. Lomibao'],
         'seal' => null,
-        'contact' => '(056) 333-2024',
+        'contact' => '(054) 333-2024',
         'documents' => $standardDocuments,
     ],
-    'maracabac' => [
-        'label' => 'Maracabac',
+    'san-miguel' => [
+        'label' => 'San Miguel',
         'officials' => ['punong_barangay' => 'Hon. Eduardo T. Jamisola', 'barangay_secretary' => 'Cristina V. Bonto'],
         'seal' => null,
-        'contact' => '(056) 333-2025',
+        'contact' => '(054) 333-2025',
         'documents' => $standardDocuments,
     ],
-    'maypangi' => [
-        'label' => 'Maypangi',
+    'san-pedro' => [
+        'label' => 'San Pedro',
         'officials' => ['punong_barangay' => 'Hon. Danilo P. Grajo', 'barangay_secretary' => 'Josephine D. Dichoso'],
         'seal' => null,
-        'contact' => '(056) 333-2026',
+        'contact' => '(054) 333-2026',
         'documents' => $standardDocuments,
     ],
-    'miluya' => [
-        'label' => 'Miluya',
+    'san-vicente-norte' => [
+        'label' => 'San Vicente Norte',
         'officials' => ['punong_barangay' => 'Hon. Reynaldo C. Baldo', 'barangay_secretary' => 'Marites G. Gallanosa'],
         'seal' => null,
-        'contact' => '(056) 333-2027',
+        'contact' => '(054) 333-2027',
         'documents' => $standardDocuments,
     ],
-    'monte-carmelo' => [
-        'label' => 'Monte Carmelo',
+    'san-vicente-sur' => [
+        'label' => 'San Vicente Sur',
         'officials' => ['punong_barangay' => 'Hon. Marlon E. Escandor', 'barangay_secretary' => 'Lorna S. Hamor'],
         'seal' => null,
-        'contact' => '(056) 333-2028',
+        'contact' => '(054) 333-2028',
         'documents' => $standardDocuments,
     ],
-    'oras' => [
-        'label' => 'Oras',
+    'santa-cruz-norte' => [
+        'label' => 'Santa Cruz Norte',
         'officials' => ['punong_barangay' => 'Hon. Jerome L. Lasala', 'barangay_secretary' => 'Elvira R. Fortes'],
         'seal' => null,
-        'contact' => '(056) 333-2029',
+        'contact' => '(054) 333-2029',
         'documents' => $standardDocuments,
     ],
-    'pandan' => [
-        'label' => 'Pandan',
+    'santa-cruz-sur' => [
+        'label' => 'Santa Cruz Sur',
         'officials' => ['punong_barangay' => 'Hon. Ronnie M. Dasco', 'barangay_secretary' => 'Nenita A. Labalan'],
         'seal' => null,
-        'contact' => '(056) 333-2030',
+        'contact' => '(054) 333-2030',
         'documents' => $standardDocuments,
     ],
-    'quirapi' => [
-        'label' => 'Quirapi',
+    'santa-elena' => [
+        'label' => 'Santa Elena',
         'officials' => ['punong_barangay' => 'Hon. Alvin B. Golpeo', 'barangay_secretary' => 'Shiela T. Bermas'],
         'seal' => null,
-        'contact' => '(056) 333-2031',
+        'contact' => '(054) 333-2031',
         'documents' => $standardDocuments,
     ],
-    'saclayan' => [
-        'label' => 'Saclayan',
+    'santa-isabel' => [
+        'label' => 'Santa Isabel',
         'officials' => ['punong_barangay' => 'Hon. Benjie F. Encinares', 'barangay_secretary' => 'Kristine D. Furio'],
         'seal' => null,
-        'contact' => '(056) 333-2032',
+        'contact' => '(054) 333-2032',
         'documents' => $standardDocuments,
     ],
     'salvacion' => [
         'label' => 'Salvacion',
         'officials' => ['punong_barangay' => 'Hon. Nestor G. Guab', 'barangay_secretary' => 'Mylene P. Lucañas'],
         'seal' => null,
-        'contact' => '(056) 333-2033',
+        'contact' => '(054) 333-2033',
         'documents' => $standardDocuments,
     ],
     'san-isidro' => [
         'label' => 'San Isidro',
         'officials' => ['punong_barangay' => 'Hon. Ernesto V. Destura', 'barangay_secretary' => 'Aileen C. Ditan'],
         'seal' => null,
-        'contact' => '(056) 333-2034',
+        'contact' => '(054) 333-2034',
+        'documents' => $standardDocuments,
+    ],
+    'nino-jesus' => [
+        'label' => 'Niño Jesus',
+        'officials' => ['punong_barangay' => 'Hon. Arturo S. Bigornia', 'barangay_secretary' => 'Rhea M. Oñate'],
+        'seal' => null,
+        'contact' => '(054) 333-2035',
+        'documents' => $standardDocuments,
+    ],
+    'santo-nino' => [
+        'label' => 'Santo Niño',
+        'officials' => ['punong_barangay' => 'Hon. Wilfredo T. Alcala', 'barangay_secretary' => 'Janet R. Moral'],
+        'seal' => null,
+        'contact' => '(054) 333-2036',
         'documents' => $standardDocuments,
     ],
 ];

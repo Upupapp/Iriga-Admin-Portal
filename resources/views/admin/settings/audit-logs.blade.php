@@ -1,7 +1,7 @@
 {{-- ============================= AUDIT LOGS =============================
      Filtered and paged on the server (scope round 2026-10-15): who (name or
      employee ID), which record (its reference or name, type, ID), module,
-     action and dates in Castilla; each entry's before and after, field by
+     action and dates in Iriga; each entry's before and after, field by
      field; and the filtered log as CSV (um_audit export). The tab searched
      only the hundred entries it had loaded. auditLogTab in
      resources/js/scope-admin-settings.js. --}}

@@ -5,15 +5,15 @@
  * inline script: the pages carry no inline scripts.
  */
 try {
-    if (sessionStorage.getItem('cst_booted')) document.documentElement.classList.add('cst-booted');
+    if (sessionStorage.getItem('irg_booted')) document.documentElement.classList.add('irg-booted');
     // The sign-in page's opening splash plays once per browser session.
-    if (sessionStorage.getItem('cst_intro')) document.documentElement.classList.add('cst-intro-seen');
+    if (sessionStorage.getItem('irg_intro')) document.documentElement.classList.add('irg-intro-seen');
 } catch (e) { /* storage blocked: the splash shows, then lifts as usual */ }
 
 // A cap: the splash never stays up longer than this, however slowly the page's
 // scripts arrive. With the 3-second minimum in resources/js/app.js the splash
 // shows for 3 to 4 seconds (owner, 2026-12-03: "make loading screen 3-4 seconds").
 setTimeout(function () {
-    var el = document.getElementById('cst-splash');
+    var el = document.getElementById('irg-splash');
     if (el && !el.classList.contains('is-shown')) el.classList.add('is-done');
 }, 4000);

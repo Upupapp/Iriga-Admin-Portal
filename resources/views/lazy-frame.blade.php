@@ -7,12 +7,12 @@
 --}}
 @php
     $lazyFrameAttrs = request()->attributes;
-    $lazyFrameSaved = [$lazyFrameAttrs->get('castilla_modal_seq'), $lazyFrameAttrs->get('castilla_modal_id_prefix')];
-    $lazyFrameAttrs->set('castilla_modal_seq', 0);
-    $lazyFrameAttrs->set('castilla_modal_id_prefix', 'lp-'.$lazyPartialName.'-title-');
+    $lazyFrameSaved = [$lazyFrameAttrs->get('iriga_modal_seq'), $lazyFrameAttrs->get('iriga_modal_id_prefix')];
+    $lazyFrameAttrs->set('iriga_modal_seq', 0);
+    $lazyFrameAttrs->set('iriga_modal_id_prefix', 'lp-'.$lazyPartialName.'-title-');
 @endphp
 @include('lazy.'.$lazyPartialName)
 @php
-    $lazyFrameAttrs->set('castilla_modal_seq', $lazyFrameSaved[0]);
-    $lazyFrameAttrs->set('castilla_modal_id_prefix', $lazyFrameSaved[1]);
+    $lazyFrameAttrs->set('iriga_modal_seq', $lazyFrameSaved[0]);
+    $lazyFrameAttrs->set('iriga_modal_id_prefix', $lazyFrameSaved[1]);
 @endphp

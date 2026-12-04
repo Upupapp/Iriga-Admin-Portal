@@ -13,7 +13,7 @@ const FONT = 'Arial, Helvetica, sans-serif';
 const INK = '#111111';
 const MUTED = '#4b5563';
 const GRID = '#dfe4ec';
-const SERIES = ['#2457d6', '#d4a106', '#0f8a6c', '#c2410c'];
+const SERIES = ['#0050c8', '#fc7800', '#0f8a6c', '#7c3aed'];
 const PIE = { Female: '#d6457f', Male: '#2457d6', 'Not recorded': '#9aa3b2' };
 const W = 680;
 

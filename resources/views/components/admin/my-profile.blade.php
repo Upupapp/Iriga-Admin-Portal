@@ -87,7 +87,7 @@
                         <dt class="text-ink-muted">Employee ID</dt><dd class="text-ink font-mono" x-text="account.id || '—'"></dd>
                         <dt class="text-ink-muted">Role</dt><dd class="text-ink" x-text="account.role || '—'"></dd>
                         <dt class="text-ink-muted">Office</dt><dd class="text-ink" x-text="account.dept || '—'"></dd>
-                        <dt class="text-ink-muted">Scope</dt><dd class="text-ink" x-text="account.scope === 'Municipal' ? 'Municipal-wide' : (account.scope ? 'Brgy. ' + account.scope : '—')"></dd>
+                        <dt class="text-ink-muted">Scope</dt><dd class="text-ink" x-text="account.scope === 'City' ? 'City-wide' : (account.scope ? 'Brgy. ' + account.scope : '—')"></dd>
                     </dl>
                     <p class="text-[11px] text-ink-muted" x-show="!forced">To change your name, office or role, ask your Super Administrator (User Management).</p>
 

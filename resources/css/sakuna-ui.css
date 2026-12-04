@@ -14,11 +14,11 @@
         --sk-text: #1F2430;
         --sk-muted: #4F5462;
         --sk-faint: #5F6472;
-        /* The accent (named blue in the kit) is Castilla red. */
-        --sk-blue: #C81E2C;
-        --sk-blue-d: #A5182A;
-        --sk-blue-50: #FDF4F4;
-        --sk-blue-100: #FDE4E4;
+        /* The accent (named blue in the kit) is Iriga blue. */
+        --sk-blue: #0050C8;
+        --sk-blue-d: #003CA8;
+        --sk-blue-50: #F2F7FF;
+        --sk-blue-100: #DBE7FF;
         color: var(--sk-text);
     }
 
@@ -31,7 +31,7 @@
     .sk-btn-p:hover { background: var(--sk-blue-d); }
     .sk-btn-red { background: #DC2626; border-color: #DC2626; color: #fff; }
     .sk-btn-red:hover { background: #B91C1C; }
-    .sk-btn-amber { background: #FFF8E6; border-color: #F6D58A; color: #92400E; }
+    .sk-btn-amber { background: #FFF4EA; border-color: #FFC999; color: #92400E; }
     .sk-btn-amber:hover { background: #FEF0C7; }
     .sk-btn-soft { background: var(--sk-blue-50); border-color: var(--sk-blue-100); color: var(--sk-blue-d); }
     .sk-btn-soft:hover { background: var(--sk-blue-100); }
@@ -182,8 +182,8 @@
        lighten and turn their name blue under the cursor, and tabs as white
        pills on a pressed track. Kept as one block so it can be tuned. */
     .sk {
-        --sk-line: rgb(200 30 44 / .10);
-        --sk-line-soft: rgb(200 30 44 / .08);
+        --sk-line: rgb(0 80 200 / .10);
+        --sk-line-soft: rgb(0 80 200 / .08);
         --sk-text: var(--color-ink);
         --sk-muted: var(--color-ink-muted);
         --sk-faint: var(--color-ink-muted);
@@ -196,7 +196,7 @@
 
     /* Surfaces: the glass the Tulong toolbar and table sit on. */
     .sk-card, .sk-stats { background: rgb(255 255 255 / .62); backdrop-filter: blur(12px) saturate(140%); border: 1px solid rgb(255 255 255 / .85); box-shadow: var(--shadow-glass); }
-    .sk-popover { background: #fff; border-color: rgb(200 30 44 / .10); }
+    .sk-popover { background: #fff; border-color: rgb(0 80 200 / .10); }
     /* Glass makes each card its own layer: lift the one whose pop-over is open above the next. */
     .sk-card:has(> .sk-popover) { z-index: 20; }
     button.sk-stat { transition: background-color .16s; }
@@ -320,7 +320,7 @@
 
 /* BDRRMC forms as separate cards (owner, 2026-11-03). */
 .sk .sk-form-tile { transition: border-color .15s, box-shadow .15s; }
-.sk .sk-form-tile:hover, .sk .sk-form-tile:focus-within { border-color: #BFD0F5; box-shadow: 0 2px 8px rgb(200 30 44 / .08); }
+.sk .sk-form-tile:hover, .sk .sk-form-tile:focus-within { border-color: #BFD0F5; box-shadow: 0 2px 8px rgb(0 80 200 / .08); }
 
 /* Approved UI pass (owner, 2026-11-04). Stat strips share one rhythm on every tab:
    each figure 128-168px, the strip only as wide as its figures, shrinking before it wraps. */
@@ -370,10 +370,10 @@
 }
 .sk .sk-stats > .sk-stat:last-child { border-right: 1px solid var(--sk-k-line); }
 .sk .sk-g6 > .sk-stat { border-bottom: 1px solid var(--sk-k-line); }
-.sk .sk-stats > .sk-stat:has(.sk-t-red)    { --sk-k: #c81e2c; --sk-k-wash: #fdf4f4; --sk-k-line: #fde4e4; --sk-k-deep: #861627; }
+.sk .sk-stats > .sk-stat:has(.sk-t-red)    { --sk-k: #0050c8; --sk-k-wash: #f2f7ff; --sk-k-line: #dbe7ff; --sk-k-deep: #003090; }
 .sk .sk-stats > .sk-stat:has(.sk-t-orange) { --sk-k: #ea580c; --sk-k-wash: #fff7ed; --sk-k-line: #ffedd5; --sk-k-deep: #9a3412; }
 .sk .sk-stats > .sk-stat:has(.sk-t-amber),
-.sk .sk-stats > .sk-stat:has(.sk-t-yellow) { --sk-k: #d18a00; --sk-k-wash: #fff8e6; --sk-k-line: #ffefc2; --sk-k-deep: #7a4f00; }
+.sk .sk-stats > .sk-stat:has(.sk-t-yellow) { --sk-k: #f06000; --sk-k-wash: #fff4ea; --sk-k-line: #ffe6cf; --sk-k-deep: #8a3a00; }
 .sk .sk-stats > .sk-stat:has(.sk-t-green)  { --sk-k: #0f9f6e; --sk-k-wash: #ecfdf5; --sk-k-line: #d1fae5; --sk-k-deep: #065f46; }
 .sk .sk-stats > .sk-stat .sk-slab { font-size: 12px; font-weight: 600; color: var(--color-ink-muted); }
 .sk .sk-stats > .sk-stat .sk-sval { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--sk-k-deep); }

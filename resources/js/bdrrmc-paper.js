@@ -1,4 +1,4 @@
-// The six BDRRMC capture forms as Barangay Cogon's paper files lay them
+// The six BDRRMC capture forms as Barangay Santo Domingo's paper files lay them
 // out (a barangay BDRRMC's sample papers, not kept in this repository), owner decision
 // 2026-10-27: entry, printing and reprinting all draw the paper form from this
 // one description, so the three cannot drift apart.

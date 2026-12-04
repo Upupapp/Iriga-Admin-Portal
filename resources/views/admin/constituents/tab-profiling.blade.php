@@ -52,7 +52,7 @@
 
         {{-- Coverage progress overview --}}
         <x-ui.card class="lg:col-span-2 flex flex-col gap-3">
-            <h3 class="text-lg font-extrabold text-ink mb-1">Overall Municipal Coverage</h3>
+            <h3 class="text-lg font-extrabold text-ink mb-1">Overall City Coverage</h3>
 
             <div class="space-y-3">
                 {{-- Resident profiling bar --}}
@@ -121,7 +121,7 @@
             <div>
                 <h3 class="text-lg font-extrabold text-ink">Barangay-Level Coverage</h3>
                 <p class="text-xs text-ink-muted mt-0.5">
-                    <span x-text="isMunicipalScope ? barangayCoverage.length + ' barangays of Castilla' : 'Brgy. ' + $store.session.account?.scope"></span>
+                    <span x-text="isMunicipalScope ? barangayCoverage.length + ' barangays of Iriga' : 'Brgy. ' + $store.session.account?.scope"></span>
                 </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -246,7 +246,7 @@
         {{-- Table footer --}}
         <div class="flex items-center justify-between gap-2 px-5 py-3 border-t border-brand-600/10 bg-well/50">
             <p class="text-xs text-ink-muted">
-                Showing <span class="font-semibold text-ink" x-text="barangayCoverage.length"></span> barangay(s) &mdash; Municipality of Castilla, Sorsogon
+                Showing <span class="font-semibold text-ink" x-text="barangayCoverage.length"></span> barangay(s) &mdash; City of Iriga, Camarines Sur
             </p>
         </div>
     </x-ui.card>

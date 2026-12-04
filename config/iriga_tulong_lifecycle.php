@@ -86,7 +86,7 @@ return [
     // because a consuming lane that diffs the two sets by hand is exactly the
     // step where one gets missed: `Assessment` reads like a common word and
     // already appears in config/ as display copy inside `process` arrays
-    // ("MSWDO Assessment"), so a substring search finds it and a status search
+    // ("CSWDO Assessment"), so a substring search finds it and a status search
     // does not.
     'tulong_only' => [
         'Initial Screening',

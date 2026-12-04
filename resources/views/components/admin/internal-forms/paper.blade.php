@@ -1,5 +1,5 @@
 {{-- A filed internal form as its office's paper (2026-11-03): the form
-     number, letterhead, title and stamp of the MHRMO / MGSO file it follows,
+     number, letterhead, title and stamp of the CHRMO / CGSO file it follows,
      the answers under the paper's own section headings (every choice printed
      with "( / )" on the chosen ones, as the papers are tick-box forms), the
      paper's fixed statements, each approval step's part as its officer filled

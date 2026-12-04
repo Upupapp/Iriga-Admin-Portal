@@ -1,4 +1,4 @@
-{{-- One office's dashboard (owner, 2026-10-14; the MSWDO first): what waits
+{{-- One office's dashboard (owner, 2026-10-14; the CSWDO first): what waits
      on the office, what it served in the period, by program, by barangay and
      by who was helped, what is overdue, and its printed reports. Counted by
      GET /admin/dashboard/department; a department account sees its own office
@@ -242,7 +242,7 @@
 
                 {{-- Two shorter cards in one column beside the tall one (18 Nov review).
                      The barangay list asks the column for 16rem only and scrolls in
-                     whatever the row gives it (4 Dec: its 34 barangays made the row
+                     whatever the row gives it (4 Dec: its 36 barangays made the row
                      twice as tall as Who was served). --}}
                 <div class="flex flex-col gap-5">
                     <x-ui.card class="flex-1 basis-0 min-h-[16rem] flex flex-col">
@@ -305,7 +305,7 @@
             </div>
 
             {{-- The Senior Citizen, PWD and Solo Parent IDs the office released
-                 (MSWDO, OSCA): in the period, and of all, good today and
+                 (CSWDO, OSCA): in the period, and of all, good today and
                  lapsing within 30 days. --}}
             <x-ui.card x-show="data.ids" x-cloak>
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">

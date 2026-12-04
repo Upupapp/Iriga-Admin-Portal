@@ -8,7 +8,7 @@ const statusWords = { Submitted: 'Reported', 'Under Verification': 'Validated', 
 const typeColors = { Fire: '#EA580C', Flood: '#2563EB', Landslide: '#92400E', Earthquake: '#7C3AED', 'Vehicular Accident': '#475569',
     'Medical Emergency': '#DB2777', 'Missing Person': '#C2410C', 'Rescue Request': '#0E7490', 'Drowning or Water Rescue': '#0369A1',
     'Structural Damage': '#78716C', 'Agricultural Damage': '#15803D' };
-const NAVY = '#861627';
+const NAVY = '#003090';
 const BLUE = '#2563EB';
 const TEAL = '#0E7490';
 const AMBER = '#B45309';

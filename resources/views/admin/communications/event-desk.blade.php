@@ -1,7 +1,7 @@
 {{-- ============================================================
-     An event's Registrations window (Castilla round 2, 2026-10-30), opened
+     An event's Registrations window (Iriga round 2, 2026-10-30), opened
      from a published event's card: who registered and who attended, for the
-     municipality's record, and the certificates of those who attended.
+     city's record, and the certificates of those who attended.
      - Counts: registered (of the capacity), attended, not here yet.
      - Check in by code: the code on the resident's phone or printout
        (XXXX-XXXX, with or without the dash, any case), from the event's day;
@@ -29,7 +29,7 @@
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="min-w-0">
                         <p class="text-base font-bold text-ink" x-text="edEvent.title || edEvent.name"></p>
-                        <p class="text-xs text-ink-muted mt-0.5" x-text="[edDay(edEvent.date), edEvent.time, edEvent.venue, edEvent.barangay ? 'Brgy. ' + edEvent.barangay : 'Municipality-wide'].filter(Boolean).join(' · ')"></p>
+                        <p class="text-xs text-ink-muted mt-0.5" x-text="[edDay(edEvent.date), edEvent.time, edEvent.venue, edEvent.barangay ? 'Brgy. ' + edEvent.barangay : 'City-wide'].filter(Boolean).join(' · ')"></p>
                         <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
                             <span class="inline-flex items-center gap-1 text-[10.5px] font-medium rounded-full px-2 py-0.5" :class="edEvent.registration?.open ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-600'"><i data-lucide="ticket" class="w-3 h-3"></i><span x-text="edRegistrationLabel()"></span></span>
                             <span class="inline-flex items-center gap-1 text-[10.5px] font-medium rounded-full px-2 py-0.5" :class="edCertOn() ? 'bg-amber-50 text-amber-800' : 'bg-slate-100 text-slate-600'"><i data-lucide="award" class="w-3 h-3"></i><span x-text="edCertOn() ? (edEvent.certificate?.title || 'Certificate') + (edEvent.certificates_issued_at ? ' · issued' : '') : 'No certificate'"></span></span>

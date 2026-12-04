@@ -1,5 +1,5 @@
 @props(['list', 'key'])
-{{-- Fifty rows at a time (live test 2026-10-12): with a municipality's
+{{-- Fifty rows at a time (live test 2026-10-12): with a city's
      residents imported, every list on the Constituents page drew thousands
      of rows at once and the page took minutes to open. Uses the page's
      paged()/pageOf()/pageCount() helpers; hidden when one page holds all. --}}

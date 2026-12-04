@@ -23,7 +23,7 @@ class QaRunFixesTest extends TestCase
 
         $this->assertStringContainsString('function permissionMap(raw)', $app);
         $this->assertStringContainsString('permissions: permissionMap(raw.permissions)', $app);
-        $this->assertStringContainsString("account: withPermissionMap(readJson('castilla_session'))", $app, 'an account cached before the fix is read too');
+        $this->assertStringContainsString("account: withPermissionMap(readJson('iriga_session'))", $app, 'an account cached before the fix is read too');
     }
 
     /** The Sakuna bar showed a Red Alert and a July 2026 monsoon; the Dokyu queue a 2.4-day average. Neither was real. */
@@ -153,14 +153,14 @@ class QaRunFixesTest extends TestCase
     }
 
     /**
-     * 2026-10-28 (owner): an MDRRMO Head holds Sakuna but not User Management,
+     * 2026-10-28 (owner): an CDRRMO Head holds Sakuna but not User Management,
      * and still picks a person. The picker reads Sakuna's own list and offers
      * only officers who cover the incident's barangay.
      */
     public function test_assign_picker_reads_the_sakuna_list(): void
     {
         $modal = $this->source('resources/views/admin/partials/sakuna/_incident-detail-modal.blade.php');
-        $this->assertStringContainsString("personnel.filter(p => p.scope === 'Municipal' || p.scope === selectedIncident?.barangay)", $modal);
+        $this->assertStringContainsString("personnel.filter(p => p.scope === 'City' || p.scope === selectedIncident?.barangay)", $modal);
         $this->assertStringContainsString("') - ' + p.role", $modal);
         $this->assertStringNotContainsString("canPerm('um_personnel'", $modal);
     }
@@ -183,8 +183,8 @@ class QaRunFixesTest extends TestCase
      */
     /**
      * 2026-10-30 (owner): Missing Persons in Sakuna. Its own permission
-     * (sakuna_missing: the MDRRMO's roles and the Super Administrator write;
-     * the Municipal Administrator and the Information Officer read only, owner
+     * (sakuna_missing: the CDRRMO's roles and the Super Administrator write;
+     * the City Administrator and the Information Officer read only, owner
      * 2026-11-05), a tab with filters, the case
      * lifecycle and a record form, the Command Center widget, and the
      * incident's own list of the people recorded under it.
@@ -245,7 +245,7 @@ class QaRunFixesTest extends TestCase
 
     public function test_missing_persons_has_its_tab_widget_and_permission(): void
     {
-        $roles = collect(config('castilla_rbac.roles'))->keyBy('key');
+        $roles = collect(config('iriga_rbac.roles'))->keyBy('key');
         $this->assertSame(['view', 'create', 'edit', 'close'], $roles['super_admin']['permissions']['sakuna_missing']);
         $this->assertSame(['view'], $roles['municipal_admin']['permissions']['sakuna_missing']);
         $this->assertArrayNotHasKey('sakuna_missing', $roles['records_officer']['permissions']);
@@ -295,32 +295,32 @@ class QaRunFixesTest extends TestCase
     }
 
     /**
-     * 2026-10-28: the MDRRMO's roles (in the role contract since 2026-11-05)
-     * read "MDRRMO Head" rather than "Mdrrmo Head", are office-restricted like a
+     * 2026-10-28: the CDRRMO's roles (in the role contract since 2026-11-05)
+     * read "CDRRMO Head" rather than "Mdrrmo Head", are office-restricted like a
      * department (backend Scope.php), and the Head is told what Balita is for.
      */
     public function test_mdrrmo_roles_are_named_and_kept_to_their_office(): void
     {
         $app = $this->source('resources/js/app.js');
-        $this->assertStringContainsString("mdrrmo_head: 'MDRRMO Head', mdrrmo_staff: 'MDRRMO Staff'", $app);
+        $this->assertStringContainsString("mdrrmo_head: 'CDRRMO Head', mdrrmo_staff: 'CDRRMO Staff'", $app);
         $this->assertStringContainsString("['department_head', 'department_staff', 'mdrrmo_head', 'mdrrmo_staff', 'mio_staff'].includes(this.account.roleKey)", $app);
-        $this->assertStringContainsString("mdrrmo_head: 'MDRRMO Head: you approve and publish the MDRRMO’s own Balita posts", $this->source('resources/views/admin/communications.blade.php'));
+        $this->assertStringContainsString("mdrrmo_head: 'CDRRMO Head: you approve and publish the CDRRMO’s own Balita posts", $this->source('resources/views/admin/communications.blade.php'));
 
-        // The Municipal Information Office as a department (2026-11-02): MIO
+        // The City Information Office as a department (2026-11-02): CIO
         // Staff write and send for review, held to their own office, with
-        // their own note; the Municipal Information Officer is their head.
-        $staff = collect(config('castilla_rbac.roles'))->keyBy('key')['mio_staff'];
-        $this->assertSame('MIO Staff', $staff['name']);
+        // their own note; the City Information Officer is their head.
+        $staff = collect(config('iriga_rbac.roles'))->keyBy('key')['mio_staff'];
+        $this->assertSame('CIO Staff', $staff['name']);
         $this->assertSame([
             'comm_news' => ['view', 'create', 'edit', 'review'],
             'comm_banners' => ['view', 'create', 'edit', 'review'],
             'comm_events' => ['view', 'create', 'edit', 'review'],
         ], $staff['permissions'], 'no approve, archive or delete: the head does those');
-        $this->assertStringContainsString("mio_staff: 'MIO Staff'", $app);
+        $this->assertStringContainsString("mio_staff: 'CIO Staff'", $app);
         $page = $this->source('resources/views/admin/communications.blade.php');
-        $this->assertStringContainsString("mio_staff: 'MIO Staff: you write Balita posts, banners, occasions and events and send them for review. Your MIO Head", $page);
-        $this->assertStringContainsString('review what your MIO Staff and the offices send', $page);
+        $this->assertStringContainsString("mio_staff: 'CIO Staff: you write Balita posts, banners, occasions and events and send them for review. Your CIO Head", $page);
+        $this->assertStringContainsString('review what your CIO Staff and the offices send', $page);
         $this->assertStringContainsString("x-show=\"can('create') && !approver && \$store.session.account?.roleKey !== 'mio_staff'\"", $this->source('resources/views/admin/communications/balita.blade.php'));
-        $this->assertStringContainsString("'Your MIO Head is notified to review it.'", $this->source('resources/js/scope-admin-records.js'));
+        $this->assertStringContainsString("'Your CIO Head is notified to review it.'", $this->source('resources/js/scope-admin-records.js'));
     }
 }

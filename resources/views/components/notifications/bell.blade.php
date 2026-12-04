@@ -21,7 +21,7 @@
     $page = route('admin.notifications');
 @endphp
 <div class="{{ $citizen ? 'relative' : 'sm:relative' }}" x-data="dropdown" @click.outside="close" @keydown.escape.window="open && close()">
-    {{-- How many are unread, not just whether (Castilla QA, 2026-10-07); nothing at all when every notification is read. --}}
+    {{-- How many are unread, not just whether (Iriga QA, 2026-10-07); nothing at all when every notification is read. --}}
     <button @click="toggle" aria-label="Notifications" :aria-expanded="open" @if($citizen) :aria-label="{{ $S }}.unreadCount ? 'Notifications, ' + {{ $S }}.unreadCount + ' unread' : 'Notifications'" @endif class="relative w-10 h-10 rounded-[10px] border border-line bg-white grid place-items-center text-ink-body hover:text-brand-600 hover:bg-well transition-colors">
         <i data-lucide="bell" class="w-5 h-5"></i>
         @if($citizen)

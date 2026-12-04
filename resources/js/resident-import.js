@@ -632,7 +632,7 @@ export function normContact(value) {
     return raw.slice(0, 40);
 }
 
-const brgyKey = (s) => headerKey(s).replace(/^(brgy|bgy|barangay|barrio|bo)\s+/, '').replace(/\s+(brgy|barangay)$/, '').replace(/\bpob\b/, 'poblacion').replace(/\bsto\b/, 'santo').replace(/\bsta\b/, 'santa').replace(/\s+/g, ' ');
+const brgyKey = (s) => headerKey(s).replace(/^(brgy|bgy|barangay|barrio|bo)\s+/, '').replace(/\s+(brgy|barangay)$/, '').replace(/\bpob(lacion)?\b/, '').replace(/\bsto\b/, 'santo').replace(/\bsta\b/, 'santa').replace(/\s+/g, ' ').trim();
 
 /** The official barangay a value names, or null. */
 export function matchBarangay(value, barangays) {
@@ -754,7 +754,7 @@ export function downloadCsv(filename, rows) {
 export async function downloadTemplate(barangays) {
     const XLSX = await loadXlsx();
     const headers = ['Household No.', 'Relationship to Head', 'Last Name', 'First Name', 'Middle Name', 'Suffix', 'Sex', 'Birth Date', 'Civil Status', 'Barangay', 'Purok / Sitio', 'House No. / Street', 'Contact No.', 'Occupation', 'Highest Education', 'Monthly Income'];
-    const brgy = barangays[0] || 'Poblacion';
+    const brgy = barangays[0] || 'San Francisco';
     const example = [
         ['1', 'Head', 'Dela Cruz', 'Juan', 'Santos', '', 'Male', '1980-03-14', 'Married', brgy, 'Purok 1', '12 Rizal St.', '09171234567', 'Farmer', 'High School Graduate', '₱5,000 - ₱10,000'],
         ['1', 'Spouse', 'Dela Cruz', 'Maria', 'Reyes', '', 'Female', '1982-07-02', 'Married', brgy, 'Purok 1', '12 Rizal St.', '', 'Vendor', 'College Level', ''],
@@ -776,5 +776,5 @@ export async function downloadTemplate(barangays) {
     const ns = XLSX.utils.aoa_to_sheet(notes);
     ns['!cols'] = [{ wch: 110 }];
     XLSX.utils.book_append_sheet(wb, ns, 'Instructions');
-    XLSX.writeFile(wb, 'Castilla resident import template.xlsx', { compression: true });
+    XLSX.writeFile(wb, 'Iriga resident import template.xlsx', { compression: true });
 }

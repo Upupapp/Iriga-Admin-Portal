@@ -113,7 +113,7 @@
                     <p class="{{ $ui['label'] }}">Preview</p>
                     <div class="rounded-2xl border border-slate-200 bg-white px-5 py-5 text-center shadow-sm">
                         <p class="text-[10px] uppercase tracking-[.14em] text-ink-muted">Republic of the Philippines</p>
-                        <p class="text-[10.5px] uppercase tracking-[.1em] text-ink-muted" x-text="sel.preview_type === 'barangay' ? 'Office of the Punong Barangay' : @js('Municipality of ' . config('castilla.municipality') . ', ' . config('castilla.province'))"></p>
+                        <p class="text-[10.5px] uppercase tracking-[.1em] text-ink-muted" x-text="sel.preview_type === 'barangay' ? 'Office of the Punong Barangay' : @js('City of ' . config('iriga.municipality') . ', ' . config('iriga.province'))"></p>
                         <p class="mt-3 text-lg font-extrabold tracking-wide text-ink break-words" x-text="preview.title"></p>
                         <p class="text-xs italic text-slate-600 break-words" x-show="preview.subtitle" x-text="preview.subtitle"></p>
                         <div class="my-4 space-y-1.5" aria-hidden="true">

@@ -1,5 +1,5 @@
 {{-- The e-certificate of a group session (welfare round, 2026-10-29): A4
-     landscape, the municipal seal, the LGU's letterhead, the title and
+     landscape, the city seal, the LGU's letterhead, the title and
      subtitle, the body with the holders' names, the signatories (a
      counselor's DSWD accreditation number under the name), the control
      number, the issue date, and the QR of the Verify page with the
@@ -9,12 +9,12 @@
      that open it, so it stacks above them.
 
      LANGUAGE (TAB 09): the certificate itself is an official document, in
-     English as the MSWDO issues it on paper; on the resident's portal
+     English as the CSWDO issues it on paper; on the resident's portal
      (bilingual) the window's own title, notes and buttons follow the
      language toggle. The staff site is English only. --}}
 @props(['bilingual' => false])
 @php
-    $certByKey = collect(config('castilla_tulong_types.types'))
+    $certByKey = collect(config('iriga_tulong_types.types'))
         ->filter(fn ($t) => ! empty($t['key']) && ! empty($t['certificate']))
         ->mapWithKeys(fn ($t) => [$t['key'] => $t['certificate']])
         ->all();
@@ -31,18 +31,18 @@
                             <article class="cert-paper" :aria-label="cert.title">
                                 <div class="cert-frame">
                                     <div class="cert-head">
-                                        <img src="{{ asset('images/castilla/castilla-seal.png') }}" alt="Seal of the Municipality of Castilla" class="cert-seal">
+                                        <img src="{{ asset('images/iriga/iriga-seal.png') }}" alt="Seal of the City of Iriga" class="cert-seal">
                                         <div class="cert-lgu">
                                             <p>Republic of the Philippines</p>
-                                            <p>Province of Sorsogon</p>
-                                            <strong>MUNICIPALITY OF CASTILLA</strong>
+                                            <p>Province of Camarines Sur</p>
+                                            <strong>CITY OF IRIGA</strong>
                                             <p x-text="cert.office"></p>
                                         </div>
                                     </div>
                                     <h2 class="cert-title" x-text="cert.title"></h2>
                                     <p class="cert-subtitle" x-show="cert.subtitle" x-text="cert.subtitle"></p>
                                     <p class="cert-body"><template x-for="(part, partIndex) in cert.parts" :key="partIndex"><span><strong x-show="part.strong" x-text="part.text"></strong><span x-show="!part.strong" x-text="part.text"></span></span></template></p>
-                                    <p class="cert-given" x-show="cert.given" x-text="'Given this ' + cert.given + ' at the Municipality of Castilla, Sorsogon, Philippines.'"></p>
+                                    <p class="cert-given" x-show="cert.given" x-text="'Given this ' + cert.given + ' at the City of Iriga, Camarines Sur, Philippines.'"></p>
                                     <div class="cert-signs">
                                         <template x-for="(s, signIndex) in cert.signatories" :key="signIndex">
                                             <div class="cert-sign">

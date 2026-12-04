@@ -6,8 +6,8 @@ use Tests\TestCase;
 
 /**
  * Who leads whom in Balita, said where it is done (owner, 2026-10-21: "who is
- * the Municipal Information Officer's lead? ... approve a post, delete,
- * post"). The Municipal Administrator leads the Information Office for the
+ * the City Information Officer's lead? ... approve a post, delete,
+ * post"). The City Administrator leads the Information Office for the
  * Office of the Mayor; the Super Administrator keeps the system. Posts and
  * events are deleted only once they are a draft, sent back or archived.
  */
@@ -21,17 +21,17 @@ class BalitaRolesFlowUiTest extends TestCase
     public function test_each_role_that_runs_balita_is_told_its_part_and_its_lead(): void
     {
         $page = $this->source('resources/views/admin/communications.blade.php');
-        $rbac = $this->source('config/castilla_rbac.php');
+        $rbac = $this->source('config/iriga_rbac.php');
 
         $this->assertStringContainsString('<span x-text="roleNote"></span>', $page);
         foreach (['super_admin:', 'municipal_admin:', 'info_officer:', 'department_head:'] as $role) {
             $this->assertStringContainsString($role, $page, $role);
         }
-        $this->assertStringContainsString('Your lead is the Municipal Administrator', $page);
-        $this->assertStringContainsString('you lead the Municipal Information Office', $page);
-        $this->assertStringContainsString('Led by the Municipal Administrator, for the Office of the Mayor.', $rbac);
-        $this->assertStringContainsString('leads the Municipal Information Officer', $rbac);
-        $this->assertStringContainsString('goes to the Municipal Administrator, its lead', $this->source('resources/views/admin/settings.blade.php'));
+        $this->assertStringContainsString('Your lead is the City Administrator', $page);
+        $this->assertStringContainsString('you lead the City Information Office', $page);
+        $this->assertStringContainsString('Led by the City Administrator, for the Office of the Mayor.', $rbac);
+        $this->assertStringContainsString('leads the City Information Officer', $rbac);
+        $this->assertStringContainsString('goes to the City Administrator, its lead', $this->source('resources/views/admin/settings.blade.php'));
     }
 
     /** Posts and events are archived, never deleted (owner, 2026-11-14); see ArchiveOnlyUiTest. */

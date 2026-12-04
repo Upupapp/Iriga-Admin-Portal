@@ -1,5 +1,5 @@
-{{-- Castilla Digital ID — a flippable Barangay Resident ID card, styled
-     after the Castilla Mobile app's own Digital ID. It shows `card` from the
+{{-- Iriga Digital ID — a flippable Barangay Resident ID card, styled
+     after the Iriga Mobile app's own Digital ID. It shows `card` from the
      wallet around it (x-citizen.digital-id-wallet, GET /citizen/wallet ->
      resident_id.card, DigitalId::card() with its HMAC-signed QR payload), and
      the wallet renders it only while the Resident ID is active: a suspended or
@@ -59,10 +59,10 @@
 
                         <div class="relative h-full flex flex-col px-4 pt-3.5 pb-3">
                             <div class="flex items-center gap-2">
-                                <img src="{{ asset('images/castilla/castilla-seal-128.png') }}" alt="" class="w-7 h-7 rounded-full ring-1 ring-white/30 object-cover shrink-0">
+                                <img src="{{ asset('images/iriga/iriga-seal-128.png') }}" alt="" class="w-7 h-7 rounded-full ring-1 ring-white/30 object-cover shrink-0">
                                 <div class="min-w-0 leading-tight">
                                     <p class="text-[8px] text-white/50 uppercase tracking-wide">Republic of the Philippines</p>
-                                    <p class="text-[9.5px] font-semibold text-white/85 truncate">Municipality of Castilla, Sorsogon</p>
+                                    <p class="text-[9.5px] font-semibold text-white/85 truncate">City of Iriga, Camarines Sur</p>
                                 </div>
                                 <span class="ml-auto text-[8px] font-bold text-gold-300 uppercase tracking-wider border border-gold-400/40 rounded-full px-1.5 py-0.5 shrink-0">Resident ID</span>
                             </div>
@@ -144,7 +144,7 @@
                                     <p class="text-[9.5px] font-semibold text-navy-900 truncate" x-text="card.valid ? ($store.lang.current === 'en' ? 'Valid credential' : 'Balidong kredensyal') : ($store.lang.current === 'en' ? 'Not yet a valid credential' : 'Hindi pa balidong kredensyal')"></p>
                                     <p class="text-[7.5px] text-slate-500 font-mono truncate" x-text="card.account_no"></p>
                                 </div>
-                                <p class="text-[7px] text-slate-500 text-right max-w-[120px] leading-tight"><x-ui.t fil="Mula sa talaan ng Munisipyo. I-scan ang QR para i-verify." en="From the Municipality's records. Scan the QR to verify." /></p>
+                                <p class="text-[7px] text-slate-500 text-right max-w-[120px] leading-tight"><x-ui.t fil="Mula sa talaan ng Munisipyo. I-scan ang QR para i-verify." en="From the City's records. Scan the QR to verify." /></p>
                             </div>
                         </div>
                     </div>

@@ -49,12 +49,12 @@ const memory = {
     },
 };
 
-/** Today in Castilla (UTC+8 all year), YYYY-MM-DD; `days` later when given. */
+/** Today in Iriga (UTC+8 all year), YYYY-MM-DD; `days` later when given. */
 function manilaDay(days = 0) {
     return new Date(Date.now() + 8 * 3600000 + days * 86400000).toISOString().slice(0, 10);
 }
 
-/** 'Oct 15, 2026'. A bare YYYY-MM-DD is that day in Castilla, not UTC midnight. */
+/** 'Oct 15, 2026'. A bare YYYY-MM-DD is that day in Iriga, not UTC midnight. */
 function fmtDate(value, extra = {}) {
     if (!value) return '';
     const bare = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
@@ -63,7 +63,7 @@ function fmtDate(value, extra = {}) {
     return d.toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric', ...extra, timeZone: bare ? 'UTC' : TZ });
 }
 
-/** 'Oct 15, 2026, 9:30 AM', Castilla time. */
+/** 'Oct 15, 2026, 9:30 AM', Iriga time. */
 function fmtDateTime(value) {
     if (!value) return '';
     const d = new Date(value);
@@ -89,7 +89,7 @@ function peso(value) {
 const itemText = (v) => (typeof v === 'string' ? v : (v && (v.label || v.name || v.title || v.text || v.step)) || '');
 
 /**
- * A tel: link for a contact as staff type it - '(056) 123-4567',
+ * A tel: link for a contact as staff type it - '(054) 123-4567',
  * '0917 123 4567 / 0998 765 4321', 'Globe: 0917-123-4567', '911'. Only the
  * first number is dialled, as digits and a leading +; null when the text holds
  * no number, so the page hides the call button rather than show a dead one
@@ -263,7 +263,7 @@ function calendarWindow(date, time) {
         const next = new Date(Date.UTC(y, mo - 1, d + 1));
         return { allDay: true, start: '' + y + pad(mo) + pad(d), end: next.toISOString().slice(0, 10).replace(/-/g, '') };
     }
-    // Castilla is UTC+8 with no daylight saving: 8:00 there is 00:00Z.
+    // Iriga is UTC+8 with no daylight saving: 8:00 there is 00:00Z.
     const at = (mins) => utcStamp(new Date(Date.UTC(y, mo - 1, d, 0, mins - 480)));
     return { allDay: false, start: at(span.start), end: at(span.end) };
 }
@@ -273,7 +273,7 @@ function buildIcs(ev) {
     const when = calendarWindow(ev.date, ev.time);
     if (!when) return null;
     const lines = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LGU Castilla//Citizen Portal//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LGU Iriga//Citizen Portal//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
         'BEGIN:VEVENT',
         'UID:' + ev.uid,
         'DTSTAMP:' + utcStamp(new Date()),
@@ -725,7 +725,7 @@ function citizenAppointments(links = {}) {
         },
         saveToCalendar(a) {
             const ok = downloadIcs({
-                uid: a.ref + '@castilla.gov.ph',
+                uid: a.ref + '@iriga.gov.ph',
                 title: 'Appointment ' + a.ref + ' – ' + (a.place || a.office || ''),
                 date: a.date,
                 time: a.start_time + (a.end_time ? '-' + a.end_time : ''),
@@ -780,7 +780,7 @@ function verifyPage() {
             return r.title || this.typeName || String(r.document_type || '').replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
         },
         get failureText() { return errorText(this.failure, 'Could not check the document right now.', 'Hindi masuri ang dokumento ngayon.'); },
-        // The office and its barangay: "Barangay Hall · Brgy. Poblacion".
+        // The office and its barangay: "Barangay Hall · Brgy. San Francisco".
         get issuedBy() {
             const r = this.result || {};
             return [r.office, r.barangay ? 'Brgy. ' + r.barangay : null].filter(Boolean).join(' · ');
@@ -870,7 +870,7 @@ function verifyPage() {
                 else if (!this.officer?.guardian_withheld) this.ofRvError = this.t('No guardian contact came back for this person.', 'Walang bumalik na contact ng guardian para sa taong ito.');
             } catch (err) {
                 this.ofRvError = err?.status === 429
-                    ? this.t('You have reached the limit of 30 guardian look-ups an hour. Try again later, or contact the MSWDO.', 'Naabot mo na ang limitasyong 30 pagtingin ng guardian sa isang oras. Subukan muli mamaya, o makipag-ugnayan sa MSWDO.')
+                    ? this.t('You have reached the limit of 30 guardian look-ups an hour. Try again later, or contact the CSWDO.', 'Naabot mo na ang limitasyong 30 pagtingin ng guardian sa isang oras. Subukan muli mamaya, o makipag-ugnayan sa CSWDO.')
                     : this.t('Could not get the guardian’s contact right now.', 'Hindi makuha ngayon ang contact ng guardian.');
             } finally {
                 this.ofRvBusy = false;
@@ -1111,10 +1111,10 @@ function supportDesk() {
             const you = this.t('You', 'Ikaw');
             const list = [{ key: 'first', from: 'citizen', name: you, body: t.body, at: t.created_at }];
             const replies = Array.isArray(t.messages) ? t.messages : [];
-            replies.forEach((m, i) => list.push({ key: 'm' + i, from: m.from, name: m.from === 'staff' ? (m.name || 'LGU Castilla') : you, body: m.body, at: m.at }));
+            replies.forEach((m, i) => list.push({ key: 'm' + i, from: m.from, name: m.from === 'staff' ? (m.name || 'LGU Iriga') : you, body: m.body, at: m.at }));
             // A ticket answered before conversations existed (2026-10-15) has its one reply here.
             if (t.response && !replies.some((m) => m.from === 'staff')) {
-                list.push({ key: 'response', from: 'staff', name: 'LGU Castilla', body: t.response, at: t.responded_at });
+                list.push({ key: 'response', from: 'staff', name: 'LGU Iriga', body: t.response, at: t.responded_at });
             }
             return list;
         },
@@ -1175,7 +1175,7 @@ function supportDesk() {
 /** "Was this helpful?" on one FAQ: posted, and remembered on this device. */
 function helpFeedback(docKey, item) {
     const key = String(item || '').trim().slice(0, 160);
-    const STORE = 'castilla_help_votes';
+    const STORE = 'iriga_help_votes';
     return {
         vote: null,
         sending: false,
@@ -1220,7 +1220,7 @@ function eventTimeRange(e) {
 /**
  * Whether an event is over: now is past its `ends_at` (its end time, or the
  * end of its day without one; owner, Sprint 4). Without `ends_at` (a server
- * from before it), once its day has passed in Castilla, as before.
+ * from before it), once its day has passed in Iriga, as before.
  */
 function eventEnded(e) {
     const ends = e?.ends_at ? Date.parse(e.ends_at) : NaN;
@@ -1243,11 +1243,11 @@ function eventCalendar() {
     // The page keys its events by date (event.key), so the date and title
     // make the UID: two events on one day must not replace each other.
     const details = (e) => ({
-        uid: e.date + '-' + slug(e.title || e.name) + '@castilla.gov.ph',
+        uid: e.date + '-' + slug(e.title || e.name) + '@iriga.gov.ph',
         title: e.title || e.name || 'Event',
         date: e.date,
         time: e.time,
-        place: [e.venue, e.barangay ? 'Brgy. ' + e.barangay : null, 'Castilla, Sorsogon'].filter(Boolean).join(', '),
+        place: [e.venue, e.barangay ? 'Brgy. ' + e.barangay : null, 'Iriga City, Camarines Sur'].filter(Boolean).join(', '),
         description: [e.description, e.time ? tr('Time: ', 'Oras: ') + e.time : null].filter(Boolean).join('\n'),
     });
     return {
@@ -1314,7 +1314,7 @@ function eventCalendar() {
 
 // ======================================================= Request tracking
 
-const SURVEY_STORE = 'castilla_surveys';
+const SURVEY_STORE = 'iriga_surveys';
 const RATINGS = { 1: ['Very poor', 'Napakahina'], 2: ['Poor', 'Mahina'], 3: ['Fair', 'Katamtaman'], 4: ['Good', 'Maganda'], 5: ['Excellent', 'Napakahusay'] };
 
 /**
@@ -1442,7 +1442,7 @@ function requestExtras(kind, links = {}) {
         get noticeBody() {
             const r = this.r;
             if (!r) return '';
-            const office = r.office || this.t('the Municipality', 'ang Munisipyo');
+            const office = r.office || this.t('the City', 'ang Munisipyo');
             return r.status === 'Completed'
                 ? this.t('This is to certify that the ' + r.type + ' applied for under reference ' + r.ref + ' was approved by the ' + office + ' and has been released to the applicant.', 'Pinatutunayan nito na ang ' + r.type + ' na in-apply sa reference ' + r.ref + ' ay inaprubahan ng ' + office + ' at naibigay na sa aplikante.')
                 : this.t('This is to inform you that your application for ' + r.type + ' under reference ' + r.ref + ' has been approved by the ' + office + '.', 'Ipinababatid sa iyo na naaprubahan ng ' + office + ' ang iyong aplikasyon para sa ' + r.type + ' sa reference ' + r.ref + '.');
@@ -1511,7 +1511,7 @@ function requestExtras(kind, links = {}) {
             if (this.downloading) return;
             this.downloading = true;
             try {
-                await downloadSheet(document.getElementById('scope-print-sheet'), (this.sheetKind === 'notice' ? 'Castilla-Approval-Notice-' : 'Castilla-Request-Slip-') + (this.r?.ref || '') + '.pdf');
+                await downloadSheet(document.getElementById('scope-print-sheet'), (this.sheetKind === 'notice' ? 'Iriga-Approval-Notice-' : 'Iriga-Request-Slip-') + (this.r?.ref || '') + '.pdf');
             } finally {
                 this.downloading = false;
             }
@@ -1597,12 +1597,12 @@ function requestTimeline() {
 // and filters by (SakunaVocabulary on the server, 2026-10-17), so a resident's
 // flood is found under Flood. Six quick picks, the rest in "More kinds".
 const INCIDENT_TYPES = [
-    { key: 'incident_flood', name: 'Flood', fil: 'Baha', icon: 'waves', office: 'MDRRMO' },
-    { key: 'incident_fire', name: 'Fire', fil: 'Sunog', icon: 'flame', office: 'BFP / MDRRMO' },
-    { key: 'incident_landslide', name: 'Landslide', fil: 'Pagguho ng lupa', icon: 'mountain', office: 'MDRRMO' },
-    { key: 'incident_medical', name: 'Medical Emergency', fil: 'Medikal na emergency', icon: 'siren', office: 'Municipal Health Office / MDRRMO' },
-    { key: 'incident_road', name: 'Vehicular Accident', fil: 'Aksidente sa sasakyan', icon: 'car-front', office: 'MDRRMO / PNP' },
-    { key: 'incident_other', name: 'Other', fil: 'Iba pa', icon: 'flag', office: 'MDRRMO' },
+    { key: 'incident_flood', name: 'Flood', fil: 'Baha', icon: 'waves', office: 'CDRRMO' },
+    { key: 'incident_fire', name: 'Fire', fil: 'Sunog', icon: 'flame', office: 'BFP / CDRRMO' },
+    { key: 'incident_landslide', name: 'Landslide', fil: 'Pagguho ng lupa', icon: 'mountain', office: 'CDRRMO' },
+    { key: 'incident_medical', name: 'Medical Emergency', fil: 'Medikal na emergency', icon: 'siren', office: 'City Health Office / CDRRMO' },
+    { key: 'incident_road', name: 'Vehicular Accident', fil: 'Aksidente sa sasakyan', icon: 'car-front', office: 'CDRRMO / PNP' },
+    { key: 'incident_other', name: 'Other', fil: 'Iba pa', icon: 'flag', office: 'CDRRMO' },
 ];
 const MORE_INCIDENT_TYPES = [
     { key: 'incident_rescue', name: 'Rescue Request', fil: 'Humihingi ng saklolo', icon: 'life-buoy' },
@@ -1652,7 +1652,7 @@ const INCIDENT_STEPS = {
     reject: ['Not confirmed by the office', 'Hindi nakumpirma ng opisina'],
 };
 const MAX_INCIDENT_PHOTOS = 3;
-// The server's image limit (castilla.uploads.max_image_bytes, UploadService
+// The server's image limit (iriga.uploads.max_image_bytes, UploadService
 // guardSize): 5 MB. The form used to promise 10 MB and send the raw camera
 // file, which the server then refused (QA 2026-11-18 #241). A bigger photo is
 // now made smaller here first (shrinkPhoto); only one that cannot be brought
@@ -1774,7 +1774,7 @@ function citizenEmergency() {
         dialHref,
         get en() { return this.$store.lang.current === 'en'; },
 
-        // -- Alerts: the resident's barangay and the municipality-wide ones.
+        // -- Alerts: the resident's barangay and the city-wide ones.
         // quiet (a live update, as the two below): what is on screen stays
         // until the new list comes, and a failed reload keeps it.
         async loadAlerts(quiet = false) {
@@ -1860,7 +1860,7 @@ function citizenEmergency() {
         },
         occupancyWarning(c) {
             if (!c.open || c.individuals === null || c.capacity <= 0) return '';
-            if (c.pct >= 100) return this.t('Full: ask the MDRRMO for another center', 'Puno na: magtanong sa MDRRMO ng ibang center');
+            if (c.pct >= 100) return this.t('Full: ask the CDRRMO for another center', 'Puno na: magtanong sa CDRRMO ng ibang center');
             if (c.pct >= 75) return this.t('Almost full', 'Halos puno na');
             return '';
         },
@@ -1871,7 +1871,7 @@ function citizenEmergency() {
             if (c && c.lat !== null && c.lng !== null && c.lat !== undefined && c.lng !== undefined) {
                 return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.lat + ',' + c.lng);
             }
-            const query = [c?.name, c?.address, c?.barangay ? 'Brgy. ' + c.barangay : null, 'Castilla, Sorsogon'].filter(Boolean).join(', ');
+            const query = [c?.name, c?.address, c?.barangay ? 'Brgy. ' + c.barangay : null, 'Iriga City, Camarines Sur'].filter(Boolean).join(', ');
             return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
         },
         openCentre(c) {
@@ -2160,11 +2160,11 @@ function categoryLabel(value) {
 }
 
 /**
- * Balita, the resident's side: the municipality's posts, newest first, with
+ * Balita, the resident's side: the city's posts, newest first, with
  * their photos and videos, which residents like, comment on and share. Only
  * the LGU posts to Balita (owner, 2026-10-20: residents "can only see and
  * browse"). GET /announcements is already limited by the server to the
- * resident's barangay and municipal-wide posts. A notification opens its
+ * resident's barangay and city-wide posts. A notification opens its
  * post: ?post=ID.
  */
 function balitaFeed() {
@@ -2198,7 +2198,7 @@ function balitaFeed() {
 
         fromAnnouncement(a) {
             return {
-                key: 'announcement-' + a.id, id: a.id, author: a.author || 'Castilla LGU', barangay: a.barangay,
+                key: 'announcement-' + a.id, id: a.id, author: a.author || 'Iriga LGU', barangay: a.barangay,
                 category: a.category, title: a.title, body: a.body || '', media: a.media || [],
                 likes: a.likes || 0, comments_count: a.comments_count || 0, liked_by_me: a.liked_by_me === true,
                 at: a.published_at,
@@ -2379,7 +2379,7 @@ function balitaFeed() {
             const text = (post.title ? post.title + '\n\n' : '') + post.body.slice(0, 200);
             try {
                 if (navigator.share) {
-                    await navigator.share({ title: post.title || 'Balita — Castilla', text, url });
+                    await navigator.share({ title: post.title || 'Balita — Iriga', text, url });
                     return;
                 }
                 await navigator.clipboard.writeText(url);

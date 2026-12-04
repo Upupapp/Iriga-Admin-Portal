@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use Tests\TestCase;
 
 /**
- * Castilla QA follow-up (2026-10-07): the Edit Profile mobile number, the
+ * Iriga QA follow-up (2026-10-07): the Edit Profile mobile number, the
  * reopened proof-of-release photo, and a new Balita post's notification
  * opening the post. Pinned so they cannot come back.
  */

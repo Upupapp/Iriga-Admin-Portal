@@ -18,7 +18,7 @@
 ])
 
 @php
-    // Castilla KPI card, "Option F" (owner, 2026-12-03): a card washed in its
+    // Iriga KPI card, "Option F" (owner, 2026-12-03): a card washed in its
     // tone (soft tint into white, a border in the tone), a small icon in the
     // tone beside the label on one line, the number large in the tone's deep
     // ink, and the icon again, large and faint, in the bottom-right corner.

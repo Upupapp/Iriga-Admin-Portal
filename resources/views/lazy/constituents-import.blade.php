@@ -181,7 +181,7 @@
 
         <p x-show="counts.outside" x-cloak class="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-xs text-ink-muted">
             <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
-            <span x-text="counts.outside.toLocaleString() + ' row(s) are from other barangays and are left out: you import for Brgy. ' + scope + '. Municipal staff can import the whole list.'"></span>
+            <span x-text="counts.outside.toLocaleString() + ' row(s) are from other barangays and are left out: you import for Brgy. ' + scope + '. City staff can import the whole list.'"></span>
         </p>
 
         <div class="grid md:grid-cols-2 gap-4">

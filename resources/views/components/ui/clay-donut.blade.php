@@ -8,7 +8,7 @@
 <div x-data="clayDonut({{ $keepColors ? '{ keep: true }' : '' }})" x-effect="draw({{ $rows }})" @mouseleave="hover = null" {{ $attributes->merge(['class' => 'flex flex-col items-center gap-5']) }}>
     <div class="relative w-[200px] max-w-full aspect-square">
         <svg viewBox="0 0 200 200" class="w-full h-full overflow-visible" aria-hidden="true">
-            <circle cx="100" cy="100" r="81" fill="none" stroke="rgb(200 30 44 / .08)" stroke-width="31"></circle>
+            <circle cx="100" cy="100" r="81" fill="none" stroke="rgb(0 80 200 / .08)" stroke-width="31"></circle>
             <g x-ref="segs"></g>
         </svg>
         <div class="absolute inset-[42px] rounded-full surface-pressed grid place-items-center text-center pointer-events-none">

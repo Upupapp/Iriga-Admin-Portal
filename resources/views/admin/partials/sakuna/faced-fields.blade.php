@@ -1,7 +1,7 @@
 {{--
     faced-fields.blade.php
     The registration side of the DSWD FACED card, shared by the check-in form
-    and the evacuee detail's edit form (MSWDO forms, 2026-10-26).
+    and the evacuee detail's edit form (CSWDO forms, 2026-10-26).
     $model: the Alpine object the fields bind to; $idPrefix: unique input ids.
 --}}
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -4,12 +4,12 @@
 // LGU-personnel-facing (leave applications, property custodian slips, field
 // monitoring reports, etc.), not citizen-facing, so they live in the
 // Administrative Portal's "Internal Forms" module rather than Dokyu/Tulong.
-// Same category/shape as config/castilla_municipal_documents.php: shared
+// Same category/shape as config/iriga_municipal_documents.php: shared
 // display data consumed by a wizard + preview, just scoped to staff.
 //
 // Field data was extracted from the actual office forms provided
-// (MHRMO/MGSO/Municipal Agriculture Office). Since 2026-11-03 the MHRMO and
-// MGSO forms follow the papers the offices emailed, office parts included,
+// (CHRMO/CGSO/City Agriculture Office). Since 2026-11-03 the CHRMO and
+// CGSO forms follow the papers the offices emailed, office parts included,
 // and a filed form prints as its paper. The shape (read by the backend's
 // InternalFormsSeeder and the Internal Forms page):
 //
@@ -33,23 +33,23 @@ return [
     // module (staff-facing "My Submissions" list) and the Reports & Analytics
     // module (office/status breakdowns), so the two stay in sync.
     'submissions' => [
-        ['ref' => 'IF-2026-1042', 'officeKey' => 'hr', 'office' => 'MHRMO', 'form' => 'Application for Leave', 'submittedBy' => 'Angeline Mercado', 'submitted' => 'Jul 10, 2026', 'status' => 'Approved'],
-        ['ref' => 'IF-2026-1039', 'officeKey' => 'hr', 'office' => 'MHRMO', 'form' => 'Pass Slip for Personal Business', 'submittedBy' => 'Rowena Aguilar', 'submitted' => 'Jul 9, 2026', 'status' => 'Approved'],
-        ['ref' => 'IF-2026-1035', 'officeKey' => 'gso', 'office' => 'MGSO', 'form' => "Driver's Trip Ticket", 'submittedBy' => 'Bienvenido Salazar', 'submitted' => 'Jul 8, 2026', 'status' => 'Pending Review'],
-        ['ref' => 'IF-2026-1031', 'officeKey' => 'gso', 'office' => 'MGSO', 'form' => "Borrower's Slip", 'submittedBy' => 'Paolo Reyes', 'submitted' => 'Jul 6, 2026', 'status' => 'Released'],
+        ['ref' => 'IF-2026-1042', 'officeKey' => 'hr', 'office' => 'CHRMO', 'form' => 'Application for Leave', 'submittedBy' => 'Angeline Mercado', 'submitted' => 'Jul 10, 2026', 'status' => 'Approved'],
+        ['ref' => 'IF-2026-1039', 'officeKey' => 'hr', 'office' => 'CHRMO', 'form' => 'Pass Slip for Personal Business', 'submittedBy' => 'Rowena Aguilar', 'submitted' => 'Jul 9, 2026', 'status' => 'Approved'],
+        ['ref' => 'IF-2026-1035', 'officeKey' => 'gso', 'office' => 'CGSO', 'form' => "Driver's Trip Ticket", 'submittedBy' => 'Bienvenido Salazar', 'submitted' => 'Jul 8, 2026', 'status' => 'Pending Review'],
+        ['ref' => 'IF-2026-1031', 'officeKey' => 'gso', 'office' => 'CGSO', 'form' => "Borrower's Slip", 'submittedBy' => 'Paolo Reyes', 'submitted' => 'Jul 6, 2026', 'status' => 'Released'],
         ['ref' => 'IF-2026-1028', 'officeKey' => 'agriculture', 'office' => 'Agriculture', 'form' => 'Dog Vaccination Report', 'submittedBy' => 'Antonio G. Ejes', 'submitted' => 'Jul 4, 2026', 'status' => 'Completed'],
-        ['ref' => 'IF-2026-1020', 'officeKey' => 'hr', 'office' => 'MHRMO', 'form' => 'Personal Data Sheet', 'submittedBy' => 'Dexter Villamor', 'submitted' => 'Jun 28, 2026', 'status' => 'Completed'],
-        ['ref' => 'IF-2026-1045', 'officeKey' => 'mswd', 'office' => 'MSWD', 'form' => 'General Intake Sheet', 'submittedBy' => 'Antonio G. Ejes', 'submitted' => 'Jul 11, 2026', 'status' => 'Pending Review'],
+        ['ref' => 'IF-2026-1020', 'officeKey' => 'hr', 'office' => 'CHRMO', 'form' => 'Personal Data Sheet', 'submittedBy' => 'Dexter Villamor', 'submitted' => 'Jun 28, 2026', 'status' => 'Completed'],
+        ['ref' => 'IF-2026-1045', 'officeKey' => 'mswd', 'office' => 'CSWD', 'form' => 'General Intake Sheet', 'submittedBy' => 'Antonio G. Ejes', 'submitted' => 'Jul 11, 2026', 'status' => 'Pending Review'],
     ],
 
     'offices' => [
-        // MHRMO internal forms, following the office's own papers (2026-11-03):
-        // public/documents/email documents/MHRMO/ (CS Form 6 Rev. 2020, CS Form 212
+        // CHRMO internal forms, following the office's own papers (2026-11-03):
+        // public/documents/email documents/CHRMO/ (CS Form 6 Rev. 2020, CS Form 212
         // Rev. 2025, CS Form 211 Rev. 2025, CS Form 7 Rev. 2018, Locator Slip 2026,
         // Pass Slip 2026). See the shape notes at the top of this file.
         'hr' => [
             'label' => 'Human Resource Management Office',
-            'shortLabel' => 'MHRMO',
+            'shortLabel' => 'CHRMO',
             'icon' => 'users-round',
             'forms' => [
 
@@ -128,7 +128,7 @@ return [
                         [
                             // 7.D DISAPPROVED DUE TO = Reject, with its reason as remarks.
                             'label' => 'Approval',
-                            'office' => 'Office of the Municipal Mayor',
+                            'office' => 'Office of the City Mayor',
                             'part' => '7.C APPROVED FOR: / 7.D DISAPPROVED DUE TO:',
                             'signatory' => '(Authorized Official)',
                             'fields' => [
@@ -331,7 +331,7 @@ return [
                             ['key' => 'memberships', 'label' => '33. Membership in Association/Organization (Write in full)'],
                         ]],
 
-                        // ---- C4. 34-40. The paper prints no heading here; the section name is Castilla's.
+                        // ---- C4. 34-40. The paper prints no heading here; the section name is Iriga's.
                         ['key' => 'q34a_third_degree', 'label' => '34. Are you related by consanguinity or affinity to the appointing or recommending authority, or to the chief of bureau or office or to the person who has immediate supervision over you in the Office, Bureau or Department where you will be appointed, a. within the third degree?', 'type' => 'select', 'options' => ['Yes', 'No'], 'wide' => true, 'section' => 'Questions 34 to 40'],
                         ['key' => 'q34b_fourth_degree', 'label' => '34. b. within the fourth degree (for Local Government Unit - Career Employees)?', 'type' => 'select', 'options' => ['Yes', 'No'], 'wide' => true, 'section' => 'Questions 34 to 40'],
                         ['key' => 'q34_details', 'label' => '34. If YES, give details', 'type' => 'text', 'wide' => true, 'section' => 'Questions 34 to 40'],
@@ -365,7 +365,7 @@ return [
                             ['key' => 'contact', 'label' => 'Contact No. and/or Email'],
                         ]],
 
-                        // ---- C4. 42 and the ID (the section name is Castilla's)
+                        // ---- C4. 42 and the ID (the section name is Iriga's)
                         // Required on paper; left optional because only surname + first_name may be required.
                         ['key' => 'declaration', 'label' => '42. I declare under oath that I have personally accomplished this Personal Data Sheet which is a true, correct, and complete statement pursuant to the provisions of pertinent laws, rules, and regulations of the Republic of the Philippines. I authorize the agency head/authorized representative to verify/validate the contents stated herein. I agree that any misrepresentation made in this document and its attachments shall cause the filing of administrative/criminal case/s against me.', 'type' => 'checkbox', 'wide' => true, 'section' => 'Declaration and Government Issued ID'],
                         ['key' => 'govt_id_type', 'label' => "Government Issued ID (i.e. Passport, GSIS, SSS, PRC, Driver's License, etc.)", 'type' => 'text', 'section' => 'Declaration and Government Issued ID'],
@@ -409,7 +409,7 @@ return [
                         [
                             // FIT/UNFIT is a finding, recorded on Approve; Reject is not a finding.
                             'label' => "Physician's Certification",
-                            'office' => 'Municipal Health Office',
+                            'office' => 'City Health Office',
                             'part' => 'FOR THE LICENSED GOVERNMENT OR PRIVATE PHYSICIAN',
                             'signatory' => 'SIGNATURE over PRINTED NAME of Licensed Government or Private Physician',
                             'fields' => [
@@ -451,7 +451,7 @@ return [
                     ],
                     'paper' => [
                         'statements' => [
-                            'I. PURPOSE' => 'TO: Municipality of Castilla. I hereby request clearance from money, property and work-related accountabilities for:',
+                            'I. PURPOSE' => 'TO: City of Iriga. I hereby request clearance from money, property and work-related accountabilities for:',
                             'II. CLEARANCE FROM WORK-RELATED ACCOUNTABILITIES' => 'We hereby certify that this employee is cleared / not cleared of work-related accountabilities from this Unit/Office/Dept.',
                             'V. CERTIFICATION' => 'I hereby certify that this employee is cleared of work-related, money and property accountabilities from this agency. This certification includes no pending administrative case from this agency.',
                         ],
@@ -489,7 +489,7 @@ return [
                             'signatory' => 'Head of Office',
                         ],
                         [
-                            // The paper's units are a central office's; MHRMO to name the LGU's
+                            // The paper's units are a central office's; CHRMO to name the LGU's
                             // (then one process entry per clearing office, in the listed order).
                             'label' => 'Money and Property Accountabilities',
                             'part' => 'III. CLEARANCE FROM MONEY AND PROPERTY ACCOUNTABILITIES',
@@ -509,8 +509,8 @@ return [
                             ],
                         ],
                         [
-                            // Paper: "a. Internal Affairs Office/Legal Affairs Office". Castilla has no
-                            // legal office, so the form's own office (MHRMO) takes it. None ticked = no pending case.
+                            // Paper: "a. Internal Affairs Office/Legal Affairs Office". Iriga has no
+                            // legal office, so the form's own office (CHRMO) takes it. None ticked = no pending case.
                             'label' => 'No Pending Administrative Case',
                             'part' => 'IV. CERTIFICATION OF NO PENDING ADMINISTRATIVE CASE',
                             'signatory' => 'Internal Affairs Office/Legal Affairs Office',
@@ -520,7 +520,7 @@ return [
                         ],
                         [
                             'label' => 'Agency Head Certification',
-                            'office' => 'Office of the Municipal Mayor',
+                            'office' => 'Office of the City Mayor',
                             'part' => 'V. CERTIFICATION',
                             'signatory' => 'Signature over Printed Name of Agency Head',
                         ],
@@ -537,7 +537,7 @@ return [
                 ],
 
                 // ------------------------------------------------------------------
-                // MHRMO Locator Slip (2026). The paper carries no form number.
+                // CHRMO Locator Slip (2026). The paper carries no form number.
                 // ------------------------------------------------------------------
                 [
                     'key' => 'hr_locator_slip',
@@ -547,7 +547,7 @@ return [
                     'days' => 'Same day',
                     'requirements' => ['Purpose of travel must be supported by attachments'],
                     'paper' => [
-                        'letterhead' => ['Republic of the Philippines', 'Province of Sorsogon', 'MUNICIPALITY OF CASTILLA'],
+                        'letterhead' => ['Republic of the Philippines', 'Province of Camarines Sur', 'CITY OF IRIGA'],
                         'statements' => [
                             '_end' => 'CERTIFICATION. To the concerned: This is to certify that the above-named LGU official/personnel has visited or appeared in this Office/place for the purpose and during the date and time stated purpose. Name And Signature: ____________________ Position/Designation: ____________________ Office: ____________________',
                         ],
@@ -576,7 +576,7 @@ return [
                 ],
 
                 // ------------------------------------------------------------------
-                // MHRMO Pass Slip for Personal Business (2026). No form number on the paper.
+                // CHRMO Pass Slip for Personal Business (2026). No form number on the paper.
                 // ------------------------------------------------------------------
                 [
                     'key' => 'hr_pass_slip',
@@ -586,12 +586,12 @@ return [
                     'days' => 'Same day',
                     'requirements' => [],
                     'paper' => [
-                        'letterhead' => ['Republic of the Philippines', 'Province of Sorsogon', 'MUNICIPALITY OF CASTILLA'],
+                        'letterhead' => ['Republic of the Philippines', 'Province of Camarines Sur', 'CITY OF IRIGA'],
                         'signatures' => [
                             ['role' => 'Printed Name and Signature of Employee', 'name' => 'submitter'],
                             ['role' => 'APPROVED: Head of Office/Authorized Representative', 'name' => 'step:Head of Office Approval'],
-                            // The paper names the signer: MENA YVES D. BURDEOS, MGADH 1 (MHRMO).
-                            ['role' => 'MHRMO', 'name' => 'step:HRMO Entry'],
+                            // The paper names the signer: MENA YVES D. BURDEOS, MGADH 1 (CHRMO).
+                            ['role' => 'CHRMO', 'name' => 'step:HRMO Entry'],
                         ],
                     ],
                     'process' => [
@@ -604,7 +604,7 @@ return [
                         [
                             'label' => 'HRMO Entry',
                             'part' => '(To be filled up by HRMO)',
-                            'signatory' => 'MHRMO',
+                            'signatory' => 'CHRMO',
                             'fields' => [
                                 ['key' => 'hours_out', 'label' => 'Hour/s Out', 'type' => 'text'],
                                 ['key' => 'deduction_from_vl', 'label' => 'Deduction from VL', 'type' => 'text'],
@@ -622,8 +622,8 @@ return [
                 ],
             ],
         ],
-        // MGSO internal forms, following the six papers the client emailed
-        // (public/documents/email documents/MGSO), 2026-11-03.
+        // CGSO internal forms, following the six papers the client emailed
+        // (public/documents/email documents/CGSO), 2026-11-03.
         //
         // - Requester fields carry the paper's printed heading as `section`. Fields
         //   with no heading on the paper are left unsectioned.
@@ -636,23 +636,23 @@ return [
         //   sentence, because statements print only under requester headings.
         'gso' => [
             'label' => 'General Services Office',
-            'shortLabel' => 'MGSO',
+            'shortLabel' => 'CGSO',
             'icon' => 'warehouse',
             'forms' => [
 
                 // ---------------------------------------------------------------
-                // MGSO - Borrower's Slip.xlsx (Folio, MGSO COPY | BORROWER'S COPY)
+                // CGSO - Borrower's Slip.xlsx (Folio, CGSO COPY | BORROWER'S COPY)
                 // ---------------------------------------------------------------
                 [
                     'key' => 'gso_borrowers_slip',
                     'name' => "Borrower's Slip",
-                    'formNo' => "MGSO Borrower's Slip",
+                    'formNo' => "CGSO Borrower's Slip",
                     'title' => "BORROWER'S SLIP",
                     'days' => 'Same day',
                     'requirements' => ['Valid government-issued ID'],
                     'process' => [
                         'Submit Request',
-                        ['label' => 'MGSO Approval', 'part' => 'APPROVAL', 'signatory' => 'Authorized MGSO Personnel'],
+                        ['label' => 'CGSO Approval', 'part' => 'APPROVAL', 'signatory' => 'Authorized CGSO Personnel'],
                     ],
                     'fields' => [
                         ['key' => 'borrower_name', 'label' => 'Name', 'type' => 'text', 'required' => true, 'section' => "BORROWER'S INFORMATION"],
@@ -669,28 +669,28 @@ return [
                         ['key' => 'acknowledged', 'label' => 'The borrower acknowledges that the items are in good condition and is responsible and liable for any damages or loss to the item(s) borrowed.', 'type' => 'checkbox', 'section' => 'ACKNOWLEDGMENT'],
                     ],
                     'paper' => [
-                        'letterhead' => ['Republic of the Philippines', 'Province of Sorsogon', 'Municipality of Castilla', 'MUNICIPAL GENERAL SERVICES OFFICE'],
+                        'letterhead' => ['Republic of the Philippines', 'Province of Camarines Sur', 'City of Iriga', 'CITY GENERAL SERVICES OFFICE'],
                         'signatures' => [
                             ['role' => 'Signature of the Borrower', 'name' => null],
-                            ['role' => 'Authorized MGSO Personnel', 'name' => 'step:MGSO Approval'],
+                            ['role' => 'Authorized CGSO Personnel', 'name' => 'step:CGSO Approval'],
                         ],
-                        'copies' => ['MGSO COPY', "BORROWER'S COPY"],
+                        'copies' => ['CGSO COPY', "BORROWER'S COPY"],
                     ],
                 ],
 
                 // ---------------------------------------------------------------
-                // MGSO - Driver's Trip Ticket-blue.docx, page 1
+                // CGSO - Driver's Trip Ticket-blue.docx, page 1
                 // ---------------------------------------------------------------
                 [
                     'key' => 'gso_trip_ticket',
                     'name' => "Driver's Trip Ticket",
-                    'formNo' => "MGSO Driver's Trip Ticket",
+                    'formNo' => "CGSO Driver's Trip Ticket",
                     'title' => "DRIVER'S TRIP TICKET",
                     'days' => 'Same day',
                     'requirements' => ['Authorization from Administrative Official'],
                     'process' => [
                         'Submit Request',
-                        ['label' => 'MGSO Authorization', 'signatory' => 'MGSO - Designate'],
+                        ['label' => 'CGSO Authorization', 'signatory' => 'CGSO - Designate'],
                         ['label' => "Driver's Report", 'part' => 'To be filled up by the Driver:', 'fields' => [
                             ['key' => 'time_departure_garage', 'label' => '1. Time of Departure from office garage', 'type' => 'time', 'required' => true],
                             ['key' => 'time_arrival_destination', 'label' => '2. Time of arrival (per no. 4 above)', 'type' => 'time', 'required' => true],
@@ -723,9 +723,9 @@ return [
                         ['key' => 'trip_date', 'label' => '6. Date', 'type' => 'date', 'required' => true, 'section' => 'To be filled up by the Administrative Officials Authorizing Official Travel'],
                     ],
                     'paper' => [
-                        'letterhead' => ['Republic of the Philippines', 'Province of Sorsogon', 'Municipality of Castilla'],
+                        'letterhead' => ['Republic of the Philippines', 'Province of Camarines Sur', 'City of Iriga'],
                         'signatures' => [
-                            ['role' => 'MGSO - Designate', 'name' => 'step:MGSO Authorization'],
+                            ['role' => 'CGSO - Designate', 'name' => 'step:CGSO Authorization'],
                             ['role' => 'Driver', 'name' => null],
                             ['role' => 'Passenger', 'name' => null],
                             ['role' => 'Passenger', 'name' => null],
@@ -734,18 +734,18 @@ return [
                 ],
 
                 // ---------------------------------------------------------------
-                // MGSO - Driver's Trip Ticket-blue.docx, page 2 (new form)
+                // CGSO - Driver's Trip Ticket-blue.docx, page 2 (new form)
                 // ---------------------------------------------------------------
                 [
                     'key' => 'gso_generator_trip_ticket',
                     'name' => "Generator's Trip Ticket",
-                    'formNo' => "MGSO Generator's Trip Ticket",
+                    'formNo' => "CGSO Generator's Trip Ticket",
                     'title' => "GENERATOR'S TRIP TICKET",
                     'days' => 'Same day',
                     'requirements' => ['Authorization from Administrative Official'],
                     'process' => [
                         'Submit Request',
-                        'MGSO Authorization',
+                        'CGSO Authorization',
                         ['label' => "Operator's Report", 'part' => 'To be Filled-out by the Operator', 'fields' => [
                             // Paper: two 10-row tables "POWER ON | POWER OFF | DURATION". Step fields cannot be tables.
                             ['key' => 'power_log', 'label' => 'POWER ON / POWER OFF / DURATION', 'type' => 'textarea', 'required' => true, 'hint' => 'One line per run, e.g. 8:00 AM / 11:30 AM / 3 h 30 min'],
@@ -768,7 +768,7 @@ return [
                         ['key' => 'purpose', 'label' => 'Purpose', 'type' => 'textarea', 'section' => 'To be filled up by the Administrative Officials Authorizing Official Use:'],
                     ],
                     'paper' => [
-                        'letterhead' => ['Republic of the Philippines', 'Province of Sorsogon', 'Municipality of Castilla'],
+                        'letterhead' => ['Republic of the Philippines', 'Province of Camarines Sur', 'City of Iriga'],
                         'signatures' => [
                             ['role' => 'Operator', 'name' => null],
                         ],
@@ -776,12 +776,12 @@ return [
                 ],
 
                 // ---------------------------------------------------------------
-                // MGSO - FUEL PASS.xlsx (current tab 'fuel pass': one box = one pass)
+                // CGSO - FUEL PASS.xlsx (current tab 'fuel pass': one box = one pass)
                 // ---------------------------------------------------------------
                 [
                     'key' => 'gso_fuel_pass',
                     'name' => 'Fuel Pass',
-                    'formNo' => 'MGSO Fuel Pass',
+                    'formNo' => 'CGSO Fuel Pass',
                     'title' => 'FUEL PASS',
                     'days' => 'Same day',
                     'requirements' => ["Approved Driver's Trip Ticket"],
@@ -799,7 +799,7 @@ return [
                         ['key' => 'liters', 'label' => 'Liters', 'type' => 'number'],
                     ],
                     'paper' => [
-                        'letterhead' => ['LGU-CASTILLA'],
+                        'letterhead' => ['LGU-IRIGA'],
                         'signatures' => [
                             ['role' => "Requestor's Name (Signature over Printed Name)", 'name' => 'submitter'],
                             ['role' => 'Approved by: General Services Officer', 'name' => 'step:GSO Approval'],
@@ -809,7 +809,7 @@ return [
                 ],
 
                 // ---------------------------------------------------------------
-                // MGSO - Inventory Custodian slip.xlsx (Annex A.3, COA Circular 2022-004)
+                // CGSO - Inventory Custodian slip.xlsx (Annex A.3, COA Circular 2022-004)
                 // ---------------------------------------------------------------
                 [
                     'key' => 'gso_inventory_custodian_slip',
@@ -826,7 +826,7 @@ return [
                         ]],
                     ],
                     'fields' => [
-                        ['key' => 'entity_name', 'label' => 'Entity Name', 'type' => 'text', 'required' => true, 'default' => 'Municipal Government of Castilla'],
+                        ['key' => 'entity_name', 'label' => 'Entity Name', 'type' => 'text', 'required' => true, 'default' => 'City Government of Iriga'],
                         ['key' => 'fund_cluster', 'label' => 'Fund Cluster', 'type' => 'text'],
                         // Item No. and Estimated Useful Life are the custodian's per-item entries. Step fields cannot be
                         // tables, so they stay columns here; the custodian checks them at approval.
@@ -843,7 +843,7 @@ return [
                         ['key' => 'position_office', 'label' => 'Position/Office', 'type' => 'text', 'section' => 'Received by:'],
                     ],
                     'paper' => [
-                        'letterhead' => ['Republic of the Philippines', 'MUNICIPAL GOVERNMENT OF CASTILLA', 'Castilla, Sorsogon'],
+                        'letterhead' => ['Republic of the Philippines', 'CITY GOVERNMENT OF IRIGA', 'Iriga City, Camarines Sur'],
                         'signatures' => [
                             ['role' => 'Received from: Signature Over Printed Name', 'name' => 'step:Received from Property Custodian'],
                             ['role' => 'Received by: Signature Over Printed Name', 'name' => 'submitter'],
@@ -852,12 +852,12 @@ return [
                 ],
 
                 // ---------------------------------------------------------------
-                // MGSO - Return Slip.xlsx (Folio, MGSO COPY | RETURNEE'S COPY)
+                // CGSO - Return Slip.xlsx (Folio, CGSO COPY | RETURNEE'S COPY)
                 // ---------------------------------------------------------------
                 [
                     'key' => 'gso_return_slip',
                     'name' => 'Return Slip',
-                    'formNo' => 'MGSO Return Slip',
+                    'formNo' => 'CGSO Return Slip',
                     'title' => 'RETURN SLIP',
                     'days' => 'Same day',
                     'requirements' => ["Original Borrower's Slip or Inventory Custodian Slip"],
@@ -866,7 +866,7 @@ return [
                         ['label' => 'Item Inspection', 'part' => 'INSPECTION', 'signatory' => 'Name and Signature of the Inspector', 'fields' => [
                             ['key' => 'good_condition', 'label' => 'I hereby certify that the above items are in good condition.', 'type' => 'checkbox'],
                         ]],
-                        ['label' => 'Received by MGSO', 'part' => 'RECEIVED BY:', 'signatory' => 'Authorized MGSO Personnel'],
+                        ['label' => 'Received by CGSO', 'part' => 'RECEIVED BY:', 'signatory' => 'Authorized CGSO Personnel'],
                     ],
                     'fields' => [
                         ['key' => 'date_returned', 'label' => 'Date Returned', 'type' => 'date'],
@@ -881,18 +881,18 @@ return [
                         ]],
                     ],
                     'paper' => [
-                        'letterhead' => ['Republic of the Philippines', 'Province of Sorsogon', 'Municipality of Castilla', 'MUNICIPAL GENERAL SERVICES OFFICE'],
+                        'letterhead' => ['Republic of the Philippines', 'Province of Camarines Sur', 'City of Iriga', 'CITY GENERAL SERVICES OFFICE'],
                         'signatures' => [
                             ['role' => 'Returned by: Signature', 'name' => null],
                             ['role' => 'Name and Signature of the Inspector', 'name' => 'step:Item Inspection'],
-                            ['role' => 'Received by: Authorized MGSO Personnel', 'name' => 'step:Received by MGSO'],
+                            ['role' => 'Received by: Authorized CGSO Personnel', 'name' => 'step:Received by CGSO'],
                         ],
-                        'copies' => ['MGSO COPY', "RETURNEE'S COPY"],
+                        'copies' => ['CGSO COPY', "RETURNEE'S COPY"],
                     ],
                 ],
 
                 // ---------------------------------------------------------------
-                // MGSO - For Inspection (Pre-Post and Waste Materials).docx, page 1
+                // CGSO - For Inspection (Pre-Post and Waste Materials).docx, page 1
                 // ---------------------------------------------------------------
                 [
                     'key' => 'gso_waste_materials_report',
@@ -904,20 +904,20 @@ return [
                     'process' => [
                         'Submit Report',
                         ['label' => 'Certified Correct', 'signatory' => 'Signature over Printed Name of Supply and/or Property Custodian'],
-                        ['label' => 'Disposal Approved', 'office' => 'Office of the Municipal Mayor', 'signatory' => 'Signature over Printed Name of Head of Agency/Entity or his/her Authorized Representative'],
+                        ['label' => 'Disposal Approved', 'office' => 'Office of the City Mayor', 'signatory' => 'Signature over Printed Name of Head of Agency/Entity or his/her Authorized Representative'],
                         ['label' => 'Certificate of Inspection', 'part' => 'CERTIFICATE OF INSPECTION: I hereby certify that the property enumerated above was disposed of as follows:', 'signatory' => 'Signature over Printed Name of Inspector Officer', 'fields' => [
                             // The paper's own four disposition lines; each takes the item number(s).
                             ['key' => 'items_destroyed', 'label' => 'Item ____ Destroyed', 'type' => 'text'],
                             ['key' => 'items_sold_private', 'label' => 'Item ____ Sold at Private sale', 'type' => 'text'],
                             ['key' => 'items_sold_auction', 'label' => 'Item ____ Sold at public auction', 'type' => 'text'],
-                            ['key' => 'items_transferred', 'label' => 'Item ____ Transferred without cost to MGSO', 'type' => 'text'],
+                            ['key' => 'items_transferred', 'label' => 'Item ____ Transferred without cost to CGSO', 'type' => 'text'],
                             // Paper: per-item columns "Record of Sales: Official Receipt No. | Date | Amount" and a TOTAL row.
                             ['key' => 'record_of_sales', 'label' => 'Record of Sales: Official Receipt No., Date and Amount, per item sold', 'type' => 'textarea', 'hint' => 'One line per item, e.g. Item 2 / OR 1234567 / Nov 3, 2026 / 1,500.00'],
                             ['key' => 'sales_total', 'label' => 'TOTAL (Amount)', 'type' => 'number'],
                         ]],
                     ],
                     'fields' => [
-                        ['key' => 'entity_name', 'label' => 'Entity Name', 'type' => 'text', 'required' => true, 'default' => 'Municipal Government of Castilla'],
+                        ['key' => 'entity_name', 'label' => 'Entity Name', 'type' => 'text', 'required' => true, 'default' => 'City Government of Iriga'],
                         ['key' => 'fund_cluster', 'label' => 'Fund Cluster', 'type' => 'text'],
                         ['key' => 'place_of_storage', 'label' => 'Place of Storage', 'type' => 'text'],
                         ['key' => 'items', 'label' => 'Items for Disposal', 'type' => 'table', 'section' => 'ITEMS FOR DISPOSAL', 'rowIcon' => 'package', 'rowLabel' => 'Item', 'columns' => [
@@ -939,12 +939,12 @@ return [
                 ],
 
                 // ---------------------------------------------------------------
-                // MGSO - For Inspection (Pre-Post and Waste Materials).docx, page 2
+                // CGSO - For Inspection (Pre-Post and Waste Materials).docx, page 2
                 // ---------------------------------------------------------------
                 [
                     'key' => 'gso_pre_post_repair_inspection',
                     'name' => 'Pre-Post Repair Inspection Report',
-                    'formNo' => 'MGSO Pre-Post Repair Inspection Report',
+                    'formNo' => 'CGSO Pre-Post Repair Inspection Report',
                     'title' => 'Pre-Post Repair Inspection Report',
                     'days' => '3-5 working days',
                     'requirements' => ['Property/Equipment for repair'],
@@ -980,7 +980,7 @@ return [
                         ['key' => 'reason_for_repair', 'label' => 'That it can no longer be used for the purpose it was intended due to the following:', 'type' => 'textarea', 'section' => 'A. Requesting Unit'],
                     ],
                     'paper' => [
-                        'letterhead' => ['Municipality of Castilla (LGU)'],
+                        'letterhead' => ['City of Iriga (LGU)'],
                         'statements' => [
                             'A. Requesting Unit' => 'I Certify under penalty of law that I have carefully examined the above mentioned property of the LGU.',
                         ],
@@ -998,7 +998,7 @@ return [
             ],
         ],
         'agriculture' => [
-            'label' => 'Municipal Agriculture Office',
+            'label' => 'City Agriculture Office',
             'shortLabel' => 'Agriculture',
             'icon' => 'wheat',
             'forms' => [
@@ -1082,7 +1082,7 @@ return [
                     'title' => 'LIVESTOCK AND POULTRY ANNUAL TARGET',
                     'days' => 'N/A (annual planning)',
                     'requirements' => [],
-                    'process' => ['Draft Target', 'Municipal Agriculturist Review', 'Submission to Provincial Office'],
+                    'process' => ['Draft Target', 'City Agriculturist Review', 'Submission to Provincial Office'],
                     'fields' => [
                         ['key' => 'targets', 'label' => 'Targets by Program', 'type' => 'table', 'rowIcon' => 'target', 'rowLabel' => 'Program', 'columns' => [
                             ['key' => 'particular', 'label' => 'Particular'],
@@ -1095,11 +1095,11 @@ return [
                 [
                     'key' => 'agri_accomplishment_report',
                     'name' => 'Accomplishment Report',
-                    'formNo' => 'MAO Accomplishment Report',
+                    'formNo' => 'CAO Accomplishment Report',
                     'title' => 'ACCOMPLISHMENT REPORT',
                     'days' => 'N/A (periodic report)',
                     'requirements' => [],
-                    'process' => ['Draft Report', 'Submit to Municipal Agriculturist', 'Noted & Filed'],
+                    'process' => ['Draft Report', 'Submit to City Agriculturist', 'Noted & Filed'],
                     'fields' => [
                         ['key' => 'period_covered', 'label' => 'Period Covered', 'type' => 'text', 'required' => true],
                         ['key' => 'employee_name', 'label' => 'Name', 'type' => 'text'],
@@ -1115,17 +1115,17 @@ return [
         ],
         'mswd' => [
             'label' => 'Social Welfare and Development Office',
-            'shortLabel' => 'MSWD',
+            'shortLabel' => 'CSWD',
             'icon' => 'hand-heart',
             'forms' => [
                 [
                     'key' => 'mswd_erpat_form',
                     'name' => 'ERPAT Association Activity Form',
-                    'formNo' => 'ERPAT Federation of Castilla, Sorsogon',
+                    'formNo' => 'ERPAT Federation of Iriga City, Camarines Sur',
                     'title' => 'EMPOWERMENT AND RE-AFFIRMATION OF PATERNAL ABILITIES (ERPAT)',
                     'days' => '1-2 working days',
                     'requirements' => ['List of ERPAT Association Officers for the barangay'],
-                    'process' => ['Submit Activity Form', 'MSWD Review', 'Filing'],
+                    'process' => ['Submit Activity Form', 'CSWD Review', 'Filing'],
                     'fields' => [
                         ['key' => 'barangay', 'label' => 'Barangay', 'type' => 'text', 'required' => true],
                         ['key' => 'activity', 'label' => 'Activity', 'type' => 'text'],
@@ -1143,11 +1143,11 @@ return [
                     ],
                 ],
                 [
-                    // MSWD General Intake Sheet — primary intake/profile form ahead of any assistance processing.
+                    // CSWD General Intake Sheet — primary intake/profile form ahead of any assistance processing.
                     'key' => 'mswd_general_intake_sheet',
                     'name' => 'General Intake Sheet',
-                    'formNo' => 'MSWDO Case No.',
-                    'title' => 'MSWDO General Intake Sheet',
+                    'formNo' => 'CSWDO Case No.',
+                    'title' => 'CSWDO General Intake Sheet',
                     'days' => 'Same day',
                     'requirements' => ['One (1) valid government-issued ID of client', 'Barangay Certification (if referred)'],
                     'process' => ['Interview', 'Social Worker Assessment', 'Recommendation of Services', 'Approval by Unit Head'],
@@ -1215,7 +1215,7 @@ return [
                     'fields' => [
                         ['key' => 'serial_number', 'label' => 'FACED Serial Number', 'type' => 'text', 'required' => true],
                         ['key' => 'family_head_name', 'label' => 'Name of Family Head', 'type' => 'text', 'required' => true],
-                        ['key' => 'barangay', 'label' => 'Barangay', 'type' => 'text', 'default' => 'Cogon'],
+                        ['key' => 'barangay', 'label' => 'Barangay', 'type' => 'text', 'default' => 'Santo Domingo'],
                         ['key' => 'assistance_record', 'label' => 'Family Assistance Record', 'type' => 'table', 'rowIcon' => 'package', 'rowLabel' => 'Release', 'columns' => [
                             ['key' => 'date', 'label' => 'Date'],
                             ['key' => 'receiving_member', 'label' => 'Receiving Family Member'],
@@ -1231,11 +1231,11 @@ return [
                 [
                     'key' => 'erpat_association_officers',
                     'name' => 'ERPAT Association Officers',
-                    'formNo' => 'ERPAT Federation of Castilla, Sorsogon',
+                    'formNo' => 'ERPAT Federation of Iriga City, Camarines Sur',
                     'title' => 'ERPAT Association Officers',
                     'days' => '1-2 working days',
                     'requirements' => ['Minutes of the officers\' election'],
-                    'process' => ['Submit Officers List', 'MSWD Review', 'Filing'],
+                    'process' => ['Submit Officers List', 'CSWD Review', 'Filing'],
                     'fields' => [
                         ['key' => 'barangay', 'label' => 'Barangay', 'type' => 'text', 'required' => true],
                         ['key' => 'president', 'label' => 'President', 'type' => 'text'],
@@ -1276,7 +1276,7 @@ return [
                 [
                     'key' => 'erpat_bvaw_kalipi_meeting',
                     'name' => 'BVAW Desk / KALIPI Quarterly Meeting Record',
-                    'formNo' => 'MSWDO — BVAW Desk Officers / KALIPI',
+                    'formNo' => 'CSWDO — BVAW Desk Officers / KALIPI',
                     'title' => 'Recording of BVAW Desk Officers / KALIPI Quarterly Meeting',
                     'days' => 'Same day',
                     'requirements' => ['Attendance Sheet (attach separately)'],

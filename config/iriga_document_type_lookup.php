@@ -21,7 +21,7 @@
 // all" dead end for data this platform was never actually given.
 //
 // certTitle is copied verbatim from the 'title' each docKey already carries
-// in castilla_barangay_documents.php / castilla_municipal_documents.php —
+// in iriga_barangay_documents.php / iriga_municipal_documents.php —
 // kept here too (rather than cross-referenced at render time) since it's a
 // handful of static strings and this table is already the explicit,
 // hand-authored source for everything else about the mapping.
@@ -47,7 +47,7 @@ return [
     'Certificate of Good Moral Character' => ['docKey' => 'brgy_cert_general', 'previewType' => 'barangay', 'certTitle' => 'BARANGAY CERTIFICATION', 'certSubtitle' => 'Good Moral Character', 'nameField' => 'subject_name', 'purposeField' => 'purpose'],
     'Certificate of Widowhood' => ['docKey' => 'brgy_cert_general', 'previewType' => 'barangay', 'certTitle' => 'BARANGAY CERTIFICATION', 'certSubtitle' => 'Widowhood', 'nameField' => 'subject_name', 'purposeField' => 'purpose'],
 
-    // --- Municipal-level ---
+    // --- City-level ---
     'Cedula' => ['docKey' => 'dokyu_cedula', 'previewType' => 'municipal_request', 'certTitle' => 'CEDULA (COMMUNITY TAX CERTIFICATE)', 'nameField' => 'full_name'],
     'Cedula (Community Tax Certificate)' => ['docKey' => 'dokyu_cedula', 'previewType' => 'municipal_request', 'certTitle' => 'CEDULA (COMMUNITY TAX CERTIFICATE)', 'nameField' => 'full_name'],
     'Certificate of Residency' => ['docKey' => 'dokyu_residency', 'previewType' => 'municipal_request', 'certTitle' => 'CERTIFICATE OF RESIDENCY', 'nameField' => 'requester_name', 'purposeField' => 'purpose'],
@@ -66,13 +66,13 @@ return [
 
     // The six the templates drew but this table lacked, so "Your Document"
     // said no preview was available while the app showed one (parity check,
-    // 2026-10-23). Names as castilla_rbac.php lists the services.
+    // 2026-10-23). Names as iriga_rbac.php lists the services.
     'Barangay Certification (National ID / PSA Purpose)' => ['docKey' => 'brgy_cert_national_id', 'previewType' => 'barangay', 'certTitle' => 'BARANGAY CERTIFICATION', 'certSubtitle' => 'For Registration of National ID', 'nameField' => 'subject_name'],
     'Barangay Certification (Land / Property)' => ['docKey' => 'brgy_cert_land_property', 'previewType' => 'barangay', 'certTitle' => 'BARANGAY CERTIFICATION', 'certSubtitle' => 'Land / Property Ownership', 'nameField' => 'owner_name'],
     'Barangay Business Permit' => ['docKey' => 'brgy_business_permit', 'previewType' => 'barangay', 'certTitle' => 'BARANGAY BUSINESS PERMIT', 'nameField' => 'proprietor_name'],
     'Barangay Event / Special Permit' => ['docKey' => 'brgy_event_permit', 'previewType' => 'barangay', 'certTitle' => 'BARANGAY PERMIT', 'certSubtitle' => 'Event / Special Occasion Permit', 'nameField' => 'organizer_name'],
     'Certificate of Death (Certified Copy / Registration)' => ['docKey' => 'mcro_death', 'previewType' => 'municipal_request', 'certTitle' => 'REQUEST FOR CERTIFICATE OF DEATH'],
-    // Municipal Form No. 103A, the MCRO's paper (2026-11-03).
+    // Municipal Form No. 103A, the CCRO's paper (2026-11-03).
     'Certificate of Fetal Death (Certified Copy / Registration)' => ['docKey' => 'mcro_fetal_death', 'previewType' => 'municipal_request', 'certTitle' => 'REQUEST FOR CERTIFICATE OF FETAL DEATH'],
     'PWD ID (Person with Disability Registration)' => ['docKey' => 'msw_pwd_id', 'previewType' => 'municipal_request', 'certTitle' => 'PHILIPPINE REGISTRY FOR PERSONS WITH DISABILITY — APPLICATION FORM', 'nameField' => 'full_name'],
     'Solo Parent ID (SPIC)' => ['docKey' => 'msw_solo_parent_id', 'previewType' => 'municipal_request', 'certTitle' => 'APPLICATION FORM FOR SOLO PARENT', 'certSubtitle' => 'Annex B (2023) — Solo Parent Identification Card', 'nameField' => 'full_name'],

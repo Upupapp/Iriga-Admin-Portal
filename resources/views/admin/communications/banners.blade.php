@@ -3,7 +3,7 @@
      checked by its real type; the preview shows the crop the carousel makes
      on a computer (3:1, at most 240 px tall) and in the app (about 2.3:1). --}}
 <div
-    x-data="adminBanners(@js(config('castilla_occasions')), @js(config('castilla.barangays')), @js(config('castilla_occasions.image.max_bytes')))"
+    x-data="adminBanners(@js(config('iriga_occasions')), @js(config('iriga.barangays')), @js(config('iriga_occasions.image.max_bytes')))"
     x-init="$store.session.whenReady().then(() => tabAllowed('banners') && load())"
     @banner-new.window="openAdd($event.detail?.returnTo || null)"
     @banners-view-shown.window="$event.detail === 'banners' && load()"
@@ -110,7 +110,7 @@
             <div class="space-y-4 min-w-0">
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1" for="banner-title">Title <span class="text-rose-500">*</span></label>
-                    <input id="banner-title" type="text" x-model="form.title" maxlength="160" placeholder="e.g. Fiesta ng Castilla 2026" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body placeholder:text-ink-faint focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
+                    <input id="banner-title" type="text" x-model="form.title" maxlength="160" placeholder="e.g. Fiesta ng Iriga 2026" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body placeholder:text-ink-faint focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1" for="banner-subtitle">Subtitle</label>
@@ -158,7 +158,7 @@
                         <input id="banner-end" type="date" x-model="form.end_date" class="w-full rounded-xl border-0 surface-pressed py-2 px-3 text-sm text-ink-body focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none">
                     </div>
                 </div>
-                <p class="text-[10.5px] text-ink-muted -mt-2">Dates are Castilla's. Empty: from now on, or with no end. Status follows review: Draft, Waiting for review, Approved, Published, Archived.</p>
+                <p class="text-[10.5px] text-ink-muted -mt-2">Dates are Iriga's. Empty: from now on, or with no end. Status follows review: Draft, Waiting for review, Approved, Published, Archived.</p>
 
                 <fieldset>
                     <legend class="block text-xs font-medium text-slate-700 mb-1.5">Audience</legend>

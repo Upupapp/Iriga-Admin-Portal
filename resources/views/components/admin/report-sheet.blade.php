@@ -1,5 +1,5 @@
 {{-- A standard printed report (owner, 2026-10-14), in the LGU's own layout
-     (the Municipal Agriculture Office's Accomplishment Report): the
+     (the City Agriculture Office's Accomplishment Report): the
      letterhead, the title, the period covered, the tables with their totals,
      and who signs. Opened by window 'open-report' events (resources/js/
      dashboards.js openReport). Print and Excel are each recorded under the
@@ -25,11 +25,11 @@
                     <div id="dp-print-area">
                         <article class="rep-paper" :class="landscape && 'rep-landscape'">
                             <header class="rep-letterhead">
-                                <img src="{{ asset('images/castilla/castilla-seal.png') }}" alt="Seal of the Municipality of Castilla" class="rep-seal">
+                                <img src="{{ asset('images/iriga/iriga-seal.png') }}" alt="Seal of the City of Iriga" class="rep-seal">
                                 <div class="rep-lgu">
                                     <p>Republic of the Philippines</p>
-                                    <p>Province of Sorsogon</p>
-                                    <p class="rep-muni">Municipality of Castilla</p>
+                                    <p>Province of Camarines Sur</p>
+                                    <p class="rep-muni">City of Iriga</p>
                                     <p class="rep-office" x-text="officeLine"></p>
                                     <p class="rep-suboffice" x-show="subOfficeLine" x-text="subOfficeLine"></p>
                                 </div>
@@ -55,7 +55,7 @@
                                 <dl class="rep-ident">
                                     <div><dt>Name:</dt><dd x-text="signatories[0] ? signatories[0].name : ''"></dd></div>
                                     <div><dt>Designation:</dt><dd x-text="signatories[0] ? signatories[0].position : ''"></dd></div>
-                                    <div><dt>LGU:</dt><dd>Municipality of Castilla, Sorsogon</dd></div>
+                                    <div><dt>LGU:</dt><dd>City of Iriga, Camarines Sur</dd></div>
                                 </dl>
                             </template>
 

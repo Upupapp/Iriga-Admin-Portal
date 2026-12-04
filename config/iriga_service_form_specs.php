@@ -1,9 +1,9 @@
 <?php
 
 // Data-driven Dokyu/Tulong form field specs, ported field-for-field from the
-// Castilla Mobile app's own ServiceFormSpec definitions
+// Iriga Mobile app's own ServiceFormSpec definitions
 // (lib/models/service_form_spec.dart, lib/services/mock_catalog.dart) —
-// sourced from the real Castilla forms audited in that project's
+// sourced from the real Iriga forms audited in that project's
 // docs/DOKYU_TULONG_FORM_AUDIT.md. Almost every service below has both a
 // real mobile formSpec AND existing mock requests on the Web Admin side;
 // every other Dokyu/Tulong item keeps the generic Purpose + Attachments
@@ -106,7 +106,7 @@ return [
                 ['key' => 'placeOfBirth', 'label' => 'Place of Birth', 'type' => 'text'],
                 ['key' => 'civilStatus', 'label' => 'Civil Status', 'type' => 'select', 'options' => ['Single', 'Married']],
                 ['key' => 'schoolName', 'label' => 'School Name', 'type' => 'text'],
-                // A choice since the Castilla QA of 2026-10-07 (the app's own
+                // A choice since the Iriga QA of 2026-10-07 (the app's own
                 // MockCatalog.schoolGradeLevels + collegeYearLevels); the app asks
                 // for the course, and requires it, only for a college year.
                 ['key' => 'yearOrGradeLevel', 'label' => 'Year / Grade Level', 'type' => 'select', 'options' => [
@@ -120,7 +120,7 @@ return [
             ['label' => 'Family Background', 'fields' => [
                 ['key' => 'fatherName', 'label' => "Father's Name", 'type' => 'text', 'required' => false],
                 ['key' => 'fatherOccupation', 'label' => "Father's Occupation", 'type' => 'text', 'required' => false],
-                // One income per parent (Castilla QA, 2026-10-07). A request filed
+                // One income per parent (Iriga QA, 2026-10-07). A request filed
                 // before carries one parentsMonthlyIncome, which the review lists
                 // under Other details as it does any answer this spec does not name.
                 ['key' => 'fatherMonthlyIncome', 'label' => "Father's Monthly Income (₱)", 'type' => 'number', 'required' => false],
@@ -172,7 +172,7 @@ return [
     ],
 
     'Senior Citizen ID' => [
-        'source' => 'MSWD - Senior Citizen Application Form.docx, OSCA Membership Application',
+        'source' => 'CSWD - Senior Citizen Application Form.docx, OSCA Membership Application',
         'steps' => [
             ['label' => 'Personal Information', 'fields' => [
                 ['key' => 'dateOfBirth', 'label' => 'Date of Birth', 'type' => 'date'],
@@ -194,7 +194,7 @@ return [
     ],
 
     'Solo Parent Cash Assistance' => [
-        'source' => 'MSWD - SOLO Parent Application Form.xlsx (DSWD Annex B, 2023)',
+        'source' => 'CSWD - SOLO Parent Application Form.xlsx (DSWD Annex B, 2023)',
         'steps' => [
             ['label' => 'Identifying Information', 'fields' => [
                 ['key' => 'dateOfBirth', 'label' => 'Date of Birth', 'type' => 'date'],
@@ -231,7 +231,7 @@ return [
     ],
 
     'Application for Marriage License' => [
-        'source' => 'Office of the Municipal Civil Registrar — Application for Marriage License (PSA/LCR standard form)',
+        'source' => 'Office of the City Civil Registrar — Application for Marriage License (PSA/LCR standard form)',
         'steps' => [
             ['label' => "First Party's Information", 'fields' => [
                 ['key' => 'party1FullName', 'label' => 'Full Name', 'type' => 'text'],
@@ -263,7 +263,7 @@ return [
     ],
 
     'Certified Copy of Marriage Certificate' => [
-        'source' => 'Office of the Municipal Civil Registrar — Request for Certified True Copy of Marriage Certificate',
+        'source' => 'Office of the City Civil Registrar — Request for Certified True Copy of Marriage Certificate',
         'steps' => [
             ['label' => 'Marriage Record Information', 'fields' => [
                 ['key' => 'husbandFullName', 'label' => "Husband's Full Name", 'type' => 'text'],
@@ -277,7 +277,7 @@ return [
     ],
 
     'Delayed Registration of Birth' => [
-        'source' => 'Office of the Municipal Civil Registrar — Delayed Registration of Birth (RA 3753)',
+        'source' => 'Office of the City Civil Registrar — Delayed Registration of Birth (RA 3753)',
         'steps' => [
             ['label' => 'Birth Details', 'fields' => [
                 ['key' => 'childFullName', 'label' => "Child's Full Name", 'type' => 'text'],
@@ -292,7 +292,7 @@ return [
     ],
 
     'Delayed Registration of Death' => [
-        'source' => 'Office of the Municipal Civil Registrar — Delayed Registration of Death',
+        'source' => 'Office of the City Civil Registrar — Delayed Registration of Death',
         'steps' => [
             ['label' => 'Death Details', 'fields' => [
                 ['key' => 'deceasedFullName', 'label' => "Deceased's Full Name", 'type' => 'text'],
@@ -314,7 +314,7 @@ return [
         // completeness/future use since Dokyu's own catalog defines it (see
         // this file's own header comment above); deliberately not paired
         // with a fabricated fetal-death scenario for the one demo citizen.
-        'source' => 'Office of the Municipal Civil Registrar — Certificate of Fetal Death (PSA Municipal Form No. 103A, Revised January 2007)',
+        'source' => 'Office of the City Civil Registrar — Certificate of Fetal Death (PSA Municipal Form No. 103A, Revised January 2007)',
         'steps' => [
             ['label' => 'Fetal Information', 'fields' => [
                 ['key' => 'fetusFullName', 'label' => "Fetus's Name", 'type' => 'text', 'required' => false, 'hint' => 'Leave blank if the fetus was not given a name'],
@@ -362,7 +362,7 @@ return [
     ],
 
     'Pet Registration' => [
-        'source' => 'Municipal Agriculture Office — Pet Registration Form (Anti-Rabies Ordinance)',
+        'source' => 'City Agriculture Office — Pet Registration Form (Anti-Rabies Ordinance)',
         'steps' => [
             ['label' => 'Pet Information', 'fields' => [
                 ['key' => 'petName', 'label' => "Pet's Name", 'type' => 'text'],
@@ -388,7 +388,7 @@ return [
     ],
 
     'Locational Clearance' => [
-        'source' => 'Municipal Planning & Development Office (MPDO) — Locational Clearance Application',
+        'source' => 'City Planning & Development Office (CPDO) — Locational Clearance Application',
         'steps' => [
             ['label' => 'Applicant & Representative', 'fields' => [
                 ['key' => 'applicantType', 'label' => 'Applicant Type', 'type' => 'select', 'options' => ['Individual', 'Corporation', 'Partnership', 'Other']],
@@ -503,7 +503,7 @@ return [
         // Empowerment)" — kept here under the admin's own shortened type
         // string per the existing $typeToServiceGuideKey mapping in
         // assistance-requests.blade.php, not renamed to match mobile.
-        'source' => 'Municipal Social Welfare & Development Office — ERPAT (Empowerment and Reaffirmation of Paternal Abilities) Program Registration Form',
+        'source' => 'City Social Welfare & Development Office — ERPAT (Empowerment and Reaffirmation of Paternal Abilities) Program Registration Form',
         'steps' => [
             ['label' => 'Personal Information', 'fields' => [
                 ['key' => 'dateOfBirth', 'label' => 'Date of Birth', 'type' => 'date'],

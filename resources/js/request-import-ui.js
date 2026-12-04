@@ -137,7 +137,7 @@ export function requestImport(type, keys = [], barangayList = []) {
         },
         get scope() {
             const s = this.$store.session.account?.scope;
-            return s && s !== 'Municipal' ? s : null;
+            return s && s !== 'City' ? s : null;
         },
         get barangays() { return this.barangayList; },
 

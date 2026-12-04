@@ -1,5 +1,5 @@
 @php
-    $barangays = config('castilla.barangays');
+    $barangays = config('iriga.barangays');
     // Lookup tables only. The queue itself comes from the API after paint
     // (GET /admin/dokyu/requests). This page used to render a fixture queue
     // with requirements and form answers synthesized here at build time, so
@@ -7,17 +7,17 @@
     // actually filed from the app or the portal.
     $__fixtures = require base_path('resources/data/admin/document-requests.php');
     $barangayCatalog = $__fixtures['barangayCatalog'];
-    foreach (config('castilla_barangay_documents') as $info) {
+    foreach (config('iriga_barangay_documents') as $info) {
         $barangayCatalog[$info['label']] = ['label' => $info['label'], 'seal' => $info['seal'], 'officials' => $info['officials']];
     }
     $requests = [];
-    $validationGuide = config('castilla_validation_guide');
+    $validationGuide = config('iriga_validation_guide');
     $typeToServiceGuideKey = $__fixtures['typeToServiceGuideKey'];
     $dokyuClassification = $__fixtures['dokyuClassification'];
     // The question set per service, keyed by service name, aliases resolved:
     // the same specs the app's wizard asks, so the Process screen can label
     // every answer in a request's form_data.
-    $formSpecs = config('castilla_service_form_specs');
+    $formSpecs = config('iriga_service_form_specs');
     $formSpecsByType = collect($formSpecs)
         ->map(fn ($spec) => ($spec['alias'] ?? null) ? ($formSpecs[$spec['alias']] ?? null) : $spec)
         ->filter()
@@ -27,9 +27,9 @@
     // form it was actually filed on. One filed from the app answers the app's
     // own form spec instead; formStepsFor() tells them apart by the answers.
     // Dokyu documents only: this page lists no Tulong request, and the Tulong
-    // questions (the MPESO papers', 2026-11-03) put it over its weight budget.
-    $wizardFieldsByKey = collect(config('castilla_municipal_documents.documents'))
-        ->concat(collect(config('castilla_barangay_documents'))->first()['documents'] ?? [])
+    // questions (the PESO papers', 2026-11-03) put it over its weight budget.
+    $wizardFieldsByKey = collect(config('iriga_municipal_documents.documents'))
+        ->concat(collect(config('iriga_barangay_documents'))->first()['documents'] ?? [])
         ->filter(fn ($d) => ! empty($d['key']) && ! empty($d['fields']))
         ->mapWithKeys(fn ($d) => [$d['key'] => collect($d['fields'])
             ->map(fn ($f) => ['key' => $f['key'], 'label' => $f['label'] ?? $f['key'], 'type' => $f['type'] ?? 'text'])
@@ -38,15 +38,15 @@
     // Service key -> this catalog's name, for the lookups below that are keyed
     // by name: the backend's display name differs for some services (TUPAD,
     // ERPAT), its key does not.
-    $catalogNameByKey = collect(config('castilla_municipal_documents.documents'))
-        ->concat(collect(config('castilla_barangay_documents'))->first()['documents'] ?? [])
-        ->concat(config('castilla_tulong_types.types'))
+    $catalogNameByKey = collect(config('iriga_municipal_documents.documents'))
+        ->concat(collect(config('iriga_barangay_documents'))->first()['documents'] ?? [])
+        ->concat(config('iriga_tulong_types.types'))
         ->filter(fn ($d) => ! empty($d['key']))
         ->pluck('name', 'key')
         ->all();
-    $referencePdfByType = collect(config('castilla_municipal_documents.documents'))
-        ->concat(config('castilla_barangay_documents.cogon.documents'))
-        ->concat(config('castilla_tulong_types.types'))
+    $referencePdfByType = collect(config('iriga_municipal_documents.documents'))
+        ->concat(config('iriga_barangay_documents.santo-domingo.documents'))
+        ->concat(config('iriga_tulong_types.types'))
         ->filter(fn ($d) => !empty($d['reference_pdf']))
         ->pluck('reference_pdf', 'name')
         ->map(fn ($path) => asset($path));
@@ -58,16 +58,16 @@
     // Dokyu document templates (Canva-style "pick a design" library) — the
     // seal images referenced here are real assets extracted directly from
     // the official reference letterheads found on disk at
-    // Castilla-Mobile-App/Reference_forms/Castilla File/*.docx (each
+    // Iriga-Mobile-App/Reference_forms/Iriga File/*.docx (each
     // .docx is itself a zip archive; its embedded seal images were pulled
     // from word/media/ and copied as-is into
-    // public/images/castilla/templates/ — never redrawn or invented).
-    // Barangay Cogon's real seal + a real Castilla municipal seal
+    // public/images/iriga/templates/ — never redrawn or invented).
+    // Barangay Santo Domingo's real seal + a real Iriga city seal
     // variant both came from "BRGY.CLEARANCE NEW .docx" / "Barangay
-    // Certification.docx"; Barangay San Vicente's real seal came from the same
+    // Certification.docx"; Barangay Santa Maria's real seal came from the same
     // Certification reference. Only these two barangays had an actual
     // distinct seal in the reference files — no other barangay design was
-    // fabricated to pad this list. 'castilla_standard' is the existing,
+    // fabricated to pad this list. 'iriga_standard' is the existing,
     // already-approved default paper — kept completely unchanged, still
     // what every new/never-templated request starts from.
     //
@@ -77,7 +77,7 @@
     // extractable image files, so they're recreated in CSS rather than
     // faked as a fabricated raster asset).
     //
-    // watermarkOpacity is per-template on purpose: Castilla Standard's own
+    // watermarkOpacity is per-template on purpose: Iriga Standard's own
     // watermark is deliberately a near-invisible 5% authenticity mark
     // (already-approved, unchanged), but the barangay letterheads' whole
     // point is a clearly visible seal watermark — that's the actual "full
@@ -98,7 +98,7 @@
             view: 'requests',
             tab: 'all',
             {{-- Fifty cases at a time (video rehearsal, 2026-11-21): after the
-                 MSWDO's 1,094 past records were imported the list drew every
+                 CSWDO's 1,094 past records were imported the list drew every
                  case at once (57,000 elements); the page grew slow and its
                  Summary Report PDF took five minutes instead of half a minute.
                  window.listPager() (app.js) and x-admin.pager, as on Constituents. --}}
@@ -211,7 +211,7 @@
             // resources/js/dokyu-editor.js for why this never affects the
             // real document, print, PDF, or the overflow check.
             zoomLevel: 100,
-            defaultWatermarkSrc: @js(asset('images/castilla/castilla-seal.png')),
+            defaultWatermarkSrc: @js(asset('images/iriga/iriga-seal.png')),
             // Template library (document-editor-template-sidebar.blade.php)
             // — see the $dokyuTemplates comment above in this file's own
             // @php block for exactly which real reference files each
@@ -220,13 +220,13 @@
             dokyuTemplates: @js($dokyuTemplates),
             templateSidebarCollapsed: false,
             barangayCatalog: @js($barangayCatalog),
-            docTypeLookup: @js(config('castilla_document_type_lookup')),
+            docTypeLookup: @js(config('iriga_document_type_lookup')),
             // Mirrors citizen/document-requests.blade.php's own resolvedDocument/
             // documentReady/printDocument/downloadDocument — same #dp-print-area /
             // dp-printing convention (shared print CSS in app.css), so staff can
             // preview, print, or download the prepared document from the Process
             // tab itself before handing it over, not just the blank Reference
-            // Form. Falls back to docTypeLookup (config/castilla_document_type_lookup.php)
+            // Form. Falls back to docTypeLookup (config/iriga_document_type_lookup.php)
             // for any request that never had a hand-authored formSnapshot — see
             // that config file's own header comment for why almost none of the
             // seeded queue does, and what the fallback synthesizes instead.
@@ -238,7 +238,7 @@
                 }
                 // By the service key first, as the resident's page does: five
                 // services' display names (Senior Citizen ID (OSCA Membership),
-                // Business Permit (New Application), the three MCRO papers)
+                // Business Permit (New Application), the three CCRO papers)
                 // have no name entry, so staff saw 'No prepared document on
                 // file' for a paper the resident could see (sweep 2026-11-18).
                 const meta = (r.service_key && Object.values(this.docTypeLookup).find((m) => m.docKey === r.service_key))
@@ -279,7 +279,7 @@
                 // Every field the citizen supposedly answered in the mobile
                 // app's own request wizard is already synthesized onto this
                 // request as r.form_steps (see $synthesizeFormAnswer in this
-                // file's own @php block, sourced from config/castilla_service_form_specs.php
+                // file's own @php block, sourced from config/iriga_service_form_specs.php
                 // — real Mobile Main formSpecs, not invented). That system
                 // uses the mobile app's own camelCase field keys
                 // (businessNature, capitalAmount, residencyType...); this
@@ -351,7 +351,7 @@
             // live outside it, so this schedules its own snapshot the same
             // way setWatermarkOpacity() etc. already do.
             get activeTemplateKey() {
-                return (this.selected && this.selected.templateKey) || 'castilla_standard';
+                return (this.selected && this.selected.templateKey) || 'iriga_standard';
             },
             applyTemplate(key) {
                 const tpl = this.dokyuTemplates.find((t) => t.key === key);
@@ -380,7 +380,7 @@
             // A real bug exists where an <img> src change inside
             // .doc-content can fail to survive Save -> Close -> Reopen — a
             // header seal set by applyTemplate() reverts to the default
-            // Castilla seal in the live DOM even though
+            // Iriga seal in the live DOM even though
             // this.selected.templateKey itself persists correctly (full
             // diagnosis in the final report; extensive testing ruled out
             // the obvious causes — snapshot size, data: vs http: URLs,
@@ -456,7 +456,7 @@
             },
             // Cancel, and closing the window while editing, put the document back
             // as it was. Restoring the same string does not redraw x-html, so
-            // the edited text stayed on the page and in the print (Castilla
+            // the edited text stayed on the page and in the print (Iriga
             // bugs QA, 2026-10-06): the editor's content is reset directly.
             cancelDocumentEdits() {
                 if (this.selected) {
@@ -1269,7 +1269,7 @@
             // Header seal panel (document-editor-header-seal-panel.blade.php)
             // — targets the header-seal--left / header-seal--right markers
             // every template renders (see barangay-certificate-preview.blade.php
-            // / municipal-request-preview.blade.php); municipal papers only
+            // / municipal-request-preview.blade.php); city papers only
             // render a left seal, so hasRightSeal() lets the panel hide the
             // Right Seal block when there is nothing to control.
             //
@@ -1545,7 +1545,7 @@
                     restoreColors = window.DokyuEditor.sanitizeExportColors(document.body);
                     const saving = html2pdf().set({
                         margin: 0,
-                        filename: 'Castilla-' + docName + '-' + citizenName + '.pdf',
+                        filename: 'Iriga-' + docName + '-' + citizenName + '.pdf',
                         image: { type: 'jpeg', quality: 0.98 },
                         html2canvas: {
                             scale: 2, useCORS: true, allowTaint: false, scrollX: 0, scrollY: 0, backgroundColor: '#ffffff',
@@ -1880,8 +1880,8 @@
                     submitted_at: row.submitted,
                     released_at: row.released || null,
                     status: row.status,
-                    category: row.category || cls.category || 'Other Municipal Services',
-                    level: cls.level || 'Municipal',
+                    category: row.category || cls.category || 'Other City Services',
+                    level: cls.level || 'City',
                     reference_pdf: this.referencePdfByType[name] || this.referencePdfByType[type] || null,
                     service_guide_key: this.typeToServiceGuideKey[name] || this.typeToServiceGuideKey[type] || null,
                     assigned: row.assigned || null,
@@ -2013,7 +2013,7 @@
                 r.issued_documents = d.issued_documents || [];
                 // A Senior Citizen, PWD or Solo Parent ID: the number its office
                 // writes, asked before it is issued; and the IDs the resident
-                // already holds (MSWDO forms, 2026-10-26).
+                // already holds (CSWDO forms, 2026-10-26).
                 r.idNumberSpec = d.id_number || null;
                 r.sectorIds = d.applicant_sector_ids || [];
                 if (r._idNumber === undefined) r._idNumber = '';
@@ -2057,7 +2057,7 @@
             get offices() { return [...new Set(this.requests.map(r => r.office))].sort(); },
             get isMunicipalScope() {
                 const s = this.$store.session.account?.scope;
-                return !s || s === 'Municipal';
+                return !s || s === 'City';
             },
             barangays: @js($barangays),
             statusStyles: {
@@ -2154,7 +2154,7 @@
                  video rehearsal 2026-11-21). --}}
             rejectReasons: ['Missing information', 'Does not meet requirement', 'Other'],
             // Plain-language read on what to do next, shown in the System
-            // Advice panel beside the stepper — mirrors the Castilla Mobile
+            // Advice panel beside the stepper — mirrors the Iriga Mobile
             // app's own VerificationStatusPanel pattern (icon + title +
             // explanation) so the admin isn't left to infer it from the raw
             // requirement statuses alone.
@@ -2217,7 +2217,7 @@
                 return this.selected && ['Under Verification', 'Under Review', 'Resubmitted'].includes(this.selected.status) && this.may('reject');
             },
             // Approve waits until every document is accepted, as the server
-            // does (Castilla bugs QA, 2026-10-06: a permit reached Released
+            // does (Iriga bugs QA, 2026-10-06: a permit reached Released
             // with 2 of 7 documents checked). '' when nothing holds it back.
             // A flagged document does not unblock it: the resident replaces it
             // and the officer approves the new file, so the footer says who is
@@ -2243,7 +2243,7 @@
             // The permission the primary button needs at this stage.
             // Opening a Submitted request starts its review only for an officer
             // who may review it (the server's show), so its button is that
-            // officer's too: MSWDO Department Staff saw Begin Verification on a
+            // officer's too: CSWDO Department Staff saw Begin Verification on a
             // new PWD ID request, and clicking it did nothing (2026-11-12).
             get primaryPermission() {
                 const st = this.selected?.status;
@@ -2389,7 +2389,7 @@
                         res = await $api.post(this.apiBase(r.ref) + '/approve');
                     } else if (r.status === 'Approved' && r.idNumberSpec) {
                         // An ID: issued first, so its number is checked before the
-                        // request moves on (MSWDO forms, 2026-10-26).
+                        // request moves on (CSWDO forms, 2026-10-26).
                         const number = String(r._idNumber || '').trim();
                         if (!number) {
                             this.$dispatch('toast', { message: 'Write the ' + r.idNumberSpec.label + ' first.', variant: 'error' });
@@ -2559,7 +2559,7 @@
                 <select aria-label="Level filter" x-model="levelFilter" class="text-xs rounded-2xl py-2 px-3 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
                     <option value="">All Levels</option>
                     <option value="Barangay">Barangay</option>
-                    <option value="Municipal">Municipal</option>
+                    <option value="City">City</option>
                     <option value="Multi-Office">Multi-Office</option>
                 </select>
                 <select aria-label="Barangay filter" x-show="isMunicipalScope" x-model="barangayFilter" class="text-xs rounded-2xl py-2 px-3 focus:bg-white/90 focus:ring-4 focus:ring-brand-100 outline-none transition-all duration-[160ms] ease-standard border-0 surface-pressed-sm">
@@ -2621,7 +2621,7 @@
                             <span class="text-[11px] font-medium text-ink-muted bg-slate-100 px-2 py-0.5 rounded-md whitespace-nowrap" x-text="r.office"></span>
                             <span
                                 class="inline-block ml-1 text-[10px] font-semibold px-1.5 py-0.5 rounded whitespace-nowrap"
-                                :class="{ 'bg-teal-50 text-teal-700': r.level === 'Barangay', 'bg-brand-50 text-brand-700': r.level === 'Municipal', 'bg-purple-50 text-purple-700': r.level === 'Multi-Office' }"
+                                :class="{ 'bg-teal-50 text-teal-700': r.level === 'Barangay', 'bg-brand-50 text-brand-700': r.level === 'City', 'bg-purple-50 text-purple-700': r.level === 'Multi-Office' }"
                                 x-text="r.level"
                             ></span>
                         </td>
@@ -2731,7 +2731,7 @@
                             <div class="flex items-center gap-2.5 px-4 py-3">
                                 <span
                                     class="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0"
-                                    :class="{ 'bg-teal-50 text-teal-600 border-teal-100': selected.level === 'Barangay', 'bg-brand-50 text-brand-600 border-brand-100': selected.level === 'Municipal', 'bg-purple-50 text-purple-600 border-purple-100': selected.level === 'Multi-Office' }"
+                                    :class="{ 'bg-teal-50 text-teal-600 border-teal-100': selected.level === 'Barangay', 'bg-brand-50 text-brand-600 border-brand-100': selected.level === 'City', 'bg-purple-50 text-purple-600 border-purple-100': selected.level === 'Multi-Office' }"
                                 ><i data-lucide="route" class="w-4 h-4"></i></span>
                                 <div class="min-w-0">
                                     <p class="text-[10px] text-ink-muted uppercase tracking-wide">Processing Level</p>
@@ -2761,7 +2761,7 @@
 
                     {{-- Payment method + Official Payment Receipt — same source of
                          truth and same visual design as the dedicated Payments
-                         page and the Castilla Mobile app, so a processor never
+                         page and the Iriga Mobile app, so a processor never
                          has to leave this modal to see how (and whether) this
                          request's fee was settled. Shown for every Dokyu request
                          once a payment method has actually been chosen (not for
@@ -2794,7 +2794,7 @@
                                     <i x-show="!['GCash','PayMaya'].includes(selectedPayment?.method)" data-lucide="store" class="w-4 h-4"></i>
                                 </span>
                                 <div class="min-w-0">
-                                    <p class="text-xs font-semibold text-ink" x-text="(selectedPayment?.method === 'Payment in Center' ? 'Onsite — Municipal Office' : selectedPayment?.method) + ' · ' + selectedPayment?.amount"></p>
+                                    <p class="text-xs font-semibold text-ink" x-text="(selectedPayment?.method === 'Payment in Center' ? 'Onsite — City Office' : selectedPayment?.method) + ' · ' + selectedPayment?.amount"></p>
                                     <p class="text-[11px] text-ink-muted" x-text="selectedPayment?.receipt ? 'Receipt on file' : 'Awaiting receipt'"></p>
                                 </div>
                             </div>
@@ -2961,7 +2961,7 @@
                     </div>
 
                     {{-- RIGHT — System Advice, isolated (never scrolls). Mirrors
-                         the Castilla Mobile app's own VerificationStatusPanel
+                         the Iriga Mobile app's own VerificationStatusPanel
                          pattern: icon + title + plain-language explanation,
                          so the admin always has a read on what to do next
                          regardless of how far they've scrolled the middle
@@ -3004,7 +3004,7 @@
                         </div>
 
                         {{-- The number written on a Senior Citizen, PWD or Solo Parent ID,
-                             recorded on the resident when it is issued (MSWDO forms,
+                             recorded on the resident when it is issued (CSWDO forms,
                              2026-10-26); and the IDs the resident already holds. --}}
                         <div class="rounded-2xl border border-brand-200 bg-brand-50/30 p-4 mt-3" x-show="selected.idNumberSpec && selected.status === 'Approved'" x-cloak>
                             <label for="id-number" class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted flex items-center gap-1.5">
@@ -3156,7 +3156,7 @@
                         </a>
                         {{-- A PDF is read here: PDF.js draws its pages from the file's data, so the
                              file is never opened on the portal's origin and runs nothing
-                             (Castilla bugs QA, 2026-10-06: staff downloaded every file to read it). --}}
+                             (Iriga bugs QA, 2026-10-06: staff downloaded every file to read it). --}}
                         <div x-data="pdfPreview" x-effect="show(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-show="!previewDoc?.preview_asset && previewKind(previewDoc?.file_url, (previewDoc?.file_mime || '') + ' ' + (previewDoc?.file || ''))" x-cloak class="rounded-xl border border-slate-200 bg-slate-100 max-h-[60vh] overflow-y-auto p-2 mb-3">
                             <p x-show="loading" class="text-xs text-ink-muted text-center py-8">Opening the document…</p>
                             <p x-show="failed" x-cloak class="text-xs text-rose-600 text-center py-8">This file could not be shown here. Use Download the file.</p>

@@ -11,7 +11,7 @@
     @keydown.enter.prevent="mobileOpen = false"
     @keydown.space.prevent="mobileOpen = false"></div>
 
-{{-- Castilla design (2026-12-02): a white sidebar the full height of the
+{{-- Iriga design (2026-12-02): a white sidebar the full height of the
      window, the seal's three colours as a rule along its top, navigation in
      named groups with a red rail on the open page, and the signed-in account
      at the foot. The phone drawer slides over the page. --}}
@@ -33,12 +33,12 @@
 
     <div class="flex items-center gap-3 px-4 pt-4 pb-3 shrink-0" :class="collapsed && 'lg:justify-center lg:px-0'">
         <img
-            src="{{ asset('images/castilla/castilla-seal-128.png') }}"
-            alt="Municipality of Castilla Seal"
+            src="{{ asset('images/iriga/iriga-seal-128.png') }}"
+            alt="City of Iriga Seal"
             class="w-11 h-11 rounded-full object-contain shrink-0 drop-shadow-[0_2px_4px_rgb(134_22_39/.25)]"
         >
         <div x-show="!collapsed" x-transition.opacity.duration.150ms class="min-w-0">
-            <p class="text-[17px] font-extrabold leading-tight tracking-[-.01em] text-ink truncate" data-brand-name>Castilla LGU</p>
+            <p class="text-[17px] font-extrabold leading-tight tracking-[-.01em] text-ink truncate" data-brand-name>Iriga LGU</p>
             <p class="text-[11px] font-bold uppercase tracking-[.09em] text-brand-700 truncate">Administrative Portal</p>
         </div>
         <button aria-label="Close" @click="mobileOpen = false" class="ml-auto lg:hidden w-9 h-9 rounded-[10px] grid place-items-center text-ink-muted hover:bg-well hover:text-ink">

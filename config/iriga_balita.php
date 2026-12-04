@@ -10,7 +10,7 @@ return [
 
     // Occasion greetings left Balita on 2026-10-21: a post is a post, and the
     // pop-ups residents see on an occasion are kept in Banners & Occasions
-    // (config/castilla_occasions.php).
+    // (config/iriga_occasions.php).
 
     'mediaLibrary' => [
         ['name' => 'Fiesta Rehearsal Photo.jpg', 'category' => 'IMG'],
@@ -22,9 +22,9 @@ return [
 
     'posts' => [
         [
-            'official' => true, 'author' => 'Castilla LGU', 'barangay' => null, 'category' => 'Community',
-            'time' => 'Posted yesterday', 'body' => 'Sumali sa buong-munisipyong pagdiriwang ngayong Agosto! Street dancing, trade fair, at gabi-gabing cultural program sa Municipal Plaza. Maligayang pagdating sa lahat! 🎉',
-            'image' => 'castilla-town-hall.jpg', 'video' => false,
+            'official' => true, 'author' => 'Iriga LGU', 'barangay' => null, 'category' => 'Community',
+            'time' => 'Posted yesterday', 'body' => 'Sumali sa buong-munisipyong pagdiriwang ngayong Agosto! Street dancing, trade fair, at gabi-gabing cultural program sa City Plaza. Maligayang pagdating sa lahat! 🎉',
+            'image' => 'iriga-town-hall.jpg', 'video' => false,
             'likes' => 214, 'shares' => 58,
             'comments' => [
                 ['author' => 'Rosemarie Tan', 'body' => 'Sana araw-araw may ganito, sobrang saya po ng fiesta natin! 🥳', 'time' => '20 hrs ago', 'likes' => 6, 'liked' => false],
@@ -33,7 +33,7 @@ return [
         ],
         [
             'official' => false, 'author' => 'Elmer Bantillo', 'barangay' => 'San Rafael', 'category' => null,
-            'time' => '3 hrs ago', 'body' => 'Successful po ang blood donation drive natin ngayong araw dito sa Brgy. San Rafael! Umabot ng 40+ na donors. Maraming salamat sa lahat ng dumalo at sa Red Cross Sorsogon! 🩸🙏',
+            'time' => '3 hrs ago', 'body' => 'Successful po ang blood donation drive natin ngayong araw dito sa Brgy. San Rafael! Umabot ng 40+ na donors. Maraming salamat sa lahat ng dumalo at sa Red Cross Camarines Sur! 🩸🙏',
             'image' => 'rectangle_trees.jpg', 'video' => false,
             'likes' => 47, 'shares' => 6,
             'comments' => [
@@ -41,7 +41,7 @@ return [
             ],
         ],
         [
-            'official' => true, 'author' => 'Castilla LGU', 'barangay' => null, 'category' => 'Health',
+            'official' => true, 'author' => 'Iriga LGU', 'barangay' => null, 'category' => 'Health',
             'time' => 'Posted 3 days ago', 'body' => "Libreng check-up, dental extraction, at pamimigay ng gamot sa covered court. Magdala po ng valid ID at PhilHealth card kung meron. Sa lahat, halina't makinabang!",
             'image' => 'rectangle_trees.jpg', 'video' => false,
             'likes' => 156, 'shares' => 31,
@@ -50,15 +50,15 @@ return [
             ],
         ],
         [
-            'official' => false, 'author' => 'Michael Bacus', 'barangay' => 'Caburacan', 'category' => null,
+            'official' => false, 'author' => 'Michael Bacus', 'barangay' => 'La Purisima', 'category' => null,
             'time' => '1 day ago', 'body' => 'May nakakita po ba nito? Nawala malapit sa covered court kagabi. Itim na may puting paa, mahiyain pero friendly naman. Tulungan niyo po ako i-share. 🐕💔',
             'image' => 'rectangle_ocean.jpg', 'video' => false,
             'likes' => 29, 'shares' => 22,
             'comments' => [],
         ],
         [
-            'official' => false, 'author' => 'Josefina Marbella', 'barangay' => 'Bonga', 'category' => null,
-            'time' => '1 day ago', 'body' => 'Gusto ko lang po magpasalamat sa MSWDO at OSCA sa mabilis na pag-asikaso ng aking social pension application. Simple lang pero malaking tulong na po sa amin. Maraming salamat po talaga! 🙏',
+            'official' => false, 'author' => 'Josefina Marbella', 'barangay' => 'Francia', 'category' => null,
+            'time' => '1 day ago', 'body' => 'Gusto ko lang po magpasalamat sa CSWDO at OSCA sa mabilis na pag-asikaso ng aking social pension application. Simple lang pero malaking tulong na po sa amin. Maraming salamat po talaga! 🙏',
             'image' => null, 'video' => false,
             'likes' => 83, 'shares' => 4,
             'comments' => [
@@ -66,31 +66,31 @@ return [
             ],
         ],
         [
-            'official' => false, 'author' => 'Angelica Fajardo', 'barangay' => 'Mayon', 'category' => null,
+            'official' => false, 'author' => 'Angelica Fajardo', 'barangay' => 'San Nicolas', 'category' => null,
             'time' => '2 days ago', 'body' => 'Coverage ng aming fiesta rehearsal kagabi! Ang saya-saya, sana dumagsa kayo sa opening program. 💃🎊',
             'image' => 'rectangle_beach.jpg', 'video' => true,
             'likes' => 61, 'shares' => 9,
             'comments' => [],
         ],
         [
-            'official' => true, 'author' => 'Castilla LGU', 'barangay' => null, 'category' => 'Public Service',
-            'time' => 'Posted 5 days ago', 'body' => 'Maaari na pong bayaran online ang processing fees ng inyong document requests gamit ang GCash — hindi na kailangang pumila pa sa Municipal Hall.',
+            'official' => true, 'author' => 'Iriga LGU', 'barangay' => null, 'category' => 'Public Service',
+            'time' => 'Posted 5 days ago', 'body' => 'Maaari na pong bayaran online ang processing fees ng inyong document requests gamit ang GCash — hindi na kailangang pumila pa sa City Hall.',
             'image' => 'rectangle_coconut.jpg', 'video' => false,
             'likes' => 98, 'shares' => 27,
             'comments' => [],
         ],
         [
-            'official' => false, 'author' => 'Teresita Salazar', 'barangay' => 'Amomonting', 'category' => null,
+            'official' => false, 'author' => 'Teresita Salazar', 'barangay' => 'Antipolo', 'category' => null,
             'time' => '4 days ago', 'body' => 'Tanong lang po, kailan po ulit ang susunod na free medical mission? Gusto ko sanang isama ang lola ko na senior citizen. Salamat po sa sasagot!',
             'image' => null, 'video' => false,
             'likes' => 12, 'shares' => 1,
             'comments' => [
-                ['author' => 'Castilla LGU', 'body' => 'Magandang araw po! Target po namin ang susunod na medical mission sa Brgy. Loreto this August. Aabisuhan po namin dito sa Balita.', 'time' => '3 days ago', 'likes' => 5, 'liked' => false],
+                ['author' => 'Iriga LGU', 'body' => 'Magandang araw po! Target po namin ang susunod na medical mission sa Brgy. San Jose this August. Aabisuhan po namin dito sa Balita.', 'time' => '3 days ago', 'likes' => 5, 'liked' => false],
             ],
         ],
         [
-            'official' => true, 'author' => 'Castilla LGU', 'barangay' => null, 'category' => 'Advisory',
-            'time' => 'Posted 1 week ago', 'body' => 'Naglabas ng low pressure area advisory ang PAGASA. Pinapaalalahanan ang mga residente sa mga coastal barangay na sundan ang mga update mula sa MDRRMO.',
+            'official' => true, 'author' => 'Iriga LGU', 'barangay' => null, 'category' => 'Advisory',
+            'time' => 'Posted 1 week ago', 'body' => 'Naglabas ng low pressure area advisory ang PAGASA. Pinapaalalahanan ang mga residente sa mga mabababang barangay at malapit sa ilog na sundan ang mga update mula sa CDRRMO.',
             'image' => 'rectangle_ocean.jpg', 'video' => false,
             'likes' => 74, 'shares' => 35,
             'comments' => [],

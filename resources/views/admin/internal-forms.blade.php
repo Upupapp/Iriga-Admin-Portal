@@ -20,7 +20,7 @@
             iconMap: { hr: 'users-round', gso: 'warehouse', agriculture: 'wheat', mswd: 'hand-heart' },
             // Spelled out, acronym kept for those who know it (live test
             // 2026-10-07, UX-14). HR first: leave and service forms are for everyone.
-            officeNames: { hr: 'HR (MHRMO)', gso: 'General Services (MGSO)', agriculture: 'Agriculture (MAO)', mswd: 'Social Welfare (MSWDO)' },
+            officeNames: { hr: 'HR (CHRMO)', gso: 'General Services (CGSO)', agriculture: 'Agriculture (CAO)', mswd: 'Social Welfare (CSWDO)' },
             officeOrder: ['hr', 'gso', 'mswd', 'agriculture'],
             ownOfficeKey() {
                 const dept = String($store.session.account?.dept || '').toLowerCase();
@@ -87,10 +87,10 @@
             get currentOffice() { return this.offices[this.officeKey] || null; },
             // Whose forms the list holds is the server's rule (backend
             // InternalFormController::scopeTo and Rbac/Scope.php): an officer
-            // held to an office (Department Head and Staff, the MDRRMO's roles,
-            // MIO Staff) sees their own forms, the ones their office handles or
+            // held to an office (Department Head and Staff, the CDRRMO's roles,
+            // CIO Staff) sees their own forms, the ones their office handles or
             // signs, and their colleagues' forms their office approves; every
-            // other role (Super and Municipal Admin, Front Desk, Records
+            // other role (Super and City Admin, Front Desk, Records
             // Officer, the Information Officer) sees every office's. No role
             // sees only its own: a banner claiming so showed over other staff's
             // forms (UI sweep 2026-11-18). This only drives the copy.
@@ -104,13 +104,13 @@
             // 2026-11-18; backend InternalFormController::scopeToBarangay and
             // SubmissionEngine::inBarangayOf): an account held to one barangay
             // decides that barangay's forms only and does not list another
-            // barangay's; it still lists the municipal ones (barangay null)
+            // barangay's; it still lists the city ones (barangay null)
             // and its own.
             // Null here for a municipal account and the Super Administrator,
             // as $store.session.inScope reads them. This drives the copy.
             get ownBarangay() {
                 const a = this.$store.session.account;
-                if (!a || a.roleKey === 'super_admin' || a.scope === 'Municipal') return null;
+                if (!a || a.roleKey === 'super_admin' || a.scope === 'City') return null;
                 return a.scope || '';
             },
             // Approve and Reject show where the server says it is this
@@ -229,7 +229,7 @@
             },
             approvalOf(step) { return (this.viewing?.approvals || []).find(a => a.step === step) || null; },
             officeLongName(key, fallback) {
-                return ({ hr: 'Municipal Human Resource Management Office', gso: 'Municipal General Services Office', mswd: 'Municipal Social Welfare and Development Office', agriculture: 'Municipal Agriculture Office' })[key] || fallback || '';
+                return ({ hr: 'City Human Resource Management Office', gso: 'City General Services Office', mswd: 'City Social Welfare and Development Office', agriculture: 'City Agriculture Office' })[key] || fallback || '';
             },
             longDate(v) {
                 if (!v) return '';
@@ -274,7 +274,7 @@
             // that print none, else the LGU's with the office's long name.
             paperLetterhead(v) {
                 if (Array.isArray(v?.paper?.letterhead)) return v.paper.letterhead;
-                return ['Republic of the Philippines', 'Province of Sorsogon', 'Municipality of Castilla', v?.paper?.office || this.officeLongName(v?.office_key, v?.office)];
+                return ['Republic of the Philippines', 'Province of Camarines Sur', 'City of Iriga', v?.paper?.office || this.officeLongName(v?.office_key, v?.office)];
             },
             optionTick(value, o) {
                 const chosen = Array.isArray(value) ? value : (value === undefined || value === null || value === '' ? [] : [value]);
@@ -304,7 +304,7 @@
             },
             // Prints the paper alone: a copy goes to a plain section at the top
             // of the page and only that prints (the modal would clip it). A
-            // paper kept in copies (the MGSO's and the borrower's) prints once
+            // paper kept in copies (the CGSO's and the borrower's) prints once
             // per copy, each with its label.
             printPaper() {
                 const el = this.$refs.ifPaper;
@@ -332,8 +332,8 @@
             },
             // ERPAT & KALIPI: the officers, members and activities of each
             // barangay's fathers' association, and the federation's meetings,
-            // read together from their forms (MSWDO forms, 2026-10-26). A view
-            // inside the MSWDO tab, not a sidebar entry of its own.
+            // read together from their forms (CSWDO forms, 2026-10-26). A view
+            // inside the CSWDO tab, not a sidebar entry of its own.
             mswdView: 'forms',
             assoc: null,
             assocLoading: false,
@@ -377,7 +377,7 @@
         <!-- Visibility banner: cross-office roles see every submission, an office's officers their office's -->
         <div x-show="ownBarangay !== null" x-cloak class="flex items-center gap-2.5 rounded-xl bg-purple-50 border border-purple-100 px-3.5 py-2.5 mb-4" data-barangay-view>
             <i data-lucide="map-pin" class="w-4 h-4 text-purple-500 shrink-0"></i>
-            <p class="text-xs text-purple-700"><strong x-text="ownBarangay ? 'Brgy. ' + ownBarangay : 'Your barangay'"></strong> only — you approve or reject steps on your barangay's forms only (those that name it, or that its staff filed). Municipal forms show here, but their steps are decided by municipal staff. Other barangays' forms are hidden.</p>
+            <p class="text-xs text-purple-700"><strong x-text="ownBarangay ? 'Brgy. ' + ownBarangay : 'Your barangay'"></strong> only — you approve or reject steps on your barangay's forms only (those that name it, or that its staff filed). City forms show here, but their steps are decided by city staff. Other barangays' forms are hidden.</p>
         </div>
         <div x-show="isAuthority && !isOfficeHead && ownBarangay === null" x-cloak class="flex items-center gap-2.5 rounded-xl bg-brand-50 border border-brand-100 px-3.5 py-2.5 mb-4">
             <i data-lucide="shield-check" class="w-4 h-4 text-brand-500 shrink-0"></i>
@@ -422,13 +422,13 @@
             </div>
         </div>
 
-        <!-- ERPAT & KALIPI associations (MSWDO tab) -->
+        <!-- ERPAT & KALIPI associations (CSWDO tab) -->
         <div x-show="officeKey === 'mswd' && mswdView === 'associations'" x-cloak class="space-y-4 mb-5" data-associations>
             <div x-show="assocLoading" class="space-y-2"><x-ui.skeleton class="h-16" /><x-ui.skeleton class="h-40 opacity-80" /></div>
             <div x-show="assocFailed" x-cloak><x-ui.error-state messageExpr="'Could not load the associations.'" retryExpr="assoc = null; showAssociations()" :retryable="true" /></div>
             <template x-if="assoc">
                 <div class="space-y-4">
-                    <p class="text-xs text-ink-muted">Read from the ERPAT forms already filed in Castilla: the officers' list, each member's registration (Tulong), activity attendance, and the federation and BVAW Desk / KALIPI meetings.</p>
+                    <p class="text-xs text-ink-muted">Read from the ERPAT forms already filed in Iriga: the officers' list, each member's registration (Tulong), activity attendance, and the federation and BVAW Desk / KALIPI meetings.</p>
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                         <x-ui.stat-card layout="compact" label="Barangays with officers" valueBind="assoc.totals.barangays_with_officers" icon="landmark" color="brand" />
                         <x-ui.stat-card layout="compact" label="Registered members" valueBind="assoc.totals.members" icon="users-round" color="green" />

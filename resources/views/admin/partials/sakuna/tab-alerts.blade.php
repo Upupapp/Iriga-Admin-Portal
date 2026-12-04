@@ -27,7 +27,7 @@
     Social Media list. target_barangays is the only real audience axis -- there is no
     demographic/occupational "target group" concept (All Residents/Farmers/Senior
     Citizens/PWD Households/etc.) anywhere in the schema; a null/empty target means
-    municipality-wide. Editing is restricted to Draft (the backend's own guard) -- a
+    city-wide. Editing is restricted to Draft (the backend's own guard) -- a
     Released alert already has a materialised audience, and a Cancelled one is final.
 --}}
 
@@ -116,7 +116,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 text-xs sk-muted">
                     <span class="inline-flex items-center gap-1">
                         <i data-lucide="target" class="w-3 h-3"></i>
-                        <span x-text="(a.barangays && a.barangays.length) ? a.barangays.join(', ') : 'Municipality-Wide'"></span>
+                        <span x-text="(a.barangays && a.barangays.length) ? a.barangays.join(', ') : 'City-Wide'"></span>
                     </span>
                     <template x-for="ch in (a.channels || [])" :key="ch">
                         <span class="sk-tag" x-text="channelLabel(ch)"></span>
@@ -202,7 +202,7 @@
     <form x-show="hotlineEditing" x-cloak @submit.prevent="saveHotline()" class="grid grid-cols-1 gap-2.5 p-3.5 bg-[#FAFAFB] border-b border-[#F1F2F5]">
         <label class="block">
             <span class="text-xs font-medium text-[#4F5462] mb-1 block">Office <span class="text-rose-600">*</span></span>
-            <input id="hotline-office" type="text" x-model="hotlineForm.office" maxlength="160" required placeholder="e.g. MDRRMO Rescue" class="sk-sel w-full">
+            <input id="hotline-office" type="text" x-model="hotlineForm.office" maxlength="160" required placeholder="e.g. CDRRMO Rescue" class="sk-sel w-full">
         </label>
         <label class="block">
             <span class="text-xs font-medium text-[#4F5462] mb-1 block">What it is for</span>
@@ -228,7 +228,7 @@
             <li class="flex flex-wrap items-center gap-2.5 px-3.5 py-2 border-b border-[#F1F2F5] last:border-b-0 hover:bg-[#F8FAFE]">
                 <div class="flex-grow min-w-0">
                     <p class="sk-b text-[12.5px]" x-text="h.office"></p>
-                    <p class="sk-sub"><span x-text="h.position" x-show="h.position"></span><span x-show="h.position"> · </span><span class="sk-mono" style="color: #A5182A;" x-text="h.contact"></span></p>
+                    <p class="sk-sub"><span x-text="h.position" x-show="h.position"></span><span x-show="h.position"> · </span><span class="sk-mono" style="color: #003CA8;" x-text="h.contact"></span></p>
                 </div>
                 <button type="button" x-show="can('sakuna_alerts', 'edit') && archivingHotline !== h.id" @click="startHotline(h)" class="sk-iconbtn sk-iconbtn-bare" :aria-label="'Edit ' + h.office" title="Edit"><i data-lucide="pencil"></i></button>
                 <button type="button" x-show="can('sakuna_alerts', 'edit') && archivingHotline !== h.id" @click="archivingHotline = h.id" class="sk-iconbtn sk-iconbtn-bare" :aria-label="'Archive ' + h.office" title="Archive"><i data-lucide="archive"></i></button>

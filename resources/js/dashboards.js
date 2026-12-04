@@ -2,7 +2,7 @@ import api from './api/client';
 import { chartSvg } from './report-charts';
 
 // Office and barangay dashboards, and the standard printed reports (owner,
-// 2026-10-14; the MSWDO first). The numbers are the backend's
+// 2026-10-14; the CSWDO first). The numbers are the backend's
 // (GET /admin/dashboard/department, /admin/dashboard/barangay and
 // /admin/reports/{key}); this file only picks the period, draws them and
 // prints them in the LGU's own report layout.
@@ -30,7 +30,7 @@ export const PERIODS = [
     { key: 'custom', label: 'Custom' },
 ];
 
-/** From and to (Y-m-d, days in Castilla) for a period choice. */
+/** From and to (Y-m-d, days in Iriga) for a period choice. */
 export function periodRange(key) {
     const t = today();
     if (key === 'last_month') {
@@ -77,7 +77,7 @@ export const REPORT_INFO = {
     dept_summary: { icon: 'chart-column', desc: 'The dashboard on paper: the figures, then a graph over each table - by month, program, barangay, sex, age group, sector.' },
     brgy_summary: { icon: 'chart-column', desc: 'The barangay on paper: the figures, then graphs of its residents, certificates and the assistance they received.' },
     dept_services_extended: { icon: 'hand-heart', desc: 'Clients served by type of assistance or document, by sex, with the sectors.' },
-    dept_by_barangay: { icon: 'map-pinned', desc: 'All 34 barangays: cases served, persons, amount released, still pending.' },
+    dept_by_barangay: { icon: 'map-pinned', desc: 'All 36 barangays: cases served, persons, amount released, still pending.' },
     dept_masterlist: { icon: 'users', desc: 'Every person served, with the date, amount and who received it. Contains names; each copy is recorded.' },
     dept_pending: { icon: 'hourglass', desc: 'Open cases as of today: who waits, on whom, and what is overdue.' },
     dept_accomplishment: { icon: 'clipboard-list', desc: 'The LGU Accomplishment Report, written from what was released each day.' },
@@ -119,7 +119,7 @@ const SEX_LABELS = { female: 'Female', male: 'Male' };
 // Where a record came from (flows review, 2026-11-20): records imported from
 // the office's own past files count everywhere, by their real date, unless
 // one kind is chosen here (the backend's ReportFilters::SOURCES).
-const SOURCE_LABELS = { filed: 'Filed in Castilla', imported: 'Imported past records' };
+const SOURCE_LABELS = { filed: 'Filed in Iriga', imported: 'Imported past records' };
 const asOptions = (labels) => Object.entries(labels).map(([value, label]) => ({ value, label }));
 
 /**
@@ -185,8 +185,8 @@ const sum = (o) => Object.values(o || {}).reduce((n, v) => n + (Number(v) || 0),
 
 /** How a request came in (GET /admin/dashboard/department and summary?area=desk by_channel). */
 const CHANNELS = {
-    online: { label: 'Online', color: '#c81e2c' },
-    walk_in: { label: 'Walk-in', color: '#e09b07' },
+    online: { label: 'Online', color: '#0050c8' },
+    walk_in: { label: 'Walk-in', color: '#f05a00' },
     referral: { label: 'Referral', color: '#a855f7' },
     record: { label: 'Recorded after the fact', color: '#94a3b8' },
     // Brought in from the office's own past files (2026-11-20), never "Online".
@@ -397,7 +397,7 @@ export function deptDashboard() {
             const asked = query().get('office');
             // Only when the address names one: PESO has no short name, and null matched it.
             const found = asked ? offices.find((o) => o.name === asked || o.short === asked) : null;
-            this.office = found?.name || (offices.find((o) => o.short === 'MSWDO') || offices[0])?.name || null;
+            this.office = found?.name || (offices.find((o) => o.short === 'CSWDO') || offices[0])?.name || null;
             this.readFilters(query());
             if (this.service && !this.services.some((x) => x.key === this.service)) this.service = '';
             this.load();
@@ -547,8 +547,8 @@ export function deptDashboard() {
             return {
                 labels: t.months || [],
                 series: [
-                    { label: 'Received', values: t.received || [], color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.3 },
-                    { label: this.hasTulong ? 'Served' : 'Released', values: t.served || [], color: '#e09b07', fill: '#f5b301', fillOpacity: 0.42 },
+                    { label: 'Received', values: t.received || [], color: '#0050c8', fill: '#0050c8', fillOpacity: 0.3 },
+                    { label: this.hasTulong ? 'Served' : 'Released', values: t.served || [], color: '#f05a00', fill: '#fc7800', fillOpacity: 0.42 },
                 ],
             };
         },
@@ -607,7 +607,7 @@ export function tulongReport() {
                 this.catalog = res.meta?.printable || { reports: [], offices: [] };
                 this.failed = false;
                 if (!this.offices.some((o) => o.name === this.office)) {
-                    this.office = (this.offices.find((o) => o.short === 'MSWDO') || this.offices[0])?.name || '';
+                    this.office = (this.offices.find((o) => o.short === 'CSWDO') || this.offices[0])?.name || '';
                 }
             } catch (e) {
                 this.failed = true;
@@ -657,7 +657,7 @@ export function brgyDashboard() {
             Object.assign(this, periodRange(this.period));
             const list = this.subjects?.barangays || [];
             const asked = query().get('barangay');
-            this.barangay = list.find((b) => b.toLowerCase() === String(asked || '').toLowerCase()) || (list.includes('Poblacion') && list.length > 1 ? 'Poblacion' : list[0]) || null;
+            this.barangay = list.find((b) => b.toLowerCase() === String(asked || '').toLowerCase()) || (list.includes('San Francisco') && list.length > 1 ? 'San Francisco' : list[0]) || null;
             this.load();
             // Live updates (2026-11-15): any change anywhere reloads it quietly.
             this.$store.live.on(this.$el, 'any', () => this.load(true));
@@ -713,8 +713,8 @@ export function brgyDashboard() {
             return {
                 labels: t.months || [],
                 series: [
-                    t.documents ? { label: 'Certificates released', values: t.documents, color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.3 } : null,
-                    t.assistance ? { label: 'Assistance completed', values: t.assistance, color: '#e09b07', fill: '#f5b301', fillOpacity: 0.42 } : null,
+                    t.documents ? { label: 'Certificates released', values: t.documents, color: '#0050c8', fill: '#0050c8', fillOpacity: 0.3 } : null,
+                    t.assistance ? { label: 'Assistance completed', values: t.assistance, color: '#f05a00', fill: '#fc7800', fillOpacity: 0.42 } : null,
                 ].filter(Boolean),
             };
         },
@@ -736,14 +736,14 @@ export function brgyDashboard() {
 
 const AREA_TOPICS = { balita: 'balita', sakuna: 'sakuna', records: 'residents', desk: ['requests', 'appointments', 'residents'] };
 
-const POST_COLORS = { Draft: '#94a3b8', 'Pending Review': '#f59e0b', Scheduled: '#6366f1', Approved: '#10b981', Released: '#c81e2c', Rejected: '#f43f5e', Archived: '#cbd5e1' };
+const POST_COLORS = { Draft: '#94a3b8', 'Pending Review': '#f59e0b', Scheduled: '#6366f1', Approved: '#10b981', Released: '#0050c8', Rejected: '#f43f5e', Archived: '#cbd5e1' };
 const LADDER_COLORS = { Unverified: '#94a3b8', 'For Validation': '#f59e0b', 'Partially Verified': '#6366f1', Verified: '#10b981' };
 const KIND_WORDS = { post: 'Post', event: 'Event', banner: 'Banner' };
 const twoSeries = (labels, a, b) => ({
     labels,
     series: [
-        { ...a, color: '#c81e2c', fill: '#c81e2c', fillOpacity: 0.3 },
-        b ? { ...b, color: '#e09b07', fill: '#f5b301', fillOpacity: 0.42 } : null,
+        { ...a, color: '#0050c8', fill: '#0050c8', fillOpacity: 0.3 },
+        b ? { ...b, color: '#f05a00', fill: '#fc7800', fillOpacity: 0.42 } : null,
     ].filter((s) => s && Array.isArray(s.values)),
 });
 const daysWord = (d) => (Number(d) < 1 ? 'Today' : plural(d, 'day', 'days'));
@@ -904,7 +904,7 @@ const AREAS = {
             const d = this.charts.daily;
             if (!d) return { labels: [], series: [] };
             const t = twoSeries((d.labels || []).map(dayLabel), this.$store.session.can('dokyu') ? { label: 'Dokyu', values: d.dokyu } : null, this.$store.session.can('tulong') ? { label: 'Tulong', values: d.tulong } : null);
-            if (t.series.length === 1 && t.series[0].label === 'Tulong') Object.assign(t.series[0], { color: '#e09b07', fill: '#f5b301', fillOpacity: 0.42 });
+            if (t.series.length === 1 && t.series[0].label === 'Tulong') Object.assign(t.series[0], { color: '#f05a00', fill: '#fc7800', fillOpacity: 0.42 });
             return t;
         },
         get officeRows() { return bars((this.charts.open_by_office || []).filter((r) => r.open > 0).map((r) => ({ label: r.office, value: r.open }))); },
@@ -1014,9 +1014,9 @@ export function printableReports() {
         setCatalog(c) {
             this.catalog = c || this.catalog;
             const offices = this.catalog.offices || [];
-            this.office = (offices.find((o) => o.short === 'MSWDO') || offices[0])?.name || null;
+            this.office = (offices.find((o) => o.short === 'CSWDO') || offices[0])?.name || null;
             const brgys = this.catalog.barangays || [];
-            this.barangay = brgys.length > 1 && brgys.includes('Poblacion') ? 'Poblacion' : (brgys[0] || null);
+            this.barangay = brgys.length > 1 && brgys.includes('San Francisco') ? 'San Francisco' : (brgys[0] || null);
             this.ready = true;
             this.$nextTick(() => window.renderIcons?.());
         },
@@ -1114,7 +1114,7 @@ export function reportSheet() {
         get generatedText() {
             if (!this.report) return '';
             const at = new Date(this.report.generated_at).toLocaleString('en-US', { timeZone: TZ, month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-            return 'Generated from the Castilla eGov Platform on ' + at + ' by ' + (this.report.generated_by || '') + '.';
+            return 'Generated from the Iriga eGov Platform on ' + at + ' by ' + (this.report.generated_by || '') + '.';
         },
         align(c) {
             if (['int', 'money', 'text_right'].includes(c.format)) return 'rep-num';
@@ -1211,7 +1211,7 @@ export function reportSheet() {
                 const aoa = [];
                 const money = [];
                 const paras = [];
-                const head = ['Republic of the Philippines', 'Province of Sorsogon', 'Municipality of Castilla', this.officeLine];
+                const head = ['Republic of the Philippines', 'Province of Camarines Sur', 'City of Iriga', this.officeLine];
                 if (this.subOfficeLine) head.push(this.subOfficeLine);
                 head.forEach((h) => aoa.push([h]));
                 aoa.push([]);

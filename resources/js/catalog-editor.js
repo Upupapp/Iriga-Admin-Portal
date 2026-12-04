@@ -47,7 +47,7 @@ function toDate(value) {
     return Number.isNaN(d.getTime()) ? null : d;
 }
 
-/** "Oct 15, 2026, 9:30 AM", in Castilla's time. */
+/** "Oct 15, 2026, 9:30 AM", in Iriga's time. */
 function fmtWhen(value) {
     const d = toDate(value);
     return d ? d.toLocaleString('en-US', { timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
@@ -390,7 +390,7 @@ function catalogEditor(kind = 'dokyu') {
         },
         stepKindHelp(k) { return (STEP_KINDS.find((x) => x[0] === k) || [])[2] || ''; },
         get responsibleChoices() {
-            return [...new Set(['Resident', 'Barangay Secretary', 'Punong Barangay', 'Department Head', 'Department Staff', 'Front Desk', 'Records Officer', 'Municipal Treasurer',
+            return [...new Set(['Resident', 'Barangay Secretary', 'Punong Barangay', 'Department Head', 'Department Staff', 'Front Desk', 'Records Officer', 'City Treasurer',
                 ...this.offices.map((o) => o.short || o.name).filter(Boolean)])];
         },
         // ---- the request form's questions

@@ -44,7 +44,7 @@
                 <span class="w-10 h-10 rounded-xl bg-slate-500 text-white grid place-items-center shrink-0"><i data-lucide="search-x" class="w-5 h-5"></i></span>
                 <div class="min-w-0">
                     <p class="text-sm font-bold text-ink">Not found</p>
-                    <p class="text-sm text-ink-body mt-0.5">No ID or document in Castilla's records matches this code. Check that it was typed correctly. A QR code that is not from LGU Castilla is not found either.</p>
+                    <p class="text-sm text-ink-body mt-0.5">No ID or document in Iriga's records matches this code. Check that it was typed correctly. A QR code that is not from LGU Iriga is not found either.</p>
                 </div>
             </div>
             <div x-show="state === 'toomany'" x-cloak role="alert" class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 flex items-start gap-2.5">
@@ -111,7 +111,7 @@
                 <div x-show="result.guardian_applicable" class="rounded-2xl border-2 border-brand-200 bg-white p-4" data-testid="id-scan-guardian">
                     <p class="text-[11px] font-extrabold uppercase tracking-[.08em] text-brand-700 flex items-center gap-1.5"><i data-lucide="shield-user" class="w-3.5 h-3.5"></i>Guardian</p>
 
-                    <p x-show="result.guardian_withheld" class="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-sm text-amber-900">Guardian contact withheld while the MSWDO handles a case for this person. Contact the MSWDO.</p>
+                    <p x-show="result.guardian_withheld" class="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-sm text-amber-900">Guardian contact withheld while the CSWDO handles a case for this person. Contact the CSWDO.</p>
 
                     <template x-if="guardian">
                         <div class="mt-1.5 space-y-1">

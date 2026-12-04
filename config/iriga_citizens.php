@@ -1,14 +1,14 @@
 <?php
 
 // Static reference data for sample Citizen Portal accounts used to demo
-// "log in as this resident" — same category as config/castilla_rbac.php's
+// "log in as this resident" — same category as config/iriga_rbac.php's
 // admin accounts, but for citizens. One sample resident per barangay, so the
 // barangay picker on the citizen login screen has someone to sign in as for
-// every barangay in config/castilla.php.
+// every barangay in config/iriga.php.
 //
 // Account status vocabulary, the two flagship demo accounts (Ronaldo
 // Bautista / Marites Ferrer, including their exact emails), and the 6-step
-// registration wizard shape are sourced directly from the Castilla-Mobile
+// registration wizard shape are sourced directly from the Iriga-Mobile
 // Flutter app source (lib/models/citizen_account.dart, access_level.dart,
 // screens/auth/register_screen.dart, services/citizen_session_service.dart,
 // docs/USER_SIGNUP_AND_VERIFICATION_FLOW.md). Real status labels are
@@ -38,15 +38,15 @@
 // action; 'Match' / 'Mismatch' are the two possible verification outcomes.
 $accounts = [
     [
-        'id' => 'CST-RES-2024-1102',
+        'id' => 'IRG-RES-2024-1102',
         'firstName' => 'Ronaldo',
         'lastName' => 'Bautista',
         'fullName' => 'Ronaldo Panganiban Bautista',
         'email' => 'ronaldo.bautista@email.com',
         'mobile' => '0918 224 5567',
-        'barangay' => 'Cogon',
+        'barangay' => 'Santo Domingo',
         'purok' => 'Purok 2',
-        'address' => 'Purok 2, Barangay Cogon, Castilla, Sorsogon',
+        'address' => 'Purok 2, Barangay Santo Domingo, Iriga City, Camarines Sur',
         'birthdate' => 'August 22, 1990',
         'sex' => 'Male',
         'civilStatus' => 'Married',
@@ -60,15 +60,15 @@ $accounts = [
         'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2024-1044',
+        'id' => 'IRG-RES-2024-1044',
         'firstName' => 'Cristy',
         'lastName' => 'Bonghanoy',
         'fullName' => 'Cristy Pareja Bonghanoy',
         'email' => 'cristy.bonghanoy@email.com',
         'mobile' => '0919 502 7734',
-        'barangay' => 'Bonga',
+        'barangay' => 'Francia',
         'purok' => 'Purok 2',
-        'address' => 'Purok 2, Barangay Bonga, Castilla, Sorsogon',
+        'address' => 'Purok 2, Barangay Francia, Iriga City, Camarines Sur',
         'birthdate' => 'March 15, 2001',
         'sex' => 'Female',
         'civilStatus' => 'Single',
@@ -82,15 +82,15 @@ $accounts = [
         'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2024-1056',
+        'id' => 'IRG-RES-2024-1056',
         'firstName' => 'Lorna',
         'lastName' => 'Dimaano',
         'fullName' => 'Lorna Reyes Dimaano',
         'email' => 'lorna.dimaano@email.com',
         'mobile' => '0917 809 1265',
-        'barangay' => 'Burabod',
+        'barangay' => 'La Medalla',
         'purok' => 'Purok 1',
-        'address' => 'Purok 1, Barangay Burabod, Castilla, Sorsogon',
+        'address' => 'Purok 1, Barangay La Medalla, Iriga City, Camarines Sur',
         'birthdate' => 'July 21, 1979',
         'sex' => 'Female',
         'civilStatus' => 'Widowed',
@@ -104,15 +104,15 @@ $accounts = [
         'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2024-1071',
+        'id' => 'IRG-RES-2024-1071',
         'firstName' => 'Divina',
         'lastName' => 'Galvez',
         'fullName' => 'Divina Torres Galvez',
         'email' => 'divina.galvez@email.com',
         'mobile' => '0918 992 5501',
-        'barangay' => 'Dinapa',
+        'barangay' => 'San Agustin',
         'purok' => 'Purok 3',
-        'address' => 'Purok 3, Barangay Dinapa, Castilla, Sorsogon',
+        'address' => 'Purok 3, Barangay San Agustin, Iriga City, Camarines Sur',
         'birthdate' => 'October 12, 1986',
         'sex' => 'Female',
         'civilStatus' => 'Married',
@@ -126,15 +126,15 @@ $accounts = [
         'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2024-1145',
+        'id' => 'IRG-RES-2024-1145',
         'firstName' => 'Analiza',
         'lastName' => 'Ibarra',
         'fullName' => 'Analiza Bautista Ibarra',
         'email' => 'analiza.ibarra@email.com',
         'mobile' => '0917 664 2278',
-        'barangay' => 'Libtong',
+        'barangay' => 'San Antonio',
         'purok' => 'Purok 5',
-        'address' => 'Purok 5, Barangay Libtong, Castilla, Sorsogon',
+        'address' => 'Purok 5, Barangay San Antonio, Iriga City, Camarines Sur',
         'birthdate' => 'May 3, 1991',
         'sex' => 'Female',
         'civilStatus' => 'Married',
@@ -148,15 +148,15 @@ $accounts = [
         'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2026-2101',
+        'id' => 'IRG-RES-2026-2101',
         'firstName' => 'Teodoro',
         'lastName' => 'Villaflor',
         'fullName' => 'Teodoro Villaflor',
         'email' => 'teodoro.villaflor@email.com',
         'mobile' => '0918 442 1190',
-        'barangay' => 'La Union',
+        'barangay' => 'San Andres',
         'purok' => 'Purok 3',
-        'address' => 'Purok 3, Barangay La Union, Castilla, Sorsogon',
+        'address' => 'Purok 3, Barangay San Andres, Iriga City, Camarines Sur',
         'birthdate' => 'May 14, 1992',
         'sex' => 'Male',
         'civilStatus' => 'Single',
@@ -170,91 +170,91 @@ $accounts = [
         'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2025-1001', 'firstName' => 'Juan Miguel', 'lastName' => 'Dela Cruz',
+        'id' => 'IRG-RES-2025-1001', 'firstName' => 'Juan Miguel', 'lastName' => 'Dela Cruz',
         'fullName' => 'Juan Miguel Santos Dela Cruz', 'email' => 'juanmiguel.delacruz@email.com',
-        'mobile' => '0917 220 3301', 'barangay' => 'Poblacion', 'purok' => 'Purok 1',
-        'address' => 'Purok 1, Barangay Poblacion, Castilla, Sorsogon', 'birthdate' => 'July 15, 1998',
-        'sex' => 'Male', 'civilStatus' => 'Single', 'occupation' => 'Municipal Office Clerk',
+        'mobile' => '0917 220 3301', 'barangay' => 'San Francisco', 'purok' => 'Purok 1',
+        'address' => 'Purok 1, Barangay San Francisco, Iriga City, Camarines Sur', 'birthdate' => 'July 15, 1998',
+        'sex' => 'Male', 'civilStatus' => 'Single', 'occupation' => 'City Office Clerk',
         'residentSince' => 2012, 'profileCompleteness' => 88, 'status' => 'Approved',
         'registeredAt' => 'February 14, 2025', 'idUploaded' => true, 'faceVerified' => true, 'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2025-1002', 'firstName' => 'Maria Angela', 'lastName' => 'Reyes',
+        'id' => 'IRG-RES-2025-1002', 'firstName' => 'Maria Angela', 'lastName' => 'Reyes',
         'fullName' => 'Maria Angela Dimaculangan Reyes', 'email' => 'mariaangela.reyes@email.com',
-        'mobile' => '0918 336 4412', 'barangay' => 'Amomonting', 'purok' => 'Purok 2',
-        'address' => 'Purok 2, Barangay Amomonting, Castilla, Sorsogon', 'birthdate' => 'March 22, 1997',
+        'mobile' => '0918 336 4412', 'barangay' => 'Antipolo', 'purok' => 'Purok 2',
+        'address' => 'Purok 2, Barangay Antipolo, Iriga City, Camarines Sur', 'birthdate' => 'March 22, 1997',
         'sex' => 'Female', 'civilStatus' => 'Single', 'occupation' => 'Public School Teacher',
         'residentSince' => 2009, 'profileCompleteness' => 91, 'status' => 'Approved',
         'registeredAt' => 'April 3, 2025', 'idUploaded' => true, 'faceVerified' => true, 'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2025-1003', 'firstName' => 'Christian Paolo', 'lastName' => 'De Leon',
+        'id' => 'IRG-RES-2025-1003', 'firstName' => 'Christian Paolo', 'lastName' => 'De Leon',
         'fullName' => 'Christian Paolo Santos De Leon', 'email' => 'christianpaolo.deleon@email.com',
-        'mobile' => '0919 442 5523', 'barangay' => 'Bagalayag', 'purok' => 'Purok 4',
-        'address' => 'Purok 4, Barangay Bagalayag, Castilla, Sorsogon', 'birthdate' => 'November 9, 1995',
+        'mobile' => '0919 442 5523', 'barangay' => 'Cristo Rey', 'purok' => 'Purok 4',
+        'address' => 'Purok 4, Barangay Cristo Rey, Iriga City, Camarines Sur', 'birthdate' => 'November 9, 1995',
         'sex' => 'Male', 'civilStatus' => 'Married', 'occupation' => 'Tricycle Driver',
         'residentSince' => 2006, 'profileCompleteness' => 85, 'status' => 'Approved',
         'registeredAt' => 'January 20, 2025', 'idUploaded' => true, 'faceVerified' => true, 'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2025-1004', 'firstName' => 'Katrina Mae', 'lastName' => 'Villanueva',
+        'id' => 'IRG-RES-2025-1004', 'firstName' => 'Katrina Mae', 'lastName' => 'Villanueva',
         'fullName' => 'Katrina Mae Garcia Villanueva', 'email' => 'katrinamae.villanueva@email.com',
-        'mobile' => '0920 558 6634', 'barangay' => 'Bonga', 'purok' => 'Purok 3',
-        'address' => 'Purok 3, Barangay Bonga, Castilla, Sorsogon', 'birthdate' => 'May 30, 1996',
+        'mobile' => '0920 558 6634', 'barangay' => 'Francia', 'purok' => 'Purok 3',
+        'address' => 'Purok 3, Barangay Francia, Iriga City, Camarines Sur', 'birthdate' => 'May 30, 1996',
         'sex' => 'Female', 'civilStatus' => 'Single', 'occupation' => 'Nurse (Rural Health Unit)',
         'residentSince' => 2011, 'profileCompleteness' => 93, 'status' => 'Approved',
         'registeredAt' => 'June 11, 2025', 'idUploaded' => true, 'faceVerified' => true, 'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2025-1005', 'firstName' => 'Rafael John', 'lastName' => 'Mendoza',
+        'id' => 'IRG-RES-2025-1005', 'firstName' => 'Rafael John', 'lastName' => 'Mendoza',
         'fullName' => 'Rafael John Villanueva Mendoza', 'email' => 'rafaeljohn.mendoza@email.com',
-        'mobile' => '0906 664 7745', 'barangay' => 'Buenavista', 'purok' => 'Purok 1',
-        'address' => 'Purok 1, Barangay Buenavista, Castilla, Sorsogon', 'birthdate' => 'September 12, 1994',
+        'mobile' => '0906 664 7745', 'barangay' => 'La Anunciacion', 'purok' => 'Purok 1',
+        'address' => 'Purok 1, Barangay La Anunciacion, Iriga City, Camarines Sur', 'birthdate' => 'September 12, 1994',
         'sex' => 'Male', 'civilStatus' => 'Married', 'occupation' => 'Farmer',
         'residentSince' => 2004, 'profileCompleteness' => 80, 'status' => 'Approved',
         'registeredAt' => 'August 28, 2024', 'idUploaded' => true, 'faceVerified' => true, 'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2025-1006', 'firstName' => 'Janine Nicole', 'lastName' => 'Alcantara',
+        'id' => 'IRG-RES-2025-1006', 'firstName' => 'Janine Nicole', 'lastName' => 'Alcantara',
         'fullName' => 'Janine Nicole Bautista Alcantara', 'email' => 'janinenicole.alcantara@email.com',
-        'mobile' => '0908 770 8856', 'barangay' => 'Burabod', 'purok' => 'Purok 2',
-        'address' => 'Purok 2, Barangay Burabod, Castilla, Sorsogon', 'birthdate' => 'January 8, 1998',
+        'mobile' => '0908 770 8856', 'barangay' => 'La Medalla', 'purok' => 'Purok 2',
+        'address' => 'Purok 2, Barangay La Medalla, Iriga City, Camarines Sur', 'birthdate' => 'January 8, 1998',
         'sex' => 'Female', 'civilStatus' => 'Single', 'occupation' => 'Call Center Agent (Work-from-home)',
         'residentSince' => 2013, 'profileCompleteness' => 87, 'status' => 'Approved',
         'registeredAt' => 'October 5, 2024', 'idUploaded' => true, 'faceVerified' => true, 'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2025-1007', 'firstName' => 'Mark Anthony', 'lastName' => 'Ramos',
+        'id' => 'IRG-RES-2025-1007', 'firstName' => 'Mark Anthony', 'lastName' => 'Ramos',
         'fullName' => 'Mark Anthony Cruz Ramos', 'email' => 'markanthony.ramos@email.com',
-        'mobile' => '0916 881 9967', 'barangay' => 'Caburacan', 'purok' => 'Purok 1',
-        'address' => 'Purok 1, Barangay Caburacan, Castilla, Sorsogon', 'birthdate' => 'June 18, 1993',
+        'mobile' => '0916 881 9967', 'barangay' => 'La Purisima', 'purok' => 'Purok 1',
+        'address' => 'Purok 1, Barangay La Purisima, Iriga City, Camarines Sur', 'birthdate' => 'June 18, 1993',
         'sex' => 'Male', 'civilStatus' => 'Married', 'occupation' => 'Fisherman',
         'residentSince' => 2003, 'profileCompleteness' => 78, 'status' => 'Approved',
         'registeredAt' => 'March 17, 2025', 'idUploaded' => true, 'faceVerified' => true, 'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2025-1008', 'firstName' => 'Rizza Mae', 'lastName' => 'Dinapa',
+        'id' => 'IRG-RES-2025-1008', 'firstName' => 'Rizza Mae', 'lastName' => 'San Agustin',
         'fullName' => 'Rizza Mae Tan Labrador', 'email' => 'rizzamae.labrador@email.com',
-        'mobile' => '0922 992 0078', 'barangay' => 'Libtong', 'purok' => 'Purok 4',
-        'address' => 'Purok 4, Barangay Libtong, Castilla, Sorsogon', 'birthdate' => 'December 25, 1997',
+        'mobile' => '0922 992 0078', 'barangay' => 'San Antonio', 'purok' => 'Purok 4',
+        'address' => 'Purok 4, Barangay San Antonio, Iriga City, Camarines Sur', 'birthdate' => 'December 25, 1997',
         'sex' => 'Female', 'civilStatus' => 'Single', 'occupation' => 'Sari-Sari Store Owner',
         'residentSince' => 2010, 'profileCompleteness' => 89, 'status' => 'Approved',
         'registeredAt' => 'May 9, 2025', 'idUploaded' => true, 'faceVerified' => true, 'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2025-1009', 'firstName' => 'Michael John', 'lastName' => 'Torres',
+        'id' => 'IRG-RES-2025-1009', 'firstName' => 'Michael John', 'lastName' => 'Torres',
         'fullName' => 'Michael John Valdez Torres', 'email' => 'michaeljohn.torres@email.com',
-        'mobile' => '0926 003 1189', 'barangay' => 'Mayon', 'purok' => 'Purok 2',
-        'address' => 'Purok 2, Barangay Mayon, Castilla, Sorsogon', 'birthdate' => 'August 3, 1995',
+        'mobile' => '0926 003 1189', 'barangay' => 'San Nicolas', 'purok' => 'Purok 2',
+        'address' => 'Purok 2, Barangay San Nicolas, Iriga City, Camarines Sur', 'birthdate' => 'August 3, 1995',
         'sex' => 'Male', 'civilStatus' => 'Single', 'occupation' => 'Carpenter',
         'residentSince' => 2008, 'profileCompleteness' => 82, 'status' => 'Approved',
         'registeredAt' => 'November 22, 2024', 'idUploaded' => true, 'faceVerified' => true, 'termsAccepted' => true,
     ],
     [
-        'id' => 'CST-RES-2025-1010', 'firstName' => 'Shaira Louise', 'lastName' => 'Paguio',
+        'id' => 'IRG-RES-2025-1010', 'firstName' => 'Shaira Louise', 'lastName' => 'Paguio',
         'fullName' => 'Shaira Louise Mendoza Paguio', 'email' => 'shairalouise.paguio@email.com',
         'mobile' => '0928 114 2290', 'barangay' => 'San Rafael', 'purok' => 'Purok 3',
-        'address' => 'Purok 3, Barangay San Rafael, Castilla, Sorsogon', 'birthdate' => 'October 14, 1996',
+        'address' => 'Purok 3, Barangay San Rafael, Iriga City, Camarines Sur', 'birthdate' => 'October 14, 1996',
         'sex' => 'Female', 'civilStatus' => 'Single', 'occupation' => 'Bookkeeper (Cooperative)',
         'residentSince' => 2014, 'profileCompleteness' => 90, 'status' => 'Approved',
         'registeredAt' => 'July 30, 2025', 'idUploaded' => true, 'faceVerified' => true, 'termsAccepted' => true,
@@ -265,7 +265,7 @@ $accounts = [
 // same-day automatic 'Match' once their status moves past Pending Review.
 $identityChecks = [
     // Still in the LGU's review queue — not yet compared by a verification officer.
-    'CST-RES-2024-1102' => ['faceMatch' => 'Not Reviewed', 'remarks' => null, 'reviewedBy' => null, 'reviewedAt' => null],
+    'IRG-RES-2024-1102' => ['faceMatch' => 'Not Reviewed', 'remarks' => null, 'reviewedBy' => null, 'reviewedAt' => null],
 ];
 foreach ($accounts as &$account) {
     $account['identityCheck'] = $identityChecks[$account['id']] ?? [
@@ -278,7 +278,7 @@ foreach ($accounts as &$account) {
 unset($account);
 
 // The account previously rejected over an identity mismatch (Precious
-// Manalo, CST-RES-2024-1311) was removed along with the other demo accounts
+// Manalo, IRG-RES-2024-1311) was removed along with the other demo accounts
 // that only had a generated avatar — kept as an empty map (rather than
 // deleting this block) so a future "Rejected over identity mismatch" demo
 // account can be added here again without re-deriving the wiring.

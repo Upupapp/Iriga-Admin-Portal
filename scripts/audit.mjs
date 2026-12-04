@@ -1,5 +1,5 @@
 /**
- * Castilla Web Platform - rendered-DOM audit.
+ * Iriga Web Platform - rendered-DOM audit.
  *
  * Runs headless Chrome over the BUILT static site in dist/ and measures what
  * source greps cannot: horizontal overflow at real viewport widths, images with
@@ -263,8 +263,8 @@ async function main() {
     '$a = require "bootstrap/app.php";',
     '$a->make(Illuminate\\Contracts\\Console\\Kernel::class)->bootstrap();',
     'require "build/export_manifest.php";',
-    '$routes = array_keys(castilla_export_routes(app("router")->getRoutes()));',
-    '$admin = collect(config("castilla_rbac.accounts"))->firstWhere("id", "SA-001");',
+    '$routes = array_keys(iriga_export_routes(app("router")->getRoutes()));',
+    '$admin = collect(config("iriga_rbac.accounts"))->firstWhere("id", "SA-001");',
     'echo json_encode(["routes" => $routes, "admin" => $admin]);',
   ].join(' ')], { cwd: REPO, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
 
@@ -277,7 +277,7 @@ async function main() {
     server.listen(PORT, '127.0.0.1', resolve);
   });
 
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'castilla-audit-'));
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'iriga-audit-'));
   const chrome = spawn(chromeBin, [
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
     '--remote-debugging-port=' + CDP_PORT, '--user-data-dir=' + profile, 'about:blank',
@@ -309,7 +309,7 @@ async function main() {
   await S('Runtime.enable');
   await S('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false });
   await S('Page.addScriptToEvaluateOnNewDocument', {
-    source: 'try { localStorage.setItem("castilla_session", '
+    source: 'try { localStorage.setItem("iriga_session", '
       + JSON.stringify(JSON.stringify(admin)) + '); } catch (e) {}',
   });
 
@@ -339,7 +339,7 @@ async function main() {
 
   const seeded = (await S('Runtime.evaluate', {
     returnByValue: true,
-    expression: 'JSON.parse(localStorage.getItem("castilla_session") || "null")?.id || "NONE"',
+    expression: 'JSON.parse(localStorage.getItem("iriga_session") || "null")?.id || "NONE"',
   })).result.value;
   if (seeded === 'NONE') throw new Error('admin session was not seeded - every admin surface was hidden');
   console.log('seeded admin session: ' + seeded);
@@ -405,7 +405,7 @@ async function main() {
     for (const o of r.clickOffenders) console.log('         <' + o + '>');
   }
 
-  fs.writeFileSync(path.join(os.tmpdir(), 'castilla-audit-' + WIDTH + '.json'), JSON.stringify(results, null, 2));
+  fs.writeFileSync(path.join(os.tmpdir(), 'iriga-audit-' + WIDTH + '.json'), JSON.stringify(results, null, 2));
 
   ws.close();
   chrome.kill();

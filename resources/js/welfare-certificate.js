@@ -17,18 +17,18 @@
 //
 // The wording comes from the document's own field_values first (what was
 // true when it was issued); what they do not carry falls back to the
-// catalog's certificate (config/castilla_tulong_types.php), with :names,
+// catalog's certificate (config/iriga_tulong_types.php), with :names,
 // :date and :venue filled in the same way the server fills them.
 //
 // An event's certificate (round 2, 2026-10-30) is drawn by the same window:
-// document_type event_certificate, issued by the municipality to those who
+// document_type event_certificate, issued by the city to those who
 // attended an event (field_values: cert_title, cert_subtitle = the event,
 // body, applicant, event_key, event_date, venue, signatories). Its office is
-// the municipality itself, already in the letterhead, so no MSWDO line.
+// the city itself, already in the letterhead, so no CSWDO line.
 import { qrSvg } from './shared-docs';
 
 const TZ = 'Asia/Manila';
-const OFFICE = 'Municipal Social Welfare and Development Office';
+const OFFICE = 'City Social Welfare and Development Office';
 
 /** '2026-11-12' -> '12 November 2026', the date as an LGU certificate writes it. */
 export function longDate(value) {
@@ -61,7 +61,7 @@ export function fillCertificateBody(template, { names, date, venue, event }) {
         .replace(/:names?\b/g, names || '')
         .replace(/:event\b/g, event || 'the event')
         .replace(/:date/g, date || '')
-        .replace(/:venue/g, venue || 'the Municipal Social Welfare and Development Office');
+        .replace(/:venue/g, venue || 'the City Social Welfare and Development Office');
 }
 
 const EVENT_BODY = 'This is to certify that :name participated in :event held on :date at :venue.';
@@ -78,7 +78,7 @@ function signatoriesOf(fv, rule) {
         const counselors = rows.filter((f) => f && f.role === 'counselor');
         if (counselors.length) rows = counselors;
     }
-    if (!rows.length && fv.office_head) rows = [{ name: fv.office_head, position: fv.office_head_position || 'Municipal Social Welfare and Development Officer' }];
+    if (!rows.length && fv.office_head) rows = [{ name: fv.office_head, position: fv.office_head_position || 'City Social Welfare and Development Officer' }];
     return rows.filter((f) => f && f.name).map((f) => ({
         name: String(f.name),
         position: f.position || '',
@@ -98,10 +98,10 @@ export function buildCertificate(doc, meta = {}, certByKey = {}) {
     const names = holders.join(' and ');
     const session = meta.session || {};
     const date = longDate(fv.session_date || fv.event_date || session.date);
-    const venue = fv.venue || fv.session_venue || session.venue || (isEvent ? 'Castilla, Sorsogon' : '');
+    const venue = fv.venue || fv.session_venue || session.venue || (isEvent ? 'Iriga City, Camarines Sur' : '');
     const event = fv.cert_subtitle || meta.event_title || '';
     const body = fv.body || fillCertificateBody(tpl.body || (isEvent ? EVENT_BODY : 'This is to certify that :names attended the session on :date at :venue.'), { names, date, venue, event });
-    const eventOffice = /^municipality of castilla$/i.test(String(fv.office || '').trim()) ? '' : (fv.office || '');
+    const eventOffice = /^city of iriga$/i.test(String(fv.office || '').trim()) ? '' : (fv.office || '');
     // The names stand out in the body, as they are typed in on paper. Split,
     // never x-html: a name is the resident's own text.
     const parts = [];

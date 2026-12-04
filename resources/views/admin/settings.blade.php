@@ -55,7 +55,7 @@
             tab: @js($tab),
             tabRoutes: @js($tabRoutes),
             can(sub, perm) { return this.$store.session.canPerm ? this.$store.session.canPerm(sub, perm) : true; },
-            // Direktoryo is also for officers without Settings: the Municipal
+            // Direktoryo is also for officers without Settings: the City
             // Information Officer and each Barangay Secretary (2026-10-21).
             get directoryAllowed() { return this.$store.session.canPerm('comm_directory', 'view') || this.$store.session.canPerm('comm_barangay_directory', 'view'); },
             // The Facebook Page card on Integrations is also for anyone who can
@@ -182,14 +182,14 @@
                         <i data-lucide="lock" class="w-4 h-4 text-ink-muted shrink-0 mt-0.5"></i>
                         <p class="text-xs text-ink-muted">
                             <span class="font-semibold text-slate-600">View only.</span>
-                            Only the <span class="font-medium text-slate-600">Super Administrator</span> and <span class="font-medium text-slate-600">Municipal Administrator</span> roles can change general settings.
+                            Only the <span class="font-medium text-slate-600">Super Administrator</span> and <span class="font-medium text-slate-600">City Administrator</span> roles can change general settings.
                         </p>
                     </div>
 
                     <div class="space-y-4 max-w-lg">
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-medium text-slate-700 mb-1">Municipality</label>
+                                <label class="block text-xs font-medium text-slate-700 mb-1">City</label>
                                 <p class="text-sm text-ink-muted py-2.5 px-4 rounded-xl bg-slate-50" x-text="municipality"></p>
                             </div>
                             <div>
@@ -220,7 +220,7 @@
                         { key: 'new_incident_reports', label: 'New Incident Reports', desc: 'A Sakuna incident is reported, by staff or from a resident\'s phone: the officers who validate incidents in that barangay get it in their bell.' },
                         { key: 'overdue_requests', label: 'Overdue Requests', desc: 'Every day at 8:00 AM: requests past the expected release the resident was given, in one digest per officer, in the bell and by email. Each request is named once.' },
                         { key: 'weekly_summary', label: 'Weekly Summary', desc: 'Every Monday at 8:00 AM: the past seven days in each officer\'s scope (filed, released, open, overdue, payments), in the bell and by email.' },
-                        { key: 'balita_reviews', label: 'Balita and Events to Review', desc: 'An officer sends a Balita post or an event for review. A writer\'s post goes to their own Department Head and the Municipal Information Office; what the Information Office sends goes to the Municipal Administrator, its lead; the Super Administrator gets them only when neither is set up.' },
+                        { key: 'balita_reviews', label: 'Balita and Events to Review', desc: 'An officer sends a Balita post or an event for review. A writer\'s post goes to their own Department Head and the City Information Office; what the Information Office sends goes to the City Administrator, its lead; the Super Administrator gets them only when neither is set up.' },
                     ],
                     values: {},
                     async load() {
@@ -299,7 +299,7 @@
                 x-data="{
                     loading: true, failed: false,
                     themes: [],
-                    theme: 'Castilla Red',
+                    theme: 'Iriga Blue',
                     municipalityName: '',
                     current: null,
                     saving: false,
@@ -309,7 +309,7 @@
                             const res = await $api.get('/admin/settings/branding');
                             this.themes = res.data.themes || [];
                             this.current = res.data.current;
-                            this.theme = res.data.current?.theme || this.themes[0] || 'Castilla Red';
+                            this.theme = res.data.current?.theme || this.themes[0] || 'Iriga Blue';
                             this.municipalityName = res.data.current?.municipality_name || '';
                         } catch { this.failed = true; } finally { this.loading = false; }
                     },
@@ -338,16 +338,16 @@
                         <i data-lucide="lock" class="w-4 h-4 text-ink-muted shrink-0 mt-0.5"></i>
                         <p class="text-xs text-ink-muted">
                             <span class="font-semibold text-slate-600">View only.</span>
-                            Branding applies to both portals, so only the <span class="font-medium text-slate-600">Super Administrator</span> and <span class="font-medium text-slate-600">Municipal Administrator</span> roles can change it.
+                            Branding applies to both portals, so only the <span class="font-medium text-slate-600">Super Administrator</span> and <span class="font-medium text-slate-600">City Administrator</span> roles can change it.
                         </p>
                     </div>
 
                     <x-ui.card>
-                        <h3 class="text-sm font-semibold text-ink mb-4">Municipal Seal</h3>
+                        <h3 class="text-sm font-semibold text-ink mb-4">City Seal</h3>
                         <div class="flex items-center gap-5">
-                            <img src="{{ asset('images/castilla/castilla-seal.png') }}" alt="Municipal Seal" class="w-20 h-20 rounded-full ring-4 ring-slate-100 object-cover">
+                            <img src="{{ asset('images/iriga/iriga-seal.png') }}" alt="City Seal" class="w-20 h-20 rounded-full ring-4 ring-slate-100 object-cover">
                             <div>
-                                <p class="text-sm text-slate-600">castilla-seal.png</p>
+                                <p class="text-sm text-slate-600">iriga-seal.png</p>
                                 <p class="text-xs text-ink-muted mt-0.5">512×512px · PNG · Used across both portals</p>
                                 <p class="text-[11px] text-ink-muted mt-2">To change the seal, send the new image to the ICT Office: it is part of the site, not a setting.</p>
                             </div>
@@ -358,7 +358,7 @@
                         <h3 class="text-sm font-semibold text-ink mb-4">Theme</h3>
                         <p class="mb-4 flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600 max-w-sm">
                             <i data-lucide="info" class="w-4 h-4 shrink-0 mt-px"></i>
-                            <span>Both portals apply the theme colours and the municipality name on their next page load. Every version is kept.</span>
+                            <span>Both portals apply the theme colours and the city name on their next page load. Every version is kept.</span>
                         </p>
                         <div class="max-w-sm space-y-3">
                             <div>
@@ -367,7 +367,7 @@
                                     <template x-for="t in themes" :key="t"><option :value="t" x-text="t"></option></template>
                                 </select>
                             </div>
-                            <x-ui.input name="municipality_name" label="Municipality Name" placeholder="Castilla" hint="Shown in the sidebar and page titles as the name followed by LGU. Leave it empty to keep Castilla." x-model="municipalityName" x-bind:disabled="!can('set_branding','edit')" class="disabled:opacity-60 disabled:cursor-not-allowed" />
+                            <x-ui.input name="municipality_name" label="City Name" placeholder="Iriga" hint="Shown in the sidebar and page titles as the name followed by LGU. Leave it empty to keep Iriga." x-model="municipalityName" x-bind:disabled="!can('set_branding','edit')" class="disabled:opacity-60 disabled:cursor-not-allowed" />
                             <p class="text-[11px] text-ink-muted" x-show="current?.version">Current version <span x-text="current?.version"></span><span x-show="current?.effective_date"> · effective <span x-text="current?.effective_date"></span></span></p>
                             <x-ui.button icon="check" x-bind:disabled="saving" @click="save()" x-show="can('set_branding','edit')" x-text="saving ? 'Publishing…' : 'Publish new version'"></x-ui.button>
                         </div>
@@ -375,8 +375,8 @@
 
                     <x-ui.card class="flex items-center justify-between gap-4">
                         <div>
-                            <p class="text-sm font-medium text-ink">Municipality Information</p>
-                            <p class="text-xs text-ink-muted mt-0.5">{{ config('castilla.municipality') }}, {{ config('castilla.province') }} · {{ count(config('castilla.barangays')) }} barangays</p>
+                            <p class="text-sm font-medium text-ink">City Information</p>
+                            <p class="text-xs text-ink-muted mt-0.5">{{ config('iriga.municipality') }}, {{ config('iriga.province') }} · {{ count(config('iriga.barangays')) }} barangays</p>
                         </div>
                     </x-ui.card>
                 </div>
