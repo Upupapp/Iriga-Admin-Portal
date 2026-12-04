@@ -58,7 +58,7 @@ class RoleDashboardsUiTest extends TestCase
             $view = $this->source("resources/views/components/admin/dashboards/{$area}.blade.php");
             $this->assertStringContainsString("<div x-data=\"areaDashboard('{$area}')\" class=\"flex flex-col gap-[22px]\">", $view, $area);
             $this->assertStringContainsString('<x-admin.dashboards.toolbar eyebrow=', $view, $area);
-            $this->assertStringContainsString('<x-admin.dashboards.action-list />', $view, $area);
+            $this->assertStringContainsString('<x-admin.dashboards.action-list class="bt bt-c4" />', $view, $area);
             $this->assertStringContainsString('<x-admin.dashboards.activity', $view, $area);
             $this->assertStringContainsString("{$area}: {", $js, $area.' getters');
         }
@@ -88,8 +88,8 @@ class RoleDashboardsUiTest extends TestCase
         $this->assertStringContainsString('Nothing waiting on you.', $list);
 
         // The office's and the barangay's own account get it on their home; the Overview too.
-        $this->assertStringContainsString('<x-admin.dashboards.action-list x-show="isHome" />', $this->source('resources/views/components/admin/dashboards/department.blade.php'));
-        $this->assertStringContainsString('<x-admin.dashboards.action-list x-show="isHome" />', $this->source('resources/views/components/admin/dashboards/barangay.blade.php'));
+        $this->assertStringContainsString('<x-admin.dashboards.action-list class="bt bt-c4" x-show="isHome" />', $this->source('resources/views/components/admin/dashboards/department.blade.php'));
+        $this->assertStringContainsString('<x-admin.dashboards.action-list class="bt bt-c4" x-show="isHome" />', $this->source('resources/views/components/admin/dashboards/barangay.blade.php'));
         $this->assertStringContainsString("<x-admin.dashboards.action-list class=\"bento-action\" ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $this->source('resources/views/admin/dashboard.blade.php'));
     }
 
@@ -178,11 +178,11 @@ class RoleDashboardsUiTest extends TestCase
         $view = $this->source('resources/views/components/admin/dashboards/department.blade.php');
 
         $this->assertStringContainsString('get isHead() { return !!this.k.ready_to_approve; },', $js);
-        $this->assertStringContainsString('<div x-show="isHead"><x-ui.stat-card layout="compact" class="h-full" :href="route(\'admin.document-requests\')" x-bind:href="approvalUrl" label="Ready for your approval"', $view);
-        $this->assertStringContainsString('<div x-show="!isHead && k.assigned_to_me !== undefined"><x-ui.stat-card', $view);
+        $this->assertStringContainsString('<div class="bt bt-c3" x-show="isHead"><x-ui.stat-card layout="compact" class="h-full" :href="route(\'admin.document-requests\')" x-bind:href="approvalUrl" label="Ready for your approval"', $view);
+        $this->assertStringContainsString('<div class="bt bt-c3" x-show="!isHead && k.assigned_to_me !== undefined"><x-ui.stat-card', $view);
         $this->assertStringContainsString('label="Assigned to you"', $view);
         // The head: who carries the open cases; everyone: how requests came in, and their own open cases.
-        $this->assertStringContainsString('<x-ui.card x-show="data.by_assignee" class="list-cell flex flex-col">', $view);
+        $this->assertStringContainsString('<x-ui.card x-show="data.by_assignee" class="bt bt-c4 list-cell flex flex-col">', $view);
         $this->assertStringContainsString('<x-ui.clay-bars rows="team" empty="No open cases." />', $view);
         $this->assertStringContainsString('<x-ui.clay-donut rows="channels" total-label="Requests"', $view);
         $this->assertStringContainsString('const src = this.pipeMine && this.hasMine ? this.data.pipeline_mine : (this.data?.pipeline || []);', $js);

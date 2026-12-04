@@ -33,17 +33,17 @@
             </div>
 
             {{-- ───────────── Incidents and response ───────────── --}}
-            <div x-show="activeSection === 'response'" class="flex flex-col gap-[22px]">
-                <div class="grid gap-4 grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
-                    <div x-show="has('incidents_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents')" label="Open incidents" valueBind="num(k.incidents_open)" icon="siren" color="red" sublabelBind="num(k.incidents_in_period) + ' in the period'" :delay="0" /></div>
-                    <div x-show="has('incidents_to_validate')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents') . '?status=Submitted'" label="Awaiting validation" valueBind="num(k.incidents_to_validate)" icon="clock" color="orange" sublabelBind="assigns ? 'Not yet validated' : num(k.incidents_mine) + ' assigned to you'" :delay="40" /></div>
-                    <div x-show="has('incidents_dispatched')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents') . '?status=Processing'" label="Dispatched" valueBind="num(k.incidents_dispatched)" icon="flame" color="brand" sublabel="Responders sent" :delay="80" /></div>
-                    <div x-show="has('alerts_live')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.alerts')" label="Live public alerts" valueBind="num(k.alerts_live)" icon="bell-ring" color="gold" sublabelBind="plural(k.alerts_drafts, 'draft', 'drafts') + (publishes ? ' to publish' : ' waiting for the head')" :delay="120" /></div>
-                    <div x-show="has('missing')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.missing-persons')" label="Missing persons" valueBind="num(k.missing)" icon="user-round-search" color="slate" sublabelBind="num(k.unidentified) + ' not identified'" :delay="160" /></div>
+            <div x-show="activeSection === 'response'" class="bento-grid flex flex-col gap-[22px]">
+                <div class="bento-flat grid gap-4 grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
+                    <div class="bt bt-c3" x-show="has('incidents_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents')" label="Open incidents" valueBind="num(k.incidents_open)" icon="siren" color="red" sublabelBind="num(k.incidents_in_period) + ' in the period'" :delay="0" /></div>
+                    <div class="bt bt-c3" x-show="has('incidents_to_validate')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents') . '?status=Submitted'" label="Awaiting validation" valueBind="num(k.incidents_to_validate)" icon="clock" color="orange" sublabelBind="assigns ? 'Not yet validated' : num(k.incidents_mine) + ' assigned to you'" :delay="40" /></div>
+                    <div class="bt bt-c3" x-show="has('incidents_dispatched')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.incidents') . '?status=Processing'" label="Dispatched" valueBind="num(k.incidents_dispatched)" icon="flame" color="brand" sublabel="Responders sent" :delay="80" /></div>
+                    <div class="bt bt-c3" x-show="has('alerts_live')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.alerts')" label="Live public alerts" valueBind="num(k.alerts_live)" icon="bell-ring" color="gold" sublabelBind="plural(k.alerts_drafts, 'draft', 'drafts') + (publishes ? ' to publish' : ' waiting for the head')" :delay="120" /></div>
+                    <div class="bt bt-c3" x-show="has('missing')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.missing-persons')" label="Missing persons" valueBind="num(k.missing)" icon="user-round-search" color="slate" sublabelBind="num(k.unidentified) + ' not identified'" :delay="160" /></div>
                 </div>
 
-                <div x-show="has('incidents_open')" class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                    <x-ui.card class="xl:col-span-3 flex flex-col">
+                <div x-show="has('incidents_open')" class="bento-flat grid grid-cols-1 xl:grid-cols-5 gap-5">
+                    <x-ui.card data-h="420" class="bt bt-c8 xl:col-span-3 flex flex-col">
                         <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-3">
                             <h3 class="text-lg font-extrabold text-ink">Incident map</h3>
                             <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] font-semibold text-ink-muted" aria-label="Map legend">
@@ -63,7 +63,7 @@
                         </p>
                     </x-ui.card>
 
-                    <x-ui.card class="xl:col-span-2">
+                    <x-ui.card class="bt bt-c4 xl:col-span-2">
                         <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                             <h3 class="text-lg font-extrabold text-ink">Response pipeline</h3>
                             <span class="text-[12.5px] font-semibold text-ink-muted">Where each incident is now</span>
@@ -73,8 +73,8 @@
                     </x-ui.card>
                 </div>
 
-                <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                    <x-ui.card x-show="has('incidents_open')" ::class="has('alerts_live') ? 'xl:col-span-3' : 'xl:col-span-5'">
+                <div class="bento-flat grid grid-cols-1 xl:grid-cols-5 gap-5">
+                    <x-ui.card class="bt bt-c8" x-show="has('incidents_open')" ::class="has('alerts_live') ? 'xl:col-span-3' : 'xl:col-span-5'">
                         <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-2">
                             <h3 class="text-lg font-extrabold text-ink">Incident queue</h3>
                             <a href="{{ route('admin.sakuna.incidents') }}" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
@@ -103,21 +103,21 @@
                             <p x-show="!queue.length" class="py-6 text-center text-sm text-ink-muted">No open incidents.</p>
                         </div>
                     </x-ui.card>
-                    <x-admin.dashboards.alerts rows="alerts" title="Public advisories" x-show="lists.alerts" ::class="has('incidents_open') ? 'xl:col-span-2' : 'xl:col-span-5'" />
+                    <x-admin.dashboards.alerts class="bt bt-c4" rows="alerts" title="Public advisories" x-show="lists.alerts" ::class="has('incidents_open') ? 'xl:col-span-2' : 'xl:col-span-5'" />
                 </div>
 
                 {{-- Two columns that each fill (UI check, 1 Dec): the trend over the
                      field feed, the type and barangay breakdowns beside them. --}}
-                <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                    <div class="xl:col-span-3 flex flex-col gap-5">
-                        <x-ui.card class="flex flex-col" x-show="has('incidents_open')">
+                <div class="bento-flat grid grid-cols-1 xl:grid-cols-5 gap-5">
+                    <div class="bento-flat xl:col-span-3 flex flex-col gap-5">
+                        <x-ui.card data-h="420" class="bt bt-c8 flex flex-col" x-show="has('incidents_open')">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                                 <h3 class="text-lg font-extrabold text-ink">Incidents over time</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted" x-text="(charts.trend || []).length > 62 ? 'By week' : 'By day'"></span>
                             </div>
                             <x-ui.clay-trend class="my-auto" data="trend" label="Incidents reported in each day or week of the period" />
                         </x-ui.card>
-                        <x-ui.card class="flex-1" x-show="lists.feed">
+                        <x-ui.card class="bt bt-c4 flex-1" x-show="lists.feed">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                                 <h3 class="text-lg font-extrabold text-ink">Latest from the field</h3>
                                 <a href="{{ route('admin.sakuna.incidents') }}" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
@@ -137,15 +137,15 @@
                             </div>
                         </x-ui.card>
                     </div>
-                    <div class="xl:col-span-2 flex flex-col gap-5">
-                        <x-ui.card x-show="has('incidents_open')">
+                    <div class="bento-flat xl:col-span-2 flex flex-col gap-5">
+                        <x-ui.card class="bt bt-c4" x-show="has('incidents_open')">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                                 <h3 class="text-lg font-extrabold text-ink">Incidents by type</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted" x-text="plural(k.incidents_in_period, 'report', 'reports') + ' in the period'"></span>
                             </div>
                             <x-ui.clay-donut rows="typeRows" total-label="Incidents" empty="No incidents reported in this period." />
                         </x-ui.card>
-                        <x-ui.card class="flex-1" x-show="charts.by_barangay">
+                        <x-ui.card class="bt bt-c4 flex-1" x-show="charts.by_barangay">
                             <h3 class="text-lg font-extrabold text-ink mb-4">Incidents by barangay</h3>
                             <x-ui.clay-bars rows="barangayRows" tone="rose" empty="No incidents reported in this period." />
                         </x-ui.card>
@@ -154,20 +154,20 @@
             </div>
 
             {{-- ───────────── Evacuation and relief ───────────── --}}
-            <div x-show="activeSection === 'relief'" x-cloak class="flex flex-col gap-[22px]">
-                <div class="grid gap-4 grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
-                    <div x-show="has('centers_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuation-centers')" label="Open centres" valueBind="num(k.centers_open)" icon="building-2" color="brand" sublabel="Open now" :delay="0" /></div>
-                    <div x-show="has('families_sheltered')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuees')" label="Families sheltered" valueBind="num(k.families_sheltered)" icon="users-round" color="deep" sublabel="Inside now" :delay="40" /></div>
-                    <div x-show="has('individuals_sheltered')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuees')" label="Individuals sheltered" valueBind="num(k.individuals_sheltered)" icon="user" color="light" sublabel="Inside now" :delay="80" /></div>
-                    <div x-show="has('relief_released')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.relief')" label="Relief released" valueBind="num(k.relief_released)" icon="package-check" color="gold" sublabelBind="num(k.relief_to_release) + ' still to release'" :delay="120" /></div>
-                    <div x-show="has('damage_reports')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.damage-assessment')" label="Damage reports" valueBind="num(k.damage_reports)" icon="clipboard-list" color="slate" sublabelBind="pesoTile(k.damage_cost) + ' estimated'" :delay="160" /></div>
+            <div x-show="activeSection === 'relief'" x-cloak class="bento-grid flex flex-col gap-[22px]">
+                <div class="bento-flat grid gap-4 grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
+                    <div class="bt bt-c3" x-show="has('centers_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuation-centers')" label="Open centres" valueBind="num(k.centers_open)" icon="building-2" color="brand" sublabel="Open now" :delay="0" /></div>
+                    <div class="bt bt-c3" x-show="has('families_sheltered')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuees')" label="Families sheltered" valueBind="num(k.families_sheltered)" icon="users-round" color="deep" sublabel="Inside now" :delay="40" /></div>
+                    <div class="bt bt-c3" x-show="has('individuals_sheltered')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.evacuees')" label="Individuals sheltered" valueBind="num(k.individuals_sheltered)" icon="user" color="light" sublabel="Inside now" :delay="80" /></div>
+                    <div class="bt bt-c3" x-show="has('relief_released')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.relief')" label="Relief released" valueBind="num(k.relief_released)" icon="package-check" color="gold" sublabelBind="num(k.relief_to_release) + ' still to release'" :delay="120" /></div>
+                    <div class="bt bt-c3" x-show="has('damage_reports')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.damage-assessment')" label="Damage reports" valueBind="num(k.damage_reports)" icon="clipboard-list" color="slate" sublabelBind="pesoTile(k.damage_cost) + ' estimated'" :delay="160" /></div>
                 </div>
 
                 {{-- Two columns that each fill (UI check, 1 Dec): occupancy over
                      relief by barangay; the families' needs over the reports. --}}
-                <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-                    <div x-show="has('centers_open') || has('relief_released')" class="flex flex-col gap-5" :class="(needs || operationalReports.length) ? 'xl:col-span-3' : 'xl:col-span-5'">
-                        <x-ui.card x-show="has('centers_open')">
+                <div class="bento-flat grid grid-cols-1 xl:grid-cols-5 gap-5">
+                    <div x-show="has('centers_open') || has('relief_released')" class="bento-flat flex flex-col gap-5" :class="(needs || operationalReports.length) ? 'xl:col-span-3' : 'xl:col-span-5'">
+                        <x-ui.card class="bt bt-c4" x-show="has('centers_open')">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                                 <h3 class="text-lg font-extrabold text-ink">Evacuation centre occupancy</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted">Persons inside / capacity</span>
@@ -179,7 +179,7 @@
                             </div>
                         </x-ui.card>
 
-                        <x-ui.card x-show="has('relief_released')" class="flex-1">
+                        <x-ui.card x-show="has('relief_released')" class="bt bt-c4 flex-1">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                                 <h3 class="text-lg font-extrabold text-ink">Relief by barangay</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted" x-text="num(k.relief_released) + ' released in the period'"></span>
@@ -188,8 +188,8 @@
                         </x-ui.card>
 
                     </div>
-                    <div x-show="needs || operationalReports.length" class="flex flex-col gap-5" :class="(has('centers_open') || has('relief_released')) ? 'xl:col-span-2' : 'xl:col-span-5'">
-                        <x-ui.card x-show="needs">
+                    <div x-show="needs || operationalReports.length" class="bento-flat flex flex-col gap-5" :class="(has('centers_open') || has('relief_released')) ? 'xl:col-span-2' : 'xl:col-span-5'">
+                        <x-ui.card class="bt bt-c4" x-show="needs">
                             <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                                 <h3 class="text-lg font-extrabold text-ink">Family support needs</h3>
                                 <span class="text-[12.5px] font-semibold text-ink-muted" x-text="needs ? plural(needs.persons, 'evacuee', 'evacuees') : ''"></span>
@@ -197,7 +197,7 @@
                             <p class="text-[12px] text-ink-muted mb-4">Recorded at check-in during the period. A person can count in more than one row.</p>
                             <x-ui.clay-bars rows="needsRows" empty="No support needs recorded in this period." />
                         </x-ui.card>
-                        <x-ui.card x-show="operationalReports.length" class="flex-1">
+                        <x-ui.card x-show="operationalReports.length" class="bt bt-c4 flex-1">
                             <h3 class="text-lg font-extrabold text-ink mb-1">Operational reports</h3>
                             <p class="text-[12.5px] text-ink-muted mb-3">The records behind these figures, ready to review and print.</p>
                             <ul class="divide-y divide-brand-600/[.08]">
@@ -216,7 +216,7 @@
                     </div>
                 </div>
 
-                <x-ui.card x-show="(charts.damage_by_sector || []).length">
+                <x-ui.card class="bt bt-c4" x-show="(charts.damage_by_sector || []).length">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Damage by sector</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Estimated cost of the reports in the period</span>
@@ -226,9 +226,9 @@
             </div>
 
             {{-- What waits on this account and its recent activity, under either half. --}}
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <x-admin.dashboards.action-list />
-                <x-admin.dashboards.activity />
+            <div class="bento-flat grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+                <x-admin.dashboards.action-list class="bt bt-c4" />
+                <x-admin.dashboards.activity class="bt bt-c4" />
             </div>
         </div>
     </template>

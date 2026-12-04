@@ -2149,3 +2149,48 @@ window.addEventListener('api:forbidden', (event) => {
     // the log; people saw it in red toasts (live test 2026-10-07, NAV-3).
     toast(String(event.detail.error.localised(lang)).replace(/\s*\([a-z_]+\.[a-z_]+\)\s*$/, ''));
 });
+
+// Bento dashboards (owner, 2026-12-05). In a .bento-grid (from 1280px) each
+// tile spans as many 8px rows as its content needs, so tiles of different
+// widths and heights interlock with no empty bands; a tile with data-h (a
+// chart that fills its card) takes that height instead. Laid out again when
+// the grid's width or its content changes.
+(() => {
+    const ROW = 8, GAP = 18, WIDE = window.matchMedia('(min-width: 1280px)');
+    const tiles = (grid) => {
+        const out = [];
+        const walk = (el) => { for (const c of el.children) { if (c.tagName === 'TEMPLATE') continue; if (c.classList.contains('bento-flat')) walk(c); else out.push(c); } };
+        walk(grid);
+        return out;
+    };
+    const span = (h) => 'span ' + Math.max(1, Math.ceil((h + GAP) / (ROW + GAP)));
+    function layout(grid) {
+        const list = tiles(grid);
+        if (!WIDE.matches) { list.forEach((el) => el.style.removeProperty('grid-row-end')); return; }
+        const shown = list.filter((el) => el.offsetParent !== null || getComputedStyle(el).display === 'contents');
+        const auto = shown.filter((el) => !el.dataset.h);
+        auto.forEach((el) => { el.style.gridRowEnd = 'span 1'; });
+        const heights = auto.map((el) => {
+            const inner = el.children.length === 1 && !el.classList.contains('surface-glass') ? el.firstElementChild : el;
+            // A list that scrolls inside its card (x-ui.scroll-area) adds what
+            // it hides, up to about a dozen rows; longer lists scroll.
+            let more = 0;
+            el.querySelectorAll('.overflow-y-auto').forEach((area) => { more += Math.min(Math.max(0, area.scrollHeight - area.clientHeight), 520); });
+            return Math.max(inner.scrollHeight, el.scrollHeight) + more;
+        });
+        auto.forEach((el, i) => { el.style.gridRowEnd = span(heights[i]); });
+        shown.filter((el) => el.dataset.h).forEach((el) => { el.style.gridRowEnd = span(+el.dataset.h); });
+    }
+    let frame = 0, mo = null;
+    const all = () => { document.querySelectorAll('.bento-grid').forEach(layout); mo?.takeRecords(); };
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(all); };
+    const start = () => {
+        mo = new MutationObserver(schedule);
+        mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style', 'class'] });
+        new ResizeObserver(schedule).observe(document.body);
+        WIDE.addEventListener?.('change', schedule);
+        document.fonts?.ready.then(schedule);
+        schedule();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

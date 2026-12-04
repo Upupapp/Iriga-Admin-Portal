@@ -1980,28 +1980,60 @@ body.dp-printing .doc-paper.faced-sheet {
     margin: 0;
 }
 
+/* Bento for every dashboard (owner, 2026-12-05: "all dashboards should be
+   bento style"). From 1280px a .bento-grid is one 12-column grid;
+   .bento-flat dissolves a row wrapper into it; a tile (.bt) takes .bt-c{n}
+   columns, and as many 8px rows as its content needs (measured by
+   resources/js/app.js, or fixed by data-h for a chart that fills its card),
+   so tiles of different widths and heights interlock with no empty bands.
+   A doughnut in a tile six or more columns wide sits beside its legend.
+   Below 1280px every page keeps its own rows. */
+@media (min-width: 1280px) {
+    .bento-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 8px; grid-auto-flow: row dense; gap: 18px; align-items: stretch; }
+    .bento-grid .bento-flat { display: contents; }
+    .bento-grid > *, .bento-grid .bento-flat > * { min-width: 0; min-height: 0; margin: 0 !important; }
+    .bento-grid > :not(.bt):not(.bento-flat):not([x-cloak]):not(template) { grid-column: 1 / -1; }
+    .bento-grid .bento-flat > :not(.bt):not(.bento-flat):not(template) { grid-column: 1 / -1; }
+    .bento-grid .bt-head { grid-column: 1 / -1; align-self: end; }
+    .bento-grid .bt { overflow-y: auto; scrollbar-width: thin; }
+    .bento-grid .bt > :only-child { height: 100%; }
+    .bento-grid :is(.bt-c6, .bt-c7, .bt-c8, .bt-c9, .bt-c12) [x-data^="clayDonut"] { flex-direction: row; align-items: center; gap: 28px; }
+    .bento-grid :is(.bt-c6, .bt-c7, .bt-c8, .bt-c9, .bt-c12) [x-data^="clayDonut"] > div:first-child { width: 190px; flex-shrink: 0; }
+    .bento-grid :is(.bt-c6, .bt-c7, .bt-c8, .bt-c9, .bt-c12) [x-data^="clayDonut"] > div:last-child { flex: 1; }
+    .bento-grid .bt-c2 { grid-column: span 2; } .bento-grid .bt-c3 { grid-column: span 3; } .bento-grid .bt-c4 { grid-column: span 4; } .bento-grid .bt-c5 { grid-column: span 5; } .bento-grid .bt-c6 { grid-column: span 6; } .bento-grid .bt-c7 { grid-column: span 7; } .bento-grid .bt-c8 { grid-column: span 8; } .bento-grid .bt-c9 { grid-column: span 9; } .bento-grid .bt-c12 { grid-column: span 12; }
+    .bento-grid .bt-r1 { grid-row: span 1; } .bento-grid .bt-r2 { grid-row: span 2; } .bento-grid .bt-r3 { grid-row: span 3; } .bento-grid .bt-r4 { grid-row: span 4; } .bento-grid .bt-r5 { grid-row: span 5; } .bento-grid .bt-r6 { grid-row: span 6; } .bento-grid .bt-r7 { grid-row: span 7; } .bento-grid .bt-r8 { grid-row: span 8; } .bento-grid .bt-r9 { grid-row: span 9; } .bento-grid .bt-r10 { grid-row: span 10; } .bento-grid .bt-r11 { grid-row: span 11; } .bento-grid .bt-r12 { grid-row: span 12; } .bento-grid .bt-r13 { grid-row: span 13; } .bento-grid .bt-r14 { grid-row: span 14; }
+    .bento-grid .bt-o1 { order: 1; } .bento-grid .bt-o2 { order: 2; } .bento-grid .bt-o3 { order: 3; } .bento-grid .bt-o4 { order: 4; } .bento-grid .bt-o5 { order: 5; } .bento-grid .bt-o6 { order: 6; } .bento-grid .bt-o7 { order: 7; } .bento-grid .bt-o8 { order: 8; }
+}
+
 /* Dashboard bento (owner's pick 2026-12-05: option A, "chart-led"). On a wide
    screen the row wrappers dissolve (display: contents) and every card is a
    tile on one 12-column grid; `order` sets which tiles lead. Below 1280px the
    rows stay as they were. */
 @media (min-width: 1280px) {
-    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 18px; }
+    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 116px; grid-auto-flow: row dense; gap: 18px; }
     .bento .bento-flat { display: contents; }
-    .bento > *, .bento .bento-flat > * { min-width: 0; }
-    .bento .bento-note { grid-column: span 12; }
-    .bento .bento-kpi > * { height: 100%; }
-    /* Every tile fills its cell; a list tile that would set the row's height
-       takes the row's height instead and scrolls inside. */
-    .bento :is(.bento-trend, .bento-doc, .bento-tulong, .bento-action, .bento-alerts, .bento-activity) > * { height: 100%; }
-    .bento .bento-brgy { height: 0; min-height: 100%; }
+    .bento > *, .bento .bento-flat > * { min-width: 0; min-height: 0; }
+    .bento .bento-note { grid-column: span 12; grid-row: span 1; }
+    /* Every tile fills its cell exactly; what does not fit scrolls inside. */
+    .bento :is(.bento-kpi, .bento-trend, .bento-doc, .bento-tulong, .bento-brgy, .bento-action, .bento-alerts, .bento-activity) > * { height: 100%; }
+    .bento .bento-brgy { height: auto; }
+    .bento :is(.bento-alerts, .bento-activity) > * { overflow-y: auto; scrollbar-width: thin; }
 
-    /* A: chart-led. The trend leads on the left, the six figures beside it in
-       pairs; the doughnuts and barangays in a row of three; what waits on you,
-       the alerts and the activity in a row of three. */
-    .bento-a .bento-trend { order: 1; grid-column: span 6; grid-row: span 3; min-height: 380px; }
+    /* A: chart-led. The trend (6 x 3) beside the six figures in pairs; the two
+       doughnuts side by side, each a wide tile with its legend beside the
+       ring; then the barangays and what waits on you as two tall tiles beside
+       a column of the Sakuna alerts over the activity. */
+    .bento-a .bento-trend { order: 1; grid-column: span 6; grid-row: span 3; }
     .bento-a .bento-kpi { order: 2; grid-column: span 3; }
-    .bento-a :is(.bento-doc, .bento-tulong, .bento-brgy) { order: 3; grid-column: span 4; }
-    .bento-a :is(.bento-action, .bento-alerts, .bento-activity) { order: 4; grid-column: span 4; height: 520px; }
+    .bento-a :is(.bento-doc, .bento-tulong) { order: 3; grid-column: span 6; grid-row: span 3; }
+    .bento-a .bento-brgy { order: 4; grid-column: span 4; grid-row: span 5; }
+    .bento-a .bento-action { order: 4; grid-column: span 4; grid-row: span 5; }
+    .bento-a .bento-alerts { order: 4; grid-column: span 4; grid-row: span 2; }
+    .bento-a .bento-activity { order: 4; grid-column: span 4; grid-row: span 3; }
+    /* A doughnut in a wide tile: the ring beside its legend, which scrolls. */
+    .bento :is(.bento-doc, .bento-tulong) [x-data^="clayDonut"] { flex-direction: row; align-items: center; gap: 28px; height: calc(100% - 44px); }
+    .bento :is(.bento-doc, .bento-tulong) [x-data^="clayDonut"] > div:first-child { width: 190px; flex-shrink: 0; }
+    .bento :is(.bento-doc, .bento-tulong) [x-data^="clayDonut"] > div:last-child { max-height: 100%; overflow-y: auto; scrollbar-width: thin; padding-right: 4px; }
 }
 
 /* The sign-in form (owner's pick 2026-12-05, plain option E "soft pills"):

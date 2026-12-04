@@ -392,23 +392,23 @@
         </div>
 
         <!-- Analytics -->
-        <div x-show="tab === 'analytics'" x-cloak>
-            <div x-show="analyticsFailed && !analyticsLoading" x-cloak role="alert" class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-xl bg-amber-50 border border-amber-100 px-3.5 py-2.5 mb-4" data-testid="analytics-failed">
+        <div x-show="tab === 'analytics'" x-cloak class="bento-grid">
+            <div x-show="analyticsFailed && !analyticsLoading" x-cloak role="alert" class="bt bt-c12 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-xl bg-amber-50 border border-amber-100 px-3.5 py-2.5 mb-4" data-testid="analytics-failed">
                 <i data-lucide="triangle-alert" class="w-4 h-4 text-amber-600 shrink-0"></i>
                 <p class="text-xs text-amber-800 flex-1 min-w-0">Some figures could not be loaded, so they show —. They are not zero.</p>
                 <button type="button" @click="failed ? init() : loadAnalytics()" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 hover:underline"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>Try Again</button>
             </div>
-            <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(160px,1fr))] mb-5">
-                <x-ui.stat-card layout="compact" class="h-full" label="Avg. Satisfaction Score" valueBind="satisfaction?.totals?.average_rating ? (satisfaction.totals.average_rating + ' / 5') : '—'" icon="smile" color="brand" sublabelBind="satisfaction?.totals?.responses ? (satisfaction.totals.responses + ' responses') : (satisfaction ? (satisfaction.totals?.note || '') : naNote(satisfaction))" :delay="0" />
-                <x-ui.stat-card layout="compact" class="h-full" label="Total Requests" valueBind="requestReportsIn ? totalRequests.toLocaleString() : '—'" icon="inbox" color="light" sublabel="Dokyu + Tulong, all time" :delay="40" />
-                <x-ui.stat-card layout="compact" class="h-full" label="Avg. Resolution Time" valueBind="avgResolutionText" icon="timer" color="deep" sublabel="Working days, filing to release" :delay="80" />
-                <x-ui.stat-card layout="compact" class="h-full" label="Incidents Logged" valueBind="sakunaIncidents ? incidentTotal : '—'" icon="triangle-alert" color="orange" sublabelBind="naNote(sakunaIncidents)" :delay="120" />
+            <div class="bento-flat grid gap-5 grid-cols-[repeat(auto-fit,minmax(160px,1fr))] mb-5">
+                <x-ui.stat-card layout="compact" class="h-full bt bt-c3" label="Avg. Satisfaction Score" valueBind="satisfaction?.totals?.average_rating ? (satisfaction.totals.average_rating + ' / 5') : '—'" icon="smile" color="brand" sublabelBind="satisfaction?.totals?.responses ? (satisfaction.totals.responses + ' responses') : (satisfaction ? (satisfaction.totals?.note || '') : naNote(satisfaction))" :delay="0" />
+                <x-ui.stat-card layout="compact" class="h-full bt bt-c3" label="Total Requests" valueBind="requestReportsIn ? totalRequests.toLocaleString() : '—'" icon="inbox" color="light" sublabel="Dokyu + Tulong, all time" :delay="40" />
+                <x-ui.stat-card layout="compact" class="h-full bt bt-c3" label="Avg. Resolution Time" valueBind="avgResolutionText" icon="timer" color="deep" sublabel="Working days, filing to release" :delay="80" />
+                <x-ui.stat-card layout="compact" class="h-full bt bt-c3" label="Incidents Logged" valueBind="sakunaIncidents ? incidentTotal : '—'" icon="triangle-alert" color="orange" sublabelBind="naNote(sakunaIncidents)" :delay="120" />
             </div>
 
             {{-- One height (owner, 4 Dec): the chart fills its card and the revenue
                  figures spread down theirs. --}}
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
-                <x-ui.card class="lg:col-span-2 flex flex-col">
+            <div class="bento-flat grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
+                <x-ui.card data-h="440" class="lg:col-span-2 flex flex-col bt bt-c8">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Requests trend</h3>
                         <p class="flex items-center gap-3 text-[13px] font-semibold text-ink-muted">
@@ -421,7 +421,7 @@
                     <p x-show="!dash" x-cloak class="surface-pressed rounded-2xl px-4 py-5 text-center text-[14.5px] font-bold text-ink-muted" x-text="naNote(dash)"></p>
                 </x-ui.card>
 
-                <x-ui.card class="flex flex-col">
+                <x-ui.card data-h="440" class="flex flex-col bt bt-c4">
                     <h3 class="text-lg font-extrabold text-ink mb-4">Revenue &amp; Fees</h3>
                     <p x-show="!revenue" x-cloak class="text-xs text-ink-muted mb-3" x-text="naNote(revenue)"></p>
                     <div class="flex-1 flex flex-col justify-between gap-3">
@@ -445,9 +445,9 @@
                 </x-ui.card>
             </div>
 
-            <x-ui.card>
+            <x-ui.card class="bt bt-c12">
                 <h3 class="text-lg font-extrabold text-ink mb-4">Requests by Barangay</h3>
-                <div class="space-y-4">
+                <div class="space-y-4 xl:space-y-0 xl:grid xl:grid-cols-3 xl:gap-x-10 xl:gap-y-4">
                     <template x-for="b in barangayRequestRows" :key="b.name">
                         <div>
                             <div class="flex items-center justify-between gap-3 mb-2">
@@ -466,22 +466,22 @@
             </x-ui.card>
 
         {{-- Analytics only (2026-11-03): it showed under the Reports tab too. --}}
-        <h3 class="text-base font-extrabold text-ink mb-3 mt-6">Internal Forms &amp; Incident Reports</h3>
-        <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(160px,1fr))] mb-5">
-            <x-ui.stat-card layout="compact" class="h-full" label="Internal Forms Submitted" valueBind="internalForms ? (internalForms.totals?.submissions ?? 0) : '—'" icon="clipboard-list" color="light" sublabelBind="naNote(internalForms)" :delay="0" />
-            <x-ui.stat-card layout="compact" class="h-full" label="Offices Covered" valueBind="internalForms ? officesCovered : '—'" icon="building-2" color="slate" sublabelBind="naNote(internalForms)" :delay="40" />
-            <x-ui.stat-card layout="compact" class="h-full" label="Incidents Logged" valueBind="sakunaIncidents ? incidentTotal : '—'" icon="triangle-alert" color="orange" sublabelBind="naNote(sakunaIncidents)" :delay="80" />
-            <x-ui.stat-card layout="compact" class="h-full" label="Critical / High Severity" valueBind="sakunaIncidents ? criticalHighCount : '—'" icon="siren" color="red" sublabelBind="naNote(sakunaIncidents)" :delay="120" />
+        <h3 class="bt-head text-base font-extrabold text-ink mb-3 mt-6">Internal Forms &amp; Incident Reports</h3>
+        <div class="bento-flat grid gap-5 grid-cols-[repeat(auto-fit,minmax(160px,1fr))] mb-5">
+            <x-ui.stat-card layout="compact" class="h-full bt bt-c3" label="Internal Forms Submitted" valueBind="internalForms ? (internalForms.totals?.submissions ?? 0) : '—'" icon="clipboard-list" color="light" sublabelBind="naNote(internalForms)" :delay="0" />
+            <x-ui.stat-card layout="compact" class="h-full bt bt-c3" label="Offices Covered" valueBind="internalForms ? officesCovered : '—'" icon="building-2" color="slate" sublabelBind="naNote(internalForms)" :delay="40" />
+            <x-ui.stat-card layout="compact" class="h-full bt bt-c3" label="Incidents Logged" valueBind="sakunaIncidents ? incidentTotal : '—'" icon="triangle-alert" color="orange" sublabelBind="naNote(sakunaIncidents)" :delay="80" />
+            <x-ui.stat-card layout="compact" class="h-full bt bt-c3" label="Critical / High Severity" valueBind="sakunaIncidents ? criticalHighCount : '—'" icon="siren" color="red" sublabelBind="naNote(sakunaIncidents)" :delay="120" />
         </div>
 
-        <div class="grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start mb-5">
-            <x-ui.card>
+        <div class="bento-flat grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-start mb-5">
+            <x-ui.card class="bt bt-c6">
                 <h3 class="text-lg font-extrabold text-ink mb-4">Internal Forms by Office</h3>
                 <div x-show="internalForms"><x-ui.clay-donut rows="internalOfficeSplit" total-label="Submissions" empty="No submissions yet." /></div>
                 <p x-show="!internalForms" x-cloak class="text-sm text-ink-muted text-center py-2" x-text="naNote(internalForms)"></p>
             </x-ui.card>
 
-            <x-ui.card>
+            <x-ui.card class="bt bt-c6">
                 <h3 class="text-lg font-extrabold text-ink mb-4">Incident Reports by Severity</h3>
                 <div x-show="sakunaIncidents"><x-ui.clay-donut rows="incidentSeveritySplit" total-label="Incidents" empty="No incidents logged yet." :keep-colors="true" /></div>
                 <p x-show="!sakunaIncidents" x-cloak class="text-sm text-ink-muted text-center py-2" x-text="naNote(sakunaIncidents)"></p>

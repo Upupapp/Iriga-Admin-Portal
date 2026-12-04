@@ -22,32 +22,32 @@
     </div>
 
     <template x-if="data">
-        <div class="flex flex-col gap-[22px] transition-opacity duration-200" :class="loading && 'opacity-60'">
+        <div class="bento-grid flex flex-col gap-[22px] transition-opacity duration-200" :class="loading && 'opacity-60'">
 
             {{-- Editor --}}
-            <div x-show="editor" class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
-                <div x-show="has('waiting_review')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&status=Pending%20Review'" label="Waiting for your review" valueBind="num(k.waiting_review)" icon="inbox" color="orange" sublabelBind="k.review_other_offices ? num(k.review_other_offices) + ' more from other offices' : (partsText || 'Posts, events and banners')" :delay="0" /></div>
-                <div x-show="has('published')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&status=Released'" label="Published" valueBind="num(k.published)" icon="megaphone" color="brand" sublabelBind="num(k.scheduled) + ' scheduled · ' + num(k.live_now) + ' live now'" :delay="40" /></div>
-                <div x-show="has('banners_live')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.communications.banners')" label="Live banners" valueBind="num(k.banners_live)" icon="gallery-horizontal" color="purple" sublabel="On the residents' home screen" :delay="80" /></div>
-                <div x-show="has('events_upcoming')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=events'" label="Upcoming events" valueBind="num(k.events_upcoming)" icon="calendar-days" color="light" sublabelBind="num(k.registrations) + ' registered'" :delay="120" /></div>
-                <div x-show="has('reactions')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita'" label="Reactions" valueBind="num(k.reactions)" icon="heart" color="deep" sublabelBind="num(k.comments) + ' comments · ' + num(k.shares) + ' shares so far'" :delay="160" /></div>
-                <div x-show="has('alerts_live')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.alerts')" label="Live public alerts" valueBind="num(k.alerts_live)" icon="bell-ring" color="gold" sublabelBind="num(k.alerts_drafts) + (k.alerts_drafts === 1 ? ' draft' : ' drafts') + ' to publish'" :delay="200" /></div>
+            <div x-show="editor" class="bento-flat grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
+                <div class="bt bt-c3" x-show="has('waiting_review')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&status=Pending%20Review'" label="Waiting for your review" valueBind="num(k.waiting_review)" icon="inbox" color="orange" sublabelBind="k.review_other_offices ? num(k.review_other_offices) + ' more from other offices' : (partsText || 'Posts, events and banners')" :delay="0" /></div>
+                <div class="bt bt-c3" x-show="has('published')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&status=Released'" label="Published" valueBind="num(k.published)" icon="megaphone" color="brand" sublabelBind="num(k.scheduled) + ' scheduled · ' + num(k.live_now) + ' live now'" :delay="40" /></div>
+                <div class="bt bt-c3" x-show="has('banners_live')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.communications.banners')" label="Live banners" valueBind="num(k.banners_live)" icon="gallery-horizontal" color="purple" sublabel="On the residents' home screen" :delay="80" /></div>
+                <div class="bt bt-c3" x-show="has('events_upcoming')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=events'" label="Upcoming events" valueBind="num(k.events_upcoming)" icon="calendar-days" color="light" sublabelBind="num(k.registrations) + ' registered'" :delay="120" /></div>
+                <div class="bt bt-c3" x-show="has('reactions')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita'" label="Reactions" valueBind="num(k.reactions)" icon="heart" color="deep" sublabelBind="num(k.comments) + ' comments · ' + num(k.shares) + ' shares so far'" :delay="160" /></div>
+                <div class="bt bt-c3" x-show="has('alerts_live')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.sakuna.alerts')" label="Live public alerts" valueBind="num(k.alerts_live)" icon="bell-ring" color="gold" sublabelBind="num(k.alerts_drafts) + (k.alerts_drafts === 1 ? ' draft' : ' drafts') + ' to publish'" :delay="200" /></div>
             </div>
 
             {{-- Writer --}}
-            <div x-show="!editor" class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
-                <div x-show="has('drafts')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&mine=1&status=Draft'" label="Your drafts" valueBind="num(k.drafts)" icon="pencil-line" color="slate" sublabel="Not sent for review yet" :delay="0" /></div>
-                <div x-show="has('waiting_review')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&mine=1&status=Pending%20Review'" label="Waiting for review" valueBind="num(k.waiting_review)" icon="clock" color="orange" sublabelBind="partsText || 'Sent for review'" :delay="40" /></div>
-                <div x-show="has('sent_back')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&mine=1&status=Rejected'" label="Sent back to you" valueBind="num(k.sent_back)" icon="circle-x" color="red" sublabel="Needs your changes" :delay="80" /></div>
-                <div x-show="has('published')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&mine=1&status=Released'" label="Published" valueBind="num(k.published)" icon="megaphone" color="brand" sublabelBind="num(k.live_now) + ' of yours live now'" :delay="120" /></div>
-                <div x-show="has('reactions')"><x-ui.stat-card layout="compact" class="h-full" label="Reactions" valueBind="num(k.reactions)" icon="heart" color="deep" sublabelBind="num(k.comments) + ' comments · ' + num(k.shares) + ' shares so far'" :delay="160" /></div>
-                <div x-show="has('events_upcoming')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=events'" label="Your upcoming events" valueBind="num(k.events_upcoming)" icon="calendar-days" color="light" sublabelBind="num(k.registrations) + ' registered'" :delay="200" /></div>
+            <div x-show="!editor" class="bento-flat grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
+                <div class="bt bt-c3" x-show="has('drafts')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&mine=1&status=Draft'" label="Your drafts" valueBind="num(k.drafts)" icon="pencil-line" color="slate" sublabel="Not sent for review yet" :delay="0" /></div>
+                <div class="bt bt-c3" x-show="has('waiting_review')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&mine=1&status=Pending%20Review'" label="Waiting for review" valueBind="num(k.waiting_review)" icon="clock" color="orange" sublabelBind="partsText || 'Sent for review'" :delay="40" /></div>
+                <div class="bt bt-c3" x-show="has('sent_back')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&mine=1&status=Rejected'" label="Sent back to you" valueBind="num(k.sent_back)" icon="circle-x" color="red" sublabel="Needs your changes" :delay="80" /></div>
+                <div class="bt bt-c3" x-show="has('published')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=balita&mine=1&status=Released'" label="Published" valueBind="num(k.published)" icon="megaphone" color="brand" sublabelBind="num(k.live_now) + ' of yours live now'" :delay="120" /></div>
+                <div class="bt bt-c3" x-show="has('reactions')"><x-ui.stat-card layout="compact" class="h-full" label="Reactions" valueBind="num(k.reactions)" icon="heart" color="deep" sublabelBind="num(k.comments) + ' comments · ' + num(k.shares) + ' shares so far'" :delay="160" /></div>
+                <div class="bt bt-c3" x-show="has('events_upcoming')"><x-ui.stat-card layout="compact" class="h-full" :href="$comms . '?tab=events'" label="Your upcoming events" valueBind="num(k.events_upcoming)" icon="calendar-days" color="light" sublabelBind="num(k.registrations) + ' registered'" :delay="200" /></div>
             </div>
 
-            <div class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <x-admin.dashboards.action-list />
+            <div class="bento-flat card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+                <x-admin.dashboards.action-list class="bt bt-c4" />
 
-                <x-ui.card>
+                <x-ui.card class="bt bt-c4">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                         <h3 class="text-lg font-extrabold text-ink" x-text="editor ? 'Posts by status' : 'Your posts by status'"></h3>
                         <a href="{{ $comms }}?tab=balita" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">Open Balita</a>
@@ -57,7 +57,7 @@
                 </x-ui.card>
 
                 {{-- Editor: the queue, oldest first; the City Administrator's second looks first. --}}
-                <x-ui.card class="list-cell flex flex-col" x-show="editor">
+                <x-ui.card class="bt bt-c4 list-cell flex flex-col" x-show="editor">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink">Waiting for your review</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Oldest first</span>
@@ -82,7 +82,7 @@
                 </x-ui.card>
 
                 {{-- Writer: what came back, with the reviewer's remarks. --}}
-                <x-ui.card class="list-cell flex flex-col" x-show="!editor">
+                <x-ui.card class="bt bt-c4 list-cell flex flex-col" x-show="!editor">
                     <h3 class="text-lg font-extrabold text-ink mb-3">Sent back to you</h3>
                     <x-ui.scroll-area class="flex-1 -mx-1 px-1">
                         <template x-for="(r, i) in sentBack" :key="r.kind + r.id">
@@ -100,8 +100,8 @@
                 </x-ui.card>
             </div>
 
-            <div class="card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
-                <x-ui.card class="flex flex-col xl:col-span-3">
+            <div class="bento-flat card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
+                <x-ui.card data-h="420" class="bt bt-c8 flex flex-col xl:col-span-3">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink" x-text="editor ? 'Published each month' : 'Your posts each month'"></h3>
                         <p x-show="hasTrend" class="flex items-center gap-3 text-[13px] font-semibold text-ink-muted">
@@ -113,7 +113,7 @@
                     <p x-show="!hasTrend" class="my-auto py-10 text-center text-sm text-ink-muted" x-text="editor ? 'No posts written in the last twelve months.' : 'You have not written a post in the last twelve months.'"></p>
                 </x-ui.card>
 
-                <x-ui.card class="list-cap flex flex-col xl:col-span-2" x-show="editor">
+                <x-ui.card class="bt bt-c4 list-cap flex flex-col xl:col-span-2" x-show="editor">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">Published by office</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">In the period</span>
@@ -121,7 +121,7 @@
                     <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="officeRows" empty="Nothing published in this period." /></x-ui.scroll-area>
                 </x-ui.card>
 
-                <x-ui.card class="list-cap flex flex-col xl:col-span-2" x-show="!editor">
+                <x-ui.card class="bt bt-c4 list-cap flex flex-col xl:col-span-2" x-show="!editor">
                     <h3 class="text-lg font-extrabold text-ink mb-3">Waiting for review</h3>
                     <x-ui.scroll-area class="flex-1 -mx-1 px-1">
                         <template x-for="(r, i) in myWaiting" :key="r.kind + r.id">
@@ -138,8 +138,8 @@
                 </x-ui.card>
             </div>
 
-            <div class="card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
-                <x-ui.card class="list-cell flex flex-col xl:col-span-3">
+            <div class="bento-flat card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
+                <x-ui.card class="bt bt-c8 list-cell flex flex-col xl:col-span-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <h3 class="text-lg font-extrabold text-ink" x-text="editor ? 'Top posts' : 'Top posts in Balita'"></h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Most likes and comments in the period</span>
@@ -170,7 +170,7 @@
                         <p x-show="!topPosts.length" class="py-6 text-center text-sm text-ink-muted">No posts published in this period.</p>
                     </x-ui.scroll-area>
                 </x-ui.card>
-                <x-admin.dashboards.activity class="xl:col-span-2" />
+                <x-admin.dashboards.activity class="bt bt-c4 xl:col-span-2" />
             </div>
         </div>
     </template>

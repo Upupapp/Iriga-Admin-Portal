@@ -21,21 +21,21 @@
     </div>
 
     <template x-if="data">
-        <div class="flex flex-col gap-[22px] transition-opacity duration-200" :class="loading && 'opacity-60'">
+        <div class="bento-grid flex flex-col gap-[22px] transition-opacity duration-200" :class="loading && 'opacity-60'">
 
-            <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
-                <div x-show="has('filed_today')"><x-ui.stat-card layout="compact" class="h-full" :href="$docs" label="Filed today" valueBind="num(k.filed_today)" icon="calendar-clock" color="brand" sublabelBind="num(k.filed) + ' in the period · ' + num(k.walk_ins_by_me) + ' by you'" :delay="0" /></div>
-                <div x-show="has('waiting')"><x-ui.stat-card layout="compact" class="h-full" :href="$docs . '?open=1'" label="Waiting on staff" valueBind="num(waitingTotal)" icon="inbox" color="orange" sublabelBind="waitingText" :delay="40" /></div>
-                <div x-show="has('ready_to_claim')"><x-ui.stat-card layout="compact" class="h-full" :href="$docs . '?status=Mark%20to%20Release'" label="Ready to claim" valueBind="num(readyTotal)" icon="package-check" color="green" sublabel="To hand over to residents" :delay="80" /></div>
-                <div x-show="has('appointments_today')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.appointments')" label="Appointments today" valueBind="num(k.appointments_today && k.appointments_today.total)" icon="calendar-check" color="light" sublabelBind="num(apptCount('Confirmed')) + ' confirmed · ' + num(apptCount('Completed')) + ' done'" :delay="120" /></div>
-                <div x-show="has('accounts_to_verify')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.constituents') . '?tab=citizen-verification'" label="Accounts to verify" valueBind="num(k.accounts_to_verify)" icon="user-round-check" color="purple" sublabelBind="plural(k.identity_to_review, 'ID check', 'ID checks') + ' to review'" :delay="160" /></div>
-                <div x-show="has('tickets_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.settings.feedback')" label="Open tickets" valueBind="num(k.tickets_open)" icon="message-square" color="gold" sublabelBind="num(k.tickets_mine) + ' assigned to you'" :delay="200" /></div>
+            <div class="bento-flat grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-[repeat(auto-fit,minmax(140px,1fr))]">
+                <div class="bt bt-c3" x-show="has('filed_today')"><x-ui.stat-card layout="compact" class="h-full" :href="$docs" label="Filed today" valueBind="num(k.filed_today)" icon="calendar-clock" color="brand" sublabelBind="num(k.filed) + ' in the period · ' + num(k.walk_ins_by_me) + ' by you'" :delay="0" /></div>
+                <div class="bt bt-c3" x-show="has('waiting')"><x-ui.stat-card layout="compact" class="h-full" :href="$docs . '?open=1'" label="Waiting on staff" valueBind="num(waitingTotal)" icon="inbox" color="orange" sublabelBind="waitingText" :delay="40" /></div>
+                <div class="bt bt-c3" x-show="has('ready_to_claim')"><x-ui.stat-card layout="compact" class="h-full" :href="$docs . '?status=Mark%20to%20Release'" label="Ready to claim" valueBind="num(readyTotal)" icon="package-check" color="green" sublabel="To hand over to residents" :delay="80" /></div>
+                <div class="bt bt-c3" x-show="has('appointments_today')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.appointments')" label="Appointments today" valueBind="num(k.appointments_today && k.appointments_today.total)" icon="calendar-check" color="light" sublabelBind="num(apptCount('Confirmed')) + ' confirmed · ' + num(apptCount('Completed')) + ' done'" :delay="120" /></div>
+                <div class="bt bt-c3" x-show="has('accounts_to_verify')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.constituents') . '?tab=citizen-verification'" label="Accounts to verify" valueBind="num(k.accounts_to_verify)" icon="user-round-check" color="purple" sublabelBind="plural(k.identity_to_review, 'ID check', 'ID checks') + ' to review'" :delay="160" /></div>
+                <div class="bt bt-c3" x-show="has('tickets_open')"><x-ui.stat-card layout="compact" class="h-full" :href="route('admin.settings.feedback')" label="Open tickets" valueBind="num(k.tickets_open)" icon="message-square" color="gold" sublabelBind="num(k.tickets_mine) + ' assigned to you'" :delay="200" /></div>
             </div>
 
-            <div class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <x-admin.dashboards.action-list />
+            <div class="bento-flat card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+                <x-admin.dashboards.action-list class="bt bt-c4" />
 
-                <x-ui.card>
+                <x-ui.card class="bt bt-c4">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                         <h3 class="text-lg font-extrabold text-ink">How requests came in</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">In the period</span>
@@ -43,7 +43,7 @@
                     <x-ui.clay-donut rows="channels" total-label="Requests" empty="No requests filed in this period." :keep-colors="true" />
                 </x-ui.card>
 
-                <x-ui.card class="list-cell flex flex-col">
+                <x-ui.card class="bt bt-c4 list-cell flex flex-col">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                         <h3 class="text-lg font-extrabold text-ink">Ready to claim</h3>
                         <span class="text-[12.5px] font-semibold text-ink-muted">Oldest first</span>
@@ -66,8 +66,8 @@
                 </x-ui.card>
             </div>
 
-            <div class="card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
-                <x-ui.card class="flex flex-col xl:col-span-3">
+            <div class="bento-flat card-row grid grid-cols-1 xl:grid-cols-5 gap-5">
+                <x-ui.card data-h="420" class="bt bt-c8 flex flex-col xl:col-span-3">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
                         <h3 class="text-lg font-extrabold text-ink" x-text="charts.daily && charts.daily.weekly ? 'Filed each week' : 'Filed each day'"></h3>
                         <p class="flex items-center gap-3 text-[13px] font-semibold text-ink-muted">
@@ -77,14 +77,14 @@
                     </div>
                     <x-ui.clay-trend fill class="flex-1" data="daily" label="Dokyu and Tulong requests filed in each day of the period" />
                 </x-ui.card>
-                <x-ui.card class="list-cell flex flex-col xl:col-span-2">
+                <x-ui.card class="bt bt-c4 list-cell flex flex-col xl:col-span-2">
                     <h3 class="text-lg font-extrabold text-ink mb-4">Open requests by office</h3>
                     <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="officeRows" empty="No open requests." /></x-ui.scroll-area>
                 </x-ui.card>
             </div>
 
-            <div class="card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
-                <x-ui.card x-show="lists.appointments_today" class="list-cell flex flex-col">
+            <div class="bento-flat card-row grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
+                <x-ui.card x-show="lists.appointments_today" class="bt bt-c4 list-cell flex flex-col">
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-1">
                         <h3 class="text-lg font-extrabold text-ink">Appointments today</h3>
                         <a href="{{ route('admin.appointments') }}" class="shrink-0 whitespace-nowrap text-[13.5px] font-bold text-brand-600 hover:text-brand-700">View All</a>
@@ -104,7 +104,7 @@
                     </x-ui.scroll-area>
                 </x-ui.card>
 
-                <x-ui.card class="list-cell flex flex-col">
+                <x-ui.card class="bt bt-c4 list-cell flex flex-col">
                     <div class="flex flex-col items-start gap-3 mb-4">
                         <h3 class="text-lg font-extrabold text-ink leading-tight">Open requests by barangay</h3>
                         <div x-show="$store.session.can('dokyu') && $store.session.can('tulong')" class="inline-flex p-1 rounded-xl surface-pressed-sm shrink-0" role="tablist" aria-label="Module">
@@ -115,7 +115,7 @@
                     <x-ui.scroll-area class="flex-1 -mx-1 px-1"><x-ui.clay-bars rows="barangayRows" empty="No open requests." /></x-ui.scroll-area>
                 </x-ui.card>
 
-                <x-admin.dashboards.activity />
+                <x-admin.dashboards.activity class="bt bt-c4" />
             </div>
         </div>
     </template>
