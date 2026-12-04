@@ -4,7 +4,7 @@
 //
 // The story: Typhoon Ambo (fictional) made landfall over Iriga about 30 hours
 // ago. Its incidents are still being worked: flash floods along the river
-// (San Francisco, San Roque, Santa Teresita), the San Juan River over its banks and
+// (San Francisco, San Roque, Sta. Teresita), the San Juan River over its banks and
 // landslides on the San Jose and San Antonio roads. Seven evacuation centres
 // (public schools and barangay halls) are open with about seventy families
 // inside, relief is going out and the damage reports are coming in. The
@@ -126,7 +126,7 @@ function pinNear(barangay, r, spread = 0.006) {
 const populationOf = (barangay) => Number(PROFILES[barangay]?.population_2020) || 0;
 // Riverside and low-lying barangays (flash floods and riverbank wash-out;
 // rice fields and fishponds), and the upland ones on Mt. Iriga with landslide-prone roads.
-const SHORE = ['San Francisco', 'San Roque', 'La Medalla', 'La Purisima', 'Santa Teresita', 'San Nicolas'];
+const SHORE = ['San Francisco', 'San Roque', 'La Medalla', 'La Purisima', 'Sta. Teresita', 'San Nicolas'];
 const COASTAL = new Set([...SHORE, 'San Rafael', 'Antipolo', 'Cristo Rey', 'San Agustin', 'Francia', 'San Andres']);
 const LANDSLIDE = ['La Anunciacion', 'San Antonio', 'San Jose'];
 /** A barangay picked in proportion to its population. */
@@ -247,7 +247,7 @@ const STEP_NOTES = { validate: 'Confirmed with the barangay.', dispatch: 'Respon
 const INCIDENT_SPECS = [
     { h: 30, title: 'Flash flood in the riverside puroks of San Francisco', type: 'Flood', severity: 'Critical', escalatedFrom: 'High', barangay: 'San Francisco', sitio: 'Purok 1 (riverside)', source: 'CDRRMO Hotline', status: 'Processing', description: 'Flood water up to chest level along the bay front. About 40 houses flooded; families are moving to Iriga Central School. Two boats and a rescue team on site.' },
     { h: 28, title: 'River washes out houses along the San Roque riverbank', type: 'Flood', severity: 'High', barangay: 'San Roque', sitio: 'Purok 2 (riverside)', source: 'Barangay', status: 'Processing', description: 'The swollen river reached the houses along the bank; several houses made of light materials were washed out. Residents are moving to San Roque Elementary School.' },
-    { h: 26, title: 'Family of five stranded on a rooftop', type: 'Rescue Request', severity: 'Critical', barangay: 'Santa Teresita', sitio: 'Purok 4', source: 'Mobile App', status: 'Completed', citizen: true, description: 'Caller says the flood water is still rising around the house and there are two small children with them.' },
+    { h: 26, title: 'Family of five stranded on a rooftop', type: 'Rescue Request', severity: 'Critical', barangay: 'Sta. Teresita', sitio: 'Purok 4', source: 'Mobile App', status: 'Completed', citizen: true, description: 'Caller says the flood water is still rising around the house and there are two small children with them.' },
     { h: 22, title: 'Landslide blocks the San Jose barangay road', type: 'Landslide', severity: 'High', barangay: 'San Jose', sitio: 'Purok 6 (upland)', source: 'Field Responder', status: 'Assigned', description: 'Soil and boulders cover about 30 metres of the barangay road; the road is impassable. Houses below the slope were evacuated; one resident is not yet accounted for.' },
     { h: 20, title: 'Slope failure and fallen trees close the San Antonio road', type: 'Landslide', severity: 'Medium', barangay: 'San Antonio', sitio: 'Purok 3', source: 'Police', status: 'Under Verification', description: 'Soil and two coconut trees are blocking both lanes of the barangay road. Chainsaw and clearing team requested.' },
     { h: 18, title: 'Power line down near the chapel', type: 'Downed Power Line', severity: 'High', barangay: 'Santiago', sitio: 'Purok 2', source: 'Citizen Portal', status: 'Submitted', citizen: true, description: 'A live wire is lying on the flooded street in front of the chapel. Children were seen playing nearby. SORECO informed.' },
@@ -257,7 +257,7 @@ const INCIDENT_SPECS = [
     { h: 6, title: 'Older evacuee with chest pain at the high school', type: 'Medical Emergency', severity: 'High', barangay: 'La Purisima', sitio: 'Iriga City National High School', source: 'Health Office', status: 'Processing', description: 'A 74-year-old woman complained of chest pain. The RHU nurse is with her; an ambulance will bring her to the provincial hospital.' },
     { h: 4, title: 'No electricity in the upland barangays', type: 'Power Interruption', severity: 'Low', barangay: 'Santiago', sitio: '', source: 'Mobile App', status: 'Submitted', unpinned: true, citizen: true, description: 'Power has been out since the typhoon passed. Residents ask when SORECO will restore it.' },
     { h: 3, title: 'Flooded house along the river', type: 'Flood', severity: 'Low', barangay: 'San Francisco', sitio: 'Purok 1 (riverside)', source: 'Mobile App', status: 'Rejected', citizen: true, rejectNote: 'Same place and time as the San Francisco flash flood report, which is already being handled.', description: 'Water inside our house, please help.' },
-    { d: 9, title: 'Motorcycle and tricycle collision on the national highway', type: 'Vehicular Accident', severity: 'High', barangay: 'Santa Maria', sitio: 'Purok 6', source: 'Police', status: 'Archived', description: 'Two vehicles collided at the curve near the barangay hall. Three persons hurt and brought to the hospital.' },
+    { d: 9, title: 'Motorcycle and tricycle collision on the national highway', type: 'Vehicular Accident', severity: 'High', barangay: 'Sta. Maria', sitio: 'Purok 6', source: 'Police', status: 'Archived', description: 'Two vehicles collided at the curve near the barangay hall. Three persons hurt and brought to the hospital.' },
     { d: 18, title: 'House fire in Purok 2', type: 'Fire', severity: 'High', barangay: 'La Anunciacion', sitio: 'Purok 2', source: 'Fire', status: 'Archived', description: 'One house fully burned and the house next to it partly. The fire was out after 40 minutes. One resident with burns.' },
     { d: 26, title: 'Flash flood after a night of heavy rain', type: 'Flood', severity: 'Medium', barangay: 'La Medalla', sitio: 'Purok 3', source: 'Barangay', status: 'Completed', description: 'The creek overflowed; 12 families moved to the barangay hall overnight and went home the next day.' },
     { d: 41, title: 'Small landslide behind La Anunciacion Elementary School', type: 'Landslide', severity: 'Medium', barangay: 'La Anunciacion', sitio: '', source: 'Field Responder', status: 'Archived', description: 'Soil slipped onto the back fence of the school. No one hurt; the area is cordoned off.' },
@@ -347,12 +347,12 @@ const CENTER_SPECS = [
     ['Iriga Central School', 'San Francisco', 'Brgy. San Francisco, Iriga City, Camarines Sur', 450, 'Processing', ['Potable Water', 'Toilets', 'Electricity', 'Kitchen Facility', 'Relief Distribution Point']],
     ['Iriga City National High School', 'La Purisima', 'Brgy. La Purisima (San Francisco), Iriga City, Camarines Sur', 600, 'Processing', ['Potable Water', 'Toilets', 'Electricity', 'Medical Station', 'Kitchen Facility', 'PWD-Accessible', 'Security Post', 'Relief Distribution Point']],
     ['San Roque Elementary School', 'San Roque', 'Brgy. San Roque (San Francisco), Iriga City, Camarines Sur', 180, 'Processing', ['Potable Water', 'Toilets', 'Electricity']],
-    ['Santa Teresita Covered Court', 'Santa Teresita', 'Beside the barangay hall, Brgy. Santa Teresita', 220, 'Processing', ['Toilets', 'Electricity', 'Security Post']],
+    ['Sta. Teresita Covered Court', 'Sta. Teresita', 'Beside the barangay hall, Brgy. Sta. Teresita', 220, 'Processing', ['Toilets', 'Electricity', 'Security Post']],
     ['San Jose Barangay Hall', 'San Jose', 'Purok 1, Brgy. San Jose', 52, 'Processing', ['Potable Water', 'Toilets']],
     ['Iriga II Central School', 'San Juan', 'Brgy. San Juan, Iriga City, Camarines Sur', 300, 'Processing', ['Potable Water', 'Toilets', 'Electricity', 'Kitchen Facility']],
     ['San Rafael National High School', 'San Rafael', 'Brgy. San Rafael, Iriga City, Camarines Sur', 320, 'Archived', ['Toilets', 'Electricity']],
     ['San Ramon National High School', 'San Ramon', 'Brgy. San Ramon, Iriga City, Camarines Sur', 280, 'Draft', ['Toilets', 'PWD-Accessible'], false],
-    ['Santa Maria National High School', 'Santa Maria', 'Brgy. Santa Maria, Iriga City, Camarines Sur', 350, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
+    ['Sta. Maria National High School', 'Sta. Maria', 'Brgy. Sta. Maria, Iriga City, Camarines Sur', 350, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
     ['Antipolo National High School', 'Antipolo', 'Brgy. Antipolo, Iriga City, Camarines Sur', 300, 'Draft', ['Potable Water', 'Toilets', 'Electricity']],
     ['Cristo Rey National High School', 'Cristo Rey', 'Brgy. Cristo Rey, Iriga City, Camarines Sur', 280, 'Draft', ['Toilets', 'Electricity']],
     ['La Anunciacion Elementary School', 'La Anunciacion', 'Brgy. La Anunciacion, Iriga City, Camarines Sur', 160, 'Draft', ['Potable Water', 'Toilets']],
@@ -384,7 +384,7 @@ function findCenter(ref) {
 
 /* ---------- the family registry (check-in lookup) ---------- */
 
-const REG_HOMES = ['San Francisco', 'San Roque', 'Santa Teresita', 'San Jose', 'La Medalla', 'San Juan', 'San Francisco', 'San Roque', 'La Purisima', 'San Antonio', 'San Rafael'];
+const REG_HOMES = ['San Francisco', 'San Roque', 'Sta. Teresita', 'San Jose', 'La Medalla', 'San Juan', 'San Francisco', 'San Roque', 'La Purisima', 'San Antonio', 'San Rafael'];
 
 function seedRegistry() {
     const r = rng(SEED + 7);
@@ -406,7 +406,7 @@ const STAY_PLAN = [
     ['EVC-001', 16, ['San Francisco', 'San Francisco', 'San Francisco', 'La Medalla'], false],
     ['EVC-002', 16, ['San Francisco', 'San Roque', 'La Purisima', 'La Medalla'], false],
     ['EVC-003', 7, ['San Roque'], false],
-    ['EVC-004', 7, ['Santa Teresita'], false],
+    ['EVC-004', 7, ['Sta. Teresita'], false],
     ['EVC-005', 15, ['San Jose'], false],
     ['EVC-006', 6, ['San Juan'], false],
     ['EVC-013', 3, ['San Antonio'], false],
@@ -609,7 +609,7 @@ const DAMAGE_SPECS = [
     ['San Roque', 'Housing', 28, 980000, 1, 18, 'Submitted', 'Houses along the bay washed out or flooded to the windows; walls and appliances damaged.'],
     ['San Nicolas', 'Fisheries', 22, 660000, null, 16, 'Submitted', '22 fishponds overflowed; tilapia stock and fish cages along the river lost.'],
     ['San Jose', 'Infrastructure', 1, 450000, 3, 15, 'Submitted', 'About 30 metres of barangay road buried by the landslide; slope protection needed.'],
-    ['Santa Teresita', 'Housing', 15, 600000, 2, 14, 'Submitted', 'Houses near the river flooded to the roof; four totally damaged.'],
+    ['Sta. Teresita', 'Housing', 15, 600000, 2, 14, 'Submitted', 'Houses near the river flooded to the roof; four totally damaged.'],
     ['San Francisco', 'Business', 9, 380000, null, 13, 'Submitted', 'Nine sari-sari stores and a bakery near the public market flooded; stock lost.'],
     ['La Purisima', 'Agriculture', 18, 540000, null, 12, 'Submitted', 'Coconut and banana trees toppled on about 18 hectares.'],
     ['Santiago', 'Livestock', 40, 220000, null, 11, 'Submitted', '40 heads of swine, goats and poultry lost to the flood.'],
@@ -734,7 +734,7 @@ const HOTLINE_ROLES = {
 function seedHotlines() {
     const published = (fixtures.iriga?.hotlines || []).map((h) => {
         const office = String(h.office).replace(/\s*\(.*\)\s*$/, '');
-        return [office, HOTLINE_ROLES[office] || null, h.number];
+        return [office, h.role || HOTLINE_ROLES[office] || null, h.number];
     });
     return [...published, ['National Emergency Hotline', 'Police, fire, medical and rescue (nationwide)', '911']]
         .map(([office, position, contact], i) => ({ id: i + 1, office, position, contact }));
@@ -750,7 +750,7 @@ const VUL_SPECS = [
     ['San Francisco', ['Typhoon', 'Flooding'], 0.55, 72, 'High', 95, 60, 'Approved'],
     ['San Roque', ['Typhoon', 'Flooding'], 0.6, 58, 'High', 80, 64, 'Approved'],
     ['La Medalla', ['Typhoon', 'Flooding', 'Fire'], 0.4, 63, 'High', 90, 70, 'Approved'],
-    ['Santa Teresita', ['Typhoon', 'Flooding'], 0.5, 46, 'Critical', 85, 75, 'Approved'],
+    ['Sta. Teresita', ['Typhoon', 'Flooding'], 0.5, 46, 'Critical', 85, 75, 'Approved'],
     ['San Nicolas', ['Typhoon', 'Flooding'], 0.55, 44, 'High', 70, 81, 'Approved'],
     ['San Jose', ['Landslide', 'Typhoon', 'Road Isolation'], 0.35, 41, 'High', 70, 90, 'Approved'],
     ['San Antonio', ['Landslide', 'Typhoon', 'Road Isolation'], 0.3, 48, 'High', 75, 95, 'Approved'],
@@ -760,7 +760,7 @@ const VUL_SPECS = [
     ['San Rafael', ['Flooding', 'Typhoon', 'Drought'], 0.3, 55, 'Moderate', 70, 120, 'Draft'],
     ['Cristo Rey', ['Typhoon', 'Fire'], 0.2, 61, 'Moderate', 65, 130, 'Approved'],
     ['Santiago', ['Landslide', 'Road Isolation', 'Drought'], 0.2, 38, 'Low', 55, 140, 'Draft'],
-    ['Santa Maria', ['Typhoon', 'Fire'], 0.12, 70, 'Low', 70, 150, 'Approved'],
+    ['Sta. Maria', ['Typhoon', 'Fire'], 0.12, 70, 'Low', 70, 150, 'Approved'],
     ['San Ramon', ['Typhoon', 'Landslide'], 0.15, 74, 'Low', 80, 160, 'Draft'],
 ];
 const centreCapacity = (barangay) => CENTER_SPECS.filter((c) => c[1] === barangay).reduce((n, c) => n + c[3], 0);
@@ -833,8 +833,8 @@ const CASE_SPECS = [
     { inc: 0, kind: 'unidentified', status: 'Unidentified', sex: 'Male', age: null, home: null, place: 'San Francisco', detail: 'Riverbank near the footbridge', occurred: 8, recorded: 7, cause: 'Found on the riverbank after the flood', remains: ['RHU Iriga morgue', 'B-02'], source: 'Coast Guard Sub-Station Iriga', description: 'Adult male, about 40 to 50 years old, wearing a blue raincoat.' },
     { inc: 3, kind: 'missing', status: 'Missing', sex: 'Female', age: 52, home: 'San Jose', place: 'San Jose', detail: 'Purok 6, below the slope', seen: 23, recorded: 21, cause: 'House near the landslide; not seen since', source: 'Neighbour, through the BDRRMC', kin: 'Daughter' },
     { inc: 9, kind: 'injured', status: 'Injured', sex: 'Female', age: 74, home: 'San Francisco', place: 'La Purisima', detail: 'Iriga City National High School (evacuation centre)', occurred: 6, recorded: 5, cause: 'Chest pain at the evacuation centre', injury: 'Suspected heart attack', treatment: 'Brought to the provincial hospital', source: 'RHU Iriga', kin: 'Son' },
-    { inc: 12, kind: 'injured', status: 'Died of injuries', sex: 'Male', age: 23, home: 'Santa Maria', place: 'Santa Maria', detail: 'Curve near the barangay hall', occurred: 9 * 24, recorded: 9 * 24 - 2, cause: 'Motorcycle collision', injury: 'Head injury', treatment: 'Provincial hospital; died the next day', registry: `${YEAR}-071`, validated: ['Death certificate from a hospital or the DOH', `DOH ${YEAR}-0412`], source: 'PNP Iriga', kin: 'Father' },
-    { inc: 12, kind: 'injured', status: 'Closed', outcome: 'injured', sex: 'Male', age: 31, home: { town: 'Nabua', province: 'Camarines Sur' }, place: 'Santa Maria', detail: 'Curve near the barangay hall', occurred: 9 * 24, recorded: 9 * 24 - 2, closed: 6 * 24, cause: 'Tricycle collision', injury: 'Fractured right arm', treatment: 'Provincial hospital; discharged', validated: ['Hospital record', `SPH ${YEAR}-2231`], source: 'PNP Iriga', kin: 'Wife' },
+    { inc: 12, kind: 'injured', status: 'Died of injuries', sex: 'Male', age: 23, home: 'Sta. Maria', place: 'Sta. Maria', detail: 'Curve near the barangay hall', occurred: 9 * 24, recorded: 9 * 24 - 2, cause: 'Motorcycle collision', injury: 'Head injury', treatment: 'Provincial hospital; died the next day', registry: `${YEAR}-071`, validated: ['Death certificate from a hospital or the DOH', `DOH ${YEAR}-0412`], source: 'PNP Iriga', kin: 'Father' },
+    { inc: 12, kind: 'injured', status: 'Closed', outcome: 'injured', sex: 'Male', age: 31, home: { town: 'Nabua', province: 'Camarines Sur' }, place: 'Sta. Maria', detail: 'Curve near the barangay hall', occurred: 9 * 24, recorded: 9 * 24 - 2, closed: 6 * 24, cause: 'Tricycle collision', injury: 'Fractured right arm', treatment: 'Provincial hospital; discharged', validated: ['Hospital record', `SPH ${YEAR}-2231`], source: 'PNP Iriga', kin: 'Wife' },
     { inc: 13, kind: 'injured', status: 'Closed', outcome: 'injured', sex: 'Female', age: 41, home: 'La Anunciacion', place: 'La Anunciacion', detail: 'Purok 2', occurred: 18 * 24, recorded: 18 * 24 - 1, closed: 12 * 24, cause: 'House fire', injury: 'Second-degree burns on both hands', treatment: 'Treated at RHU Iriga', validated: ['Rural Health Unit record', `RHU ${YEAR}-098`], source: 'BFP Iriga', kin: 'Husband' },
     { inc: null, kind: 'injured', status: 'Injured', sex: 'Male', age: 29, home: 'La Medalla', placeOutside: { town: 'Nabua', province: 'Camarines Sur', detail: 'Public market' }, occurred: 26, recorded: 20, cause: 'Fell while securing a roof during the typhoon', injury: 'Sprained back', treatment: 'Nabua RHU', source: 'Family' },
 ];

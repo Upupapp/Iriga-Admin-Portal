@@ -48,7 +48,7 @@ const RBAC_ROLES = fixtures.iriga_rbac.roles;
 // The sitting officials (config/iriga.php officials); everyone else is fictional.
 const MAYOR = fixtures.iriga?.officials?.mayor || 'Hon. City Mayor';
 const VICE_MAYOR = fixtures.iriga?.officials?.vice_mayor || 'Hon. City Vice Mayor';
-const MDRRMO_HOTLINE = (fixtures.iriga?.hotlines || []).find((h) => /CDRRMO/.test(h.office) && !/Province/.test(h.office))?.number || '(054) 333-1090';
+const MDRRMO_HOTLINE = (fixtures.iriga?.hotlines || []).find((h) => /CDRRMO/.test(h.office) && !/Province/.test(h.office))?.number || null;
 const CITIZENS = (fixtures.iriga_citizens?.accounts || []).map((c) => ({ account_no: c.id, name: c.fullName || `${c.firstName} ${c.lastName}`, barangay: c.barangay, mobile: c.mobile || null }));
 
 /* ====================================================================== */
@@ -133,7 +133,7 @@ const audits = () => collection('admin_audit_logs', () => {
         [2.6, 'DS-002', 'tulong', 'assessment.submitted', 'tulong_request', 'TUL-2026-000421', null, { recommended_amount: 3000 }],
         [3.0, 'IO-001', 'communications', 'event.published', 'event', 'Medical and Dental Mission', { status: 'Approved' }, { status: 'Released' }],
         [3.4, 'SA-001', 'user_management', 'role.permissions_updated', 'role', 'front_desk', { granted: 41 }, { granted: 44 }],
-        [4.0, 'BS-003', 'sakuna', 'incident.reported', 'incident', 'INC-2026-00087', null, { type: 'Flooding', barangay: 'Santo Domingo' }],
+        [4.0, 'BS-003', 'sakuna', 'incident.reported', 'incident', 'INC-2026-00087', null, { type: 'Flooding', barangay: 'Sto. Domingo' }],
         [4.4, 'DH-003', 'tulong', 'request.rejected', 'tulong_request', 'TUL-2026-000399', { status: 'Under Review' }, { status: 'Rejected', remarks: 'Medical abstract is older than 3 months.' }],
         [5.1, 'MA-001', 'communications', 'banner.transitioned', 'banner', 'Tulong Assistance Programs Now Open', { status: 'Approved' }, { status: 'Released' }],
         [5.7, 'FD-003', 'appointments', 'appointment.checked_in', 'appointment', 'APT-2026-00342', null, { checked_in: true }],
@@ -142,7 +142,7 @@ const audits = () => collection('admin_audit_logs', () => {
         [8.3, 'IO-001', 'settings', 'site_content.published', 'site_content', 'faqs', { version: 1 }, { version: 2 }],
         [9.1, 'RO-002', 'constituents', 'resident.updated', 'resident', 'San Ramon household 0142', { purok: 'Purok 3' }, { purok: 'Purok 4' }],
         [10.4, 'SA-001', 'user_management', 'user.archived', 'personnel', 'DS-001', { status: 'Approved' }, { status: 'Archived' }],
-        [11.2, 'DH-001', 'tulong', 'payout.scheduled', 'tulong_session', 'Social pension payout, Q4', null, { venue: 'LGU Complex, Santo Domingo', slots: 320 }],
+        [11.2, 'DH-001', 'tulong', 'payout.scheduled', 'tulong_session', 'Social pension payout, Q4', null, { venue: 'LGU Complex, Sto. Domingo', slots: 320 }],
         [12.8, 'MA-001', 'reports', 'report.exported', 'report', 'Monthly Dokyu summary', null, null, { format: 'pdf', rows: 386 }],
         [14.0, 'SA-001', 'settings', 'branding.published', 'branding', 'version 2', { theme: 'Navy' }, { theme: 'Iriga Blue' }],
         [16.5, 'IO-001', 'communications', 'facebook.connected', 'integration', 'Facebook Page', null, { page_name: 'Iriga City Information Office' }],
@@ -360,10 +360,10 @@ const ANNOUNCEMENTS = [
         'The CDRRMO advises families in low-lying, riverside and landslide-prone puroks to prepare go-bags and be ready for pre-emptive evacuation once Signal No. 2 is raised over Camarines Sur. Evacuation centers are open at Iriga Central School (San Francisco), Iriga II Central School (San Juan) and in every barangay hall. Residents on the slopes of Mt. Iriga are asked to watch for cracks and rockfall. For rescue, call the CDRRMO hotline ' + MDRRMO_HOTLINE + '.',
         'IO-001', null, 2, ['photo-mt-iriga.jpg'], { likes: 318, shares: 141 }],
     ['Released', 'Public Service', 'Social pension payout for indigent senior citizens',
-        'The CSWDO will release the social pension of indigent senior citizens this week at the LGU Complex in Barangay Santo Domingo, by barangay schedule posted at each barangay hall. Bring your Senior Citizen ID or any valid ID. Authorized representatives must bring an authorization letter and the senior citizen’s ID.',
+        'The CSWDO will release the social pension of indigent senior citizens this week at the LGU Complex in Barangay Sto. Domingo, by barangay schedule posted at each barangay hall. Bring your Senior Citizen ID or any valid ID. Authorized representatives must bring an authorization letter and the senior citizen’s ID.',
         'DH-001', null, 4, ['photo-plaza-city-hall.jpg'], { likes: 206, shares: 77 }],
     ['Released', 'Health', 'Libreng bakuna: supplemental immunization for children 0 to 59 months',
-        'Ang City Health Office at RHU Iriga (LGU Complex, Santo Domingo) ay magsasagawa ng house-to-house at fixed-post na bakuna kontra Measles-Rubella at Polio. Libre ito para sa lahat ng batang 0 hanggang 59 buwan. Dalhin ang baby book o immunization card.',
+        'Ang City Health Office at RHU Iriga (LGU Complex, Sto. Domingo) ay magsasagawa ng house-to-house at fixed-post na bakuna kontra Measles-Rubella at Polio. Libre ito para sa lahat ng batang 0 hanggang 59 buwan. Dalhin ang baby book o immunization card.',
         'DH-003', null, 6, ['photo-rice-fields.jpg'], { likes: 154, shares: 63 }],
     ['Released', 'Public Service', 'Iskolar ng Bayan: applications open for the second semester',
         'Graduating senior high school students and college students from Iriga may apply for the city educational assistance program. Requirements: certificate of enrollment or registration, latest grades, barangay certificate of residency, and a certificate of indigency. Submit at the CSWDO or apply through Tulong.',
@@ -377,14 +377,14 @@ const ANNOUNCEMENTS = [
     ['Released', 'Governance', 'Business permit renewal: Business One-Stop Shop at the City Hall',
         'The Business Permits and Licensing Office will open the Business One-Stop Shop for the renewal of business permits. Treasurer, Assessor, BFP and Sanitary desks will be in one place at the City Hall lobby. Renewal without surcharge until the 20th of January.',
         'MA-001', null, 16, ['photo-plaza-city-hall.jpg'], { likes: 64, shares: 22 }],
-    ['Released', 'Health', 'Barangay Santo Domingo: free blood pressure and blood sugar screening',
-        'Every Wednesday morning, the Barangay Health Station of Santo Domingo offers free blood pressure and blood sugar screening for adults. Fasting is required for the blood sugar test.',
-        'BS-003', 'Santo Domingo', 18, ['photo-church.jpg'], { likes: 45, shares: 9 }],
+    ['Released', 'Health', 'Barangay Sto. Domingo: free blood pressure and blood sugar screening',
+        'Every Wednesday morning, the Barangay Health Station of Sto. Domingo offers free blood pressure and blood sugar screening for adults. Fasting is required for the blood sugar test.',
+        'BS-003', 'Sto. Domingo', 18, ['photo-church.jpg'], { likes: 45, shares: 9 }],
     ['Released', 'Community', 'Barangay San Ramon river clean-up this Saturday',
         'Join the barangay clean-up along the riverbanks of San Ramon, 6:00 AM, assembly at the barangay hall. Bring gloves and sacks; snacks will be served. Students may log community service hours.',
         'BS-002', 'San Ramon', 21, ['photo-rice-fields.jpg'], { likes: 58, shares: 14 }],
     ['Released', 'Advisory', 'Road repair along the national highway: one-lane traffic',
-        'Road concreting along the national highway between Brgy. San Francisco and Brgy. Santo Domingo continues. Expect one-lane traffic from 7:00 AM to 5:00 PM. Motorists are asked to follow the flag persons and to slow down near the work area.',
+        'Road concreting along the national highway between Brgy. San Francisco and Brgy. Sto. Domingo continues. Expect one-lane traffic from 7:00 AM to 5:00 PM. Motorists are asked to follow the flag persons and to slow down near the work area.',
         'IO-001', null, 25, ['photo-mt-iriga.jpg'], { likes: 39, shares: 26 }],
     ['Released', 'Community', 'Salamat sa isang masayang Fiesta ng Iriga!',
         'Maraming salamat sa lahat ng nakiisa sa Fiesta ng Iriga (Agosto 14–21): sa mga barangay na sumali sa street dancing, sa ating parokya, sa mga vendor ng trade fair sa city plaza, at sa ating PNP, BFP at CDRRMO na nagbantay sa kaligtasan ng lahat. Hanggang sa susunod na taon!',
@@ -740,7 +740,7 @@ const EVENT_PLAN = [
     },
     {
         key: 'medical-dental-mission', title: 'Medical and Dental Mission', category: 'Health', status: 'Released', day: 12,
-        start: '08:00', end: '15:00', venue: 'Rural Health Unit, LGU Complex, Santo Domingo', barangay: null, images: ['photo-plaza-city-hall.jpg'], reminders: 86,
+        start: '08:00', end: '15:00', venue: 'Rural Health Unit, LGU Complex, Sto. Domingo', barangay: null, images: ['photo-plaza-city-hall.jpg'], reminders: 86,
         description: 'Free consultations, tooth extraction, blood pressure and blood sugar checks, and free medicines while supplies last. Brought by the City Health Office and the Iriga Rural Health Unit with partner doctors and dentists.',
         registration: { open: true, capacity: 150, regs: 18 },
     },
@@ -763,7 +763,7 @@ const EVENT_PLAN = [
     },
     {
         key: 'mangrove-tree-planting', title: 'Mt. Iriga Tree Planting', category: 'Community', status: 'Rejected', day: 25,
-        start: '06:00', end: '10:00', venue: 'Upland area, Barangay Santo Domingo', barangay: 'Santo Domingo', images: ['photo-mt-iriga.jpg'], reminders: 0,
+        start: '06:00', end: '10:00', venue: 'Upland area, Barangay Sto. Domingo', barangay: 'Sto. Domingo', images: ['photo-mt-iriga.jpg'], reminders: 0,
         description: 'Planting of native tree seedlings on the lower slopes of Mt. Iriga.', remarks: 'Please coordinate the site with the CENRO first and add the assembly point.',
     },
     {
@@ -797,7 +797,7 @@ const events = () => collection('admin_events', () => {
         registration_open: !!p.registration?.open, capacity: p.registration?.capacity ?? null, registration_closes_at: null,
         certificate: p.certificate ? {
             enabled: true, title: 'Certificate of Participation', body: CERT_BODY,
-            signatories: [{ name: mayor, position: 'City Mayor' }, { name: 'Arnel D. Bonto', position: 'CDRRM Officer' }],
+            signatories: [{ name: mayor, position: 'City Mayor' }, { name: 'Atty. Maharlika Ramon C. Oaferina II', position: 'City Administrator' }],
         } : null,
         certificates_issued_at: null, reminders_count: p.reminders, cancelled_reason: null,
         created_at: daysAgo(Math.max(1, -p.day + 30), r), created_by: 'Paolo Reyes', balita_post_id: null,
@@ -1124,35 +1124,53 @@ on('post', '/admin/blotter', ({ body }) => {
 
 const OFFICES = [
     // name, short, head, position, phone, email, services, active.
-    // The LGU's offices (config/iriga.php offices). A name that is also an
-    // account's department or a catalog office stays exactly as those spell it.
-    ['Office of the City Mayor', 'Mayor’s Office', MAYOR, 'City Mayor', '(054) 311-1001', 'mayor@iriga.gov.ph', 3, true],
-    ['Office of the City Vice Mayor / Sangguniang Panlungsod', 'SB', VICE_MAYOR, 'City Vice Mayor and Presiding Officer, Sangguniang Panlungsod', '(054) 311-1002', 'sp@iriga.gov.ph', 1, true],
-    ['City Social Welfare & Development Office', 'CSWDO', 'Corazon Villareal', 'City Social Welfare and Development Officer', '(054) 311-1003', 'cswdo@iriga.gov.ph', 25, true],
-    ['City Disaster Risk Reduction and Management Office', 'CDRRMO', 'Arnel D. Bonto', 'CDRRM Officer', MDRRMO_HOTLINE, 'cdrrmo@iriga.gov.ph', 2, true],
-    ['Office of the City Civil Registrar', 'CCR', 'Marivic Ong', 'City Civil Registrar', '(054) 311-1005', 'ccr@iriga.gov.ph', 7, true],
-    ["City Treasurer's Office", 'CTO', 'Rogelio M. Gamba', 'City Treasurer', '(054) 311-1006', 'treasury@iriga.gov.ph', 2, true],
-    ["City Assessor's Office", 'Assessor', 'Analyn P. Habla', 'City Assessor', '(054) 311-1007', 'assessor@iriga.gov.ph', 2, true],
-    ['City Accounting Office', 'Accounting', 'Lorna B. Gallanosa', 'City Accountant', '(054) 311-1017', 'accounting@iriga.gov.ph', 0, true],
-    ['City Budget Office', 'Budget', 'Josephine D. Hamor', 'City Budget Officer', '(054) 311-1018', 'budget@iriga.gov.ph', 0, true],
-    ['City Planning & Development Office', 'CPDO', 'Engr. Noel B. Lomibao', 'City Planning and Development Coordinator', '(054) 311-1008', 'cpdo@iriga.gov.ph', 1, true],
-    ['City Engineering Office', 'MEO', 'Engr. Danilo S. Furio', 'City Engineer', '(054) 311-1011', 'engineering@iriga.gov.ph', 2, true],
-    ['City Health Office', 'RHU', 'Dr. Leilani Domingo', 'City Health Officer, Rural Health Unit (LGU Complex, Santo Domingo)', '(054) 311-1009', 'rhu@iriga.gov.ph', 4, true],
-    ['City Agriculture Office', 'CAO', 'Rodel F. Gerona', 'City Agriculturist', '(054) 311-1010', 'agri@iriga.gov.ph', 1, true],
-    ['Human Resource Management Office', 'HRMO', 'Rowena T. Ocfemia', 'HRM Officer', '(054) 311-1013', 'hrmo@iriga.gov.ph', 0, true],
-    ['General Services Office', 'GSO', 'Ernesto P. Dasco', 'General Services Officer', '(054) 311-1019', 'gso@iriga.gov.ph', 0, true],
-    ['City Environment and Natural Resources Office', 'CENRO', 'Marlon G. Golpeo', 'City Environment and Natural Resources Officer', '(054) 311-1020', 'cenro@iriga.gov.ph', 0, true],
-    ['City Tourism Office', 'Tourism', 'Grace M. Tolosa', 'Tourism Officer', '(054) 311-1016', 'tourism@iriga.gov.ph', 1, true],
-    ['Public Employment Service Office', 'PESO', 'Aileen R. Labalan', 'PESO Manager', '(054) 311-1021', 'peso@iriga.gov.ph', 5, true],
-    ['Business Permits & Licensing Office', 'BPLO', 'Kristine A. Lanuza', 'BPLO Head', '(054) 311-1012', 'bplo@iriga.gov.ph', 2, true],
-    ['City Information Office', 'CIO', 'Jerome C. Berdin', 'City Information Officer', '(054) 311-1014', 'info@iriga.gov.ph', 0, true],
-    ['ICT Office', 'ICT', 'Paolo Reyes', 'ICT Officer', '(054) 333-1099', 'support@iriga.gov.ph', 0, true],
+    // Phones and emails: the City Government of Iriga's published directory
+    // (owner's research, 2026-12-04), exactly as published. Heads: only the
+    // ones the city has published; every other head stays null (unconfirmed),
+    // never a made-up name. A name that is also an account's department or a
+    // catalog office stays exactly as those spell it.
+    ['Office of the City Mayor', 'Mayor’s Office', MAYOR, 'City Mayor', '(054) 299-1989', 'cityofiriga@yahoo.com', 3, true],
+    ['Office of the City Vice Mayor / Sangguniang Panlungsod', 'SP', VICE_MAYOR, 'City Vice Mayor and Presiding Officer, Sangguniang Panlungsod', '(054) 299-9924', 'spiriga@yahoo.com', 1, true],
+    ["City Administrator's Office", 'Administrator', 'Atty. Maharlika Ramon C. Oaferina II', 'City Administrator', '(054) 299-1989', 'cityofiriga@yahoo.com', 0, true],
+    ['City Social Welfare & Development Office', 'CSWDO', null, 'City Social Welfare and Development Officer', '(054) 299-9913', 'ilovecswdiriga@gmail.com', 25, true],
+    ['City Disaster Risk Reduction and Management Office', 'CDRRMO', null, 'City DRRM Officer', MDRRMO_HOTLINE, 'irigacitydrrmo@gmail.com', 2, true],
+    ['Office of the City Civil Registrar', 'CCR', null, 'City Civil Registrar', '(054) 299-9921', 'localcivilregistraririgacity@gmail.com', 7, true],
+    ["City Treasurer's Office", 'CTO', null, 'City Treasurer', '(054) 299-9915', 'cto.cityofiriga@gmail.com', 2, true],
+    ["City Assessor's Office", 'Assessor', null, 'City Assessor', '(054) 299-9920', 'iriga.assessor@gmail.com', 2, true],
+    ['City Accounting Office', 'Accounting', null, 'City Accountant', '(054) 299-9919', 'acctngiriga2991954@gmail.com', 0, true],
+    ['City Budget Office', 'Budget', null, 'City Budget Officer', '(054) 299-9925', 'citybudgetoffice.irigacity.gov@gmail.com', 0, true],
+    ['City Planning & Development Office', 'CPDO', null, 'City Planning and Development Coordinator', '(054) 299-9923', 'ocpdcirigaofficial@gmail.com', 1, true],
+    ['City Engineering Office', 'Engineering', null, 'City Engineer', '(054) 299-9911', 'Officeofthecityengineer@gmail.com', 2, true],
+    ['City Health Office', 'CHO', null, 'City Health Officer', '(054) 299-9912', 'choiriga@gmail.com', 4, true],
+    ['City Agriculture Office', 'CAO', null, 'City Agriculturist', '(054) 299-9916', 'irigacity.agriculture@gmail.com', 1, true],
+    // The directory shows this office's email as "chrmoiriga@gmail", which looks
+    // cut short: left out until the office confirms it.
+    ['Human Resource Management Office', 'HRMO', null, 'HRM Officer', '(054) 299-9917', null, 0, true],
+    ['General Services Office', 'GSO', null, 'General Services Officer', '(054) 299-9922', 'lguirigagso@gmail.com', 0, true],
+    ['City Legal Office', 'Legal', null, 'City Legal Officer', '(054) 299-9902', 'irigacitylegaloffice@gmail.com', 0, true],
+    ['City Veterinary Office', 'City Vet', null, 'City Veterinarian', '(054) 299-9926', 'cityvetiriga@gmail.com', 0, true],
+    ["City Architect's Office", 'Architect', null, 'City Architect', '(054) 299-5253', 'cityarchitect_irigacity@yahoo.com', 0, true],
+    ['City Environment and Natural Resources Office', 'CENRO', null, 'City Environment and Natural Resources Officer', null, null, 0, true],
+    ['City Tourism Office', 'Tourism', null, 'Tourism Officer', '(054) 299-9914', 'irigatourism@yahoo.com.ph', 1, true],
+    ['Public Employment Service Office', 'PESO', null, 'PESO Manager', '(054) 299-9907', 'irigapeso@gmail.com', 5, true],
+    ['Business Permits & Licensing Office', 'BPLO', null, 'BPLO Head', null, null, 2, true],
+    ['Local Economic Development and Investment Promotions Office', 'LEDIPO', null, 'LEDIP Officer', '(054) 299-9905', 'businessfriendlyiriga@gmail.com', 0, true],
+    ['City Information Office', 'PIO', null, 'Public Information Officer', '(054) 299-9903', 'irigacitypio1@gmail.com', 0, true],
+    ['Office of Senior Citizens Affairs', 'OSCA', null, 'OSCA Head', '(054) 299-6036', 'seniorcitizeniriga@gmail.com', 0, true],
+    ['Persons with Disability Affairs Office', 'PDAO', null, 'PDAO Head', '(054) 299-9906', 'pdaoiriga17@gmail.com', 0, true],
+    ['Local Youth Development Office', 'LYDO', null, 'Local Youth Development Officer', null, 'irigacitylydo@gmail.com', 0, true],
+    ['Sports Development Unit', 'Sports', null, 'Sports Development Officer', '(054) 299-9908', 'irigacitysportsofficial@gmail.com', 0, true],
+    ['Market Superintendent’s Office', 'Market', null, 'Market Superintendent', '(054) 299-9927', 'marketofficeirigacity001@gmail.com', 0, true],
+    ['City Public Library', 'Library', null, 'City Librarian', '(054) 299-6411', 'irigacitypubliclibrary@gmail.com', 0, true],
+    ['City Terminal', 'Terminal', null, 'Terminal Manager', '(054) 299-1978', 'iccterminal2004@gmail.com', 0, true],
+    ['Civil Security Unit', 'CSU', null, 'CSU Head', '(054) 299-9904', null, 0, true],
+    ['ICT Office', 'ICT', null, 'ICT Officer', null, null, 0, true],
 ];
 
 const offices = () => collection('admin_offices', () => OFFICES.map(([name, short, , , , , services, active], i) => ({
     id: i + 1, name, short, active, services, created_at: daysAgo(500 - i),
 })));
-const directory = () => collection('admin_directory', () => OFFICES.filter((o) => o[2]).map(([office, , official, position, contact, email], i) => ({
+const directory = () => collection('admin_directory', () => OFFICES.filter((o) => o[2] || o[4] || o[5]).map(([office, , official, position, contact, email], i) => ({
     id: i + 1, office, official_name: official, position, contact, email, archived: false, updated_at: daysAgo(90 - i),
 })));
 const dirRow = (d) => ({ id: d.id, office: d.office, official_name: d.official_name, position: d.position, contact: d.contact, email: d.email, updated_at: d.updated_at });

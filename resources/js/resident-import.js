@@ -640,6 +640,13 @@ export function matchBarangay(value, barangays) {
     if (!k) return null;
     const exact = barangays.find((b) => brgyKey(b) === k);
     if (exact) return exact;
+    // A barangay also known by the name in its brackets ("Del Rosario (Banao)"):
+    // either name alone is that barangay.
+    const named = barangays.filter((b) => {
+        const m = String(b).match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+        return m && (brgyKey(m[1]) === k || brgyKey(m[2]) === k);
+    });
+    if (named.length === 1) return named[0];
     const loose = barangays.filter((b) => brgyKey(b).replace(/\s/g, '') === k.replace(/\s/g, '') || (k.length >= 5 && (brgyKey(b).startsWith(k) || k.startsWith(brgyKey(b)))));
     return loose.length === 1 ? loose[0] : null;
 }

@@ -673,7 +673,7 @@ window.ageFromBirthDate = (iso, today = new Date()) => {
 // not something the backend hosts. An <img> given that raw string resolves it
 // against the current page instead of the site root and 404s — only visible
 // once a row actually carries a path, which is why it went unnoticed: of the
-// 36 barangays only Santo Domingo has ever had a seal file (B-finding
+// 36 barangays only Sto. Domingo has ever had a seal file (B-finding
 // 2026-10-05). Already-absolute values (http(s):// or a leading /) pass through.
 // A Philippine mobile number, as every citizen form takes it: 11 digits,
 // 09XXXXXXXXX, numbers only (Iriga QA, 2026-10-07: contact fields took

@@ -20,8 +20,8 @@ return [
     'barangayCatalog' => [],
 
     'requests' => [
-        ['ref' => 'DR-2026-2231', 'citizen' => 'Perla Dionisio', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. Santo Domingo)', 'barangay' => 'Santo Domingo', 'submitted' => 'Jul 12, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-2228', 'citizen' => 'Romeo Villaflor', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Santo Domingo)', 'barangay' => 'Santo Domingo', 'submitted' => 'Jul 11, 2026', 'status' => 'Mark to Release',
+        ['ref' => 'DR-2026-2231', 'citizen' => 'Perla Dionisio', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. Sto. Domingo)', 'barangay' => 'Sto. Domingo', 'submitted' => 'Jul 12, 2026', 'status' => 'Submitted'],
+        ['ref' => 'DR-2026-2228', 'citizen' => 'Romeo Villaflor', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Sto. Domingo)', 'barangay' => 'Sto. Domingo', 'submitted' => 'Jul 11, 2026', 'status' => 'Mark to Release',
             // Carries the same formSnapshot/docKey shape a citizen's own
             // wizard submission captures (see citizen/document-requests.blade.php's
             // submitRequest()) so the Process tab's own Document panel below
@@ -40,9 +40,9 @@ return [
                 'capital_figures' => '50,000.00',
             ],
         ],
-        ['ref' => 'DR-2026-2225', 'citizen' => 'Cristina Manalo', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Santo Domingo)', 'barangay' => 'Santo Domingo', 'submitted' => 'Jul 10, 2026', 'status' => 'Under Verification'],
-        ['ref' => 'DR-2026-2270', 'citizen' => 'Kevin Ray Dizon', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. Santo Domingo)', 'barangay' => 'Santo Domingo', 'submitted' => 'Jul 9, 2026', 'status' => 'Completed'],
-        ['ref' => 'DR-2026-2217', 'citizen' => 'Bienvenido Rosales', 'type' => 'Barangay Certification (Registration of Death)', 'office' => 'Barangay Hall (Brgy. Santo Domingo)', 'barangay' => 'Santo Domingo', 'submitted' => 'Jul 9, 2026', 'status' => 'Under Review'],
+        ['ref' => 'DR-2026-2225', 'citizen' => 'Cristina Manalo', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Sto. Domingo)', 'barangay' => 'Sto. Domingo', 'submitted' => 'Jul 10, 2026', 'status' => 'Under Verification'],
+        ['ref' => 'DR-2026-2270', 'citizen' => 'Kevin Ray Dizon', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. Sto. Domingo)', 'barangay' => 'Sto. Domingo', 'submitted' => 'Jul 9, 2026', 'status' => 'Completed'],
+        ['ref' => 'DR-2026-2217', 'citizen' => 'Bienvenido Rosales', 'type' => 'Barangay Certification (Registration of Death)', 'office' => 'Barangay Hall (Brgy. Sto. Domingo)', 'barangay' => 'Sto. Domingo', 'submitted' => 'Jul 9, 2026', 'status' => 'Under Review'],
         ['ref' => 'DR-2026-2214', 'citizen' => 'Rosemarie Tan', 'type' => 'Business Permit (New)', 'office' => 'BPLO', 'barangay' => 'Francia', 'submitted' => 'Jul 10, 2026', 'status' => 'Submitted'],
         ['ref' => 'DR-2026-2210', 'citizen' => 'Maria Fe Bacaltos', 'type' => 'Cedula', 'office' => "Treasurer's Office", 'barangay' => 'San Francisco', 'submitted' => 'Jul 8, 2026', 'status' => 'Under Verification'],
         ['ref' => 'DR-2026-2201', 'citizen' => 'Elmer Bantillo', 'type' => 'Certificate of Indigency', 'office' => 'CSWDO', 'barangay' => 'San Rafael', 'submitted' => 'Jul 7, 2026', 'status' => 'Under Review', 'requirements' => [
@@ -82,9 +82,9 @@ return [
         ['ref' => 'DR-2026-2247', 'citizen' => 'Precious Manalo', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. San Nicolas)', 'barangay' => 'San Nicolas', 'submitted' => 'Jul 9, 2026', 'status' => 'Under Verification'],
         ['ref' => 'DR-2026-2272', 'citizen' => 'Ernesto Nierva', 'type' => 'Barangay Certification (Late Registration)', 'office' => 'Barangay Hall (Brgy. San Roque)', 'barangay' => 'San Roque', 'submitted' => 'Jul 6, 2026', 'status' => 'Mark to Release'],
         ['ref' => 'DR-2026-2273', 'citizen' => 'Ramil Pascua', 'type' => 'Barangay Residency', 'office' => 'Barangay Hall (Brgy. San Ramon)', 'barangay' => 'San Ramon', 'submitted' => 'Jul 11, 2026', 'status' => 'Submitted'],
-        ['ref' => 'DR-2026-2250', 'citizen' => 'Liezel Quimson', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Santa Teresita)', 'barangay' => 'Santa Teresita', 'submitted' => 'Jun 30, 2026', 'status' => 'Completed'],
+        ['ref' => 'DR-2026-2250', 'citizen' => 'Liezel Quimson', 'type' => 'Barangay Indigency', 'office' => 'Barangay Hall (Brgy. Sta. Teresita)', 'barangay' => 'Sta. Teresita', 'submitted' => 'Jun 30, 2026', 'status' => 'Completed'],
         ['ref' => 'DR-2026-2251', 'citizen' => 'Dante Robles', 'type' => 'First Time Jobseeker Certificate (RA 11261)', 'office' => 'Barangay Hall (Brgy. Santiago)', 'barangay' => 'Santiago', 'submitted' => 'Jul 7, 2026', 'status' => 'Under Review'],
-        ['ref' => 'DR-2026-2252', 'citizen' => 'Cherry Ann Sarmiento', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Santa Maria)', 'barangay' => 'Santa Maria', 'submitted' => 'Jul 10, 2026', 'status' => 'Mark to Release'],
+        ['ref' => 'DR-2026-2252', 'citizen' => 'Cherry Ann Sarmiento', 'type' => 'Barangay Business Clearance', 'office' => 'Barangay Hall (Brgy. Sta. Maria)', 'barangay' => 'Sta. Maria', 'submitted' => 'Jul 10, 2026', 'status' => 'Mark to Release'],
         // Reconciled 1:1 with the same resident's Constituent Profile record
         // (same ref number) so "Open in Dokyu" from a profile always lands on
         // real, matching data instead of an empty search result. Ronaldo
@@ -327,8 +327,8 @@ return [
         ],
         [
             'key' => 'barangay_santo_domingo',
-            'name' => 'Barangay Santo Domingo',
-            'description' => 'Official Santo Domingo letterhead',
+            'name' => 'Barangay Sto. Domingo',
+            'description' => 'Official Sto. Domingo letterhead',
             'thumbnail' => asset('images/iriga/templates/iriga-municipal-seal.png'),
             'leftSeal' => asset('images/iriga/templates/iriga-municipal-seal.png'),
             'rightSeal' => asset('images/iriga/templates/iriga-municipal-seal.png'),
@@ -339,8 +339,8 @@ return [
         ],
         [
             'key' => 'barangay_san_vicente',
-            'name' => 'Barangay Santa Maria',
-            'description' => 'Official Santa Maria letterhead',
+            'name' => 'Barangay Sta. Maria',
+            'description' => 'Official Sta. Maria letterhead',
             'thumbnail' => asset('images/iriga/templates/iriga-municipal-seal.png'),
             'leftSeal' => asset('images/iriga/templates/iriga-municipal-seal.png'),
             'rightSeal' => asset('images/iriga/templates/iriga-municipal-seal.png'),

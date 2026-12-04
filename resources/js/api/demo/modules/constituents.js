@@ -2406,8 +2406,9 @@ on('get', '/barangays', () => {
         const r = rng(seedOf('brgy:' + name));
         const d = byLabel.get(name);
         const key = d?.key || slug(name);
-        const captain = d?.officials?.punong_barangay || `Hon. ${pick(r, [...FIRST_NAMES_M, ...FIRST_NAMES_F])} ${String.fromCharCode(65 + int(r, 0, 25))}. ${pick(r, SURNAMES)}`;
-        const secretary = d?.officials?.barangay_secretary || RBAC.find((a) => a.roleKey === 'barangay_secretary' && a.scope === name)?.name || `${pick(r, FIRST_NAMES_F)} ${String.fromCharCode(65 + int(r, 0, 25))}. ${pick(r, SURNAMES)}`;
+        // Published names only (config/iriga_barangay_documents.php): never a made-up one.
+        const captain = d?.officials?.punong_barangay || null;
+        const secretary = d?.officials?.barangay_secretary || null;
         const seal = 'images/iriga/iriga-seal-128.png';
         return {
             name,

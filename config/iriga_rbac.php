@@ -595,10 +595,10 @@ $accounts = [
     ['id' => 'IO-001', 'name' => 'Paolo Reyes', 'roleKey' => 'info_officer', 'dept' => 'ICT Office', 'scope' => 'City', 'status' => 'Approved'],
     ['id' => 'BS-001', 'name' => 'Leonora Batac', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Francisco', 'scope' => 'San Francisco', 'status' => 'Approved'],
     ['id' => 'BS-002', 'name' => 'Herminia Cordova', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Rafael', 'scope' => 'San Rafael', 'status' => 'Approved'],
-    // Santo Domingo is the first barangay fully onboarded (real document templates,
+    // Sto. Domingo is the first barangay fully onboarded (real document templates,
     // officials, and seal). Names below match config/iriga_barangay_documents.php's
     // 'barangay_secretary' entry per barangay — keep the two in sync.
-    ['id' => 'BS-003', 'name' => 'Maricel A. Gamba', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Santo Domingo', 'scope' => 'Santo Domingo', 'status' => 'Approved'],
+    ['id' => 'BS-003', 'name' => 'Maricel A. Gamba', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Sto. Domingo', 'scope' => 'Sto. Domingo', 'status' => 'Approved'],
     ['id' => 'BS-004', 'name' => 'Rosalinda T. Bagsic', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Antipolo', 'scope' => 'Antipolo', 'status' => 'Approved'],
     ['id' => 'BS-005', 'name' => 'Milagros D. Fernandez', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Cristo Rey', 'scope' => 'Cristo Rey', 'status' => 'Approved'],
     ['id' => 'BS-006', 'name' => 'Corazon B. Ilagan', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Francia', 'scope' => 'Francia', 'status' => 'Approved'],
@@ -613,9 +613,9 @@ $accounts = [
     ['id' => 'BS-015', 'name' => 'Lourdes M. Abrenica', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Nicolas', 'scope' => 'San Nicolas', 'status' => 'Approved'],
     ['id' => 'BS-016', 'name' => 'Adelina R. Cortez', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Roque', 'scope' => 'San Roque', 'status' => 'Approved'],
     ['id' => 'BS-017', 'name' => 'Remedios A. Pantoja', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay San Ramon', 'scope' => 'San Ramon', 'status' => 'Approved'],
-    ['id' => 'BS-018', 'name' => 'Victoria C. Salceda', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Santa Teresita', 'scope' => 'Santa Teresita', 'status' => 'Approved'],
+    ['id' => 'BS-018', 'name' => 'Victoria C. Salceda', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Sta. Teresita', 'scope' => 'Sta. Teresita', 'status' => 'Approved'],
     ['id' => 'BS-019', 'name' => 'Felicidad B. Marasigan', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Santiago', 'scope' => 'Santiago', 'status' => 'Approved'],
-    ['id' => 'BS-020', 'name' => 'Consolacion S. Empuerto', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Santa Maria', 'scope' => 'Santa Maria', 'status' => 'Approved'],
+    ['id' => 'BS-020', 'name' => 'Consolacion S. Empuerto', 'roleKey' => 'barangay_secretary', 'dept' => 'Barangay Sta. Maria', 'scope' => 'Sta. Maria', 'status' => 'Approved'],
 ];
 
 $roleByKey = collect($roles)->keyBy('key');

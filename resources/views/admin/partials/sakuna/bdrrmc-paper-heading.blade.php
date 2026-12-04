@@ -1,8 +1,8 @@
 {{--
-    The heading of each BDRRMC paper form, as Barangay Santo Domingo's files
+    The heading of each BDRRMC paper form, as Barangay Sto. Domingo's files
     print it (owner, 2026-10-27): the title lines, then the "Label: ______"
     lines where the paper has them. The barangay's own name takes
-    Santo Domingo's place. $mode: 'edit' (filled in) or 'view' (a saved form).
+    Sto. Domingo's place. $mode: 'edit' (filled in) or 'view' (a saved form).
     Included by bdrrmc-paper.blade.php, once per sheet.
 --}}
 @php

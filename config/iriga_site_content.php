@@ -144,7 +144,7 @@ return [
             ],
             [
                 'heading' => '9. Contact Us',
-                'body' => "For questions, concerns, or requests regarding your personal data, please contact the City of Iriga's Data Protection Officer through the ICT Office at (054) 333-1099 or support@iriga.gov.ph, or visit the City Hall, Barangay San Francisco, Iriga City, Camarines Sur.",
+                'body' => "For questions, concerns, or requests regarding your personal data, please contact the City of Iriga's Data Protection Officer through the Office of the City Mayor at (054) 299-1989 or cityofiriga@yahoo.com, or visit the City Hall, Iriga City, Camarines Sur.",
             ],
         ],
     ],
@@ -206,7 +206,7 @@ return [
             ],
             [
                 'heading' => '12. Contact Information',
-                'body' => 'For questions about these Terms, please contact the ICT Office at (054) 333-1099, support@iriga.gov.ph, or visit the City Hall, Barangay San Francisco, Iriga City, Camarines Sur.',
+                'body' => 'For questions about these Terms, please contact the Office of the City Mayor at (054) 299-1989 or cityofiriga@yahoo.com, or visit the City Hall, Iriga City, Camarines Sur.',
             ],
         ],
     ],
@@ -215,12 +215,13 @@ return [
     // Support — the contact channels and office-hours block shown on the
     // Citizen Portal's Help & Support page.
     // -----------------------------------------------------------------
+    // Contacts: the City Government's published directory (2026-12-04).
     'support' => [
         'intro' => 'Need help with a request or running into an issue? Reach us through any of the channels below, or submit a support ticket.',
         'channels' => [
-            ['key' => 'phone', 'icon' => 'phone', 'label' => 'Call the ICT Office', 'label_fil' => 'Tawagan ang ICT Office', 'value' => '(054) 333-1099', 'color' => 'text-brand-600 bg-brand-50'],
-            ['key' => 'email', 'icon' => 'mail', 'label' => 'Email Support', 'label_fil' => 'Mag-email sa Suporta', 'value' => 'support@iriga.gov.ph', 'color' => 'text-purple-600 bg-purple-50'],
-            ['key' => 'visit', 'icon' => 'map-pin', 'label' => 'Visit Us', 'label_fil' => 'Bisitahin Kami', 'value' => 'City Hall, Brgy. San Francisco, Iriga', 'color' => 'text-emerald-600 bg-emerald-50'],
+            ['key' => 'phone', 'icon' => 'phone', 'label' => 'Call the City Hall', 'label_fil' => 'Tawagan ang City Hall', 'value' => '(054) 299-1989', 'color' => 'text-brand-600 bg-brand-50'],
+            ['key' => 'email', 'icon' => 'mail', 'label' => 'Email the Mayor’s Office', 'label_fil' => 'Mag-email sa Mayor’s Office', 'value' => 'cityofiriga@yahoo.com', 'color' => 'text-purple-600 bg-purple-50'],
+            ['key' => 'visit', 'icon' => 'map-pin', 'label' => 'Visit Us', 'label_fil' => 'Bisitahin Kami', 'value' => 'City Hall, Iriga City, Camarines Sur', 'color' => 'text-emerald-600 bg-emerald-50'],
         ],
         'office_hours' => 'Monday – Friday, 8:00 AM – 5:00 PM',
         'office_hours_fil' => 'Lunes – Biyernes, 8:00 AM – 5:00 PM',

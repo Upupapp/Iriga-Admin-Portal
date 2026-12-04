@@ -285,6 +285,27 @@ Always realistic Philippine LGU content: Filipino names, real Iriga,
 Camarines Sur barangays (see `config/iriga.php`), realistic announcements/
 document requests/citizen data. No Lorem Ipsum unless explicitly requested.
 
+**Official data (the owner's research, 2026-12-04).** These are real, from the
+City Government's own directory and the PSA, and are not to be replaced with
+sample values:
+
+- the 36 barangays, spelled and ordered as the city writes them (`Sta.`/`Sto.`,
+  `Del Rosario (Banao)`), in `config/iriga.php`;
+- the Mayor, Vice Mayor, ten councilors, ex-officio members and appointive
+  officials (`config/iriga.php` `officials`);
+- the 36 Punong Barangays (`config/iriga_barangay_documents.php`);
+- each office's phone and email (`OFFICES` in `resources/js/api/demo/modules/admin.js`)
+  and the hotlines (CDRRMO, the four hospitals; `config/iriga.php` `hotlines`).
+
+What the city has not published stays **empty (null), never made up**: which
+barangays are poblacion, department heads, barangay secretaries, barangay
+phone numbers, a local 911, and the PNP and BFP stations' numbers (only
+third-party sources so far). The HRMO email is published as `chrmoiriga@gmail`,
+which looks cut short, so it is left out until the office confirms it. Emails
+are the ones published (mostly Gmail and Yahoo): never assume an
+`@iriga.gov.ph` address for an office. The staff accounts in User Management
+are the demo's sample sign-ins, not the real office staff.
+
 ## Development process for every task
 
 1. Understand the feature.
@@ -333,8 +354,9 @@ the Esperanza portal). Do not add a language toggle to the admin topbar.
 - An API path the demo does not model answers a GET with an empty list and logs
   `[demo api] not modelled` at console.debug (Verbose) level. A new screen that
   reads a new endpoint needs a handler in the matching `modules/*.js`.
-- `config/iriga.php` carries a demo profile (officials, hotlines, offices,
-  barangay populations and approximate map points). These are sample values.
+- `config/iriga.php` carries the city's profile: the officials and hotlines
+  are official (see Mock data), the barangay populations and map points are
+  sample values.
 
 ## Deploying
 

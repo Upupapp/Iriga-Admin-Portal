@@ -1215,7 +1215,7 @@ return [
                     'fields' => [
                         ['key' => 'serial_number', 'label' => 'FACED Serial Number', 'type' => 'text', 'required' => true],
                         ['key' => 'family_head_name', 'label' => 'Name of Family Head', 'type' => 'text', 'required' => true],
-                        ['key' => 'barangay', 'label' => 'Barangay', 'type' => 'text', 'default' => 'Santo Domingo'],
+                        ['key' => 'barangay', 'label' => 'Barangay', 'type' => 'text', 'default' => 'Sto. Domingo'],
                         ['key' => 'assistance_record', 'label' => 'Family Assistance Record', 'type' => 'table', 'rowIcon' => 'package', 'rowLabel' => 'Release', 'columns' => [
                             ['key' => 'date', 'label' => 'Date'],
                             ['key' => 'receiving_member', 'label' => 'Receiving Family Member'],

@@ -298,7 +298,7 @@ return [
             // What the office assigns, signs, thumbmarks or pastes stays at the office.
             'fields' => [
                 // Project ID Number (Ibibigay ng DOLE) is the office's; Region 5 / Camarines Sur / Iriga are fixed, District is the office's.
-                ['key' => 'project_barangay', 'label' => 'Project Location — Barangay', 'type' => 'select', 'options' => ['Antipolo', 'Cristo Rey', 'Francia', 'La Anunciacion', 'La Medalla', 'La Purisima', 'Santo Domingo', 'San Agustin', 'San Andres', 'San Antonio', 'San Jose', 'San Francisco', 'San Juan', 'San Nicolas', 'San Roque', 'San Rafael', 'San Ramon', 'Santa Teresita', 'Santiago', 'Santa Maria']],
+                ['key' => 'project_barangay', 'label' => 'Project Location — Barangay', 'type' => 'select', 'options' => ['Antipolo', 'Cristo Rey', 'Francia', 'La Anunciacion', 'La Medalla', 'La Purisima', 'Sto. Domingo', 'San Agustin', 'San Andres', 'San Antonio', 'San Jose', 'San Francisco', 'San Juan', 'San Nicolas', 'San Roque', 'San Rafael', 'San Ramon', 'Sta. Teresita', 'Santiago', 'Sta. Maria']],
                 ['key' => 'project_street', 'label' => 'Project Location — No. & Street Name (numero at pangalan ng kalye)', 'type' => 'text'],
                 ['key' => 'project_type', 'label' => 'Type of Project (tipo ng proyekto)', 'type' => 'select', 'options' => ['Group', 'Individual']],
                 ['key' => 'program_component', 'label' => 'Program Component (Bahagi ng programa)', 'type' => 'select', 'options' => ['Formation', 'Restoration', 'Enhancement']],

@@ -112,8 +112,8 @@ return [
         ['ref' => 'AR-2026-0148', 'citizen' => 'Analiza Bautista Ibarra', 'type' => 'Social Pension (Indigent Senior Citizen)', 'office' => 'OSCA', 'barangay' => 'San Antonio', 'submitted' => 'Jun 2, 2026', 'status' => 'Initial Screening'],
         ['ref' => 'AR-2026-0182', 'citizen' => 'Danilo Aquino Lazaro', 'type' => 'Agricultural Damage Assistance', 'office' => 'Department of Agriculture', 'barangay' => 'San Juan', 'submitted' => 'Jun 25, 2026', 'status' => 'Assistance Processing'],
         ['ref' => 'AR-2026-0171', 'citizen' => 'Precious Domingo Manalo', 'type' => 'Educational Assistance', 'office' => "Mayor's Office", 'barangay' => 'San Nicolas', 'submitted' => 'Jul 2, 2026', 'status' => 'Initial Screening'],
-        ['ref' => 'AR-2026-0210', 'citizen' => 'Liezel Navarro Quimson', 'type' => 'Financial Assistance (AICS)', 'office' => 'CSWDO', 'barangay' => 'Santa Teresita', 'submitted' => 'Jul 5, 2026', 'status' => 'Needs Requirements'],
-        ['ref' => 'AR-2026-0203', 'citizen' => 'Cherry Ann Villaflor Sarmiento', 'type' => 'Educational Assistance (Continuing Studies)', 'office' => "Mayor's Office", 'barangay' => 'Santa Maria', 'submitted' => 'Jun 12, 2026', 'status' => 'Submitted'],
+        ['ref' => 'AR-2026-0210', 'citizen' => 'Liezel Navarro Quimson', 'type' => 'Financial Assistance (AICS)', 'office' => 'CSWDO', 'barangay' => 'Sta. Teresita', 'submitted' => 'Jul 5, 2026', 'status' => 'Needs Requirements'],
+        ['ref' => 'AR-2026-0203', 'citizen' => 'Cherry Ann Villaflor Sarmiento', 'type' => 'Educational Assistance (Continuing Studies)', 'office' => "Mayor's Office", 'barangay' => 'Sta. Maria', 'submitted' => 'Jun 12, 2026', 'status' => 'Submitted'],
     ],
 
     'typeToServiceGuideKey' => [

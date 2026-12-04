@@ -115,10 +115,10 @@ function requirementRows(t, ref) {
 const HOSPITALS = [
     ['Bicol Medical Center', 'Naga City, Camarines Sur'],
     ['Bicol Regional Hospital and Medical Center', 'Daraga, Albay'],
-    ['Iriga Rural Health Unit', 'LGU Complex, Santo Domingo, Iriga City, Camarines Sur'],
+    ['Iriga Rural Health Unit', 'LGU Complex, Sto. Domingo, Iriga City, Camarines Sur'],
 ];
 const DIAGNOSES = ['Pneumonia', 'Dengue fever', 'Hypertensive cardiovascular disease', 'Chronic kidney disease (dialysis)', 'Diabetes mellitus type 2', 'Fracture, right femur (vehicular accident)', 'Acute gastroenteritis', 'Pulmonary tuberculosis'];
-const SCHOOLS = ['Santa Maria National High School', 'University of Saint Anthony', 'Bicol University', 'Iriga City National High School', 'Annunciation College of Bacon Camarines Sur Unit'];
+const SCHOOLS = ['Sta. Maria National High School', 'University of Saint Anthony', 'Bicol University', 'Iriga City National High School', 'Annunciation College of Bacon Camarines Sur Unit'];
 const OCCUPATIONS = ['Fisherman', 'Farmer', 'Tricycle driver', 'Vendor', 'Construction worker', 'Copra maker', 'Housekeeper', 'Barangay health worker', 'Laundrywoman', 'None'];
 
 /** The applicant's answers, in the keys the type's own form uses where it has one. */
@@ -499,7 +499,7 @@ function seedWelfare() {
 
 /* ------------------------------------------------------------- sessions */
 
-const VENUES = ['CSWDO Conference Room, Iriga City Hall', 'Sangguniang Panlungsod Session Hall, Iriga City Hall', 'Iriga Rural Health Unit Training Room, LGU Complex, Santo Domingo'];
+const VENUES = ['CSWDO Conference Room, Iriga City Hall', 'Sangguniang Panlungsod Session Hall, Iriga City Hall', 'Iriga Rural Health Unit Training Room, LGU Complex, Sto. Domingo'];
 const FACILITATORS = {
     team_leader: { name: OFFICE_STAFF[0].name, position: 'City Social Welfare and Development Officer', role: 'team_leader', accreditation_no: null, accreditation_valid_until: null },
     counselor: { name: 'Ma. Teresa Gotladera, RSW', position: 'Social Welfare Officer II', role: 'counselor', accreditation_no: 'PMC-R5-2025-0142', accreditation_valid_until: `${new Date().getFullYear() + 1}-06-30` },

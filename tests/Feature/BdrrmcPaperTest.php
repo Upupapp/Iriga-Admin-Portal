@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use Tests\TestCase;
 
 /**
- * The six BDRRMC capture forms follow Barangay Santo Domingo's paper files
+ * The six BDRRMC capture forms follow Barangay Sto. Domingo's paper files
  * (a barangay BDRRMC's sample papers, not kept in this repository), owner decisions of
  * 2026-10-27: the paper's wording (two spelling corrections only), A4 in the
  * file's orientation, the files' rows, column groups, highlights, TOTAL rows

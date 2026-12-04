@@ -1,6 +1,6 @@
 {{--
     tab-bdrrmc-forms.blade.php
-    Exact-replica BDRRMC capture forms supplied by Barangay Santo Domingo —
+    Exact-replica BDRRMC capture forms supplied by Barangay Sto. Domingo —
     Profile of Evacuees, Human & Housing Damages, Agriculture Damages,
     Fishing Damages, Business Damages, and the Relief Distribution Sheet (RDS).
     Included by sakuna.blade.php — local x-data scoped here, parent state untouched.
@@ -196,7 +196,7 @@
             <h2 class="sk-ctitle inline-flex items-center gap-1.5">BDRRMC Capture Forms
                 <button type="button" data-info class="sk-iconbtn sk-iconbtn-bare !w-6 !h-6"
                     aria-label="About capture forms"
-                    title="The barangay DRRM capture forms (the layout Barangay Santo Domingo files with the CDRRMO/PDRRMC): fill one out, save it to the system, and print it.">
+                    title="The barangay DRRM capture forms (the layout Barangay Sto. Domingo files with the CDRRMO/PDRRMC): fill one out, save it to the system, and print it.">
                     <i data-lucide="info" class="!w-3.5 !h-3.5"></i>
                 </button>
             </h2>

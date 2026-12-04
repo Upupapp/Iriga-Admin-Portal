@@ -62,9 +62,9 @@
     // .docx is itself a zip archive; its embedded seal images were pulled
     // from word/media/ and copied as-is into
     // public/images/iriga/templates/ — never redrawn or invented).
-    // Barangay Santo Domingo's real seal + a real Iriga city seal
+    // Barangay Sto. Domingo's real seal + a real Iriga city seal
     // variant both came from "BRGY.CLEARANCE NEW .docx" / "Barangay
-    // Certification.docx"; Barangay Santa Maria's real seal came from the same
+    // Certification.docx"; Barangay Sta. Maria's real seal came from the same
     // Certification reference. Only these two barangays had an actual
     // distinct seal in the reference files — no other barangay design was
     // fabricated to pad this list. 'iriga_standard' is the existing,

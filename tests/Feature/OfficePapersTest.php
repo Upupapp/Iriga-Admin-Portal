@@ -6,7 +6,7 @@ use Tests\TestCase;
 
 /**
  * The offices' emailed papers (public/documents/email documents, 2026-11-03):
- * Barangay Santo Domingo's certificates, profile and officials; the CHRMO and
+ * Barangay Sto. Domingo's certificates, profile and officials; the CHRMO and
  * CGSO internal forms with their office parts, printed as their papers.
  */
 class OfficePapersTest extends TestCase
