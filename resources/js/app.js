@@ -1989,19 +1989,20 @@ renderIcons();
 // yet when renderIcons() runs above — catch them once Alpine finishes init.
 document.addEventListener('alpine:initialized', () => renderIcons());
 
-// Loading screen (owner, 2026-12-03; x-ui.loading-screen). The splash lifts
-// once Alpine has drawn the page and the fonts are in, but no sooner than
-// 3 seconds after the page began loading the first time, and no later than 4
-// (the cap in public/js/loading-boot.js): owner, 2026-12-03, "make loading
-// screen 3-4 seconds". After that the session counts as booted: later pages
-// show only the thin bar along the top, which also starts the moment a link
-// to another screen is clicked.
-const LOADER_MIN_MS = 3000;
-const LOADER_INTRO_MS = 3000; // the opening splash before sign-in
+// Loading screen (x-ui.loading-screen). The splash lifts once Alpine has drawn
+// the page and the fonts are in, but no sooner than 4 seconds after the page
+// began loading, and no later than 5 (the cap in public/js/loading-boot.js):
+// owner, 2026-12-05, "the loading screen should be 4 seconds, and it will show
+// every refresh". The sign-in page's opening plays on every load, and any page
+// that is reloaded plays it too; otherwise, once the session has booted, later
+// pages show only the thin bar along the top, which also starts the moment a
+// link to another screen is clicked.
+const LOADER_MIN_MS = 4000;
+const LOADER_INTRO_MS = 4000; // the opening splash before sign-in
 function liftLoadingScreen() {
     const html = document.documentElement;
     const intro = document.getElementById('irg-splash')?.classList.contains('is-intro');
-    const first = intro ? !html.classList.contains('irg-intro-seen') : !html.classList.contains('irg-booted');
+    const first = intro || !html.classList.contains('irg-booted');
     const wait = first ? Math.max(0, (intro ? LOADER_INTRO_MS : LOADER_MIN_MS) - performance.now()) : 0;
     setTimeout(() => {
         const splash = document.getElementById('irg-splash');
@@ -2012,8 +2013,7 @@ function liftLoadingScreen() {
         // in marks the session booted, so the dashboard opens with the thin
         // bar only (owner, 2026-12-03: no full splash after sign-in).
         try {
-            if (splash.classList.contains('is-intro')) sessionStorage.setItem('irg_intro', '1');
-            else if (!splash.classList.contains('is-idle')) sessionStorage.setItem('irg_booted', '1');
+            if (!splash.classList.contains('is-intro') && !splash.classList.contains('is-idle')) sessionStorage.setItem('irg_booted', '1');
         } catch { /* storage blocked */ }
         splash.classList.add('is-done');
         // The sign-in carousel waits for this before its first slide runs.

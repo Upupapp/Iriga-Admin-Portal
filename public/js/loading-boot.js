@@ -5,15 +5,19 @@
  * inline script: the pages carry no inline scripts.
  */
 try {
-    if (sessionStorage.getItem('irg_booted')) document.documentElement.classList.add('irg-booted');
-    // The sign-in page's opening splash plays once per browser session.
-    if (sessionStorage.getItem('irg_intro')) document.documentElement.classList.add('irg-intro-seen');
+    // A reload plays the full opening again (owner, 2026-12-05: "it will show
+    // every refresh"); moving to another screen shows only the thin bar. The
+    // sign-in page's opening plays on every load.
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var reloaded = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+    if (sessionStorage.getItem('irg_booted') && !reloaded) document.documentElement.classList.add('irg-booted');
 } catch (e) { /* storage blocked: the splash shows, then lifts as usual */ }
 
 // A cap: the splash never stays up longer than this, however slowly the page's
-// scripts arrive. With the 3-second minimum in resources/js/app.js the splash
-// shows for 3 to 4 seconds (owner, 2026-12-03: "make loading screen 3-4 seconds").
+// scripts arrive. With the 4-second minimum in resources/js/app.js the splash
+// shows for about 4 seconds (owner, 2026-12-05: "the loading screen should be
+// 4 seconds").
 setTimeout(function () {
     var el = document.getElementById('irg-splash');
     if (el && !el.classList.contains('is-shown')) el.classList.add('is-done');
-}, 4000);
+}, 5000);
