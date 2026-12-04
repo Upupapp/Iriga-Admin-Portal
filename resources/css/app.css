@@ -2002,8 +2002,6 @@ body.dp-printing .doc-paper.faced-sheet {
     .bento-a .bento-kpi { order: 2; grid-column: span 3; }
     .bento-a :is(.bento-doc, .bento-tulong, .bento-brgy) { order: 3; grid-column: span 4; }
     .bento-a :is(.bento-action, .bento-alerts, .bento-activity) { order: 4; grid-column: span 4; height: 520px; }
-
-}
 }
 
 /* ---------------------------------------------------------------- loading

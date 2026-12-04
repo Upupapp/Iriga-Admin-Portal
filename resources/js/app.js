@@ -1781,7 +1781,7 @@ document.addEventListener('alpine:init', () => {
     };
     Alpine.data('clayTrend', () => {
         const id = 'trend' + (++trendSeq);
-        let guide = null, dots = [], data = null, geo = null, last = null;
+        let band = null, dots = [], data = null, geo = null, last = null;
         return {
             tip: null,
             // Drawn at the card's own width, so the 11px labels stay 11px in a
@@ -1817,7 +1817,7 @@ document.addEventListener('alpine:init', () => {
                 const yMax = step * 4;
                 const x = (i) => left + (n === 1 ? (W - left - right) / 2 : (i * (W - left - right)) / (n - 1));
                 const y = (v) => +(top + (1 - v / yMax) * (H - top - bottom)).toFixed(2);
-                geo = { W, x, y, n };
+                geo = { W, H, x, y, n };
                 const line = (vals) => vals.map((v, i) => {
                     if (!i) return `M${x(0)} ${y(v)}`;
                     if (data.straight) return `L${x(i)} ${y(v)}`;
@@ -1827,15 +1827,15 @@ document.addEventListener('alpine:init', () => {
                 const defs = svgEl('defs');
                 data.series.forEach((s, k) => {
                     const lg = svgEl('linearGradient', { id: `${id}-${k}`, x1: 0, y1: 0, x2: 0, y2: 1 });
-                    lg.append(svgEl('stop', { offset: '0%', 'stop-color': s.fill || s.color, 'stop-opacity': s.fillOpacity ?? 0.38 }));
+                    lg.append(svgEl('stop', { offset: '0%', 'stop-color': s.fill || s.color, 'stop-opacity': Math.min(s.fillOpacity ?? 0.22, 0.22) }));
                     lg.append(svgEl('stop', { offset: '100%', 'stop-color': s.fill || s.color, 'stop-opacity': 0 }));
                     defs.append(lg);
                 });
                 svg.append(defs);
                 for (let t = 0; t <= 4; t++) {
                     const v = step * t, yy = y(v);
-                    svg.append(svgEl('line', { x1: left, x2: W - right, y1: yy, y2: yy, stroke: 'rgba(0,80,200,.12)', 'stroke-dasharray': '4 6' }));
-                    const label = svgEl('text', { x: left - 10, y: yy + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#6b7080' });
+                    svg.append(svgEl('line', { x1: left, x2: W - right, y1: yy, y2: yy, stroke: '#eef0f4' }));
+                    const label = svgEl('text', { x: left - 10, y: yy + 4, 'text-anchor': 'end', 'font-size': 11.5, fill: '#9aa0ad' });
                     label.textContent = String(v);
                     svg.append(label);
                 }
@@ -1844,10 +1844,16 @@ document.addEventListener('alpine:init', () => {
                 const every = Math.max(1, Math.ceil((n * 46) / (W - left - right)));
                 data.labels.forEach((m, i) => {
                     if ((n - 1 - i) % every) return;
-                    const label = svgEl('text', { x: x(i), y: H - 10, 'text-anchor': 'middle', 'font-size': 12, fill: '#6b7080', 'font-family': 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' });
+                    const label = svgEl('text', { x: x(i), y: H - 10, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 600, fill: '#9aa0ad' });
                     label.textContent = trendMonth(m);
                     svg.append(label);
                 });
+                // The hover column (owner's reference, 2026-12-05): a soft tinted
+                // band behind the lines, in the last series' colour.
+                const colW = n === 1 ? W - left - right : (W - left - right) / (n - 1);
+                const bandW = Math.max(14, Math.min(44, colW * 0.55));
+                band = svgEl('rect', { y: top, width: bandW, height: Math.max(0, H - bottom - top), rx: 8, fill: data.series[data.series.length - 1]?.color || '#fc7800', 'fill-opacity': 0.14, visibility: 'hidden' });
+                svg.append(band);
                 // Counts per day are separate amounts: columns, not a joined line.
                 if (data.bars) {
                     const w = Math.max(3, Math.min(18, ((W - left - right) / Math.max(n, 1)) * 0.6));
@@ -1859,37 +1865,41 @@ document.addEventListener('alpine:init', () => {
                     svg.append(svgEl('path', { d: line(s.values) + `L${x(n - 1)} ${y(0)}L${x(0)} ${y(0)}Z`, fill: `url(#${id}-${k})` }));
                 });
                 if (!data.bars) data.series.forEach((s) => {
-                    svg.append(svgEl('path', { d: line(s.values), fill: 'none', stroke: s.color, 'stroke-width': data.straight ? 2.5 : 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+                    svg.append(svgEl('path', { d: line(s.values), fill: 'none', stroke: s.color, 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
                     if (data.straight) s.values.forEach((v, i) => { if (v > 0) svg.append(svgEl('circle', { cx: x(i), cy: y(v), r: 3.5, fill: '#fff', stroke: s.color, 'stroke-width': 2 })); });
                 });
-                guide = svgEl('line', { y1: top, y2: H - bottom, stroke: 'rgba(31,36,48,.28)', 'stroke-dasharray': '4 4', visibility: 'hidden' });
-                svg.append(guide);
                 data.series.forEach((s) => {
-                    const dot = svgEl('circle', { r: 6.5, fill: s.color, stroke: '#fff', 'stroke-width': 3, visibility: 'hidden' });
+                    const dot = svgEl('circle', { r: 5.5, fill: s.color, stroke: '#fff', 'stroke-width': 2.5, visibility: 'hidden' });
                     svg.append(dot);
                     dots.push(dot);
                 });
-                const colW = n === 1 ? W - left - right : (W - left - right) / (n - 1);
                 data.labels.forEach((m, i) => {
                     const hit = svgEl('rect', { x: x(i) - colW / 2, y: 0, width: colW, height: H, fill: 'transparent' });
                     hit.addEventListener('mouseenter', () => this.show(i));
                     svg.append(hit);
                 });
+                // At rest the latest point is picked out, as in the reference;
+                // hovering moves it, leaving the chart brings it back.
+                this.show(n - 1);
             },
             show(i) {
                 if (!data || !geo) return;
                 const xx = geo.x(i);
-                guide.setAttribute('x1', xx); guide.setAttribute('x2', xx); guide.setAttribute('visibility', 'visible');
-                data.series.forEach((s, k) => { dots[k].setAttribute('cx', xx); dots[k].setAttribute('cy', geo.y(s.values[i])); dots[k].setAttribute('visibility', 'visible'); });
+                band.setAttribute('x', xx - band.getAttribute('width') / 2); band.setAttribute('visibility', 'visible');
+                data.series.forEach((s, k) => { dots[k].setAttribute('cx', xx); dots[k].setAttribute('cy', geo.y(s.values[i])); dots[k].setAttribute('visibility', data.bars ? 'hidden' : 'visible'); });
+                // The dark tooltip sits just above the highest point of the column.
+                const peak = Math.min(...data.series.map((s) => geo.y(s.values[i])));
                 this.tip = {
                     label: trendMonth(data.labels[i], true),
-                    text: data.series.map((s) => `${s.label} ${s.values[i].toLocaleString()}`).join(' · '),
+                    text: data.series.map((s) => `${s.values[i].toLocaleString()} ${s.label}`).join(' · '),
                     left: Math.min(84, Math.max(16, (xx / geo.W) * 100)).toFixed(1) + '%',
+                    top: ((peak / geo.H) * 100).toFixed(1) + '%',
                 };
             },
             hide() {
+                if (data?.labels?.length) return this.show(data.labels.length - 1);
                 this.tip = null;
-                guide?.setAttribute('visibility', 'hidden');
+                band?.setAttribute('visibility', 'hidden');
                 dots.forEach((d) => d.setAttribute('visibility', 'hidden'));
             },
         };
