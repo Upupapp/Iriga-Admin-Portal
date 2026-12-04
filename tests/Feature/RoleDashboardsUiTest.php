@@ -90,7 +90,7 @@ class RoleDashboardsUiTest extends TestCase
         // The office's and the barangay's own account get it on their home; the Overview too.
         $this->assertStringContainsString('<x-admin.dashboards.action-list x-show="isHome" />', $this->source('resources/views/components/admin/dashboards/department.blade.php'));
         $this->assertStringContainsString('<x-admin.dashboards.action-list x-show="isHome" />', $this->source('resources/views/components/admin/dashboards/barangay.blade.php'));
-        $this->assertStringContainsString("<x-admin.dashboards.action-list ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $this->source('resources/views/admin/dashboard.blade.php'));
+        $this->assertStringContainsString("<x-admin.dashboards.action-list class=\"bento-action\" ::class=\"hasCounts ? 'xl:col-span-2' : 'xl:col-span-5'\" />", $this->source('resources/views/admin/dashboard.blade.php'));
     }
 
     /** 7.9: /admin/coverage 403'd without const_barangay.view and the Promise.all lost the whole dashboard. */
@@ -169,7 +169,7 @@ class RoleDashboardsUiTest extends TestCase
         $this->assertStringContainsString('label="Filed today" valueBind="dash?.requests?.submitted_today ?? 0" icon="calendar-clock" color="gold" sublabelBind="modulesText"', $page);
         // 7.4: no requests card for an account without Dokyu or Tulong.
         $this->assertStringContainsString("get hasCounts() { return this.\$store.session.can('dokyu') || this.\$store.session.can('tulong'); },", $page);
-        $this->assertStringContainsString('<div x-show="hasCounts" class="@container grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">', $page);
+        $this->assertStringContainsString('<div x-show="hasCounts" class="bento-flat @container grid gap-5 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">', $page);
     }
 
     public function test_the_office_dashboard_tells_a_head_from_staff(): void

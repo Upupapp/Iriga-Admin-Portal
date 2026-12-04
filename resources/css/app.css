@@ -1980,6 +1980,32 @@ body.dp-printing .doc-paper.faced-sheet {
     margin: 0;
 }
 
+/* Dashboard bento (owner's pick 2026-12-05: option A, "chart-led"). On a wide
+   screen the row wrappers dissolve (display: contents) and every card is a
+   tile on one 12-column grid; `order` sets which tiles lead. Below 1280px the
+   rows stay as they were. */
+@media (min-width: 1280px) {
+    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 18px; }
+    .bento .bento-flat { display: contents; }
+    .bento > *, .bento .bento-flat > * { min-width: 0; }
+    .bento .bento-note { grid-column: span 12; }
+    .bento .bento-kpi > * { height: 100%; }
+    /* Every tile fills its cell; a list tile that would set the row's height
+       takes the row's height instead and scrolls inside. */
+    .bento :is(.bento-trend, .bento-doc, .bento-tulong, .bento-action, .bento-alerts, .bento-activity) > * { height: 100%; }
+    .bento .bento-brgy { height: 0; min-height: 100%; }
+
+    /* A: chart-led. The trend leads on the left, the six figures beside it in
+       pairs; the doughnuts and barangays in a row of three; what waits on you,
+       the alerts and the activity in a row of three. */
+    .bento-a .bento-trend { order: 1; grid-column: span 6; grid-row: span 3; min-height: 380px; }
+    .bento-a .bento-kpi { order: 2; grid-column: span 3; }
+    .bento-a :is(.bento-doc, .bento-tulong, .bento-brgy) { order: 3; grid-column: span 4; }
+    .bento-a :is(.bento-action, .bento-alerts, .bento-activity) { order: 4; grid-column: span 4; height: 520px; }
+
+}
+}
+
 /* ---------------------------------------------------------------- loading
    Opening screen (x-ui.loading-screen; owner's pick 2026-12-05, option H: the
    look of the city's own IRIGA @58 banner). The full splash the first time the
