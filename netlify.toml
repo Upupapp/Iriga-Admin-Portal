@@ -1,0 +1,41 @@
+# Castilla Admin Portal — static build.
+# 1. PHP deps  2. JS deps  3. Vite build  4. export.php renders every route to dist/.
+# In production there is no PHP: the site is flat HTML on a CDN.
+[build]
+  command = "composer install --no-dev --optimize-autoloader && npm ci && npm run build && mkdir -p storage/framework/views storage/framework/sessions storage/framework/cache storage/logs && chmod -R 777 storage bootstrap/cache && APP_URL=$URL php export.php"
+  publish  = "dist"
+
+[build.environment]
+  PHP_VERSION    = "8.3"
+  NODE_VERSION   = "20"
+  APP_ENV        = "production"
+  APP_DEBUG      = "false"
+  # APP_KEY must be set as a secret in the Netlify UI, never in this file:
+  #   Project configuration -> Environment variables -> APP_KEY
+
+  # Frontend-only static export: in-memory drivers, no database.
+  DB_CONNECTION      = "sqlite"
+  DB_DATABASE        = ":memory:"
+  CACHE_STORE        = "array"
+  SESSION_DRIVER     = "array"
+  QUEUE_CONNECTION   = "sync"
+  LOG_CHANNEL        = "stderr"
+  BROADCAST_CONNECTION = "log"
+  FILESYSTEM_DISK    = "local"
+
+  # Demo mode: every screen runs on sample data in the browser, no backend.
+  # When a backend exists: VITE_DEMO_MODE = "false" and VITE_API_BASE_URL to
+  # its /api/v1 origin (a Netlify UI variable of the same name overrides this).
+  VITE_DEMO_MODE     = "true"
+  VITE_API_BASE_URL  = ""
+  VITE_API_TIMEOUT_MS = "15000"
+
+[[redirects]]
+  from   = "/logout"
+  to     = "/"
+  status = 302
+
+[[redirects]]
+  from   = "/*"
+  to     = "/404.html"
+  status = 404
