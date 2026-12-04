@@ -86,7 +86,7 @@
         {{-- bare (sign-in): the content sits directly on a white panel that fills the space; on a phone it is the whole screen.
              Otherwise (/verify, not found): a white card over the neutral canvas. --}}
         {{-- With the language switch, the top padding clears it (top-4/6 + its 44px height) so the content never slides under it. --}}
-        <div class="relative flex-1 flex items-center justify-center {{ $bare ? 'px-6 py-16 sm:px-12 lg:px-16 bg-white' : 'p-5 sm:p-8 canvas-washed' }} {{ $langSwitch ? 'pt-20 sm:pt-24' : '' }} {{ $fullscreen ? 'h-full overflow-hidden' : '' }}">
+        <div class="relative flex-1 flex items-center justify-center {{ $bare ? 'signin-pill px-6 py-16 sm:px-12 lg:px-16 bg-white' : 'p-5 sm:p-8 canvas-washed' }} {{ $langSwitch ? 'pt-20 sm:pt-24' : '' }} {{ $fullscreen ? 'h-full overflow-hidden' : '' }}">
             @if ($bare)
                 <div class="absolute inset-x-0 top-0 h-1.5 seal-stripe lg:hidden" aria-hidden="true"></div>
             @endif

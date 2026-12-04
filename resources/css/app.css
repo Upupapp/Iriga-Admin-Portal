@@ -2004,6 +2004,18 @@ body.dp-printing .doc-paper.faced-sheet {
     .bento-a :is(.bento-action, .bento-alerts, .bento-activity) { order: 4; grid-column: span 4; height: 520px; }
 }
 
+/* The sign-in form (owner's pick 2026-12-05, plain option E "soft pills"):
+   white and plain, centred, round grey fields and a round button; the
+   "Restricted access" line is left out. */
+.signin-pill main { text-align: center; max-width: 380px !important; }
+.signin-pill main > div > p.inline-flex { display: none; }
+.signin-pill main label { text-align: left; padding-left: 18px; }
+.signin-pill main input:is([type=text], [type=password]) { border-radius: 999px !important; background: #f3f5f9 !important; border-color: transparent !important; padding-left: 46px !important; }
+.signin-pill main input:is([type=text], [type=password]):focus { background: #fff !important; border-color: var(--color-brand-500) !important; }
+.signin-pill main form .absolute.left-3\.5 { left: 18px !important; }
+.signin-pill main button[type=submit] { border-radius: 999px !important; box-shadow: none !important; }
+.signin-pill main .lg\:hidden { justify-content: center; text-align: left; }
+
 /* ---------------------------------------------------------------- loading
    Opening screen (x-ui.loading-screen; owner's pick 2026-12-05, option H: the
    look of the city's own IRIGA @58 banner). The full splash the first time the
