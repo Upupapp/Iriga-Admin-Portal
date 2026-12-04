@@ -14,10 +14,30 @@ try {
 } catch (e) { /* storage blocked: the splash shows, then lifts as usual */ }
 
 // A cap: the splash never stays up longer than this, however slowly the page's
-// scripts arrive. With the 4-second minimum in resources/js/app.js the splash
+// scripts come. With the 4-second minimum in resources/js/app.js the splash
 // shows for about 4 seconds (owner, 2026-12-05: "the loading screen should be
 // 4 seconds").
-setTimeout(function () {
-    var el = document.getElementById('irg-splash');
-    if (el && !el.classList.contains('is-shown')) el.classList.add('is-done');
-}, 5000);
+//
+// Both count from the page's first paint, which is the splash (the first thing
+// on the page; the stylesheet blocks any paint before it), not from the click
+// (owner, 2026-12-05: "the loading screen is too fast"). Counted from the click,
+// a server that took 3 seconds to answer, or a stylesheet slow to arrive, left
+// the splash up for a second or less. Without the Paint Timing API the cap
+// counts from here.
+(function () {
+    var CAP_MS = 5000;
+    function lift() {
+        var el = document.getElementById('irg-splash');
+        if (el && !el.classList.contains('is-shown')) el.classList.add('is-done');
+    }
+    var timer = setTimeout(lift, CAP_MS);
+    try {
+        new PerformanceObserver(function (list, observer) {
+            var paint = list.getEntriesByName('first-contentful-paint')[0];
+            if (!paint) return;
+            observer.disconnect();
+            clearTimeout(timer);
+            timer = setTimeout(lift, Math.max(0, CAP_MS - (performance.now() - paint.startTime)));
+        }).observe({ type: 'paint', buffered: true });
+    } catch (e) { /* no Paint Timing: the cap counts from here */ }
+})();

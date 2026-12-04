@@ -1999,10 +1999,14 @@ renderIcons();
 document.addEventListener('alpine:initialized', () => renderIcons());
 
 // Loading screen (x-ui.loading-screen). The splash lifts once Alpine has drawn
-// the page and the fonts are in, but no sooner than 4 seconds after the page
-// began loading, and no later than 5 (the cap in public/js/loading-boot.js):
-// owner, 2026-12-05, "the loading screen should be 4 seconds, and it will show
-// every refresh". The sign-in page's opening plays on every load, and any page
+// the page and the fonts are in, but no sooner than 4 seconds after it first
+// showed, and no later than 5 (the cap in public/js/loading-boot.js): owner,
+// 2026-12-05, "the loading screen should be 4 seconds, and it will show every
+// refresh". "First showed" is the page's first paint (the splash is the first
+// thing on it), not the click: counted from the click, a server that took 3
+// seconds to answer left the splash up for one ("the loading screen is too
+// fast", same day). Not painted yet: it paints on the next frame, so from now.
+// The sign-in page's opening plays on every load, and any page
 // that is reloaded plays it too; otherwise, once the session has booted, later
 // pages show only the thin bar along the top, which also starts the moment a
 // link to another screen is clicked.
@@ -2012,7 +2016,9 @@ function liftLoadingScreen() {
     const html = document.documentElement;
     const intro = document.getElementById('irg-splash')?.classList.contains('is-intro');
     const first = intro || !html.classList.contains('irg-booted');
-    const wait = first ? Math.max(0, (intro ? LOADER_INTRO_MS : LOADER_MIN_MS) - performance.now()) : 0;
+    const paint = performance.getEntriesByName?.('first-contentful-paint')[0];
+    const shownFor = paint ? performance.now() - paint.startTime : 0;
+    const wait = first ? Math.max(0, (intro ? LOADER_INTRO_MS : LOADER_MIN_MS) - shownFor) : 0;
     setTimeout(() => {
         const splash = document.getElementById('irg-splash');
         document.querySelector('.irg-topbar')?.classList.add('is-done');
