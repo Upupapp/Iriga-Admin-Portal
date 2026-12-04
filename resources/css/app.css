@@ -399,6 +399,34 @@
     @media (max-width: 639px) {
         .iriga-shade--hero { background: linear-gradient(180deg, rgb(0 20 70 / .88) 0%, rgb(0 20 70 / .78) 60%, rgb(0 20 70 / .5) 100%); }
     }
+    /* The sign-in carousel (x-ui.sign-in-carousel, option B): the photos
+       stacked, the one on show fading in; each drifts slowly the whole time,
+       so one fading out never jumps. The active dot's fill runs 7 s and its
+       end moves on; held, it pauses. */
+    .sic-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; opacity: 0; transition: opacity 1.2s ease; animation: sic-drift 20s ease-in-out infinite alternate; pointer-events: none; }
+    .sic-photo.is-on { opacity: 1; }
+    @keyframes sic-drift { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+    .sic-dot { position: relative; width: 24px; height: 24px; transition: width .35s cubic-bezier(.16, 1, .3, 1); }
+    .sic-dot::before, .sic-dot .sic-fill { content: ''; position: absolute; inset: 50% 8px auto; height: 8px; margin-top: -4px; border-radius: 999px; transition: inset .35s cubic-bezier(.16, 1, .3, 1), background .2s; }
+    .sic-dot::before { background: rgb(255 255 255 / .38); }
+    .sic-dot:hover::before { background: rgb(255 255 255 / .62); }
+    .sic-dot.is-on { width: 48px; }
+    .sic-dot.is-on::before, .sic-dot.is-on .sic-fill { inset: 50% 4px auto; }
+    .sic-fill { display: block; background: #fff; transform: scaleX(0); transform-origin: left center; }
+    .sic-dot:not(.is-on) .sic-fill { visibility: hidden; }
+    .sic-fill.is-run { animation: sic-fill 7s linear forwards; }
+    .sic-fill.is-held { animation-play-state: paused; }
+    @keyframes sic-fill { to { transform: scaleX(1); } }
+    .sic-round { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 999px; color: #fff; background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .24); transition: background .2s, transform .15s; }
+    .sic-round:hover { background: rgb(255 255 255 / .24); }
+    .sic-round:active { transform: scale(.92); }
+    .sic :is(.sic-dot, .sic-round):focus-visible { outline: 2px solid #ffab5c; outline-offset: 3px; }
+    .sic-copy { position: absolute; inset: auto 0 0; opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .6s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
+    .sic-copy.is-on { opacity: 1; transform: none; transition-delay: .2s; pointer-events: auto; }
+    @media (prefers-reduced-motion: reduce) {
+        .sic-photo { animation: none !important; }
+        .sic-fill.is-run { animation: none !important; transform: scaleX(1); }
+    }
     @media (prefers-reduced-transparency: reduce) {
         .iriga-dots { display: none; }
         .iriga-shade { background: rgb(0 20 70 / .86); }

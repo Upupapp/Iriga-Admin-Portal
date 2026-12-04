@@ -45,9 +45,13 @@ Taken from the City of Iriga's seal and its orange-and-blue identity:
   Plaza Rizal and the City Hall, San Antonio de Padua Church and the Grotto, in
   `public/images/iriga/`: `photo-*.jpg` (natural, 1280 px: posts, events,
   site content, empty states), `banner-*.jpg` (the blue duotones) and
-  `photo-plaza-city-hall-portrait*.jpg` (the sign-in panel). The opening screen
+  `photo-*-portrait*.jpg` (upright crops for the sign-in panel). The opening screen
   shows Mt. Iriga; `x-ui.empty-state` shows a small framed photo (`photo`
-  prop, `auto` by title, `none` for the plain icon). They look like Wikimedia
+  prop, `auto` by title, `none` for the plain icon). The sign-in panel is a
+  carousel (owner's pick, 2026-12-05: option B, `x-ui.sign-in-carousel`): the
+  five photos, each with a line on what the portal does (Dokyu, Tulong,
+  Constituents, Sakuna), 7 s a slide, with dots, arrows and a pause button;
+  it waits for the opening screen and holds on hover or focus. They look like Wikimedia
   Commons photos: credit the photographers before the portal goes public.
 - Seal: `public/images/iriga/` (the City of Iriga seal at 64, 128 and 512 px).
 

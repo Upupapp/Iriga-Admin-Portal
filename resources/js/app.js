@@ -2016,6 +2016,8 @@ function liftLoadingScreen() {
             else if (!splash.classList.contains('is-idle')) sessionStorage.setItem('irg_booted', '1');
         } catch { /* storage blocked */ }
         splash.classList.add('is-done');
+        // The sign-in carousel waits for this before its first slide runs.
+        window.dispatchEvent(new Event('irg:splash-done'));
     }, wait);
 }
 document.addEventListener('alpine:initialized', () => {

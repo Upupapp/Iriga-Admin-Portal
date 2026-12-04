@@ -1,4 +1,4 @@
-@props(['title' => 'Welcome', 'image' => 'photo-plaza-city-hall-portrait.jpg', 'fullscreen' => false, 'langSwitch' => true, 'bare' => false, 'intro' => false])
+@props(['title' => 'Welcome', 'image' => 'photo-plaza-city-hall-portrait.jpg', 'carousel' => false, 'fullscreen' => false, 'langSwitch' => true, 'bare' => false, 'intro' => false])
 <!DOCTYPE html>
 <html lang="en" class="h-full">
 <head>
@@ -25,6 +25,11 @@
              shade at the top behind the seal and name, Iriga blue at the bottom
              behind the tagline; the blue and orange stripe along the bottom. --}}
         <div class="hidden lg:flex lg:w-[48%] relative overflow-hidden shrink-0 bg-[#000c2e]">
+            {{-- carousel (sign-in, owner 2026-12-05): the five photos, each with
+                 a line on what the portal does, in place of the one photo. --}}
+            @if ($carousel)
+                <x-ui.sign-in-carousel />
+            @else
             {{-- The full crop (1449 x 1932) and a 960 wide copy beside it; the
                  browser takes the one that is sharp for the panel's size and the
                  screen's density (and the smallest on a phone, where the panel is
@@ -75,6 +80,7 @@
                 </div>
                 </div>
             </div>
+            @endif
         </div>
 
         {{-- bare (sign-in): the content sits directly on a white panel that fills the space; on a phone it is the whole screen.
