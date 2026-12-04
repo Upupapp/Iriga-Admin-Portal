@@ -32,18 +32,24 @@ Taken from the City of Iriga's seal and its orange-and-blue identity:
   tone rail along the bottom (`.kpi`, `.kpi-{tone}`).
 - Chart series use `CLAY_PALETTE` in `resources/js/app.js`, led by blue,
   orange and charcoal.
-- **Banners** follow the City of Iriga's own banner: blue and orange bands
-  sweeping in from the bottom, a halftone of orange dots, Mt. Iriga faint
-  behind (`x-ui.iriga-motif`). The dashboard greeting (`.hero-banner`) is white
-  with the light motif; every dark header (Papeles, the record windows, the
-  invoice, the submitted application, the directory cards) is `.banner-dark`
-  with the dark motif. A new banner or header uses one of the two, never a new
-  gradient of its own.
-- Seal and pictures: `public/images/iriga/` (the City of Iriga seal at 64, 128
-  and 512 px; the sign-in and feature picture, an illustration of Mt. Iriga in
-  blue and orange, under the old `iriga-town-hall*` file names; the Mt. Iriga
-  line sketch on the opening screen, `iriga-hall-sketch.png`). Replace the
-  illustration with a real photo of the City Hall when one is supplied.
+- **Banners** (owner's pick, 2026-12-04: option N): one of the city's photos
+  as an Iriga-blue duotone, a navy shade from the left for the white text, an
+  orange glow (a gradient, never a shape) from the bottom-right corner and
+  faded white dots in the top-right corner, all drawn by `x-ui.iriga-motif`.
+  The dashboard greeting is `.hero-banner` (Mt. Iriga, no seal card: the owner
+  removed it); every dark header (Papeles, the record windows, the invoice and
+  receipt, the submitted application, the directory cards, the Sakuna header)
+  is `.banner-dark`. A new banner or header uses these, never a gradient or
+  shape of its own.
+- **Photos** (the owner's, 2026-12-04): Mt. Iriga, the rice fields below it,
+  Plaza Rizal and the City Hall, San Antonio de Padua Church and the Grotto, in
+  `public/images/iriga/`: `photo-*.jpg` (natural, 1280 px: posts, events,
+  site content, empty states), `banner-*.jpg` (the blue duotones) and
+  `photo-plaza-city-hall-portrait*.jpg` (the sign-in panel). The opening screen
+  shows Mt. Iriga; `x-ui.empty-state` shows a small framed photo (`photo`
+  prop, `auto` by title, `none` for the plain icon). They look like Wikimedia
+  Commons photos: credit the photographers before the portal goes public.
+- Seal: `public/images/iriga/` (the City of Iriga seal at 64, 128 and 512 px).
 
 Keep new screens inside this system. Settings › Branding can still swap the
 brand colour at runtime; `Iriga Blue` is the default.

@@ -30,7 +30,7 @@
                         {{-- Drawn only while the window is open: the photo and the seal are not loaded with the page. --}}
                         <template x-if="wmOpen">
                         <div class="absolute inset-0">
-                        <img src="{{ asset('images/iriga/iriga-town-hall.jpg') }}" alt="Sample photo: the coast of Iriga from above" class="absolute inset-0 w-full h-full object-cover">
+                        <img src="{{ asset('images/iriga/photo-plaza-city-hall.jpg') }}" alt="Sample photo: Plaza Rizal and the Iriga City Hall" class="absolute inset-0 w-full h-full object-cover">
                         <div x-show="wm.enabled && wm.mark === 'seal'" class="absolute" :style="wmBox()" aria-hidden="true">
                             <img src="{{ asset('images/iriga/iriga-seal.png') }}" alt="" class="block w-full h-auto p-[3.1%] drop-shadow-[0_1px_4px_rgb(0_0_0/.45)]">
                         </div>

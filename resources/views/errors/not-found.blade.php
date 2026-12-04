@@ -1,4 +1,4 @@
-<x-layouts.guest title="Page not found" image="iriga-town-hall-front.jpg" fullscreen>
+<x-layouts.guest title="Page not found" image="photo-plaza-city-hall-portrait.jpg" fullscreen>
     {{-- Any address that is not a page lands here (netlify.toml). It used to be
          the welcome page with no explanation (live test 2026-10-07, PR-3). --}}
     <div class="lg:hidden flex items-center gap-3 mb-8">

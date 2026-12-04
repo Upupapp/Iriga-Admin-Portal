@@ -1,4 +1,4 @@
-@props(['title' => 'Welcome', 'image' => 'iriga-town-hall-front.jpg', 'fullscreen' => false, 'langSwitch' => true, 'bare' => false, 'intro' => false])
+@props(['title' => 'Welcome', 'image' => 'photo-plaza-city-hall-portrait.jpg', 'fullscreen' => false, 'langSwitch' => true, 'bare' => false, 'intro' => false])
 <!DOCTYPE html>
 <html lang="en" class="h-full">
 <head>
@@ -20,15 +20,15 @@
         <x-ui.loading-screen idle message="Signing you in" />
     @endif
     <div class="{{ $fullscreen ? 'h-screen overflow-hidden' : 'min-h-screen' }} flex">
-        {{-- Iriga design (2026-12-02; photo 2026-12-03): the front of the town
-             hall by day, kept clear in the middle so its sign reads; a dark shade
-             at the top behind the seal and name, a deep red one at the bottom
-             behind the tagline; the seal's colours as a rule along the bottom. --}}
+        {{-- Iriga (owner's photos, 2026-12-04): Plaza Rizal with the Rizal
+             monument and the Iriga City Hall behind it, cropped upright; a dark
+             shade at the top behind the seal and name, Iriga blue at the bottom
+             behind the tagline; the blue and orange stripe along the bottom. --}}
         <div class="hidden lg:flex lg:w-[48%] relative overflow-hidden shrink-0 bg-[#000c2e]">
-            {{-- HD (2026-12-03): the city hall photo was upscaled 4x (Real-ESRGAN) to
-                 1920x2560, with 1440 and 960 wide copies beside it; the browser takes
-                 the one that is sharp for the panel's size and the screen's density
-                 (and the smallest on a phone, where the panel is hidden). --}}
+            {{-- The full crop (1449 x 1932) and a 960 wide copy beside it; the
+                 browser takes the one that is sharp for the panel's size and the
+                 screen's density (and the smallest on a phone, where the panel is
+                 hidden). --}}
             @php
                 $photoBase = pathinfo($image, PATHINFO_FILENAME);
                 $photoSet = collect([960, 1440])
@@ -39,10 +39,10 @@
             <img
                 src="{{ asset('images/iriga/' . $image) }}"
                 @if ($photoSrcset) srcset="{{ $photoSrcset }}" sizes="(min-width: 1024px) 48vw, 1px" @endif
-                alt="Mt. Iriga, in the city's blue and orange"
+                alt="Plaza Rizal and the Iriga City Hall"
                 decoding="async"
                 fetchpriority="high"
-                class="absolute inset-0 w-full h-full object-cover object-[center_35%]"
+                class="absolute inset-0 w-full h-full object-cover object-[center_40%]"
             >
             <div class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/60 to-transparent" aria-hidden="true"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-[#000c2e] from-0% via-[#001a5c]/85 via-28% to-transparent to-52%" aria-hidden="true"></div>
@@ -59,8 +59,8 @@
                     </div>
                 </div>
 
-                {{-- The tagline and chips sit together at the bottom, so the town
-                     hall's seal and sign stay clear in the middle of the photo. --}}
+                {{-- The tagline and chips sit together at the bottom, so the
+                     monument and the City Hall stay clear in the middle of the photo. --}}
                 <div class="space-y-7">
                 <div class="animate-fade-up" style="animation-delay: 100ms">
                     <p class="text-[12px] font-bold uppercase tracking-[.14em] text-gold-300">LGU Administrative Portal</p>

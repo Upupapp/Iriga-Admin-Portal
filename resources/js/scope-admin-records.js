@@ -771,7 +771,7 @@ const WATERMARK_GEOMETRY = {
 };
 // The sample photo's own size, so the preview is the photo as uploaded.
 // No people in the sample (a review found identifiable residents in the first one, 2026-10-29).
-const SAMPLE_PHOTO = { src: '/images/iriga/iriga-town-hall.jpg', width: 2000, height: 1500 };
+const SAMPLE_PHOTO = { src: '/images/iriga/photo-plaza-city-hall.jpg', width: 1280, height: 960 };
 // backend resources/branding/watermark-wordmark.png (seal + two lines of words).
 const WORDMARK_ASPECT = 1053 / 228;
 

@@ -149,34 +149,25 @@
              greeting banner, live KPI coins, doughnuts, open requests by barangay,
              the six-month trend, Sakuna alerts and recent activity. --}}
 
-        <!-- Greeting banner — reflects the signed-in account. White, after the
-             City of Iriga's own banner: Mt. Iriga faint behind, the blue and
-             orange bands and the orange dots (x-ui.iriga-motif). -->
-        <div x-show="$store.session.account" x-cloak class="hero-banner animate-fade-up px-6 pt-6 pb-9 sm:px-8 sm:pt-7 sm:pb-10">
-            <x-ui.iriga-motif variant="light" mountain left />
-            <div class="relative flex flex-col lg:flex-row lg:items-center gap-6">
-                <div class="flex items-center gap-4 sm:gap-5 flex-1 min-w-0">
-                    <div class="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white grid place-items-center text-xl sm:text-2xl font-extrabold shrink-0 ring-[3px] ring-gold-500 ring-offset-[3px] ring-offset-white shadow-[0_8px_18px_-8px_rgb(0_80_200/.6)]" x-text="$store.session.initials()"></div>
-                    <div class="min-w-0">
-                        {{-- Today's date in the browser: now() here was the day the site was built. --}}
-                        <p class="text-xs font-bold uppercase tracking-[.1em] text-orange-700" x-text="new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'Asia/Manila' })"></p>
-                        {{-- Wraps rather than cuts ("Good day, Test Dep…", 2026-10-15). --}}
-                        <h2 class="mt-1 text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-.01em] text-ink text-balance break-words">
-                            <span x-text="'Good day, ' + $store.session.account?.name"></span>
-                        </h2>
-                        <p class="mt-1 text-[15px] text-ink-muted flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span x-text="$store.session.account?.role + ' · ' + $store.session.account?.dept"></span>
-                            <span class="text-ink-faint hidden sm:inline">·</span>
-                            <span class="font-mono text-[13.5px] text-brand-700 bg-brand-50 border border-brand-100 rounded-md px-1.5" x-text="$store.session.account?.id"></span>
-                        </p>
-                    </div>
-                </div>
-                <div class="hidden md:flex items-center gap-3 self-start lg:self-center rounded-[14px] bg-white/90 border border-line shadow-[0_6px_18px_-10px_rgb(0_48_144/.35)] px-3.5 py-2.5 backdrop-blur-[2px]">
-                    <img src="{{ asset('images/iriga/iriga-seal-64.png') }}" alt="" aria-hidden="true" class="w-10 h-10 rounded-full">
-                    <div class="leading-tight">
-                        <p class="text-[13px] font-extrabold text-brand-700">City of Iriga</p>
-                        <p class="text-[11.5px] text-ink-muted">Province of Camarines Sur · 36 barangays</p>
-                    </div>
+        <!-- Greeting banner — reflects the signed-in account. Option N (owner,
+             2026-12-04): Mt. Iriga as an Iriga-blue duotone, an orange glow from
+             the corner and faded white dots (x-ui.iriga-motif); no seal card. -->
+        <div x-show="$store.session.account" x-cloak class="hero-banner animate-fade-up px-6 py-7 sm:px-8 sm:py-8">
+            <x-ui.iriga-motif photo="mt-iriga" position="center 24%" hero />
+            <div class="relative flex items-center gap-4 sm:gap-5 min-w-0 [text-shadow:0_1px_12px_rgb(0_10_40/.4)]">
+                <div class="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-white grid place-items-center text-xl sm:text-2xl font-extrabold shrink-0 ring-[3px] ring-white/35 shadow-[0_8px_18px_-8px_rgb(0_0_0/.5)] [text-shadow:none]" x-text="$store.session.initials()"></div>
+                <div class="min-w-0">
+                    {{-- Today's date in the browser: now() here was the day the site was built. --}}
+                    <p class="text-xs font-bold uppercase tracking-[.1em] text-gold-300" x-text="new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'Asia/Manila' })"></p>
+                    {{-- Wraps rather than cuts ("Good day, Test Dep…", 2026-10-15). --}}
+                    <h2 class="mt-1 text-[22px] sm:text-[28px] font-extrabold leading-tight tracking-[-.01em] text-white text-balance break-words">
+                        <span x-text="'Good day, ' + $store.session.account?.name"></span>
+                    </h2>
+                    <p class="mt-1 text-[15px] text-white/90 flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span x-text="$store.session.account?.role + ' · ' + $store.session.account?.dept"></span>
+                        <span class="text-white/60 hidden sm:inline">·</span>
+                        <span class="font-mono text-[13.5px] text-white bg-white/15 border border-white/30 rounded-md px-1.5 [text-shadow:none]" x-text="$store.session.account?.id"></span>
+                    </p>
                 </div>
             </div>
         </div>

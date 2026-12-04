@@ -2009,7 +2009,15 @@
          One white band: the live status and the emergency actions, then the
          tab row. The tabs stay links (each tab is its own page) and wrap
          rather than scroll, so no tab is ever off screen (live test NAV-4). --}}
-    <header class="sk-card">
+    <header class="sk-card overflow-hidden">
+        {{-- Mt. Iriga above the status (owner, 2026-12-04: the city's photos
+             throughout, option N): the module's name on the blue duotone. --}}
+        <div class="banner-dark relative overflow-hidden px-5 py-4 sm:py-5">
+            <x-ui.iriga-motif photo="mt-iriga" position="center 30%" />
+            <p class="relative text-[11.5px] font-extrabold uppercase tracking-[.14em] text-gold-300">Sakuna · CDRRMO, City of Iriga</p>
+            <p class="relative mt-1 text-[20px] sm:text-[22px] font-extrabold leading-tight text-white">Disaster risk and emergency operations</p>
+            <p class="relative mt-0.5 text-[13.5px] text-white/85">Preparedness, response and recovery across the 36 barangays</p>
+        </div>
         <div class="flex flex-wrap items-center gap-2 px-4 pt-2.5 pb-1">
             {{-- The status and its freshness come from the live board: a role
                  without the Command Center sees neither (UI sweep 2026-11-18). --}}

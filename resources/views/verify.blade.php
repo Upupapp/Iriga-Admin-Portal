@@ -8,7 +8,7 @@
      onto a forged paper is caught by the name not matching the paper. The
      control number alone (sequential, guessable) shows no name.
      Logic in resources/js/scope-citizen.js (verifyPage). --}}
-<x-layouts.guest title="Verify a Document" image="iriga-town-hall-front.jpg">
+<x-layouts.guest title="Verify a Document" image="photo-plaza-city-hall-portrait.jpg">
     <div x-data="verifyPage()">
         <div class="lg:hidden flex items-center gap-3 mb-6">
             <img src="{{ asset('images/iriga/iriga-seal-128.png') }}" class="w-11 h-11 rounded-full ring-2 ring-slate-200 object-cover" alt="City Seal">

@@ -10,7 +10,7 @@
          on submitted ID tiles, so this reads as a facsimile of the actual
          filed document instead of a generic summary card. --}}
     <div class="relative banner-dark px-4 py-3.5 text-white overflow-hidden">
-        <x-ui.iriga-motif />
+        <x-ui.iriga-motif photo="plaza-city-hall" position="center 55%" />
         <div class="relative flex items-center justify-between gap-3">
             <div class="min-w-0">
                 <p class="text-[8px] uppercase tracking-widest text-white/50">Republic of the Philippines · City of Iriga, Camarines Sur</p>

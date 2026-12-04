@@ -41,7 +41,7 @@
             <template x-for="o in filteredOffices" :key="o.id">
                 <div class="surface-glass rounded-[16px] overflow-hidden hover:shadow-card-hover transition-all duration-[220ms] ease-standard flex flex-col">
                     <div class="relative h-20 banner-dark overflow-hidden flex items-center px-4">
-                        <x-ui.iriga-motif />
+                        <x-ui.iriga-motif photo="plaza-city-hall" bind="['plaza-city-hall', 'church', 'rice-fields', 'grotto', 'mt-iriga'][filteredOffices.indexOf(o) % 5]" />
                         <span class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-white"><i data-lucide="building-2" class="w-5 h-5"></i></span>
                     </div>
                     <div class="p-3.5 flex-1">

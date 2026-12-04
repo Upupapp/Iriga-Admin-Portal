@@ -94,7 +94,7 @@ function fileFor(label, ref) {
     else if (/business plan/.test(l)) url = FORMS + 'individual-business-plan.pdf';
     else if (/kabuhayan|livelihood/.test(l)) url = FORMS + 'kabuhayan-beneficiary-profile.pdf';
     else if (/burial|funeral/.test(l)) url = FORMS + 'burial-assistance.pdf';
-    else if (/\bid\b|photo|picture/.test(l)) return { name: slug + '.jpg', url: '/images/iriga/rectangle_trees.jpg', mime: 'image/jpeg', size: 182000 + (hash(ref + l) % 90000) };
+    else if (/\bid\b|photo|picture/.test(l)) return { name: slug + '.jpg', url: '/images/iriga/photo-rice-fields.jpg', mime: 'image/jpeg', size: 182000 + (hash(ref + l) % 90000) };
     return { name: slug + '.pdf', url, mime: 'application/pdf', size: 96000 + (hash(ref + l) % 240000) };
 }
 
@@ -373,7 +373,7 @@ function walk(c, r, path) {
             c.case.release_reference = ['counseling', 'referral', 'session'].includes(kindOf(c)) ? null : `ASSIST-2026-${pad(1000 + c.id * 7 + int(r, 0, 6), 4)}`;
             c.case.released_at = at;
             if (c.case.release_reference) {
-                c.proof = { captured: true, file: { name: `proof-of-release-${c.id}.jpg`, url: pick(r, ['/images/iriga/rectangle_trees.jpg', '/images/iriga/rectangle_coconut.jpg', '/images/iriga/rectangle_trees.jpg']), mime: 'image/jpeg' }, note: `Received by ${c.applicant} at the CSWDO, Iriga City Hall. Signed the acknowledgement receipt.` };
+                c.proof = { captured: true, file: { name: `proof-of-release-${c.id}.jpg`, url: pick(r, ['/images/iriga/photo-rice-fields.jpg', '/images/iriga/photo-grotto.jpg', '/images/iriga/photo-rice-fields.jpg']), mime: 'image/jpeg' }, note: `Received by ${c.applicant} at the CSWDO, Iriga City Hall. Signed the acknowledgement receipt.` };
             }
             if (['counseling', 'referral'].includes(kindOf(c))) remark = 'Case closed: the client completed the sessions and the goals in the case plan were met.';
         }
@@ -1123,7 +1123,7 @@ function replaceFile(c, q, upload, status) {
     archive(q);
     const name = (upload && upload.name) || `${q.key}.pdf`;
     const image = /\.(jpe?g|png|webp|heic)$/i.test(name);
-    q.file = { name, url: image ? '/images/iriga/rectangle_trees.jpg' : FORMS + 'barangay-certification.pdf', mime: image ? 'image/jpeg' : 'application/pdf', size: upload?.size || 120000 };
+    q.file = { name, url: image ? '/images/iriga/photo-rice-fields.jpg' : FORMS + 'barangay-certification.pdf', mime: image ? 'image/jpeg' : 'application/pdf', size: upload?.size || 120000 };
     Object.assign(q, { status, reason: null, remarks: status === 'Approved' ? 'Uploaded at the office.' : null });
     resumeScreening(c);
 }
@@ -1185,7 +1185,7 @@ caseAction('complete', (c, body) => {
     });
     c.proof = {
         captured: true,
-        file: body.proof_file ? { name: body.proof_file.name || 'proof-of-release.jpg', url: '/images/iriga/rectangle_trees.jpg', mime: 'image/jpeg' } : null,
+        file: body.proof_file ? { name: body.proof_file.name || 'proof-of-release.jpg', url: '/images/iriga/photo-rice-fields.jpg', mime: 'image/jpeg' } : null,
         note: blank(body.proof_note) ? null : String(body.proof_note).trim(),
     };
     notes().unshift(noteRow(c, { source: 'release', amount, details: `${typeOf(c.service_key).name} released to ${c.case.released_to}${amount ? ': ' + peso(amount) : ''}. Reference ${c.case.release_reference}.` }));
@@ -1722,9 +1722,9 @@ function seedOccasions() {
     const img = (id, url) => ({ id, url, mime: 'image/jpeg', width: 1080, height: 1080 });
     const popup = (title, body, extra = {}) => ({ title, body, image: null, image_from_banner: false, button_label: null, button_url: null, post_id: null, post_title: null, frequency: 'once', dismissal: 'seen', ...extra });
     const rows = [
-        { name: 'Maligayang Kaarawan', type: 'birthday', trigger: 'birthday', status: 'Released', starts_at: null, ends_at: null, popup: popup('Maligayang kaarawan!', 'The City of Iriga greets you on your birthday. Senior citizens may claim their birthday cake at the OSCA office within the month.', { image: img(9101, '/images/iriga/iriga-town-hall.jpg') }), seen_by: 412 },
-        { name: 'Pasko sa Iriga ' + year, type: 'lgu_event', trigger: 'window', status: 'Released', starts_at: at(`${year}-12-16`), ends_at: at(`${year}-12-26`, '23:59'), popup: popup('Maligayang Pasko, kababayan!', 'Join the Simbang Gabi at the parish church and the Christmas lighting at the city plaza. The City Hall is closed on December 24 and 25.', { image: img(9102, '/images/iriga/rectangle_coconut.jpg'), frequency: 'daily' }), seen_by: 0 },
-        { name: 'Fiesta ng Iriga', type: 'municipal_fiesta', trigger: 'annual', status: 'Released', starts_at: at(`${year}-08-14`), ends_at: at(`${year}-08-21`, '23:59'), popup: popup('Viva Iriga!', 'Happy Fiesta ng Iriga (14–21 August)! See the schedule of the novena at the parish church, the street dancing, the cultural nights at the city plaza, and the fiesta procession.', { image: img(9103, '/images/iriga/rectangle_beach.jpg'), button_label: 'See the schedule', button_url: 'https://iriga.gov.ph/fiesta' }), seen_by: 2318 },
+        { name: 'Maligayang Kaarawan', type: 'birthday', trigger: 'birthday', status: 'Released', starts_at: null, ends_at: null, popup: popup('Maligayang kaarawan!', 'The City of Iriga greets you on your birthday. Senior citizens may claim their birthday cake at the OSCA office within the month.', { image: img(9101, '/images/iriga/photo-plaza-city-hall.jpg') }), seen_by: 412 },
+        { name: 'Pasko sa Iriga ' + year, type: 'lgu_event', trigger: 'window', status: 'Released', starts_at: at(`${year}-12-16`), ends_at: at(`${year}-12-26`, '23:59'), popup: popup('Maligayang Pasko, kababayan!', 'Join the Simbang Gabi at the parish church and the Christmas lighting at the city plaza. The City Hall is closed on December 24 and 25.', { image: img(9102, '/images/iriga/photo-church.jpg'), frequency: 'daily' }), seen_by: 0 },
+        { name: 'Fiesta ng Iriga', type: 'municipal_fiesta', trigger: 'annual', status: 'Released', starts_at: at(`${year}-08-14`), ends_at: at(`${year}-08-21`, '23:59'), popup: popup('Viva Iriga!', 'Happy Fiesta ng Iriga (14–21 August)! See the schedule of the novena at the parish church, the street dancing, the cultural nights at the city plaza, and the fiesta procession.', { image: img(9103, '/images/iriga/photo-plaza-city-hall.jpg'), button_label: 'See the schedule', button_url: 'https://iriga.gov.ph/fiesta' }), seen_by: 2318 },
         { name: 'Bagong Taon ' + (year + 1), type: 'national_holiday', trigger: 'window', status: 'Approved', starts_at: at(`${year}-12-31`), ends_at: at(`${year + 1}-01-01`, '23:59'), popup: popup('Manigong Bagong Taon!', 'Celebrate safely: no firecrackers inside the poblacion. Report injuries to the Iriga RHU or call the CDRRMO hotline.'), seen_by: 0 },
         { name: 'Brgy. La Medalla Fiesta', type: 'barangay_fiesta', trigger: 'window', status: 'Pending Review', starts_at: at(dayOffset(-18)), ends_at: at(dayOffset(-20), '23:59'), barangays: ['La Medalla'], popup: popup('Pista sa La Medalla', 'Join the barangay fiesta: basketball finals, a fluvial procession and a free medical mission at the barangay hall.'), seen_by: 0 },
         { name: 'Undas ' + year + ' paalala', type: 'national_holiday', trigger: 'window', status: 'Released', starts_at: at(`${year}-10-30`), ends_at: at(`${year}-11-02`, '23:59'), popup: popup('Undas reminders', 'Public cemetery hours are 5:00 AM to 10:00 PM. Bring water and an umbrella; no sharp objects and no liquor.', { frequency: 'daily' }), seen_by: 3104 },
@@ -1732,7 +1732,7 @@ function seedOccasions() {
         { name: '18-Day Campaign to End VAW', type: 'lgu_event', trigger: 'window', status: 'Released', starts_at: at(`${year}-11-25`), ends_at: at(`${year}-12-12`, '23:59'), sectors: ['solo_parent'], paused_at: daysAgo(1), popup: popup('VAW-free Iriga', 'Help is here: the CSWDO and the Women and Children Protection Desk of Iriga MPS are open 24/7. Call or walk in.', { dismissal: 'until_dismissed' }), seen_by: 145 },
         { name: 'Rizal Day', type: 'national_holiday', trigger: 'window', status: 'Draft', starts_at: at(`${year}-12-30`), ends_at: at(`${year}-12-30`, '23:59'), popup: popup('Rizal Day', 'The City Hall is closed on December 30. Online services stay open.'), seen_by: 0 },
         { name: 'Christmas Bazaar at the Plaza', type: 'custom', trigger: 'window', status: 'Rejected', starts_at: at(dayOffset(-8)), ends_at: at(dayOffset(-20), '23:59'), review_remarks: 'Please add the vendor registration deadline and the contact number of the Market Supervisor before this is published.', popup: popup('Christmas Bazaar', 'Shop local at the plaza every weekend until Christmas.'), seen_by: 0 },
-        { name: 'Founding Anniversary of Iriga', type: 'lgu_event', trigger: 'window', status: 'Archived', starts_at: at(`${year}-08-06`), ends_at: at(`${year}-08-06`, '23:59'), popup: popup('Maligayang anibersaryo, Iriga!', 'Join the thanksgiving Mass at the parish church and the program at the city plaza.', { image: img(9104, '/images/iriga/iriga-town-hall.jpg') }), seen_by: 1874 },
+        { name: 'Founding Anniversary of Iriga', type: 'lgu_event', trigger: 'window', status: 'Archived', starts_at: at(`${year}-08-06`), ends_at: at(`${year}-08-06`, '23:59'), popup: popup('Maligayang anibersaryo, Iriga!', 'Join the thanksgiving Mass at the parish church and the program at the city plaza.', { image: img(9104, '/images/iriga/photo-plaza-city-hall.jpg') }), seen_by: 1874 },
         { name: 'Nutrition Month ' + year, type: 'lgu_event', trigger: 'window', status: 'Archived', starts_at: at(`${year}-07-01`), ends_at: at(`${year}-07-31`, '23:59'), sectors: ['4ps'], popup: popup('Nutrition Month', 'Free weighing for children under five at your barangay health station this July.'), seen_by: 901 },
     ];
     return rows.map((o, i) => ({
@@ -1787,8 +1787,8 @@ function occasionInput(body, o = null) {
     const keys = Object.keys(errors);
     if (keys.length) fail(422, errors[keys[0]][0], errors);
     let image = o?.popup?.image || null;
-    if ('media_id' in body) image = body.media_id ? (image && image.id === body.media_id ? image : { id: body.media_id, url: '/images/iriga/iriga-town-hall.jpg', mime: 'image/jpeg', width: 1080, height: 1080 }) : null;
-    if (body.picture_from_banner) image = { id: 9900 + (o?.id || 0), url: '/images/iriga/rectangle_sunset.jpg', mime: 'image/jpeg', width: 1800, height: 600 };
+    if ('media_id' in body) image = body.media_id ? (image && image.id === body.media_id ? image : { id: body.media_id, url: '/images/iriga/photo-plaza-city-hall.jpg', mime: 'image/jpeg', width: 1080, height: 1080 }) : null;
+    if (body.picture_from_banner) image = { id: 9900 + (o?.id || 0), url: '/images/iriga/photo-church.jpg', mime: 'image/jpeg', width: 1800, height: 600 };
     return {
         name: String(body.name).trim(),
         description: body.description || null,

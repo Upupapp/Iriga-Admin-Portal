@@ -60,7 +60,7 @@
                  MODAL HEADER (dark hero — matches individual/household)
             ════════════════════════════════════════════════════════ --}}
             <div class="relative shrink-0 banner-dark text-white px-6 py-5 rounded-t-2xl overflow-hidden">
-                <x-ui.iriga-motif mountain />
+                <x-ui.iriga-motif photo="grotto" position="center 40%" />
 
                 {{-- Compact toggle + Close --}}
                 <div class="absolute top-4 right-4 flex items-center gap-1.5 z-20">

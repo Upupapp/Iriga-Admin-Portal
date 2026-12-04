@@ -13,7 +13,7 @@ import { on, collection, persist, page, one, fail, find, nextId, rng, pick, int,
 /* ====================================================================== */
 
 const IMG = '/images/iriga/';
-const STOCK = ['rectangle_beach.jpg', 'rectangle_coconut.jpg', 'rectangle_ocean.jpg', 'rectangle_sunset.jpg', 'rectangle_trees.jpg', 'rectangle_ocean.jpg', 'iriga-town-hall.jpg'];
+const STOCK = ['photo-mt-iriga.jpg', 'photo-rice-fields.jpg', 'photo-plaza-city-hall.jpg', 'photo-church.jpg', 'photo-grotto.jpg'];
 const SEAL = IMG + 'iriga-seal.png';
 const ME_KEY = 'iriga_demo_v1:signed_in';
 const TZ = 'Asia/Manila';
@@ -358,43 +358,43 @@ const ANNOUNCEMENTS = [
     // [status, category, title, body, author, barangay, days ago, images, extra]
     ['Released', 'Advisory', 'Typhoon preparedness: pre-emptive evacuation for low-lying and upland barangays',
         'The CDRRMO advises families in low-lying, riverside and landslide-prone puroks to prepare go-bags and be ready for pre-emptive evacuation once Signal No. 2 is raised over Camarines Sur. Evacuation centers are open at Iriga Central School (San Francisco), Iriga II Central School (San Juan) and in every barangay hall. Residents on the slopes of Mt. Iriga are asked to watch for cracks and rockfall. For rescue, call the CDRRMO hotline ' + MDRRMO_HOTLINE + '.',
-        'IO-001', null, 2, ['rectangle_ocean.jpg'], { likes: 318, shares: 141 }],
+        'IO-001', null, 2, ['photo-mt-iriga.jpg'], { likes: 318, shares: 141 }],
     ['Released', 'Public Service', 'Social pension payout for indigent senior citizens',
         'The CSWDO will release the social pension of indigent senior citizens this week at the LGU Complex in Barangay Santo Domingo, by barangay schedule posted at each barangay hall. Bring your Senior Citizen ID or any valid ID. Authorized representatives must bring an authorization letter and the senior citizen’s ID.',
-        'DH-001', null, 4, ['rectangle_coconut.jpg'], { likes: 206, shares: 77 }],
+        'DH-001', null, 4, ['photo-plaza-city-hall.jpg'], { likes: 206, shares: 77 }],
     ['Released', 'Health', 'Libreng bakuna: supplemental immunization for children 0 to 59 months',
         'Ang City Health Office at RHU Iriga (LGU Complex, Santo Domingo) ay magsasagawa ng house-to-house at fixed-post na bakuna kontra Measles-Rubella at Polio. Libre ito para sa lahat ng batang 0 hanggang 59 buwan. Dalhin ang baby book o immunization card.',
-        'DH-003', null, 6, ['rectangle_trees.jpg'], { likes: 154, shares: 63 }],
+        'DH-003', null, 6, ['photo-rice-fields.jpg'], { likes: 154, shares: 63 }],
     ['Released', 'Public Service', 'Iskolar ng Bayan: applications open for the second semester',
         'Graduating senior high school students and college students from Iriga may apply for the city educational assistance program. Requirements: certificate of enrollment or registration, latest grades, barangay certificate of residency, and a certificate of indigency. Submit at the CSWDO or apply through Tulong.',
-        'IO-001', null, 9, ['rectangle_sunset.jpg'], { likes: 233, shares: 98 }],
+        'IO-001', null, 9, ['photo-plaza-city-hall.jpg'], { likes: 233, shares: 98 }],
     ['Released', 'Advisory', 'Landslide watch: upland roads on Mt. Iriga',
         'After three days of heavy rain, PAGASA and the MGB warn of possible landslides and rockfall on the slopes of Mt. Iriga. Upland roads are closed to tricycles and motorcycles until they are cleared. The CDRRMO and the barangay tanods are monitoring the upland puroks and the river crossings.',
-        'IO-001', null, 11, ['rectangle_ocean.jpg'], { likes: 97, shares: 58, fbFailed: true }],
+        'IO-001', null, 11, ['photo-mt-iriga.jpg'], { likes: 97, shares: 58, fbFailed: true }],
     ['Released', 'Livelihood', 'Farmer and fisherfolk registration (RSBSA and FishR)',
         'The City Agriculture Office is updating the RSBSA and FishR registries. Registered rice farmers and fishpond operators may qualify for seeds, fertilizer and tilapia fingerlings from the provincial and national government. Bring a valid ID and your barangay certificate to the CAO, City Hall.',
-        'MA-001', null, 14, ['rectangle_ocean.jpg', 'rectangle_beach.jpg'], { likes: 121, shares: 40 }],
+        'MA-001', null, 14, ['photo-rice-fields.jpg', 'photo-mt-iriga.jpg'], { likes: 121, shares: 40 }],
     ['Released', 'Governance', 'Business permit renewal: Business One-Stop Shop at the City Hall',
         'The Business Permits and Licensing Office will open the Business One-Stop Shop for the renewal of business permits. Treasurer, Assessor, BFP and Sanitary desks will be in one place at the City Hall lobby. Renewal without surcharge until the 20th of January.',
-        'MA-001', null, 16, ['rectangle_sunset.jpg'], { likes: 64, shares: 22 }],
+        'MA-001', null, 16, ['photo-plaza-city-hall.jpg'], { likes: 64, shares: 22 }],
     ['Released', 'Health', 'Barangay Santo Domingo: free blood pressure and blood sugar screening',
         'Every Wednesday morning, the Barangay Health Station of Santo Domingo offers free blood pressure and blood sugar screening for adults. Fasting is required for the blood sugar test.',
-        'BS-003', 'Santo Domingo', 18, ['rectangle_coconut.jpg'], { likes: 45, shares: 9 }],
+        'BS-003', 'Santo Domingo', 18, ['photo-church.jpg'], { likes: 45, shares: 9 }],
     ['Released', 'Community', 'Barangay San Ramon river clean-up this Saturday',
         'Join the barangay clean-up along the riverbanks of San Ramon, 6:00 AM, assembly at the barangay hall. Bring gloves and sacks; snacks will be served. Students may log community service hours.',
-        'BS-002', 'San Ramon', 21, ['rectangle_beach.jpg'], { likes: 58, shares: 14 }],
+        'BS-002', 'San Ramon', 21, ['photo-rice-fields.jpg'], { likes: 58, shares: 14 }],
     ['Released', 'Advisory', 'Road repair along the national highway: one-lane traffic',
         'Road concreting along the national highway between Brgy. San Francisco and Brgy. Santo Domingo continues. Expect one-lane traffic from 7:00 AM to 5:00 PM. Motorists are asked to follow the flag persons and to slow down near the work area.',
-        'IO-001', null, 25, ['rectangle_trees.jpg'], { likes: 39, shares: 26 }],
+        'IO-001', null, 25, ['photo-mt-iriga.jpg'], { likes: 39, shares: 26 }],
     ['Released', 'Community', 'Salamat sa isang masayang Fiesta ng Iriga!',
         'Maraming salamat sa lahat ng nakiisa sa Fiesta ng Iriga (Agosto 14–21): sa mga barangay na sumali sa street dancing, sa ating parokya, sa mga vendor ng trade fair sa city plaza, at sa ating PNP, BFP at CDRRMO na nagbantay sa kaligtasan ng lahat. Hanggang sa susunod na taon!',
-        'IO-001', null, 49, ['iriga-town-hall.jpg', 'rectangle_sunset.jpg', 'rectangle_beach.jpg'], { likes: 512, shares: 167 }],
+        'IO-001', null, 49, ['photo-church.jpg', 'photo-plaza-city-hall.jpg', 'photo-grotto.jpg'], { likes: 512, shares: 167 }],
     ['Approved', 'Community', 'Christmas tree lighting at the City Plaza',
         'Everyone is invited to the lighting of the city Christmas tree at the City Plaza. Program starts at 6:00 PM with performances from our schools and barangays.',
-        'IO-001', null, 1, ['rectangle_sunset.jpg'], { schedule: 3 }],
+        'IO-001', null, 1, ['photo-plaza-city-hall.jpg'], { schedule: 3 }],
     ['Pending Review', 'Health', 'Rabies awareness: free anti-rabies vaccination for dogs and cats',
         'The City Agriculture Office and the City Health Office will hold free anti-rabies vaccination for dogs and cats, three months old and above, in all barangays. Pet owners are reminded to keep their pets leashed.',
-        'DH-003', null, 1, ['rectangle_trees.jpg'], {}],
+        'DH-003', null, 1, ['photo-rice-fields.jpg'], {}],
     ['Pending Review', 'Public Service', 'AICS payout schedule for approved beneficiaries',
         'Approved beneficiaries of the Assistance to Individuals in Crisis Situation (AICS) may claim their assistance at the CSWDO office. Please bring the claim stub and one valid ID. Schedules are by barangay.',
         'DS-002', null, 0, [], {}],
@@ -406,19 +406,19 @@ const ANNOUNCEMENTS = [
         'DH-002', null, 0, [], {}],
     ['Draft', 'Public Service', 'Senior citizen ID validation in the barangays',
         'The OSCA and the CSWDO will visit the barangays to validate and replace damaged senior citizen IDs. Schedule to follow.',
-        'IO-001', null, 2, ['rectangle_coconut.jpg'], {}],
+        'IO-001', null, 2, ['photo-grotto.jpg'], {}],
     ['Rejected', 'Advisory', 'Price freeze on basic goods',
         'A price freeze on basic necessities is in effect in Iriga. Report overpricing to the City Hall.',
         'DS-002', null, 3, [], { remarks: 'Please cite the DTI order and its effective dates, and the hotline for complaints, before this goes out.' }],
     ['Archived', 'Advisory', 'Class suspension: all levels, public and private',
         'Classes at all levels, public and private, are suspended today in Iriga due to the tropical depression. Stay indoors and monitor official announcements.',
-        'IO-001', null, 38, ['rectangle_ocean.jpg'], { likes: 402, shares: 210 }],
+        'IO-001', null, 38, ['photo-mt-iriga.jpg'], { likes: 402, shares: 210 }],
     ['Archived', 'Community', 'Anibersaryo ng Pagkakatatag ng Iriga',
         'Ipinagdiriwang ng Lungsod ng Iriga ang anibersaryo ng pagkakatatag nito. Inaanyayahan ang lahat sa misa ng pasasalamat sa simbahan ng parokya, 7:00 AM, at sa programa sa city plaza kasunod ng civic parade ng mga barangay at paaralan.',
-        'IO-001', null, 118, ['iriga-town-hall.jpg', 'rectangle_sunset.jpg'], { likes: 389, shares: 121 }],
+        'IO-001', null, 118, ['photo-plaza-city-hall.jpg', 'photo-church.jpg'], { likes: 389, shares: 121 }],
     ['Archived', 'Health', 'Summer swimming safety reminder',
         'Parents are reminded to watch over their children at the river and at the spring resorts at the foot of Mt. Iriga. Lifeguards are posted on weekends at the public resort areas.',
-        'IO-001', null, 190, ['rectangle_beach.jpg'], { likes: 88, shares: 12 }],
+        'IO-001', null, 190, ['photo-grotto.jpg'], { likes: 88, shares: 12 }],
 ];
 
 const announcements = () => collection('admin_announcements', () => {
@@ -651,11 +651,11 @@ on('get', '/announcements/:id', ({ params }) => {
 const BANNER_PLAN = [
     // status, start offset, end offset, image (null offsets: the occasion's
     // own dates in config/iriga_site_content.php)
-    ['Archived', null, null, 'iriga-town-hall.jpg'],
-    ['Released', -150, 30, 'rectangle_coconut.jpg'],
-    ['Released', -20, 45, 'rectangle_sunset.jpg'],
-    ['Released', -40, 60, 'rectangle_ocean.jpg'],
-    ['Archived', null, null, 'rectangle_sunset.jpg'],
+    ['Archived', null, null, 'photo-plaza-city-hall.jpg'],
+    ['Released', -150, 30, 'photo-rice-fields.jpg'],
+    ['Released', -20, 45, 'photo-church.jpg'],
+    ['Released', -40, 60, 'photo-mt-iriga.jpg'],
+    ['Archived', null, null, 'photo-grotto.jpg'],
 ];
 const banners = () => collection('admin_banners', () => {
     const r = rng(1401);
@@ -735,50 +735,50 @@ const CERT_BODY = 'This is to certify that :name actively participated in :event
 const EVENT_PLAN = [
     {
         key: 'christmas-tree-lighting-plaza', title: 'Christmas Tree Lighting at the City Plaza', category: 'Community', status: 'Released', day: 5,
-        start: '18:00', end: '21:00', venue: 'City Plaza, Iriga', barangay: null, images: ['rectangle_sunset.jpg'], reminders: 143,
+        start: '18:00', end: '21:00', venue: 'City Plaza, Iriga', barangay: null, images: ['photo-plaza-city-hall.jpg'], reminders: 143,
         description: 'The lighting of the city Christmas tree, with performances from Iriga schools and barangays, a parol-making contest and food stalls.',
     },
     {
         key: 'medical-dental-mission', title: 'Medical and Dental Mission', category: 'Health', status: 'Released', day: 12,
-        start: '08:00', end: '15:00', venue: 'Rural Health Unit, LGU Complex, Santo Domingo', barangay: null, images: ['rectangle_trees.jpg'], reminders: 86,
+        start: '08:00', end: '15:00', venue: 'Rural Health Unit, LGU Complex, Santo Domingo', barangay: null, images: ['photo-plaza-city-hall.jpg'], reminders: 86,
         description: 'Free consultations, tooth extraction, blood pressure and blood sugar checks, and free medicines while supplies last. Brought by the City Health Office and the Iriga Rural Health Unit with partner doctors and dentists.',
         registration: { open: true, capacity: 150, regs: 18 },
     },
     {
         key: 'community-disaster-drill', title: 'Community-Based Disaster Preparedness Drill', category: 'Advisory', status: 'Released', day: -9,
-        start: '08:00', end: '12:00', venue: 'Iriga Central School, Barangay San Francisco', barangay: null, images: ['rectangle_ocean.jpg'], reminders: 41,
+        start: '08:00', end: '12:00', venue: 'Iriga Central School, Barangay San Francisco', barangay: null, images: ['photo-mt-iriga.jpg'], reminders: 41,
         description: 'An earthquake and landslide evacuation drill for the barangays at the foot of Mt. Iriga (San Francisco, San Roque and their neighbours), with first-aid and basic life support training by the CDRRMO.',
         registration: { open: true, capacity: 60, regs: 34, attended: true }, certificate: true,
     },
     {
         key: 'fish-processing-training', title: 'Livelihood Training: Fish Drying and Tinapa Making', category: 'Livelihood', status: 'Pending Review', day: 20,
-        start: '09:00', end: '16:00', venue: 'Barangay San Ramon Multi-Purpose Hall', barangay: 'San Ramon', images: ['rectangle_ocean.jpg'], reminders: 0,
+        start: '09:00', end: '16:00', venue: 'Barangay San Ramon Multi-Purpose Hall', barangay: 'San Ramon', images: ['photo-rice-fields.jpg'], reminders: 0,
         description: 'A one-day hands-on training for fisherfolk families on fish drying, smoking (tinapa) and packaging, with the City Agriculture Office.',
         registration: { open: true, capacity: 40, regs: 0 }, certificate: true,
     },
     {
         key: 'youth-sports-festival', title: 'Iriga Youth Sports Festival', category: 'Community', status: 'Draft', day: 35,
-        start: '07:00', end: null, venue: 'Iriga City National High School, La Purisima', barangay: null, images: ['rectangle_beach.jpg'], reminders: 0,
+        start: '07:00', end: null, venue: 'Iriga City National High School, La Purisima', barangay: null, images: ['photo-mt-iriga.jpg'], reminders: 0,
         description: 'Basketball, volleyball and athletics for the youth of all 49 barangays.',
     },
     {
         key: 'mangrove-tree-planting', title: 'Mt. Iriga Tree Planting', category: 'Community', status: 'Rejected', day: 25,
-        start: '06:00', end: '10:00', venue: 'Upland area, Barangay Santo Domingo', barangay: 'Santo Domingo', images: ['rectangle_coconut.jpg'], reminders: 0,
+        start: '06:00', end: '10:00', venue: 'Upland area, Barangay Santo Domingo', barangay: 'Santo Domingo', images: ['photo-mt-iriga.jpg'], reminders: 0,
         description: 'Planting of native tree seedlings on the lower slopes of Mt. Iriga.', remarks: 'Please coordinate the site with the CENRO first and add the assembly point.',
     },
     {
         key: 'fiesta-mass-and-procession', title: 'Fiesta ng Iriga: Fiesta Mass and Procession', category: 'Community', status: 'Archived', day: -50,
-        start: '07:00', end: '11:00', venue: 'Parish Church, Iriga', barangay: null, images: ['iriga-town-hall.jpg'], reminders: 212,
+        start: '07:00', end: '11:00', venue: 'Parish Church, Iriga', barangay: null, images: ['photo-church.jpg'], reminders: 212,
         description: 'The town fiesta: the Mass at the parish church and the procession, closing the Fiesta ng Iriga.',
     },
     {
         key: 'fiesta-street-dancing', title: 'Fiesta ng Iriga 2026: Street Dancing and Float Parade', category: 'Community', status: 'Archived', day: -51,
-        start: '07:00', end: '12:00', venue: 'City Plaza, Iriga', barangay: null, images: ['iriga-town-hall.jpg', 'rectangle_ocean.jpg'], reminders: 187,
+        start: '07:00', end: '12:00', venue: 'City Plaza, Iriga', barangay: null, images: ['photo-plaza-city-hall.jpg', 'photo-church.jpg'], reminders: 187,
         description: 'The barangays\' street dancing and float parade to the city plaza, the highlight of the Iriga City Charter Day celebration (3 September).',
     },
     {
         key: 'founding-anniversary', title: 'Founding Anniversary of Iriga', category: 'Community', status: 'Archived', day: -117,
-        start: '07:00', end: '12:00', venue: 'City Plaza, Iriga', barangay: null, images: ['rectangle_sunset.jpg'], reminders: 164,
+        start: '07:00', end: '12:00', venue: 'City Plaza, Iriga', barangay: null, images: ['photo-plaza-city-hall.jpg'], reminders: 164,
         description: 'Thanksgiving Mass at the parish church, civic parade and program marking the founding of Iriga.',
     },
 ];

@@ -383,24 +383,25 @@
     .canvas-washed { background: radial-gradient(900px 320px at 100% -10%, rgb(0 80 200 / .05), transparent 70%), radial-gradient(700px 300px at 0% 110%, rgb(255 138 31 / .06), transparent 70%), var(--color-canvas); }
     /* Iriga's two colours, blue and orange, as a thin rule (top bar, sign-in, banner). */
     .seal-stripe { background: linear-gradient(90deg, var(--color-brand-600) 0 58%, var(--color-gold-500) 58% 100%); }
-    /* Banners (owner, 2026-12-04: "redesign banners", after the City of
-       Iriga's own @58 banner). The greeting banner is white with a soft blue
-       wash, Mt. Iriga faint behind, orange dots and the blue and orange bands
-       sweeping in from the bottom (x-ui.iriga-motif). The record and document
-       headers (.banner-dark) are Iriga blue with the same bands and dots. */
-    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 16px; color: var(--color-ink); background: linear-gradient(100deg, #fff 0%, #fff 42%, var(--color-brand-50) 100%); border: 1px solid var(--color-line); box-shadow: 0 1px 2px rgb(20 20 40 / .04), 0 10px 28px -14px rgb(0 48 144 / .28); }
+    /* Banners (owner, 2026-12-04: option N, a blue duotone photo, the orange
+       as a glow rather than a shape, faded white dots). Every banner and dark
+       header draws x-ui.iriga-motif behind its content: one of the city's
+       photos in Iriga blue, a navy shade from the left for the text, an orange
+       glow from the bottom-right corner, white dots in the top-right corner.
+       The deep-blue gradient under it shows while the photo loads. */
+    .hero-banner { position: relative; overflow: hidden; isolation: isolate; border-radius: 16px; color: #fff; background: linear-gradient(118deg, #001a5c 0%, #003090 52%, #0050c8 100%); box-shadow: 0 1px 2px rgb(0 20 70 / .1), 0 14px 32px -16px rgb(0 26 92 / .65); }
     .banner-dark { isolation: isolate; color: #fff; background: linear-gradient(118deg, #001a5c 0%, #003090 52%, #0050c8 100%); }
-    .iriga-motif { position: absolute; right: 0; bottom: 0; height: 100%; width: auto; aspect-ratio: 16 / 5; max-width: none; z-index: -1; pointer-events: none; }
-    .iriga-motif-left { position: absolute; left: 0; bottom: 0; width: min(320px, 40%); height: auto; aspect-ratio: 16 / 3; z-index: -1; pointer-events: none; }
-    .hero-banner .iriga-motif { right: -8px; }
-    /* On a phone the greeting wraps and grows taller: the bands keep to a
-       low strip along the bottom, under the text, not across it. */
+    .iriga-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; pointer-events: none; }
+    .iriga-shade { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(90deg, rgb(0 20 70 / .9) 0%, rgb(0 20 70 / .8) 40%, rgb(0 20 70 / .42) 70%, rgb(0 20 70 / .12) 100%); }
+    .iriga-glow { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(120% 150% at 100% 100%, rgb(252 120 0 / .92) 0%, rgb(252 120 0 / .5) 24%, rgb(252 120 0 / 0) 54%); }
+    .iriga-dots { position: absolute; right: 0; top: 0; height: min(100%, 120px); width: auto; aspect-ratio: 228 / 96; max-width: none; z-index: -1; pointer-events: none; }
+    /* On a phone the greeting's text fills the width: the shade runs top to bottom. */
     @media (max-width: 639px) {
-        .hero-banner { padding-bottom: 60px; }
-        .hero-banner .iriga-motif { height: 96px; }
+        .iriga-shade--hero { background: linear-gradient(180deg, rgb(0 20 70 / .88) 0%, rgb(0 20 70 / .78) 60%, rgb(0 20 70 / .5) 100%); }
     }
     @media (prefers-reduced-transparency: reduce) {
-        .iriga-motif circle { display: none; }
+        .iriga-dots { display: none; }
+        .iriga-shade { background: rgb(0 20 70 / .86); }
     }
     .btn-shine {
         position: relative;
@@ -1980,10 +1981,10 @@ html.irg-intro-seen .irg-splash.is-intro:not(.is-shown) { display: none; }
 @keyframes irg-splash-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 
 /* Two soft glows drifting behind, and the city hall sketch along the bottom. */
+.irg-splash__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; opacity: .5; pointer-events: none; }
 .irg-splash__glow { position: absolute; border-radius: 9999px; filter: blur(60px); pointer-events: none; mix-blend-mode: screen; }
 .irg-splash__glow--gold { width: 46vmax; height: 46vmax; left: -12vmax; top: -16vmax; background: radial-gradient(circle, rgb(76 134 240 / .42), transparent 65%); animation: irg-drift-a 9s ease-in-out infinite alternate; }
 .irg-splash__glow--red { width: 52vmax; height: 52vmax; right: -16vmax; bottom: -22vmax; background: radial-gradient(circle, rgb(252 120 0 / .40), transparent 65%); animation: irg-drift-b 11s ease-in-out infinite alternate; }
-.irg-splash__sketch { position: absolute; left: 50%; bottom: 0; width: min(760px, 92vw); transform: translateX(-50%); opacity: .12; filter: brightness(0) invert(1); pointer-events: none; animation: irg-sketch-in 1.2s .1s cubic-bezier(.2, .8, .2, 1) both; }
 
 .irg-splash__inner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 24px; transition: transform .55s cubic-bezier(.2, .8, .2, 1), opacity .45s ease; }
 
@@ -2031,7 +2032,6 @@ html.irg-intro-seen .irg-splash.is-intro:not(.is-shown) { display: none; }
 @keyframes irg-stripe { to { background-position: -200% 0; } }
 @keyframes irg-drift-a { to { transform: translate(8vmax, 6vmax) scale(1.08); } }
 @keyframes irg-drift-b { to { transform: translate(-7vmax, -5vmax) scale(1.1); } }
-@keyframes irg-sketch-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: .12; transform: translate(-50%, 0); } }
 
 /* The thin bar along the top: while a later page loads, and from the moment
    a link to another screen is clicked. */

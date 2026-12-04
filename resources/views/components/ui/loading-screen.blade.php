@@ -2,9 +2,8 @@
 {{-- Loading screen (owner, 2026-12-03; richer the same day: "too plain").
 
      The full splash covers the page the first time the portal opens in a
-     browser session (and right after signing in): Iriga blue with two orange
-     glows drifting behind, the Mt. Iriga sketch faint along the
-     bottom; the seal on a glowing white disc inside a turning gold ring and a
+     browser session (and right after signing in): Mt. Iriga as an Iriga-blue
+     duotone photo (owner, 2026-12-04), shaded, with two glows drifting over it; the seal on a glowing white disc inside a turning gold ring and a
      dashed ring turning the other way, three dots in the seal's colours
      circling it; the city, the portal's name, a shimmering gold bar
      and status lines that take turns; the seal stripe sliding along the
@@ -20,9 +19,9 @@
      opens, before the sign-in form shows, once per browser session.
      Hidden when printing; still with reduced motion. --}}
 <div id="irg-splash" @class(['irg-splash', 'is-idle' => $idle, 'is-intro' => $intro]) role="status" aria-live="polite">
+    <img src="{{ asset('images/iriga/banner-mt-iriga.jpg') }}" alt="" class="irg-splash__photo" aria-hidden="true" decoding="async" fetchpriority="high">
     <div class="irg-splash__glow irg-splash__glow--gold" aria-hidden="true"></div>
     <div class="irg-splash__glow irg-splash__glow--red" aria-hidden="true"></div>
-    <img src="{{ asset('images/iriga/iriga-hall-sketch.png') }}" alt="" class="irg-splash__sketch" aria-hidden="true">
 
     <div class="irg-splash__inner">
         <div class="irg-splash__mark">

@@ -218,7 +218,7 @@
                          document instead of a differently-styled one-off. --}}
                     <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm mb-5">
                         <div class="relative banner-dark px-4 py-3.5 text-white overflow-hidden">
-                            <x-ui.iriga-motif />
+                            <x-ui.iriga-motif photo="church" position="center 40%" />
                             <div class="relative flex items-center justify-between gap-3">
                                 <div class="min-w-0">
                                     <p class="text-[8px] uppercase tracking-widest text-white/50">Republic of the Philippines · City of Iriga, Camarines Sur</p>

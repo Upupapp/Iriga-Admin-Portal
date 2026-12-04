@@ -1,5 +1,5 @@
 {{-- LGU personnel sign-in, the only way into the Iriga Administrative Portal. --}}
-<x-layouts.guest title="LGU Personnel Login" image="iriga-town-hall-front.jpg" fullscreen bare intro :lang-switch="false">
+<x-layouts.guest title="LGU Personnel Login" image="photo-plaza-city-hall-portrait.jpg" fullscreen bare intro :lang-switch="false">
     <div
         x-data="{
             barangayNames: [],

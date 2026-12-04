@@ -24,7 +24,7 @@ return [
         [
             'official' => true, 'author' => 'Iriga LGU', 'barangay' => null, 'category' => 'Community',
             'time' => 'Posted yesterday', 'body' => 'Sumali sa buong-munisipyong pagdiriwang ngayong Agosto! Street dancing, trade fair, at gabi-gabing cultural program sa City Plaza. Maligayang pagdating sa lahat! 🎉',
-            'image' => 'iriga-town-hall.jpg', 'video' => false,
+            'image' => 'photo-plaza-city-hall.jpg', 'video' => false,
             'likes' => 214, 'shares' => 58,
             'comments' => [
                 ['author' => 'Rosemarie Tan', 'body' => 'Sana araw-araw may ganito, sobrang saya po ng fiesta natin! 🥳', 'time' => '20 hrs ago', 'likes' => 6, 'liked' => false],
@@ -34,7 +34,7 @@ return [
         [
             'official' => false, 'author' => 'Elmer Bantillo', 'barangay' => 'San Rafael', 'category' => null,
             'time' => '3 hrs ago', 'body' => 'Successful po ang blood donation drive natin ngayong araw dito sa Brgy. San Rafael! Umabot ng 40+ na donors. Maraming salamat sa lahat ng dumalo at sa Red Cross Camarines Sur! 🩸🙏',
-            'image' => 'rectangle_trees.jpg', 'video' => false,
+            'image' => 'photo-church.jpg', 'video' => false,
             'likes' => 47, 'shares' => 6,
             'comments' => [
                 ['author' => 'Maria Fe Bacaltos', 'body' => 'Ang galing naman nito! Sana makasali ako sa susunod.', 'time' => '2 hrs ago', 'likes' => 3, 'liked' => false],
@@ -43,7 +43,7 @@ return [
         [
             'official' => true, 'author' => 'Iriga LGU', 'barangay' => null, 'category' => 'Health',
             'time' => 'Posted 3 days ago', 'body' => "Libreng check-up, dental extraction, at pamimigay ng gamot sa covered court. Magdala po ng valid ID at PhilHealth card kung meron. Sa lahat, halina't makinabang!",
-            'image' => 'rectangle_trees.jpg', 'video' => false,
+            'image' => 'photo-rice-fields.jpg', 'video' => false,
             'likes' => 156, 'shares' => 31,
             'comments' => [
                 ['author' => 'Teresita Salazar', 'body' => 'Pwede po ba isama ang lola ko na senior citizen?', 'time' => '2 days ago', 'likes' => 1, 'liked' => false],
@@ -52,7 +52,7 @@ return [
         [
             'official' => false, 'author' => 'Michael Bacus', 'barangay' => 'La Purisima', 'category' => null,
             'time' => '1 day ago', 'body' => 'May nakakita po ba nito? Nawala malapit sa covered court kagabi. Itim na may puting paa, mahiyain pero friendly naman. Tulungan niyo po ako i-share. 🐕💔',
-            'image' => 'rectangle_ocean.jpg', 'video' => false,
+            'image' => 'photo-mt-iriga.jpg', 'video' => false,
             'likes' => 29, 'shares' => 22,
             'comments' => [],
         ],
@@ -68,14 +68,14 @@ return [
         [
             'official' => false, 'author' => 'Angelica Fajardo', 'barangay' => 'San Nicolas', 'category' => null,
             'time' => '2 days ago', 'body' => 'Coverage ng aming fiesta rehearsal kagabi! Ang saya-saya, sana dumagsa kayo sa opening program. 💃🎊',
-            'image' => 'rectangle_beach.jpg', 'video' => true,
+            'image' => 'photo-plaza-city-hall.jpg', 'video' => true,
             'likes' => 61, 'shares' => 9,
             'comments' => [],
         ],
         [
             'official' => true, 'author' => 'Iriga LGU', 'barangay' => null, 'category' => 'Public Service',
             'time' => 'Posted 5 days ago', 'body' => 'Maaari na pong bayaran online ang processing fees ng inyong document requests gamit ang GCash — hindi na kailangang pumila pa sa City Hall.',
-            'image' => 'rectangle_coconut.jpg', 'video' => false,
+            'image' => 'photo-plaza-city-hall.jpg', 'video' => false,
             'likes' => 98, 'shares' => 27,
             'comments' => [],
         ],
@@ -91,7 +91,7 @@ return [
         [
             'official' => true, 'author' => 'Iriga LGU', 'barangay' => null, 'category' => 'Advisory',
             'time' => 'Posted 1 week ago', 'body' => 'Naglabas ng low pressure area advisory ang PAGASA. Pinapaalalahanan ang mga residente sa mga mabababang barangay at malapit sa ilog na sundan ang mga update mula sa CDRRMO.',
-            'image' => 'rectangle_ocean.jpg', 'video' => false,
+            'image' => 'photo-mt-iriga.jpg', 'video' => false,
             'likes' => 74, 'shares' => 35,
             'comments' => [],
         ],

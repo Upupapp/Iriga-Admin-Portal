@@ -304,7 +304,7 @@
             </button>
 
             <div class="relative banner-dark text-white px-6 py-5 rounded-2xl overflow-hidden mb-4">
-                <x-ui.iriga-motif mountain />
+                <x-ui.iriga-motif photo="plaza-city-hall" position="center 55%" />
                 <div class="flex items-center gap-4 relative z-10">
                     <span class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center shrink-0"><i data-lucide="folder-open" class="w-7 h-7"></i></span>
                     <div class="min-w-0">
@@ -373,7 +373,7 @@
             <template x-if="selectedCitizen">
                 <div class="flex flex-col min-h-0" style="max-height: 88vh;">
                     <div class="relative shrink-0 banner-dark text-white px-6 py-5 rounded-t-2xl overflow-hidden">
-                        <x-ui.iriga-motif mountain />
+                        <x-ui.iriga-motif photo="plaza-city-hall" position="center 55%" />
                         <button aria-label="Close" @click="open = false" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors z-20"><i data-lucide="x" class="w-4 h-4"></i></button>
                         <div class="flex items-center gap-1.5 text-xs text-white/60 mb-3 relative z-10 pr-12">
                             <button @click="open = false; selectedBarangay = null; selectedCitizenId = null" class="hover:text-white transition-colors">Citizen Documents</button>

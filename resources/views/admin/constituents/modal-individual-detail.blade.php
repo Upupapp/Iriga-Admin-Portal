@@ -70,7 +70,7 @@
              MODAL HEADER
         ════════════════════════════════════════════════════════ --}}
         <div class="relative shrink-0 banner-dark text-white px-6 py-5 rounded-t-2xl overflow-hidden">
-            <x-ui.iriga-motif mountain />
+            <x-ui.iriga-motif photo="mt-iriga" position="center 40%" />
 
             <div class="absolute top-4 right-4 flex items-center gap-1.5 z-20">
                 <button type="button" @click="compact = !compact" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" :title="compact ? 'Expand to full screen' : 'Shrink to popup'">
